@@ -1,0 +1,28 @@
+# claude-v8/fresh results log (independent design)
+## Baseline (pf9/base, ROUTE_SECONDS=1.85) reference scores: see base_scores.txt
+## Step 1: Balas-Simonetti DP neighbourhood (window K over a base order; exact cost from state)
+- From Smith/EDF start, iterated DP K=10 converges at t01 45.76 (base 48.85): BS-DP alone far from basin.
+- Baseline output is ALREADY optimal in the K=10 and K=13 DP neighbourhood (linearised objective):
+  baseline answers are deep local optima; any gain must come from global structure.
+- Structure notes: weight of R=1 ~ 77 S-units (t01); S mean 92.5 / R 0.109 in base answers;
+  base median displacement from Smith rank 11, p90 33. Cost = area under (cumO,cumPin) path.
+
+## Step 2: beam search over prefixes (state = stragglers below depth + placed-ahead above depth + last; exact inversion accounting)
+- Fix found: inversion penalty sign. Straggler-debt term (FGAM=6) in ranking key helps (+0.3% t01).
+- Beam alone t01: W=1000 48.13, W=3000 48.25, W=10000 48.36, W=30000 48.42 (base 48.85). Width saturates.
+- Diagnostic: forcing baseline prefix into beam: it ranks ~1000-2000 at depth 3-5 (57 S-units behind greedy best), so beam myopia prunes it.
+- Beam vs base per decile: same edge quality, but beam pays 893 vs 629 S-units of inversions (cost 0.612 vs 0.605 B).
+- Recombination (beam restricted to parents' edges + top-X) 48.45 at W=20k; with base as parent still only 48.44 (cannot rebuild base).
+- AP-dual reduced weights, incumbent potentials, per-last diversity, incumbent-position guidance: no gain.
+## Step 3: local improvers on beam / baseline outputs -> essentially zero improvements
+- Or-opt (seg<=3, any distance, exact log delta), full or-3opt (any block lengths), 2-segment exchange (<=3 each, any distance),
+  BS-DP K=8..13, chain-level BS-DP over random chain decompositions (K=10), ruin&recreate (strings, best insertion),
+  iterated dynasearch (kick + segment DP), SA on block moves (T 1e-3..1e-6, 30M its): none improves base/beam answers;
+  SA from them drifts lower. The baseline's own 1 ms construction (48.12 on t01) is ALSO a local opt of all of these,
+  yet its improvement phase lifts it to 48.85: that phase is deterministic, seed-independent, converges ~1.6 s (t01)
+  -> it is a non-local procedure (iteration-budgeted search) not covered by my move set.
+- t13 family: corr(S,R)=0.946 -> linearised lam*S-0.002R is bang-bang (G 10.8k or 41k); damped lam update fixes (27.06 vs base 27.16).
+- faith copies: S uniform [20,78] + planted high-S matching (<=1 per row/col, ~300 edges) that is random wrt Smith rank/windows.
+## v1 pipeline (fresh_v1.cpp: auto-width beam x3 reps with damped lam, then Or-opt LS + DP K=10), 1.85 s, all valid:
+  mirror9 -1.549% (se .303) W/L 0/23 (2 ties: t07,t20); copies -1.527%; lpd10 -1.542%; ms7e -6.10%; ALL -1.956% total 1546.39 vs 1577.44
+  closest: t08 -0.16, t24 -0.14, t16 -0.17, t21 -0.23, t13 -0.48, t25 -0.44, t11 -0.57. worst: sparse-S t10/t23 -4..-7%, t06 -4.8%.

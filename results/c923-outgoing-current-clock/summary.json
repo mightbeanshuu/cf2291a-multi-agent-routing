@@ -1,0 +1,34 @@
+{
+  "gain": 0.12207772890000257,
+  "wins": 4,
+  "ties": 0,
+  "losses": 2,
+  "valid": 12,
+  "max_cpu": 1.4333449999999994,
+  "pairs": {
+    "lp16/s10a": {
+      "full-base": 36.1165233114,
+      "full-outgoing": 36.3591565219
+    },
+    "lp16/s23a": {
+      "full-outgoing": 34.9445527231,
+      "full-base": 34.8869688991
+    },
+    "lps12/s30c": {
+      "full-base": 36.0974663824,
+      "full-outgoing": 36.0402226083
+    },
+    "lps12/s31c": {
+      "full-outgoing": 35.0054064489,
+      "full-base": 34.9910249931
+    },
+    "lps12/s41c": {
+      "full-base": 36.4214685217,
+      "full-outgoing": 36.2156079474
+    },
+    "lps12/s42c": {
+      "full-outgoing": 34.8582517945,
+      "full-base": 34.7876682075
+    }
+  }
+}

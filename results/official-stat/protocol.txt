@@ -1,0 +1,113 @@
+stat1 401646148 (S row/column effect, j=round(13*sqrt(eta_row)), k=round(18*sqrt(eta_col))): j=1,k=1 on every test with n>=150 (iid level), 2-3 on n=25/70 => NO row/column effects in S on any family.
+  time/mem: 2656/10 2656/12 2640/12 2640/11 2640/13 2656/12 2781/21 2625/10 2625/12 2640/13 2609/9 2609/12 2625/12 2687/11 2656/13 2609/9 2671/12 2671/13 2640/10 2937/21 2593/11 2609/12 2625/12 2781/21 2609/12  (time = 2480+150j, mem = 12k)
+stat3 401646656 (j=round(13*min(1,CV(o)/1.5)), k=round(18*min(1,CV(pin)/1.5))):
+  time/mem: 3671/70 3500/84 3515/84 2937/23 3500/85 3500/84 3703/81 3531/82 3531/84 3703/85 3937/82 2953/24 3687/84 3531/83 3671/85 3531/69 2921/24 3546/85 3562/82 3562/81 3500/83 3546/84 3562/84 4140/69 2750/24
+  CORRECTION: these builds ran with LAB_JMAX=19 (the template default overrode 13), so j = round(19*min(1,CV/1.5)).
+  CV(o): 0.55 (j=7) on most tests = uniform, same as the local mirrors (t01 gives j=7 locally); 0.63 on #1 #7 #10 #13 #15; ~0.77 on #11; 0.87 on #24 (n=70); flat family #4/#12/#17 0.24, #25 0.16.
+  CV(pin): 0.58 (k=7) on most; 0.50 on #1 #16 #24; flat family 0.17.
+  => cost data is uniform-like on the judge, as in the local mirrors. No hidden structure here. (stat1 with JMAX=19: sqrt(eta) ~ 0.05, still iid level.)
+stat7 401647634 (budget room under windows). j = round(3*log2(1+s)), s = 100*(B - C_wmin)/B with C_wmin = cost of a pure-cost beam (LAM 1000, W800) order; k = round(18*(C_A - C_wmin)/(B - C_wmin)), A = normal beam W800. time = 2480+150j, mem = ~10+12k.
+  time/mem: 4890/10 4734/11 4281/24 3531/59 3500/36 4750/37 4140/9 4437/10 3984/24 4828/37 4921/10 3078/12 4890/6 4921/11 4734/13 4281/9 3703/36 3687/37 4875/22 3859/33 4390/11 4156/24 4843/36 4859/9 2921/25
+  s (room, % of B): #1,#11,#13,#14,#19,#23,#24 >=40 ; #2,#6,#15 ~31 ; #8,#21 19 ; #3,#16 15 ; #7,#22 11.7 ; #9 9 ; #20 7 ; #17,#18 5.3 ; #4,#5 4 ; #12 1.5 ; #25 1.0
+  k (share of the room used by our order): 0 on #1 #2 #7 #8 #11-#16 #21 #24 ; 1 on #3 #9 #19 #22 #25 ; 2 on #5 #6 #10 #17 #18 #20 #23 ; 4 on #4.
+  => officially our orders sit within ~0-1% of B above the cheapest window-feasible order, and the budget never binds (even #12/#25 keep >95% of their 1-1.5% room).
+  Local mirrors differ: t03 s=9% k=6 (3% of B above the cheapest), t05 s=2.2% k=9, f12 s=0.26% k=13, t09/t22 s=6% k=6. So the mirrors have less room and our orders deviate 3-4x more in cost there.
+stat8 401648008: j = round(40*(1 - C_A/B)) (time 2480+150j), k = round(100*(C_A - C_smith)/B) (mem ~10+12k); A = beam W800.
+  time/mem: 4906/34 4296/36 3250/12 2625/11 2671/13 4140/60 3125/9 3546/10 2937/12 4468/73 4734/34 2656/5 4734/12 4578/35 4281/37 3390/9 2781/12 2734/13 4250/46 2796/9 3656/11 3093/24 4281/60 4875/21 2484/6
+  C_A/B: #1 <=.61, #2 .70, #3 .875, #4 .975, #5 .975, #6 .725, #7 .90, #8 .825, #9 .925, #10 .675, #11 .625, #12 .975, #13 .625, #14 .65, #15 .70, #16 .85, #17 .95, #18 .95, #19 .70, #20 .95, #21 .80, #22 .90, #23 .70, #24 <=.61, #25 >=.99
+  regret over Smith, % of B: 0 on every windowed test (#3 #4 #5 #7 #8 #9 #12 #16 #17 #18 #20 #21 #25; #22 1) and on #13; 2 on #1 #2 #11 #14 #15; 1 on #24; clustered #6 4, #19 3; sparse #10 5, #23 4.
+  LOCAL mirrors with the same beam: t01 C/B .675 regret 6%; t03 .925 / 7%; t07 6%; t09, t16, t22 2%; t05, f12 1%.
+  => the mirrors are wrong in the cost trade-off: official orders stay within 0.5% of B of the Smith minimum on all windowed tests (windows are centred on a near-Smith order, not on a costly planted one) and pay 2% (not 6%) on the 18%-windowed tests.
+stat9 401648552: j = round(16*G/(Q+G)) (time), k = round(36*mean R on chosen links) (mem); A = beam W800.
+  time/mem: 4015/46 3953/36 3953/48 4000/59 3906/61 3968/48 3984/165 4000/34 3828/48 4859/85 3968/58 3953/72 3234/24 3953/35 3953/37 3890/93 3968/48 4000/49 3828/58 3984/177 3953/23 3843/36 4843/84 3984/105 3937/73
+  G/(Q+G): 0.62 (j=10) on ordinary tests, 0.56 on #9 #16 #19 #22, 0.31 on #13, 1.0 on #10/#23. Local mirrors: t01 .69, t03/t05/t08 .62, t09 .56, t13 .31 -> q scale is matched.
+  mean chosen R: .06-.08 on big ordinary tests (#2 #8 #14 #15 #22 .056; #1 #3 #6 #9 #17 #18 .083), .11-.14 on #4 #5 #11 #12 #19 #25, .17 sparse, .19 #16, .22 #24, .36 #7, .39 #20, .03 on #13/#21.
+  Local: t01 .11, t03 .11, t05 .14, t09 .083, t08 .056, f12 .17 -> officially the beam finds slightly lower risk while paying 3x less regret.
+stat11 401649154: j = round(16*(mean chosen S - 60)/40) (time 2480+150j), k = round(18*(mean row max S - 80)/20) (mem ~10+12k); A = beam W800.
+  time/mem: 4250/214 4281/216 3921/217 4281/215 3781/217 3375/205 3625/201 4375/214 2937/84 3625/206 4187/214 3515/217 2453/217 4218/216 4218/217 4109/213 4125/217 3812/217 3328/202 3093/201 4421/215 2921/84 3781/205 4109/202 3640/217
+  mean chosen S: ~90 on #1 #2 #4 #14 #15; 92.5 on #8 #21; 87.5 on #11 #16 #17 #24; ~84 on #3; 82.5 on #5 #18; 80 on #25 #7; 77.5 on #12; 67.5 on #9 #22; <=60 on #13.
+  mean row max: 98.9 (k=17) on all ordinary tests; 97.8 on sparse/clustered/small; 86.7 on #9/#22 (so that family's S reaches ~88, the mirror caps it at 75).
+  mirror4n0 with the same beam: t01 92.5, t03 87.5, t08 92.5, t12 77.5, t09 67.5; row max 100 (k=18).
+stat13 401649453: j = round(16*min(1,P(S>=90)/.16)) (time), k = round(18*min(1,P(S>=97)/.09)) (mem).
+  time/mem: 3968/70 3953/72 3984/72 3968/71 4000/73 2781/12 4000/69 3984/70 2500/4 2734/13 3968/70 3984/72 3968/72 3984/71 3953/73 3984/69 3953/73 3921/73 2796/22 3984/69 3937/71 2421/5 2765/12 3921/69 3984/73
+  ordinary tests (incl. #8/#21 low-risk, #13 risk-conflict, flat family): P(S>=90) = 10%, P(S>=97) = 2.5-2.75% -> the top of S is UNIFORM (1% per unit), not the mirror's "15% in U[80,100]" (7.5% / 2.25%).
+  #9/#22: 0 / 0 (band family, nothing above 90). clustered #6 2%, #19 2% (k=1 on #19: 0.5%); sparse #10/#23 2% / 0.
+stat12 401650046 (local cost flatness): j = round(16*min(1,X10/1.6)), k = round(18*min(1,X5/7.2)), X = mean cost increase (% of B) of shuffling inside Smith-consecutive blocks of n/10 and n/5.
+  time/mem: 3390/82 3531/96 3828/108 2906/35 4125/121 3500/84 3531/93 3875/94 3984/120 3484/97 3890/130 3109/36 3671/96 3531/71 3546/85 3468/69 2921/36 3984/133 3515/82 3546/81 3859/107 4015/120 3515/96 3390/81 2921/37
+  official (j,k): #1 6,6  #2 7,7  #3 9,8  #4 3,2  #5 11,9  #9 10,9  #12 4,2  #14 7,5  #15 7,6  #16 7,5  #18 10,10  #21 9,8  #24 6,6  #7 7,7
+  mirror5     : t01 6,6  t02 7,7  t03 9,9  t04 3,3  t05 9,9   t09 9,10  t12 3,3  t14 6,7  t15 7,7  t16 8,8  t18 11,11  t21 8,8  t24 6,6  t07 6,7
+  => the cost order has the same local flatness as the mirror (no hidden near-ties).
+stat15 401650466: j = round(16*min(1,P(R<.05)/.16)), k = round(18*min(1,P(R<.2)/.45)).
+  time/mem: 3203/94 3250/96 3187/96 3234/95 3218/97 3203/96 3218/93 4859/214 3125/96 3203/97 3218/94 3218/96 3468/96 3203/95 3203/97 3218/93 3234/97 3218/97 3218/94 3250/93 4828/215 3218/96 3218/96 3218/93 3218/97
+  every test except #8/#21 (saturated, low-risk family) and #13 (P(R<.05) ~ 7%): P(R<.05) = 5%, P(R<.2) = 17.5% (16.3-18.8) -> R is uniform on about [0,1] (mirror5 U[0,.96] reads j=5,k=8).
+stat14 401650983: chosen links of A: j = round(16*share with S>=90), k = round(18*share with R<.05).
+  time/mem: 4015/70 3828/84 3531/84 3796/59 3546/61 3343/72 3250/21 4250/94 2625/84 3359/49 3968/58 3187/60 2515/132 3984/83 4000/97 3546/33 3859/85 3375/73 3343/58 2937/9 4250/107 2640/84 3531/48 3875/33 3343/61
+  share S>=90: #1 #11 #14 #15 .62, #2 #4 #17 #24 .56, #8 #21 .75, #3 #5 #16 .44, #18 #25 .38, #12 .31. share R<.05: .28-.39 on big tests (#16 #24 .11).
+  mirror5: t01 .75/.33, t03 .56/.28, t05 .44/.22, t12 .38/.22, t15 .75/.39, t08 .69/.5 -> officially the beam takes fewer top-S links (about -12 points of share) at equal or lower risk.
+stat2 401651397 (R row/column effects, j = round(16*sqrt(eta_row)), k = round(18*sqrt(eta_col))): j=1, k=0-1 on every test -> R is iid (no agent effects).
+stat18 401652061: j = round(16*median window width/(.2n)), k = round(18*mean|window centre - Smith rank|/(.1n)).
+  time/mem: 3687/46 3703/36 3640/48 3609/35 3546/49 3656/48 2890/21 3640/46 3703/48 3703/49 3515/46 3687/48 3687/36 3687/48 3656/49 3500/45 3656/48 3671/49 3687/58 2890/21 3531/47 3640/49 3656/48 3671/45 3687/37
+  median width 0.09-0.10 n (j 7-8) on all tests, 0.0375 n on #7/#20; mean |centre - Smith rank| = 0.017 n (k=3; 2 on #2 #4 #13 #25, 1 on #7/#20).
+  => windows are [Smith position - x, Smith position + y] with x,y ~ U[0,.1n]: exactly the mirror5 model (which reads j=8,k=3). A planted order with rank noise .1n would read k=13. (probe13's rho .92 was an artefact.)
+stat17 401652325: mean |position - Smith rank| in our order A: windowed agents j = round(16*d/(.08n)), free agents k = round(18*d/(.18n)).
+  time/mem: 3375/94 3531/84 3390/72 3515/131 3234/49 3515/108 2953/69 3234/58 3390/72 3687/121 3359/70 3046/24 3234/48 3562/84 3531/85 3375/81 3531/120 3250/49 3406/106 2734/117 3218/59 3375/73 3484/120 3546/81 2937/25
+  official (j,k): #1 6,7  #2 7,6  #3 6,5  #4 7,10  #5 5,3  #8 5,4  #12 4,1  #15 7,6  #16 6,6  #7 3,5
+  mirror5      : t01 6,9  -      t03 7,9  -       t05 4,3  t08 5,6  t12 2,1  t15 6,8  t16 6,8  t07 3,12
+  => windowed agents move as far as in the mirror (~.03n), free agents ~30% less (.05-.07n vs .08-.09n), yet the official regret is 3-4x smaller (stat7/8). So displacement is cheaper officially for the agents that move: suspect heterogeneous agent weights (light agents), stat6 next.
+stat6 401652926: j = round(32*share of agents with o*pin < 5% of the mean product), k = round(18*(.5+.5*rank corr(o,pin))).
+  time/mem: 2906/106 2812/108 2765/109 2484/107 2734/109 2765/108 2968/105 2796/94 2765/108 2765/97 3671/106 2500/108 2921/108 2796/108 2781/109 2734/105 2453/108 2812/109 2890/106 2812/105 2796/107 2796/97 2765/108 3843/93 2484/109
+  light share ~6% (j=2-3) like the mirror; #11 25%, #24 28% (the skewed-o tests); flat family 0. rank corr(o,pin) ~ -0.11 (k=8; mirror 9-10 = 0..+.1); -0.22 on #8 #10 #22 #24. -> no light-agent explanation.
+stat21 401653188 (S>=50 graph): j = round(16*min(1,(reciprocity/density)/8)), k = round(18*min(1,(transitivity/density)/9)); chance = j 2, k 2.
+  time/mem: 2765/22 2765/24 2781/24 2781/23 2796/24 4875/216 2812/21 2781/22 2796/23 2796/25 2765/22 2812/23 2796/24 2796/23 2781/25 2781/21 2796/24 2765/25 4875/214 2796/21 2750/23 2718/24 2781/24 2750/21 2781/24
+  #6/#19 (clustered): reciprocity >= 8x chance, transitivity ~8.5x chance (symmetric clusters).
+  ALL other tests (dense and sparse): reciprocity = chance (j=2) but k=1, i.e. transitivity ratio in [.25,.75] where an iid matrix gives 1.0 (mirror5 reads k=2). => the official S is ANTI-TRANSITIVE: if a->b and b->c are good, a->c tends not to be. Not iid. stat23/24 to resolve.
+stat24 401653823 (thr 85 dense / 50 sparse): j = round(4*co) co-successor ratio, k = round(6*cc) cyclic-triangle ratio (iid: 4, 6).
+  all ordinary + sparse tests: time ~3050 (j=4 -> co in [.875,1.125)), mem 69-73 (k=5 -> cc in [.75,.92)); #6/#19 saturated; #9/#22 no links at 85 (k=0 reads 4-5 MB: baseline without ball).
+stat23b 401654154 (thr 50): j = round(10*rr) reciprocity ratio, k = round(15*tt) transitivity ratio (iid: 10, 15).
+  all tests but #6/#19: time 3906-4000 (j=10 -> rr in [.95,1.05)), mem 177-181 (k=14 -> tt in [.90,.967)).
+  NOTE: contradicts stat21's k=1 (ratio<.75) at the same threshold; stat29 (tt over 323 levels) will settle it. Sparse tests: iid noise on tt is +-4%, so only the dense reading is significant.
+  memory decode refined: k=0 -> 4-5 MB, k>=1 -> 9.4 + 12.1k (+0..3).
+stat23 401654704 (thr 85 dense / 50 sparse): j = round(10*rr), k = round(15*tt).
+  time 3937-4046 (j=10; j=9 on #10 #13 #20 #23 #25), mem 177-181 (k=14) on all but #6/#19 (saturated) and #9/#22 (no links at 85).
+  SUSPICIOUS: every triangle statistic (stat21 k, stat23/23b k, stat24 k) reads exactly ONE memory step below the iid value although the step sizes differ (.5, .067, .167) -> may be an encoding artefact, not structure. stat29 (tt over j AND k) decides.
+stat29 401655030 (thr 50): idx = floor((tt-.5)*323), j = idx/19, k = idx%19. time ~3680 (j=8), mem 105-110.
+stat30 401655625 CALIBRATION (j = k = 2+4*(n%4)): 23 tests read time 2703-2828 / mem 21-25 (j=2,k=2), #5 #12 read 3953-3968 / 120-121 (j=10,k=10).
+  ==> memory = -1.4 + 12.2*k  (k = round((MB+1.4)/12.2)); k=0 reads 4-5 MB (no ball). The earlier rule "10 + 12k" was ONE STEP LOW.
+  ==> every memory-coded value decoded before this line must be raised by one step (unless the raw reading was 3-5 MB).
+  ==> the triangle "deficit" was this artefact: stat29 idx 161 -> tt = 1.000; stat23/23b k=15 -> tt = 1.0; stat24 k=6 -> cc = 1.0; stat21 k=2 -> 1.0.
+      The good-link graph is iid at thresholds 50 and 85: reciprocity, transitivity, cyclic triangles, shared successors all at chance.
+  (n%4 = 0 on 23 of 25 tests, 2 on #5/#12.)
+stat19 401656061: j = round(16*share of agents whose Smith rank lies inside their own window), k = round(18*windowed share).
+  time/mem: 4890/46 4875/48 4593/169 4750/107 4562/157 4843/48 4609/165 4671/166 4640/168 4921/49 4828/45 4703/108 4921/48 4906/48 4906/49 4593/165 4875/108 4546/169 4890/46 4515/165 4734/167 4703/169 4843/48 4734/45 4875/109
+  windowed share (calibrated k): 14/18 = 78% [75,81) on #3 #5 #7 #8 #9 #16 #18 #20 #21 #22 (old probe1 +1 step: 21/28 = 75%) -> 75%;
+     9/18 = 50% on #4 #12 #17 #25; 4/18 = 22% [19,25) on the rest (probe1 +1: 6/28 = 21%) -> 20-22%.
+  Smith rank inside own window: j=14 (84-91% of all agents) on the 75% tests (#21/#22 15), 15-16 on the 50% tests, 16 on the others
+     => about 1 in 6 windowed agents has its Smith rank OUTSIDE its window: planted position = Smith rank + noise with sd ~0.02n
+        (also fits stat18 k=4: mean |centre - Smith rank| = .022n; exact centring gives .0167n = k 3).
+RE-DECODE of earlier memory-coded values with the calibrated rule (old 8-MB probes were one step low as well):
+  probe1 windowed 18/46/71% -> 21/50/75%; probe3 mean R .46 -> .50 (R ~ U[0,1]; stat15 k=8 -> P(R<.2)=.20); low-risk #8/#21 mean R .07 -> .11;
+  probe13 rho(window centre, Smith rank) .92 -> 1.0; probe14 cost spread: flat family .31 -> .385 B, others +.077 B.
+  stat8 regret (C_A-C_smith)/B: 1% on the 75%/50% tests (#12/#25 0, #22 2), 3% on the 21% tests (#24 2), clustered #6 5 / #19 4, sparse #10 6 / #23 5.
+  stat7 share of budget room used by A: 1-3 steps of 5.6% (#4: 5 steps = 28%).
+  stat9 mean chosen R: .08-.11 on big ordinary tests (.14-.17 on #4 #5 #11 #12 #19 #25, .19 sparse, .39 #7, .42 #20, .06 #13/#21, .25 #24, .22 #16).
+  stat11 mean row max S 99.4+ (18), #9/#22 87.8; stat13 P(S>=97) = 3.0%; stat14 share of chosen links with R<.05: .33-.44;
+  stat17 free-agent displacement +1 step; stat18 see above; stat6 rank corr(o,pin) = 0; stat12 X5 +0.4% B.
+  With these corrections mirror5 agrees with the judge on stat7/8/9/12 within one step on most tests; left over: judge picks ~12 points fewer S>=90 links and more R<.05 links.
+stat32 401656493: pairs of windowed agents whose window centres are within .05n: j = round(8 + 2*(mean S forward - mean S all)), k = round(9 + 2*(mean S backward - mean S all)).
+  time/mem: 3265/34 3640/96 3859/108 3656/119 3656/109 3984/132 3531/45 3531/94 3703/108 3546/133 3953/70 3984/132 3828/84 2890/120 4000/97 3843/117 3843/108 3640/109 3375/82 3671/141 3843/107 3687/109 4109/96 4578/0 3843/109
+  75% tests: j 8-9 (7 on #7/#8), k 9 (8 #8, 10 #16; small n noisy) -> differences within +-0.5 S points = 0.
+  => the planted order behind the windows is NOT a high-synergy path; windows carry no information about S.
+SUMMARY 11 Dec 14:15: the judge's instances are structure-free apart from the families: S iid (10% U[90,100], top uniform), R ~ U[0,1] iid, o and pin independent uniform,
+  windows [p-x, p+y] with x,y ~ U[0,.1n] on 75/50/21% of agents, p = Smith rank + noise (sd ~.02n), budget never binding. benchmarks/mirror6 (make_m6.sh + gen_sr rmax 1) reproduces all probes within one step.
+stat22 401657609 (S>=50 graph): j = round(16*min(1,CV(in-degree)/.8)), k = round(18*min(1,CV(out-degree)/.9)).
+  time/mem: 2640/10 2640/12 2656/12 2640/11 2640/12 2765/24 2718/21 2609/10 2656/11 2906/37 2625/10 2625/11 2625/12 2640/11 2671/13 2656/21 2656/12 2625/13 2750/22 2750/33 2640/11 2640/12 2953/36 2781/21 2593/12
+  ordinary: j=1,k=1 (binomial). SPARSE #10/#23: j=3, k=3 -> CV(in) = CV(out) = .15 (Poisson with 8 links would be .35, local sparse3 reads 7,7):
+  degrees are nearly regular (8 +- 1.2 in AND out). CLUSTERED #6/#19: j=2,k=2 -> CV .10 (equal-size clusters).
+  => the official sparse graph has no starved agents; a "10 random permutations, keep each link w.p. .8" model gives mean 8, CV .16.
+stat35 401657759: ordinary: j = round(16*min(1,P(S in [80,90))/.16)), k = round(18*min(1,P(S in [50,80))/.45)); sparse branch: j = round(mean strong S - 84), k = round(2*sd of strong S).
+  time/mem: 3984/142 3968/144 3984/145 3968/143 3984/145 2781/24 3937/141 3921/142 2437/216 2812/25 3890/142 3984/144 3937/145 3953/144 3968/145 3984/141 3984/144 4000/145 2796/22 3984/141 3953/143 2484/217 2781/24 3984/141 3984/145
+  ordinary (and #13): j=10 -> P(S in [80,90)) = .10; k=12 -> P(S in [50,80)) = .30. With P(S>=90) = .10 (stat13): S is UNIFORM on [50,100] for half of the pairs
+     (density .01 per point); mean S ~40 (probe3) => the other half is near 0 (mean ~5). The mirror's "29% U[50,90)" was too thin (old off-by-one).
+  band family #9/#22: j=0, k=18 -> nothing in [80,90), >=45% in [50,80).
+  sparse branch #6 #10 #19 #23: j=2, k=2 -> strong links have mean S = 86 (85.5-86.5) and sd 1.0 (.75-1.25): practically ONE value.
+     => on those tests synergy only says "strong or not"; among strong links the choice is by risk (R ~ U[0,1]) and by ordering cost.

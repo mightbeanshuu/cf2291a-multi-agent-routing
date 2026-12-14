@@ -1,0 +1,16 @@
+{
+  "passed": 154,
+  "oracle_instances": 24,
+  "oracle_n": 7,
+  "sanitizer_cases": 10,
+  "binaries": {
+    "VERIFY_EXE": {
+      "path": "bin/solver-beamfast",
+      "sha256": "868c6abfb51b20f3ee5b862d7898062198d0332f64a5ecf75be4296b96d29c3b"
+    },
+    "VERIFY_CHECK_EXE": {
+      "path": "bin/beamfast-check",
+      "sha256": "068858dd3727b8b7b954b323397927934968bfd4a6d73fd138fb09c875ed8d56"
+    }
+  }
+}

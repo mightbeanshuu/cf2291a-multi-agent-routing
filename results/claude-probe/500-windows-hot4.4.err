@@ -1,0 +1,4 @@
+dbg delta=-95.85 Spts (cost 2.81, gain 11.48) T=4.05
+dbg delta=-165.56 Spts (cost 5.67, gain -23.11) T=0.70
+dbg delta=-240.44 Spts (cost 21.64, gain -140.14) T=0.12
+evals 3082114 start 35.101632 -> best 35.101632 (recomputed 35.101632) iters 46625792 acc 4866 costfrac 0.8493 G 42810.3 E 48.51

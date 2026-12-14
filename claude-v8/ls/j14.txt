@@ -1,0 +1,16 @@
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_3.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_4.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_5.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_6.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_3.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_4.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_5.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_6.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+a1fb0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env ROUTE_FB=0 ROUTE_SECONDS=4.75 ../gold/bin/v14a1

@@ -1,0 +1,13 @@
+{
+  "totals": {
+    "solver-v12a-audit": 137.7376767828,
+    "solver-v12b-gated-audit": 137.7376767828
+  },
+  "gain": 0.0,
+  "wins": 0,
+  "ties": 4,
+  "losses": 0,
+  "valid": 8,
+  "runs": 8,
+  "max_wall": 4.792201625000001
+}

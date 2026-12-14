@@ -1,0 +1,212 @@
+{
+  "submission_id": 401453836,
+  "displayed_score": 869.221,
+  "total": 869.2221658595,
+  "rounded_test_sum": 869.221,
+  "source_sha256": "eddfdcecb2e8e4faecb1e524a43898001dec48bc8d4c43ef595d9a3c65a33023",
+  "source_attribution": "v5 clipboard release followed by user-supplied result; official source not downloaded",
+  "tests": [
+    {
+      "test": 1,
+      "verdict": "OK",
+      "points": 45.9587226974,
+      "milliseconds": 4140,
+      "memory_mb": 0,
+      "delta_from_v4": 0.431821385100001
+    },
+    {
+      "test": 2,
+      "verdict": "OK",
+      "points": 41.0878646812,
+      "milliseconds": 4328,
+      "memory_mb": 0,
+      "delta_from_v4": -0.20396780709999973
+    },
+    {
+      "test": 3,
+      "verdict": "OK",
+      "points": 32.5622593974,
+      "milliseconds": 3468,
+      "memory_mb": 2,
+      "delta_from_v4": 0.3269381327000005
+    },
+    {
+      "test": 4,
+      "verdict": "OK",
+      "points": 31.4955151643,
+      "milliseconds": 4406,
+      "memory_mb": 0,
+      "delta_from_v4": 0.161644653299998
+    },
+    {
+      "test": 5,
+      "verdict": "OK",
+      "points": 29.1374886209,
+      "milliseconds": 4203,
+      "memory_mb": 1,
+      "delta_from_v4": 0.2881181414000018
+    },
+    {
+      "test": 6,
+      "verdict": "OK",
+      "points": 35.7264562094,
+      "milliseconds": 1531,
+      "memory_mb": 2,
+      "delta_from_v4": 0.7804518967000007
+    },
+    {
+      "test": 7,
+      "verdict": "OK",
+      "points": 32.0308623458,
+      "milliseconds": 2453,
+      "memory_mb": 0,
+      "delta_from_v4": 0.01583651920000051
+    },
+    {
+      "test": 8,
+      "verdict": "OK",
+      "points": 39.1573174385,
+      "milliseconds": 3390,
+      "memory_mb": 0,
+      "delta_from_v4": 0.2607850262999989
+    },
+    {
+      "test": 9,
+      "verdict": "OK",
+      "points": 28.3671066451,
+      "milliseconds": 3031,
+      "memory_mb": 0,
+      "delta_from_v4": 0.03216955480000294
+    },
+    {
+      "test": 10,
+      "verdict": "OK",
+      "points": 31.2289914019,
+      "milliseconds": 4062,
+      "memory_mb": 2,
+      "delta_from_v4": 0.8802459143000014
+    },
+    {
+      "test": 11,
+      "verdict": "OK",
+      "points": 45.4687080704,
+      "milliseconds": 4265,
+      "memory_mb": 0,
+      "delta_from_v4": 0.42744288779999806
+    },
+    {
+      "test": 12,
+      "verdict": "OK",
+      "points": 27.0739102152,
+      "milliseconds": 3718,
+      "memory_mb": 1,
+      "delta_from_v4": 0.17656572799999992
+    },
+    {
+      "test": 13,
+      "verdict": "OK",
+      "points": 25.1034835795,
+      "milliseconds": 4437,
+      "memory_mb": 2,
+      "delta_from_v4": 0.04489807510000077
+    },
+    {
+      "test": 14,
+      "verdict": "OK",
+      "points": 44.3671557029,
+      "milliseconds": 4093,
+      "memory_mb": 0,
+      "delta_from_v4": 0.5154345268
+    },
+    {
+      "test": 15,
+      "verdict": "OK",
+      "points": 41.2967269179,
+      "milliseconds": 4421,
+      "memory_mb": 2,
+      "delta_from_v4": 0.2894204219999992
+    },
+    {
+      "test": 16,
+      "verdict": "OK",
+      "points": 35.1762147769,
+      "milliseconds": 4203,
+      "memory_mb": 0,
+      "delta_from_v4": -0.20339732500000451
+    },
+    {
+      "test": 17,
+      "verdict": "OK",
+      "points": 31.5301890892,
+      "milliseconds": 3968,
+      "memory_mb": 1,
+      "delta_from_v4": 0.2133133674000014
+    },
+    {
+      "test": 18,
+      "verdict": "OK",
+      "points": 29.0758096822,
+      "milliseconds": 4343,
+      "memory_mb": 2,
+      "delta_from_v4": 0.2732261445000006
+    },
+    {
+      "test": 19,
+      "verdict": "OK",
+      "points": 38.3838290839,
+      "milliseconds": 4281,
+      "memory_mb": 0,
+      "delta_from_v4": -0.24380866879999985
+    },
+    {
+      "test": 20,
+      "verdict": "OK",
+      "points": 29.2808911263,
+      "milliseconds": 4359,
+      "memory_mb": 0,
+      "delta_from_v4": 0.019692174199999357
+    },
+    {
+      "test": 21,
+      "verdict": "OK",
+      "points": 40.4843965719,
+      "milliseconds": 4343,
+      "memory_mb": 0,
+      "delta_from_v4": 0.050650795499997514
+    },
+    {
+      "test": 22,
+      "verdict": "OK",
+      "points": 28.7520187574,
+      "milliseconds": 3750,
+      "memory_mb": 1,
+      "delta_from_v4": 0.19607766349999878
+    },
+    {
+      "test": 23,
+      "verdict": "OK",
+      "points": 31.6834356454,
+      "milliseconds": 3921,
+      "memory_mb": 2,
+      "delta_from_v4": 1.5053345255000004
+    },
+    {
+      "test": 24,
+      "verdict": "OK",
+      "points": 47.5039483749,
+      "milliseconds": 3531,
+      "memory_mb": 0,
+      "delta_from_v4": 0.4197557423999996
+    },
+    {
+      "test": 25,
+      "verdict": "OK",
+      "points": 27.2888636636,
+      "milliseconds": 3515,
+      "memory_mb": 2,
+      "delta_from_v4": 0.39306823389999934
+    }
+  ],
+  "improved": 22,
+  "regressed": 3
+}

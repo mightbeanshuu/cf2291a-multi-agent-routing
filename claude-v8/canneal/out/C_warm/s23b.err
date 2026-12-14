@@ -1,0 +1,13 @@
+init obj=9.654164 W=0 P=0 C/B=0.7085 QG=36639.73
+cycle 0 end: curObj=9.548929 W=0 P=1 best=9.654164 lamA=1.000
+cycle 1 end: curObj=9.557481 W=0 P=1 best=9.654164 lamA=1.000
+cycle 2 end: curObj=9.538300 W=0 P=0 best=9.654164 lamA=1.000
+cycle 3 end: curObj=9.540300 W=0 P=0 best=9.654164 lamA=1.000
+cycle 4 end: curObj=9.548897 W=0 P=0 best=9.654164 lamA=1.000
+cycle 5 end: curObj=9.560016 W=0 P=5 best=9.654164 lamA=1.000
+cycle 6 end: curObj=9.555118 W=0 P=1 best=9.654164 lamA=1.000
+cycle 7 end: curObj=9.565096 W=0 P=1 best=9.654164 lamA=1.000
+cycle 8 end: curObj=9.552242 W=0 P=1 best=9.654164 lamA=1.000
+cycle 9 end: curObj=9.530873 W=0 P=3 best=9.654164 lamA=1.000
+CA props=41023779 acc=326554 infeasShare=0.878 bestUpd=0
+FINAL obj0=9.654164 best=9.654164 gain=+0.0000% W=0 P=0 C<=B=1 cpu=20.08

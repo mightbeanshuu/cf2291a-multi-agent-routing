@@ -1,0 +1,19 @@
+start pts 35.5750 valid 1
+  L=0 best-orig=0.000e+00
+  L=24 best-orig=4.163e-17
+  L=48 best-orig=5.551e-17
+  L=72 best-orig=2.776e-17
+  L=96 best-orig=-2.776e-17
+  L=120 best-orig=-6.939e-18
+  L=144 best-orig=6.939e-18
+  L=168 best-orig=6.939e-18
+  L=192 best-orig=-2.429e-17
+  L=216 best-orig=6.939e-18
+  L=240 best-orig=-1.388e-17
+  L=264 best-orig=2.082e-17
+  L=288 best-orig=-6.939e-18
+  L=312 best-orig=-6.939e-18
+  L=336 best-orig=1.388e-17
+  L=360 best-orig=2.776e-17
+  L=376 best-orig=-2.776e-17
+sweep 0 pts 35.5750 accepted 0/17

@@ -1,0 +1,2 @@
+CHECK n 1200 lower-violations 0 upper-violations 0 (non-pen) pen 1193 infeasible-sparse 4
+lsra n 450 D0 300 m 150 W 200 K 20 lam 0.90 cost 2 cw 0.50 alpha 1.00 | input 37.5231 beam-best 37.6348 output 37.6348 pts | gain +0.298 % | cpu 3.362 s | cands 2227700 est 540662 (18.02/state) avgX 34.0 avgk 9.59 big 0.148 pen 0.994 skipU 618 avgU 111.9 aug 201 fail 0 tight/est 38.71 dij 0 mode 0

@@ -1,0 +1,8 @@
+speed round 2 (base = v14SC beam, W=3000 fixed width, mirror7, paired 2-proc runs, clang -O2 -ffp-contract=off on M-series)
+PROFILE base (t10 t03 t17 t14, 3582 samples): fbGen 41% (fbGen<3> dominant; FBEMIT line 9%), fbFull/fbUpd 21%, survivor loop 16% (hot samples on hp/ha stores = skid), select/dedup 14%, other 8%.
+s1  G-array (G=hV[qi]+auc+lo kept per state, 1 load per candidate instead of 4)   : x1.025 cycles geomean 24 tests, identical 17/24 (float sum order changes) -> NOT identical; exact-identity version needs a 2nd n-float memcpy per child (memcpy ~7%) -> net ~0.
+h1  defer ha[] store to sequential pass after survivor loop                       : x1.013, identical 8/8 (noise level, per-test spread +-5%)
+h2  h1 + hp[] via W-sized buffer                                                   : x1.010, identical 8/8 (noise)
+st1 survivor position within parent's candidate block                              : uniform (counts double per log2 bucket) -> no lazy per-parent generation.
+pr1 parent pruning oracle: parents with 0 survivors 40-49% (37-43% of candidates), but uniform-increment oracle bound prunes 0.0-1.3% parents (p99 bound 0.2-1.7%) -> parent-level bound pruning DEAD.
+VERDICT: no identical-output lever >2.5% left; round 1 (1.15-1.2x) gave +0.1..0.2 official at best -> remaining levers worth <0.03 pts. No release built.

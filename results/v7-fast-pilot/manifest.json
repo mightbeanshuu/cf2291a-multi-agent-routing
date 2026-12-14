@@ -1,0 +1,40 @@
+{
+  "seed": 72311,
+  "seconds": 4.45,
+  "cases": [
+    "v5-holdout/180-windows.in",
+    "v5-holdout/300-dense.in",
+    "v5-holdout/350-windows-mixed-output.in",
+    "v5-holdout/400-clusters.in",
+    "scattered/500-random.in",
+    "scattered/500-windows.in"
+  ],
+  "configs": [
+    {
+      "name": "compact512",
+      "source": "solver-v7-compact",
+      "sha256": "1be66fce2406fb87eddd343e028659cd26305673fd296b91e472d3598818095a",
+      "binary_sha256": "999125ff13739ff13a4a37911499c32b4d23923a12747a26a85bad90aa0fc1d9",
+      "env": {
+        "ROUTE_BEAM_WIDTH": "512",
+        "ROUTE_GLOBAL_K": "0"
+      }
+    },
+    {
+      "name": "fast512",
+      "source": "solver-v7-fast",
+      "sha256": "2ac6dacb9874890a0fa3099a3bea59090836c3545cf7d1b40715b302571cf345",
+      "binary_sha256": "77db1f7e4ded92511ad20761ed5ca20cef861f93864931025cf1e0c357d1197f",
+      "env": {}
+    },
+    {
+      "name": "fast-long",
+      "source": "solver-v7-fast",
+      "sha256": "2ac6dacb9874890a0fa3099a3bea59090836c3545cf7d1b40715b302571cf345",
+      "binary_sha256": "77db1f7e4ded92511ad20761ed5ca20cef861f93864931025cf1e0c357d1197f",
+      "env": {
+        "ROUTE_FINISH_SECONDS": "3.1"
+      }
+    }
+  ]
+}

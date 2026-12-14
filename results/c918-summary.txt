@@ -1,0 +1,106 @@
+[
+  {
+    "method": "rank",
+    "runs": 40,
+    "valid": 40,
+    "report": "results/c918-rank/report.json",
+    "totals": {
+      "0": 305.72529376470004,
+      "0.25": 305.6762063918,
+      "0.5": 306.12683198009995,
+      "0.75": 306.26660657750006,
+      "1": 306.1860195895
+    }
+  },
+  {
+    "method": "gls",
+    "runs": 40,
+    "valid": 40,
+    "report": "results/c918-gls/report.json"
+  },
+  {
+    "method": "cycle",
+    "runs": 32,
+    "valid": 32,
+    "report": "results/c918-cycle/report.json",
+    "totals": {
+      "0": 305.72529376470004,
+      "0.5": 305.78432343520006,
+      "1": 305.68354573230005,
+      "2": 306.2127670819
+    }
+  },
+  {
+    "method": "rank-iterate",
+    "runs": 54,
+    "valid": 54,
+    "report": "results/c918-rank-iterate/report.json"
+  },
+  {
+    "method": "window",
+    "runs": 30,
+    "valid": 30,
+    "report": "results/c918-window/report.json"
+  },
+  {
+    "method": "edge",
+    "runs": 36,
+    "valid": 36,
+    "report": "results/c918-edge/report.json"
+  },
+  {
+    "method": "smooth",
+    "runs": 32,
+    "valid": 32,
+    "report": "results/c918-smooth/report.json",
+    "totals": {
+      "0": 305.72529376470004,
+      "0.2": 306.05862115589997,
+      "0.5": 305.8013391392,
+      "0.8": 304.9555500762
+    }
+  },
+  {
+    "method": "balance",
+    "runs": 40,
+    "valid": 40,
+    "report": "results/c918-balance/report.json",
+    "totals": {
+      "-1": 304.76467345480006,
+      "-0.5": 305.4453481654,
+      "0": 305.72529376470004,
+      "0.5": 305.61033357,
+      "1": 304.0648227109
+    }
+  },
+  {
+    "method": "reinforce",
+    "runs": 30,
+    "valid": 30,
+    "report": "results/c918-reinforce/report.json"
+  },
+  {
+    "method": "backbone",
+    "runs": 30,
+    "valid": 30,
+    "report": "results/c918-backbone/report.json"
+  },
+  {
+    "method": "curvature",
+    "runs": 32,
+    "valid": 32,
+    "report": "results/c918-curvature/report.json"
+  },
+  {
+    "method": "smooth-full",
+    "runs": 24,
+    "valid": 24,
+    "report": "results/c918-smooth-full/report.json"
+  },
+  {
+    "method": "smooth-holdout",
+    "runs": 20,
+    "valid": 20,
+    "report": "results/c918-smooth-holdout/report.json"
+  }
+]

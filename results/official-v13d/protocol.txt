@@ -1,0 +1,6 @@
+v13d (v13c + second beam round on ordinary tests: cost-aware lookahead lists fbHG .6 / fbHM 4 / band 96, in the idle annealer time; beam budget 4.3 s there)
+submission 401668404, 11 Dec 16:24 IST, total 904.947 (NEW BEST, +0.96 over v13c 903.989)
+1 47.879 70MB | 2 43.602 73MB | 3 35.091 75MB | 4 32.798 72MB | 5 29.877 74MB | 6 37.708 74MB | 7 32.115 65MB | 8 39.754 69MB | 9 29.271 71MB | 10 36.590 74MB
+11 46.861 69MB | 12 27.491 73MB | 13 25.319 12MB | 14 46.600 72MB | 15 44.177 75MB | 16 36.127 66MB | 17 33.027 74MB | 18 29.857 75MB | 19 39.891 68MB | 20 29.281 65MB
+21 41.189 70MB | 22 29.694 74MB | 23 35.211 74MB | 24 47.821 66MB | 25 27.716 74MB     (time 4.63-4.75 s)
+vs v13c: #10 +.53 (v13c's #10 run had stopped at 3.80 s; this one ran 4.73 s, same code path), #11 +.15, #4 +.12, #3 +.09, #1 +.07, #2 +.06, #24 +.06, #25 +.06, #15 +.05; #18 -.12, #19 -.07, #22 -.06, #21 -.05.

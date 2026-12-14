@@ -1,0 +1,3 @@
+accepted=1 before=9.641077282135100 after=9.641276231807138 iterations=2326
+hungarian=0 subset_dp=1 ejection=0
+relative_gain_pct=0.019896946383654 cpu_seconds=1.000240000000000

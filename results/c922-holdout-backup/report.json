@@ -1,0 +1,302 @@
+[
+  {
+    "case": "c918-holdout/t01",
+    "weight": "0",
+    "valid": true,
+    "official_score": 48.5851077755,
+    "score_difference": 8.405720564041985e-12,
+    "meta": {
+      "seconds": 0.317449
+    }
+  },
+  {
+    "case": "c918-holdout/t01",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 48.5697358744,
+    "score_difference": 5.6274984672199935e-12,
+    "meta": {
+      "seconds": 0.464051
+    }
+  },
+  {
+    "case": "c918-holdout/t01",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 48.5726639151,
+    "score_difference": 1.9518608951329952e-11,
+    "meta": {
+      "seconds": 0.512549
+    }
+  },
+  {
+    "case": "c918-holdout/t03",
+    "weight": "0",
+    "valid": true,
+    "official_score": 35.2714498492,
+    "score_difference": 1.9134915874019498e-11,
+    "meta": {
+      "seconds": 0.540469
+    }
+  },
+  {
+    "case": "c918-holdout/t03",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 35.3961646773,
+    "score_difference": 2.2311041902867146e-11,
+    "meta": {
+      "seconds": 0.904913
+    }
+  },
+  {
+    "case": "c918-holdout/t03",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 35.3022943633,
+    "score_difference": 1.9952040020143613e-11,
+    "meta": {
+      "seconds": 0.913817
+    }
+  },
+  {
+    "case": "c918-holdout/t04",
+    "weight": "0",
+    "valid": true,
+    "official_score": 33.4007663198,
+    "score_difference": 1.8211210317531368e-11,
+    "meta": {
+      "seconds": 0.350012
+    }
+  },
+  {
+    "case": "c918-holdout/t04",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 33.3901093232,
+    "score_difference": 1.7145396213891217e-11,
+    "meta": {
+      "seconds": 0.598637
+    }
+  },
+  {
+    "case": "c918-holdout/t04",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 33.4104803714,
+    "score_difference": 4.250466645316919e-11,
+    "meta": {
+      "seconds": 0.572711
+    }
+  },
+  {
+    "case": "c918-holdout/t05",
+    "weight": "0",
+    "valid": true,
+    "official_score": 30.1272980748,
+    "score_difference": 3.531752668095578e-11,
+    "meta": {
+      "seconds": 0.379843
+    }
+  },
+  {
+    "case": "c918-holdout/t05",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 30.1407420117,
+    "score_difference": 1.5234036254696548e-11,
+    "meta": {
+      "seconds": 0.725183
+    }
+  },
+  {
+    "case": "c918-holdout/t05",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 30.1486374037,
+    "score_difference": 3.3157476764245075e-11,
+    "meta": {
+      "seconds": 0.663718
+    }
+  },
+  {
+    "case": "c918-holdout/t15",
+    "weight": "0",
+    "valid": true,
+    "official_score": 43.9547460826,
+    "score_difference": 3.094413614235236e-11,
+    "meta": {
+      "seconds": 0.587999
+    }
+  },
+  {
+    "case": "c918-holdout/t15",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 43.8894279619,
+    "score_difference": 4.8899551075010095e-11,
+    "meta": {
+      "seconds": 0.958018
+    }
+  },
+  {
+    "case": "c918-holdout/t15",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 43.8396725248,
+    "score_difference": 2.8386182293616002e-11,
+    "meta": {
+      "seconds": 0.991156
+    }
+  },
+  {
+    "case": "c918-holdout/t17",
+    "weight": "0",
+    "valid": true,
+    "official_score": 33.7741318071,
+    "score_difference": 3.650768576335395e-11,
+    "meta": {
+      "seconds": 0.434841
+    }
+  },
+  {
+    "case": "c918-holdout/t17",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 33.6564376492,
+    "score_difference": 2.994227088493062e-11,
+    "meta": {
+      "seconds": 0.659776
+    }
+  },
+  {
+    "case": "c918-holdout/t17",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 33.7052450094,
+    "score_difference": 1.9483081814541947e-11,
+    "meta": {
+      "seconds": 0.607715
+    }
+  },
+  {
+    "case": "c918-holdout/t18",
+    "weight": "0",
+    "valid": true,
+    "official_score": 30.6113480387,
+    "score_difference": 3.5559111211114214e-11,
+    "meta": {
+      "seconds": 0.420263
+    }
+  },
+  {
+    "case": "c918-holdout/t18",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 30.6050362201,
+    "score_difference": 2.305355906173645e-11,
+    "meta": {
+      "seconds": 0.705437
+    }
+  },
+  {
+    "case": "c918-holdout/t18",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 30.6431400991,
+    "score_difference": 4.945022169522417e-11,
+    "meta": {
+      "seconds": 0.716295
+    }
+  },
+  {
+    "case": "c918-holdout/t22",
+    "weight": "0",
+    "valid": true,
+    "official_score": 29.9366062122,
+    "score_difference": 4.4998671455687145e-11,
+    "meta": {
+      "seconds": 0.366667
+    }
+  },
+  {
+    "case": "c918-holdout/t22",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 29.9566926324,
+    "score_difference": 3.433342499192804e-11,
+    "meta": {
+      "seconds": 0.611353
+    }
+  },
+  {
+    "case": "c918-holdout/t22",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 29.9308835076,
+    "score_difference": 2.956213052129897e-11,
+    "meta": {
+      "seconds": 0.620952
+    }
+  },
+  {
+    "case": "c918-holdout/t10",
+    "weight": "0",
+    "valid": true,
+    "official_score": 37.5190223174,
+    "score_difference": 1.1311840353300795e-11,
+    "meta": {
+      "seconds": 0.52977
+    }
+  },
+  {
+    "case": "c918-holdout/t10",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 37.9196844972,
+    "score_difference": 3.9193537304527126e-11,
+    "meta": {
+      "seconds": 0.89103
+    }
+  },
+  {
+    "case": "c918-holdout/t10",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 37.9144663843,
+    "score_difference": 2.638245177877252e-11,
+    "meta": {
+      "seconds": 0.866641
+    }
+  },
+  {
+    "case": "c918-holdout/t23",
+    "weight": "0",
+    "valid": true,
+    "official_score": 36.3661979983,
+    "score_difference": 1.8808066215569852e-11,
+    "meta": {
+      "seconds": 0.522584
+    }
+  },
+  {
+    "case": "c918-holdout/t23",
+    "weight": "0.25",
+    "valid": true,
+    "official_score": 36.5029206905,
+    "score_difference": 3.4155789307988016e-11,
+    "meta": {
+      "seconds": 0.88233
+    }
+  },
+  {
+    "case": "c918-holdout/t23",
+    "weight": "0.5",
+    "valid": true,
+    "official_score": 36.1799595886,
+    "score_difference": 1.4495071809506044e-11,
+    "meta": {
+      "seconds": 0.87034
+    }
+  }
+]

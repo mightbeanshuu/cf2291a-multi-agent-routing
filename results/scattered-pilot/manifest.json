@@ -1,0 +1,24 @@
+{
+  "seconds": 2,
+  "seeds": "619,1014",
+  "configs": [
+    {
+      "name": "v4",
+      "source": "solver-v4.cpp",
+      "exe": "bin/solver",
+      "sha256": "f302680b2aa3c1a7e23addff1ffa36d20e1413ef090c1ef34031e4bf08793115"
+    },
+    {
+      "name": "scattered",
+      "source": "solver-scattered.cpp",
+      "exe": "bin/solver-scattered",
+      "sha256": "64d68e7dd6e165f14f315ca824da4585ed665afe4c62bfbef7e972fe8b3d390e"
+    },
+    {
+      "name": "submitted3",
+      "source": "user-submitted-3.cpp",
+      "exe": "bin/user-submitted-3",
+      "sha256": "5c81045e3292da8f49658af6d07c3bca04e6eafdcc5a6d4bb1f833e0ba903138"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "totals": {
+    "solver-v6": 596.5835775267999,
+    "solver-v6-revised": 598.3051755885001
+  },
+  "gain": 1.7215980617,
+  "wins": 14,
+  "ties": 0,
+  "losses": 2,
+  "valid": 32,
+  "runs": 32,
+  "max_wall": 4.989689375
+}

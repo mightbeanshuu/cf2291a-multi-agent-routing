@@ -1,0 +1,146 @@
+[
+  {
+    "case": "lps12/s10d",
+    "name": "full-base",
+    "cpu": 2.762591,
+    "wall": 2.8926413749999997,
+    "valid": true,
+    "official_score": 35.8877038476,
+    "score_difference": 3.9051428757375106e-11
+  },
+  {
+    "case": "lps12/s10d",
+    "name": "full-collision",
+    "cpu": 2.761152,
+    "wall": 2.8169315829999997,
+    "valid": true,
+    "official_score": 36.1828158661,
+    "score_difference": 2.0605739337042905e-13
+  },
+  {
+    "case": "lps12/s23d",
+    "name": "full-collision",
+    "cpu": 2.7615429999999996,
+    "wall": 2.7837435,
+    "valid": true,
+    "official_score": 34.7523768859,
+    "score_difference": 2.0328627670096466e-11
+  },
+  {
+    "case": "lps12/s23d",
+    "name": "full-base",
+    "cpu": 2.7613179999999997,
+    "wall": 2.7761706250000007,
+    "valid": true,
+    "official_score": 34.8328878143,
+    "score_difference": 3.695532768688281e-11
+  },
+  {
+    "case": "lps12/s30d",
+    "name": "full-base",
+    "cpu": 2.7606779999999986,
+    "wall": 2.777725458000001,
+    "valid": true,
+    "official_score": 36.3612123147,
+    "score_difference": 4.8274273467541207e-11
+  },
+  {
+    "case": "lps12/s30d",
+    "name": "full-collision",
+    "cpu": 2.7605250000000026,
+    "wall": 2.8083124999999995,
+    "valid": true,
+    "official_score": 36.297411754,
+    "score_difference": 3.539213366821059e-11
+  },
+  {
+    "case": "lps12/s41d",
+    "name": "full-collision",
+    "cpu": 2.7606099999999985,
+    "wall": 2.937097833000003,
+    "valid": true,
+    "official_score": 36.5532508892,
+    "score_difference": 4.718003765447065e-12
+  },
+  {
+    "case": "lps12/s41d",
+    "name": "full-base",
+    "cpu": 2.7605859999999995,
+    "wall": 2.7839725830000006,
+    "valid": true,
+    "official_score": 36.2508434324,
+    "score_difference": 2.929567699538893e-11
+  },
+  {
+    "case": "lps12/s10c",
+    "name": "full-base",
+    "cpu": 2.760610000000001,
+    "wall": 2.7833969579999973,
+    "valid": true,
+    "official_score": 35.9824809038,
+    "score_difference": 7.055689366097795e-12
+  },
+  {
+    "case": "lps12/s10c",
+    "name": "full-collision",
+    "cpu": 2.762161000000001,
+    "wall": 2.780960167,
+    "valid": true,
+    "official_score": 35.8113979608,
+    "score_difference": 3.730349362740526e-11
+  },
+  {
+    "case": "lps12/s23c",
+    "name": "full-collision",
+    "cpu": 2.761671,
+    "wall": 2.779650499999999,
+    "valid": true,
+    "official_score": 34.9689571145,
+    "score_difference": 4.9745096930564614e-11
+  },
+  {
+    "case": "lps12/s23c",
+    "name": "full-base",
+    "cpu": 2.7605859999999978,
+    "wall": 2.7778090410000047,
+    "valid": true,
+    "official_score": 34.8615726709,
+    "score_difference": 2.462030579408747e-11
+  },
+  {
+    "case": "lp16/s10b",
+    "name": "full-base",
+    "cpu": 2.7628299999999992,
+    "wall": 2.7945898330000034,
+    "valid": true,
+    "official_score": 36.080937095,
+    "score_difference": 1.4232170997274807e-11
+  },
+  {
+    "case": "lp16/s10b",
+    "name": "full-collision",
+    "cpu": 2.766071999999999,
+    "wall": 2.8050788339999997,
+    "valid": true,
+    "official_score": 35.9980453113,
+    "score_difference": 4.9759307785279816e-11
+  },
+  {
+    "case": "lp16/s23b",
+    "name": "full-collision",
+    "cpu": 2.762074999999998,
+    "wall": 2.8036524159999985,
+    "valid": true,
+    "official_score": 34.6587476598,
+    "score_difference": 4.299494094084366e-11
+  },
+  {
+    "case": "lp16/s23b",
+    "name": "full-base",
+    "cpu": 2.765526000000005,
+    "wall": 2.856887915999998,
+    "valid": true,
+    "official_score": 34.5506371291,
+    "score_difference": 2.999200887643383e-11
+  }
+]

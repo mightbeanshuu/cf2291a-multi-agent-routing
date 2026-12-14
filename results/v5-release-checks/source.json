@@ -1,0 +1,5 @@
+{
+  "source": "solver-v5.cpp",
+  "sha256": "eddfdcecb2e8e4faecb1e524a43898001dec48bc8d4c43ef595d9a3c65a33023",
+  "note": "Final value-initialized release candidate; full benchmark reports retain their own source snapshots."
+}

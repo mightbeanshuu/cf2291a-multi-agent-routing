@@ -1,0 +1,72 @@
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_3.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_3.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_4.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_4.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_5.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_5.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_6.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_6.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_3.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_3.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_4.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_4.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_5.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_5.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_6.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_6.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t06.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t06.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t19.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t19.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in env ../../releases/v14La/sol
+Q_a1 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 3 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_3.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_3.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_4.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_4.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_5.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_5.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_6.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_6.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_3.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_3.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_4.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_4.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_5.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_5.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_6.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_6.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t06.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t06.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t19.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t19.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in env ../../releases/v14La/sol
+Q_a1 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in env ROUTE_SECONDS=4.75 ../gold/bin/v14a1
+Q_La 4 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in env ../../releases/v14La/sol

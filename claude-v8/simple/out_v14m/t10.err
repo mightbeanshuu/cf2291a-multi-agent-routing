@@ -1,0 +1,4 @@
+{"valid":true,"score":37.8207,"initial_score":2.58958,"construction_score":30.944,"cost":7629409660219,"budget":11314383431256,"spread":1.04978,"flat":0,"ch_trials":1732,"rv_trials":0,"rv_acc":0,"sa":30.944,"or_trials":3533,"or_acc":609,"trials":7046904,"legal":7043005,"accepted":860,"improvements":3,"beam_passes":2,"beam_trials":6990738,"beam_gains":0,"cost_optimal_start":false,"nnw":16,"cb":0,"cbScore":0,"exact":false,"seconds":4.72057}
+real 6.46
+user 4.61
+sys 0.11

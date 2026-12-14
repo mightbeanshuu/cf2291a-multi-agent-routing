@@ -1,0 +1,18 @@
+{
+  "binary": "trim",
+  "tag": "trim",
+  "width": "3000",
+  "weights": [
+    "0",
+    "1"
+  ],
+  "cases": [
+    "mirror7/t01",
+    "mirror7/t03",
+    "mirror7/t05",
+    "mirror7/t15",
+    "sparse5/t10",
+    "sparse5/t23"
+  ],
+  "binary_sha256": "dcc4c3190149ecdf653bdee511e690169dbebb98a47ee36734b1d90264449f80"
+}

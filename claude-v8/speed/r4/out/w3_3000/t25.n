@@ -1,0 +1,24 @@
+FB 420 2e54614267013ef9 0.0805
+FB 420 1cbd01d5016842a9 0.7910
+FBW 0 3000 3000 0.791
+FB 420 1cbd01d5016842a9 0.9608
+FBW 1 3000 3000 0.961
+FBT 1.8384
+        1.90 real         1.86 user         0.01 sys
+            49577984  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3170  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+                 294  involuntary context switches
+         12167060856  instructions retired
+          4667636694  cycles elapsed
+            49037672  peak memory footprint

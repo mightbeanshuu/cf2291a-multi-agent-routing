@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     'experiments/codex-915/matching-check2'
+relocations:     []
+...

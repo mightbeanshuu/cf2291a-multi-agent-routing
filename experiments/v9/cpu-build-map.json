@@ -1,0 +1,20 @@
+[
+  {
+    "production_source": "solver-v8-reference.cpp",
+    "sha256": "f40d06178dfcbc4f3fa150e87c59a0f138248792bc2b0c04aca65b8204c2afad",
+    "test_source": "solver-v8-reference-cpu.cpp",
+    "test_sha256": "9d1897a66599e35fe392c2d2a0937c9b48d611a3d5cf185046bed43f6b6b1beb"
+  },
+  {
+    "production_source": "solver-v9-legal.cpp",
+    "sha256": "4b2767560d8a19b32b408f7121768a73dc205bfef36c0294f24864a821d8342e",
+    "test_source": "solver-v9-legal-cpu.cpp",
+    "test_sha256": "2534bae9caefcbd5c6f78b99174d39736fdb79bd7e297102380132c982891b4e"
+  },
+  {
+    "production_source": "solver-v9-groups2.cpp",
+    "sha256": "18c192288ebb64f6521e8a61f07c3bef0c99cb146d96308ae0746a71cc0a6e3b",
+    "test_source": "solver-v9-groups2-cpu.cpp",
+    "test_sha256": "ea045f3818c6e081a74085917316d6eeb03a8a420a35414c8cfb9cc9e040fd77"
+  }
+]

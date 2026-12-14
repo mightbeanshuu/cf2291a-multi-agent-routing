@@ -1,0 +1,1 @@
+{"valid":true,"score":36.9695,"initial_score":24.0518,"construction_score":24.0518,"cost":1744056968566,"budget":2096436896128,"trials":64953156,"legal":45020512,"accepted":201709,"improvements":295,"beam_passes":72,"beam_trials":40672565,"beam_gains":31,"cost_optimal_start":false,"exact":false,"seconds":4.41591}

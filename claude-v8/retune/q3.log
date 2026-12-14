@@ -1,0 +1,12 @@
+o_to20         n=34 inst=17  A=625.867 B=625.909  delta +0.007% (se 0.014%)  per-25-tests +0.06 pts  wins 12/34 losses 9
+skip o_to10
+skip o_finb06
+skip o_finb20
+skip o_bw128
+skip o_bw512
+skip k_fin25
+skip k_fin40
+k_fc90         n=15 inst=5  A=134.845 B=134.886  delta +0.031% (se 0.016%)  per-25-tests +0.21 pts  wins 9/15 losses 6
+k_fc97         n=15 inst=5  A=134.855 B=134.324  delta -0.394% (se 0.027%)  per-25-tests -2.65 pts  wins 0/15 losses 15
+o_tail25b      n=34 inst=17  A=625.948 B=626.017  delta +0.011% (se 0.010%)  per-25-tests +0.10 pts  wins 10/34 losses 9
+o_combo        n=51 inst=17  A=625.884 B=625.855  delta -0.005% (se 0.007%)  per-25-tests -0.04 pts  wins 17/51 losses 18

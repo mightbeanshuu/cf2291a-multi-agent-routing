@@ -1,0 +1,34 @@
+{
+  "seconds": 4.75,
+  "seeds": "60191,71843",
+  "cases": [
+    "benchmarks/v12b-audit/clean-path.in",
+    "benchmarks/v12b-audit/path-decoys-a.in",
+    "benchmarks/v12b-audit/path-decoys-b.in",
+    "benchmarks/v12b-audit/path-decoys-c.in",
+    "benchmarks/v12b-audit/path-decoys-d.in",
+    "benchmarks/v12b-audit/sparse-random.in",
+    "benchmarks/v9-holdout/t02.in",
+    "benchmarks/v9-holdout/t04.in",
+    "benchmarks/v9-holdout/t08.in",
+    "benchmarks/v9-holdout/t11.in",
+    "benchmarks/v9-holdout/t15.in",
+    "benchmarks/v9-holdout/t24.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-v12a-audit",
+      "source": "solver-v12a-audit.cpp",
+      "source_sha256": "05e7f3b62138c168b4a7749d9e95e01e59fdfac94dbc6607dd4a04e719c4c46b",
+      "binary_sha256": "d21963b85afdc420f903dff7fd86406bf08da6743cbec0fff19b47759e1bba2f",
+      "env": {}
+    },
+    {
+      "name": "solver-v12b-audit",
+      "source": "solver-v12b-audit.cpp",
+      "source_sha256": "ce3f2907ec1b7a33197fafac1fdf4e3cdd0206a2403600cf43ec0808b7afea3f",
+      "binary_sha256": "355fdc08a244210ecbef6307c33d8f667697588f8ebb067ba5374c925bba1fa3",
+      "env": {}
+    }
+  ]
+}

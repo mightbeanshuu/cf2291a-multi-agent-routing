@@ -1,0 +1,7 @@
+hook: v14m has no init file; anneal 1.5s (CS_T0=1 CS_K=16 CS_WC0=0.7 CS_SEED=18) then dbrel DB_LIMIT=3.2
+compare: fresh bin/v14m ROUTE_SECONDS=4.7
+clu1_t06 anneal=36.3255475832 incr=36.3322709198 beam=36.4819334478 delta=-0.1496625280
+sparse5_t10 anneal=34.9194573274 incr=34.9748518406 beam=37.6447665852 delta=-2.6699147446
+mirror7_t01 anneal=47.4330423676 incr=47.5073705347 beam=48.8068910627 delta=-1.2995205280
+sum_incr=118.8144932951 sum_beam=122.9335910957 delta=-4.1190978006
+DROP

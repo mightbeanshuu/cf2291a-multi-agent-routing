@@ -1,0 +1,386 @@
+[
+  {
+    "n": 6,
+    "family": "random",
+    "mode": "0",
+    "valid": true,
+    "official_score": 42.4402283092,
+    "score_difference": 5.5422333389287814e-12
+  },
+  {
+    "n": 6,
+    "family": "random",
+    "mode": "1",
+    "valid": true,
+    "official_score": 42.4402283092,
+    "score_difference": 5.5422333389287814e-12
+  },
+  {
+    "n": 6,
+    "family": "windows",
+    "mode": "0",
+    "valid": true,
+    "official_score": 39.5884776843,
+    "score_difference": 3.134204007437802e-11
+  },
+  {
+    "n": 6,
+    "family": "windows",
+    "mode": "1",
+    "valid": true,
+    "official_score": 39.5884776843,
+    "score_difference": 3.134204007437802e-11
+  },
+  {
+    "n": 6,
+    "family": "dense",
+    "mode": "0",
+    "valid": true,
+    "official_score": 27.4230031048,
+    "score_difference": 4.4863668335892726e-11
+  },
+  {
+    "n": 6,
+    "family": "dense",
+    "mode": "1",
+    "valid": true,
+    "official_score": 27.4230031048,
+    "score_difference": 4.4863668335892726e-11
+  },
+  {
+    "n": 6,
+    "family": "tight",
+    "mode": "0",
+    "valid": true,
+    "official_score": 20.9050856396,
+    "score_difference": 1.1656453580144444e-11
+  },
+  {
+    "n": 6,
+    "family": "tight",
+    "mode": "1",
+    "valid": true,
+    "official_score": 20.9050856396,
+    "score_difference": 1.1656453580144444e-11
+  },
+  {
+    "n": 6,
+    "family": "risk",
+    "mode": "0",
+    "valid": true,
+    "official_score": 79.7879149231,
+    "score_difference": 4.948219611833338e-11
+  },
+  {
+    "n": 6,
+    "family": "risk",
+    "mode": "1",
+    "valid": true,
+    "official_score": 79.7879149231,
+    "score_difference": 4.948219611833338e-11
+  },
+  {
+    "n": 6,
+    "family": "chain",
+    "mode": "0",
+    "valid": true,
+    "official_score": 31.3294493054,
+    "score_difference": 4.695976940638502e-11
+  },
+  {
+    "n": 6,
+    "family": "chain",
+    "mode": "1",
+    "valid": true,
+    "official_score": 31.3294493054,
+    "score_difference": 4.695976940638502e-11
+  },
+  {
+    "n": 12,
+    "family": "random",
+    "mode": "0",
+    "valid": true,
+    "official_score": 50.112875778,
+    "score_difference": 2.737010618147906e-11
+  },
+  {
+    "n": 12,
+    "family": "random",
+    "mode": "1",
+    "valid": true,
+    "official_score": 50.112875778,
+    "score_difference": 2.737010618147906e-11
+  },
+  {
+    "n": 12,
+    "family": "windows",
+    "mode": "0",
+    "valid": true,
+    "official_score": 36.1434355152,
+    "score_difference": 1.3891110484109959e-11
+  },
+  {
+    "n": 12,
+    "family": "windows",
+    "mode": "1",
+    "valid": true,
+    "official_score": 36.1434355152,
+    "score_difference": 1.3891110484109959e-11
+  },
+  {
+    "n": 12,
+    "family": "dense",
+    "mode": "0",
+    "valid": true,
+    "official_score": 33.0826867563,
+    "score_difference": 4.033751110910089e-11
+  },
+  {
+    "n": 12,
+    "family": "dense",
+    "mode": "1",
+    "valid": true,
+    "official_score": 33.0826867563,
+    "score_difference": 4.033751110910089e-11
+  },
+  {
+    "n": 12,
+    "family": "tight",
+    "mode": "0",
+    "valid": true,
+    "official_score": 25.4409540241,
+    "score_difference": 2.390265763096977e-11
+  },
+  {
+    "n": 12,
+    "family": "tight",
+    "mode": "1",
+    "valid": true,
+    "official_score": 25.4409540241,
+    "score_difference": 2.390265763096977e-11
+  },
+  {
+    "n": 12,
+    "family": "risk",
+    "mode": "0",
+    "valid": true,
+    "official_score": 80.5823265384,
+    "score_difference": 9.379164112033322e-12
+  },
+  {
+    "n": 12,
+    "family": "risk",
+    "mode": "1",
+    "valid": true,
+    "official_score": 80.5823265384,
+    "score_difference": 9.379164112033322e-12
+  },
+  {
+    "n": 12,
+    "family": "chain",
+    "mode": "0",
+    "valid": true,
+    "official_score": 31.0480447652,
+    "score_difference": 1.4789947044846485e-11
+  },
+  {
+    "n": 12,
+    "family": "chain",
+    "mode": "1",
+    "valid": true,
+    "official_score": 31.0480447652,
+    "score_difference": 1.4789947044846485e-11
+  },
+  {
+    "n": 35,
+    "family": "random",
+    "mode": "0",
+    "valid": true,
+    "official_score": 52.9706403138,
+    "score_difference": 1.9909407455998007e-11
+  },
+  {
+    "n": 35,
+    "family": "random",
+    "mode": "1",
+    "valid": true,
+    "official_score": 52.9706403138,
+    "score_difference": 1.9909407455998007e-11
+  },
+  {
+    "n": 35,
+    "family": "windows",
+    "mode": "0",
+    "valid": true,
+    "official_score": 37.365359078,
+    "score_difference": 3.0524915928253904e-11
+  },
+  {
+    "n": 35,
+    "family": "windows",
+    "mode": "1",
+    "valid": true,
+    "official_score": 37.365359078,
+    "score_difference": 3.0524915928253904e-11
+  },
+  {
+    "n": 35,
+    "family": "dense",
+    "mode": "0",
+    "valid": true,
+    "official_score": 34.8743529255,
+    "score_difference": 2.142286348316702e-11
+  },
+  {
+    "n": 35,
+    "family": "dense",
+    "mode": "1",
+    "valid": true,
+    "official_score": 34.8743529255,
+    "score_difference": 2.142286348316702e-11
+  },
+  {
+    "n": 35,
+    "family": "tight",
+    "mode": "0",
+    "valid": true,
+    "official_score": 24.7182537483,
+    "score_difference": 4.6199488679121714e-11
+  },
+  {
+    "n": 35,
+    "family": "tight",
+    "mode": "1",
+    "valid": true,
+    "official_score": 24.7182537483,
+    "score_difference": 4.6199488679121714e-11
+  },
+  {
+    "n": 35,
+    "family": "risk",
+    "mode": "0",
+    "valid": true,
+    "official_score": 83.6779240019,
+    "score_difference": 2.0378365661599673e-11
+  },
+  {
+    "n": 35,
+    "family": "risk",
+    "mode": "1",
+    "valid": true,
+    "official_score": 83.6779240019,
+    "score_difference": 2.0378365661599673e-11
+  },
+  {
+    "n": 35,
+    "family": "chain",
+    "mode": "0",
+    "valid": true,
+    "official_score": 29.28091855,
+    "score_difference": 3.014832827830105e-11
+  },
+  {
+    "n": 35,
+    "family": "chain",
+    "mode": "1",
+    "valid": true,
+    "official_score": 29.28091855,
+    "score_difference": 3.014832827830105e-11
+  },
+  {
+    "n": 70,
+    "family": "random",
+    "mode": "0",
+    "valid": true,
+    "official_score": 56.0917558844,
+    "score_difference": 7.851497230149107e-12
+  },
+  {
+    "n": 70,
+    "family": "random",
+    "mode": "1",
+    "valid": true,
+    "official_score": 56.0917558844,
+    "score_difference": 7.851497230149107e-12
+  },
+  {
+    "n": 70,
+    "family": "windows",
+    "mode": "0",
+    "valid": true,
+    "official_score": 36.9073770047,
+    "score_difference": 9.421796676178928e-12
+  },
+  {
+    "n": 70,
+    "family": "windows",
+    "mode": "1",
+    "valid": true,
+    "official_score": 36.9073770047,
+    "score_difference": 9.421796676178928e-12
+  },
+  {
+    "n": 70,
+    "family": "dense",
+    "mode": "0",
+    "valid": true,
+    "official_score": 35.510190172,
+    "score_difference": 3.512923285597935e-11
+  },
+  {
+    "n": 70,
+    "family": "dense",
+    "mode": "1",
+    "valid": true,
+    "official_score": 35.510190172,
+    "score_difference": 3.512923285597935e-11
+  },
+  {
+    "n": 70,
+    "family": "tight",
+    "mode": "0",
+    "valid": true,
+    "official_score": 25.173954195,
+    "score_difference": 2.5902835432134452e-11
+  },
+  {
+    "n": 70,
+    "family": "tight",
+    "mode": "1",
+    "valid": true,
+    "official_score": 25.173954195,
+    "score_difference": 2.5902835432134452e-11
+  },
+  {
+    "n": 70,
+    "family": "risk",
+    "mode": "0",
+    "valid": true,
+    "official_score": 83.2890005363,
+    "score_difference": 4.348521542851813e-11
+  },
+  {
+    "n": 70,
+    "family": "risk",
+    "mode": "1",
+    "valid": true,
+    "official_score": 83.2890005363,
+    "score_difference": 4.348521542851813e-11
+  },
+  {
+    "n": 70,
+    "family": "chain",
+    "mode": "0",
+    "valid": true,
+    "official_score": 28.0137093727,
+    "score_difference": 2.7714719408322708e-11
+  },
+  {
+    "n": 70,
+    "family": "chain",
+    "mode": "1",
+    "valid": true,
+    "official_score": 28.0137093727,
+    "score_difference": 2.7714719408322708e-11
+  }
+]

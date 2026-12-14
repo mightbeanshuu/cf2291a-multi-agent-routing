@@ -1,0 +1,194 @@
+[
+  {
+    "case": "t01",
+    "pool": "0",
+    "valid": true,
+    "official_score": 48.7495469545,
+    "score_difference": 1.8324897155252984e-11,
+    "meta": {
+      "seconds": 1.105404,
+      "states": 816656,
+      "unique": 816611
+    }
+  },
+  {
+    "case": "t01",
+    "pool": "1",
+    "valid": true,
+    "official_score": 48.7495469545,
+    "score_difference": 1.8324897155252984e-11,
+    "meta": {
+      "seconds": 1.233658,
+      "states": 816656,
+      "unique": 776665
+    }
+  },
+  {
+    "case": "t03",
+    "pool": "0",
+    "valid": true,
+    "official_score": 35.5649226069,
+    "score_difference": 3.90016907658719e-11,
+    "meta": {
+      "seconds": 1.643429,
+      "states": 1310345,
+      "unique": 1310320
+    }
+  },
+  {
+    "case": "t03",
+    "pool": "1",
+    "valid": true,
+    "official_score": 35.5649226069,
+    "score_difference": 3.90016907658719e-11,
+    "meta": {
+      "seconds": 1.893968,
+      "states": 1310345,
+      "unique": 1233013
+    }
+  },
+  {
+    "case": "t06",
+    "pool": "0",
+    "valid": true,
+    "official_score": 40.460517348,
+    "score_difference": 3.197442310920451e-11,
+    "meta": {
+      "seconds": 2.395029,
+      "states": 1340893,
+      "unique": 1340852
+    }
+  },
+  {
+    "case": "t06",
+    "pool": "1",
+    "valid": true,
+    "official_score": 40.460517348,
+    "score_difference": 3.197442310920451e-11,
+    "meta": {
+      "seconds": 2.445923,
+      "states": 1340893,
+      "unique": 1240903
+    }
+  },
+  {
+    "case": "t10",
+    "pool": "0",
+    "valid": true,
+    "official_score": 37.2822626827,
+    "score_difference": 1.0658141036401503e-13,
+    "meta": {
+      "seconds": 2.597628,
+      "states": 1340203,
+      "unique": 1340144
+    }
+  },
+  {
+    "case": "t10",
+    "pool": "1",
+    "valid": true,
+    "official_score": 37.2822626827,
+    "score_difference": 1.0658141036401503e-13,
+    "meta": {
+      "seconds": 2.599956,
+      "states": 1340203,
+      "unique": 1308488
+    }
+  },
+  {
+    "case": "t15",
+    "pool": "0",
+    "valid": true,
+    "official_score": 44.2319285229,
+    "score_difference": 2.538058652135078e-11,
+    "meta": {
+      "seconds": 2.386182,
+      "states": 1267363,
+      "unique": 1267314
+    }
+  },
+  {
+    "case": "t15",
+    "pool": "1",
+    "valid": true,
+    "official_score": 44.2319285229,
+    "score_difference": 2.538058652135078e-11,
+    "meta": {
+      "seconds": 2.433523,
+      "states": 1267363,
+      "unique": 1227126
+    }
+  },
+  {
+    "case": "t19",
+    "pool": "0",
+    "valid": true,
+    "official_score": 40.1066110107,
+    "score_difference": 2.3135271476348862e-11,
+    "meta": {
+      "seconds": 1.212746,
+      "states": 800760,
+      "unique": 800717
+    }
+  },
+  {
+    "case": "t19",
+    "pool": "1",
+    "valid": true,
+    "official_score": 40.1066110107,
+    "score_difference": 2.3135271476348862e-11,
+    "meta": {
+      "seconds": 1.154763,
+      "states": 800760,
+      "unique": 679573
+    }
+  },
+  {
+    "case": "t23",
+    "pool": "0",
+    "valid": true,
+    "official_score": 36.1778029397,
+    "score_difference": 4.546762966128881e-11,
+    "meta": {
+      "seconds": 2.483588,
+      "states": 1341722,
+      "unique": 1341679
+    }
+  },
+  {
+    "case": "t23",
+    "pool": "1",
+    "valid": true,
+    "official_score": 36.1778029397,
+    "score_difference": 4.546762966128881e-11,
+    "meta": {
+      "seconds": 2.660732,
+      "states": 1341722,
+      "unique": 1302097
+    }
+  },
+  {
+    "case": "t05",
+    "pool": "0",
+    "valid": true,
+    "official_score": 30.1636715327,
+    "score_difference": 2.4371615836571436e-11,
+    "meta": {
+      "seconds": 1.912354,
+      "states": 1149794,
+      "unique": 1149793
+    }
+  },
+  {
+    "case": "t05",
+    "pool": "1",
+    "valid": true,
+    "official_score": 30.1636715327,
+    "score_difference": 2.4371615836571436e-11,
+    "meta": {
+      "seconds": 1.669241,
+      "states": 1149794,
+      "unique": 809143
+    }
+  }
+]

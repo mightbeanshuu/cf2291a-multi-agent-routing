@@ -1,0 +1,1 @@
+../../benchmarks/mirror7/t01.in ../../benchmarks/mirror7/t02.in ../../benchmarks/mirror7/t03.in ../../benchmarks/mirror7/t04.in ../../benchmarks/mirror7/t14.in ../../benchmarks/mirror7/t15.in ../../benchmarks/mirror7/t17.in ../../benchmarks/mirror7/t18.in

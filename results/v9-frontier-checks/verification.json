@@ -1,0 +1,16 @@
+{
+  "passed": 154,
+  "oracle_instances": 24,
+  "oracle_n": 7,
+  "sanitizer_cases": 10,
+  "binaries": {
+    "VERIFY_EXE": {
+      "path": "bin/solver-v9-frontier",
+      "sha256": "5de53b97317c4e6d718c0ec9b204777a927178ee97ff0d131a36cdf5586dd333"
+    },
+    "VERIFY_CHECK_EXE": {
+      "path": "bin/v9-frontier-check",
+      "sha256": "8349ad9c39edfc103977239dc299b03e00723b66fbb53a7ba1f8b6c93d33bbfa"
+    }
+  }
+}

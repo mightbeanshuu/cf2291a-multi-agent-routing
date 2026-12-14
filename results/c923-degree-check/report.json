@@ -1,0 +1,194 @@
+[
+  {
+    "seed": 0,
+    "n": 7,
+    "family": "random",
+    "valid": true,
+    "official_score": 53.9863703951,
+    "score_difference": 3.3146818623208674e-11
+  },
+  {
+    "seed": 1,
+    "n": 7,
+    "family": "windows",
+    "valid": true,
+    "official_score": 46.4299622575,
+    "score_difference": 2.6425084342918126e-11
+  },
+  {
+    "seed": 2,
+    "n": 7,
+    "family": "dense",
+    "valid": true,
+    "official_score": 44.7534059922,
+    "score_difference": 2.9828584047209006e-11
+  },
+  {
+    "seed": 3,
+    "n": 7,
+    "family": "tight",
+    "valid": true,
+    "official_score": 41.2042297905,
+    "score_difference": 6.963318810448982e-13
+  },
+  {
+    "seed": 4,
+    "n": 7,
+    "family": "risk",
+    "valid": true,
+    "official_score": 74.5701675592,
+    "score_difference": 1.7109869077103212e-11
+  },
+  {
+    "seed": 5,
+    "n": 7,
+    "family": "chain",
+    "valid": true,
+    "official_score": 42.5222780949,
+    "score_difference": 5.7625015870144125e-12
+  },
+  {
+    "seed": 6,
+    "n": 7,
+    "family": "random",
+    "valid": true,
+    "official_score": 49.676160974,
+    "score_difference": 2.5849544726952445e-11
+  },
+  {
+    "seed": 7,
+    "n": 7,
+    "family": "windows",
+    "valid": true,
+    "official_score": 41.2502020326,
+    "score_difference": 4.11475298278674e-11
+  },
+  {
+    "seed": 8,
+    "n": 7,
+    "family": "dense",
+    "valid": true,
+    "official_score": 45.2547638929,
+    "score_difference": 3.3381297726009507e-11
+  },
+  {
+    "seed": 9,
+    "n": 7,
+    "family": "tight",
+    "valid": true,
+    "official_score": 47.9994673456,
+    "score_difference": 2.135180920959101e-11
+  },
+  {
+    "seed": 10,
+    "n": 7,
+    "family": "risk",
+    "valid": true,
+    "official_score": 73.4887273517,
+    "score_difference": 3.6138203540758695e-11
+  },
+  {
+    "seed": 11,
+    "n": 7,
+    "family": "chain",
+    "valid": true,
+    "official_score": 43.6447867773,
+    "score_difference": 1.6768808563938364e-11
+  },
+  {
+    "seed": 12,
+    "n": 35,
+    "family": "random",
+    "valid": true,
+    "official_score": 39.4595381479,
+    "score_difference": 2.7995383788947947e-11
+  },
+  {
+    "seed": 13,
+    "n": 35,
+    "family": "windows",
+    "valid": true,
+    "official_score": 38.1194771408,
+    "score_difference": 1.106315039578476e-11
+  },
+  {
+    "seed": 14,
+    "n": 35,
+    "family": "dense",
+    "valid": true,
+    "official_score": 39.2460278171,
+    "score_difference": 2.7831958959723124e-11
+  },
+  {
+    "seed": 15,
+    "n": 35,
+    "family": "tight",
+    "valid": true,
+    "official_score": 27.1034330225,
+    "score_difference": 3.3871572213683976e-11
+  },
+  {
+    "seed": 16,
+    "n": 35,
+    "family": "risk",
+    "valid": true,
+    "official_score": 72.4894298221,
+    "score_difference": 2.2822632672614418e-11
+  },
+  {
+    "seed": 17,
+    "n": 35,
+    "family": "chain",
+    "valid": true,
+    "official_score": 42.4392864083,
+    "score_difference": 2.05702122002549e-11
+  },
+  {
+    "seed": 18,
+    "n": 35,
+    "family": "random",
+    "valid": true,
+    "official_score": 42.3430709413,
+    "score_difference": 2.5487167931714794e-11
+  },
+  {
+    "seed": 19,
+    "n": 35,
+    "family": "windows",
+    "valid": true,
+    "official_score": 39.3102119487,
+    "score_difference": 9.308109838457312e-13
+  },
+  {
+    "seed": 20,
+    "n": 35,
+    "family": "dense",
+    "valid": true,
+    "official_score": 41.9642858778,
+    "score_difference": 4.0031977732724044e-11
+  },
+  {
+    "seed": 21,
+    "n": 35,
+    "family": "tight",
+    "valid": true,
+    "official_score": 31.1253743121,
+    "score_difference": 1.91384685876983e-11
+  },
+  {
+    "seed": 22,
+    "n": 35,
+    "family": "risk",
+    "valid": true,
+    "official_score": 71.8541656192,
+    "score_difference": 1.963940121640917e-11
+  },
+  {
+    "seed": 23,
+    "n": 35,
+    "family": "chain",
+    "valid": true,
+    "official_score": 42.2304958925,
+    "score_difference": 1.7486456727056066e-11
+  }
+]

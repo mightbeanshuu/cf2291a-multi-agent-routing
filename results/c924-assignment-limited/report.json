@@ -1,0 +1,146 @@
+[
+  {
+    "case": "sp11/t10",
+    "cap": 2,
+    "valid": true,
+    "official_score": 36.4073085126,
+    "score_difference": 3.9598546663910383e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.4073 beam-best 36.2233 output 36.4073 pts | gain +0.000 % | cpu 0.113 s | cands 1787489 exact 91153 augments 112914"
+  },
+  {
+    "case": "sp11/t10",
+    "cap": 4,
+    "valid": true,
+    "official_score": 36.4073085126,
+    "score_difference": 3.9598546663910383e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.4073 beam-best 36.3079 output 36.4073 pts | gain +0.000 % | cpu 0.136 s | cands 1787489 exact 68438 augments 95337"
+  },
+  {
+    "case": "sp11/t10",
+    "cap": 8,
+    "valid": true,
+    "official_score": 36.4073085126,
+    "score_difference": 3.9598546663910383e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.4073 beam-best 36.3128 output 36.4073 pts | gain +0.000 % | cpu 0.215 s | cands 1787489 exact 79221 augments 117270"
+  },
+  {
+    "case": "sp11/t10",
+    "cap": 16,
+    "valid": true,
+    "official_score": 36.4073085126,
+    "score_difference": 3.9598546663910383e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.4073 beam-best 36.3108 output 36.4073 pts | gain +0.000 % | cpu 0.319 s | cands 1787489 exact 85164 augments 143640"
+  },
+  {
+    "case": "sp11/t10",
+    "cap": 32,
+    "valid": true,
+    "official_score": 36.5204641177,
+    "score_difference": 4.192912683720351e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.4073 beam-best 36.5205 output 36.5205 pts | gain +0.311 % | cpu 0.434 s | cands 1787489 exact 81037 augments 115348"
+  },
+  {
+    "case": "sp11/t10",
+    "cap": 1000000,
+    "valid": true,
+    "official_score": 36.616328853,
+    "score_difference": 8.341771717823576e-12,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.4073 beam-best 36.6163 output 36.6163 pts | gain +0.574 % | cpu 0.431 s | cands 1787489 exact 81933 augments 62301"
+  },
+  {
+    "case": "lp16/s10a",
+    "cap": 2,
+    "valid": true,
+    "official_score": 36.1154259484,
+    "score_difference": 1.7635670701565687e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.1154 beam-best 36.0234 output 36.1154 pts | gain +0.000 % | cpu 0.094 s | cands 1574625 exact 78055 augments 101670"
+  },
+  {
+    "case": "lp16/s10a",
+    "cap": 4,
+    "valid": true,
+    "official_score": 36.1754793145,
+    "score_difference": 8.526512829121202e-12,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.1154 beam-best 36.1755 output 36.1755 pts | gain +0.166 % | cpu 0.131 s | cands 1602257 exact 68976 augments 92737"
+  },
+  {
+    "case": "lp16/s10a",
+    "cap": 8,
+    "valid": true,
+    "official_score": 36.1154259484,
+    "score_difference": 1.7635670701565687e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.1154 beam-best 36.0978 output 36.1154 pts | gain +0.000 % | cpu 0.237 s | cands 1593175 exact 83848 augments 123758"
+  },
+  {
+    "case": "lp16/s10a",
+    "cap": 16,
+    "valid": true,
+    "official_score": 36.1154259484,
+    "score_difference": 1.7635670701565687e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.1154 beam-best 35.9753 output 36.1154 pts | gain +0.000 % | cpu 0.348 s | cands 1584493 exact 88259 augments 146582"
+  },
+  {
+    "case": "lp16/s10a",
+    "cap": 32,
+    "valid": true,
+    "official_score": 36.1717559101,
+    "score_difference": 1.496403001510771e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.1154 beam-best 36.1718 output 36.1718 pts | gain +0.156 % | cpu 0.479 s | cands 1593828 exact 84688 augments 113246"
+  },
+  {
+    "case": "lp16/s10a",
+    "cap": 1000000,
+    "valid": true,
+    "official_score": 36.1154259484,
+    "score_difference": 1.7635670701565687e-11,
+    "meta": "tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.1154 beam-best 36.0970 output 36.1154 pts | gain +0.000 % | cpu 0.520 s | cands 1587848 exact 94967 augments 76976"
+  },
+  {
+    "case": "lp16/t01a",
+    "cap": 2,
+    "valid": true,
+    "official_score": 48.4337720883,
+    "score_difference": 1.404032445861958e-11,
+    "meta": "tailbeam n 275 D0 125 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 48.4338 beam-best 48.3518 output 48.4338 pts | gain +0.000 % | cpu 0.071 s | cands 1618201 exact 57036 augments 72230"
+  },
+  {
+    "case": "lp16/t01a",
+    "cap": 4,
+    "valid": true,
+    "official_score": 48.4810947176,
+    "score_difference": 3.820588290182059e-11,
+    "meta": "tailbeam n 275 D0 125 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 48.4338 beam-best 48.4811 output 48.4811 pts | gain +0.098 % | cpu 0.101 s | cands 1620702 exact 53154 augments 70168"
+  },
+  {
+    "case": "lp16/t01a",
+    "cap": 8,
+    "valid": true,
+    "official_score": 48.4337720883,
+    "score_difference": 1.404032445861958e-11,
+    "meta": "tailbeam n 275 D0 125 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 48.4338 beam-best 48.3772 output 48.4338 pts | gain +0.000 % | cpu 0.152 s | cands 1623796 exact 56642 augments 80921"
+  },
+  {
+    "case": "lp16/t01a",
+    "cap": 16,
+    "valid": true,
+    "official_score": 48.4337720883,
+    "score_difference": 1.404032445861958e-11,
+    "meta": "tailbeam n 275 D0 125 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 48.4338 beam-best 48.3283 output 48.4338 pts | gain +0.000 % | cpu 0.261 s | cands 1619911 exact 68094 augments 101670"
+  },
+  {
+    "case": "lp16/t01a",
+    "cap": 32,
+    "valid": true,
+    "official_score": 48.4337720883,
+    "score_difference": 1.404032445861958e-11,
+    "meta": "tailbeam n 275 D0 125 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 48.4338 beam-best 48.4115 output 48.4338 pts | gain +0.000 % | cpu 0.343 s | cands 1622691 exact 63397 augments 87959"
+  },
+  {
+    "case": "lp16/t01a",
+    "cap": 1000000,
+    "valid": true,
+    "official_score": 48.4789127276,
+    "score_difference": 6.210143510543276e-12,
+    "meta": "tailbeam n 275 D0 125 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 48.4338 beam-best 48.4789 output 48.4789 pts | gain +0.093 % | cpu 0.321 s | cands 1632673 exact 65192 augments 48619"
+  }
+]

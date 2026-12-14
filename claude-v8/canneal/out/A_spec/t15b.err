@@ -1,0 +1,4 @@
+init obj=10.214294 W=0 P=0 C/B=0.7030 QG=58531.26
+cycle 0 end: curObj=10.214503 W=0 P=0 best=10.214503 lamA=1.000
+CA props=42831257 acc=1102 infeasShare=0.100 bestUpd=5
+FINAL obj0=10.214294 best=10.214503 gain=+0.0209% W=0 P=0 C<=B=1 cpu=20.07

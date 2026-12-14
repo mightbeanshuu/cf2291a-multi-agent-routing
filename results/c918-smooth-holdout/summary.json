@@ -1,0 +1,50 @@
+{
+  "gain": 0.14098807279999903,
+  "wins": 6,
+  "ties": 0,
+  "losses": 4,
+  "valid": 20,
+  "max_cpu": 4.725886999999997,
+  "pairs": {
+    "c918-holdout/t01": {
+      "current-baseline": 48.6898212624,
+      "smooth-full": 48.677452243
+    },
+    "c918-holdout/t03": {
+      "smooth-full": 35.3896133606,
+      "current-baseline": 35.3556407234
+    },
+    "c918-holdout/t04": {
+      "current-baseline": 33.4751827726,
+      "smooth-full": 33.5697578959
+    },
+    "c918-holdout/t05": {
+      "smooth-full": 30.2314852656,
+      "current-baseline": 30.2272477471
+    },
+    "c918-holdout/t15": {
+      "current-baseline": 44.0647464032,
+      "smooth-full": 44.0401666598
+    },
+    "c918-holdout/t17": {
+      "smooth-full": 33.8821515523,
+      "current-baseline": 33.9086177841
+    },
+    "c918-holdout/t18": {
+      "current-baseline": 30.7416007829,
+      "smooth-full": 30.7453153995
+    },
+    "c918-holdout/t22": {
+      "smooth-full": 29.9993245833,
+      "current-baseline": 29.991750734
+    },
+    "c918-holdout/t10": {
+      "current-baseline": 38.2125334276,
+      "smooth-full": 38.2107173942
+    },
+    "c918-holdout/t23": {
+      "smooth-full": 37.070971078,
+      "current-baseline": 37.0088257221
+    }
+  }
+}

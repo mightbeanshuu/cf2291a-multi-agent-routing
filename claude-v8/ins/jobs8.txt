@@ -1,0 +1,8 @@
+relc benchmarks/mirror7/t06.in 1
+relc benchmarks/mirror7/t06.in 2
+relc benchmarks/mirror7/t06.in 3
+relc benchmarks/mirror7/t06.in 4
+relc benchmarks/mirror7/t19.in 1
+relc benchmarks/mirror7/t19.in 2
+relc benchmarks/mirror7/t19.in 3
+relc benchmarks/mirror7/t19.in 4

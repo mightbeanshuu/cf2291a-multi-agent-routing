@@ -1,0 +1,7 @@
+n=25 ours_true=6.99533 regret/B=0.00026 relaxed_regret/B=0.00025 kappa=None G=1413.2 E=11.23
+it   0 UB=7.17806 best=7.17806 gap_best=+0.18273 distinct=17 once=14 maxvis=4 t=0s
+it  10 UB=6.99702 best=6.99702 gap_best=+0.00168 distinct=23 once=21 maxvis=2 t=0s
+it  20 UB=6.99537 best=6.99537 gap_best=+0.00004 distinct=24 once=23 maxvis=2 t=0s
+it  30 UB=6.99534 best=6.99534 gap_best=+0.00001 distinct=24 once=23 maxvis=2 t=0s
+feasible walk -> optimal for the relaxed objective
+RESULT mode=rig alpha=0.5 ours=6.99533 UB=6.99534 gap=+0.00001 slack_from_regret_relaxation=+0.00001

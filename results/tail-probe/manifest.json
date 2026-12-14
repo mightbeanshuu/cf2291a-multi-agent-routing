@@ -1,0 +1,18 @@
+{
+  "solver-v4": {
+    "original_sha256": "f302680b2aa3c1a7e23addff1ffa36d20e1413ef090c1ef34031e4bf08793115",
+    "instrumented_sha256": "849ea7a1f68b3907b3f5e1f649cbd05b16cba4fd7529e8c4aedb1f9fc08f71cd"
+  },
+  "solver-beam": {
+    "original_sha256": "2ad93347824c5f247943ad2fbca0d2b3145f1a5eea7ef9ecd910d3e71a41a542",
+    "instrumented_sha256": "93233bec0a0cc5d423335349e8da7ab57f7b2df8f9eff40a94397293790b7cb5"
+  },
+  "solver-beamwide": {
+    "original_sha256": "398f4707874c3dc4166ac680ec1d84e7e150785e07a770e708b735de29996e7e",
+    "instrumented_sha256": "c799dc91837f3adecad18b3f0494feabaf0a6991cb9f46fe4e429382e708643d"
+  },
+  "solver-slotassign": {
+    "original_sha256": "36473739e3d929df6cbc1a07208dfb3aa0d656e667fe94fbb2d50dad29c6d65b",
+    "instrumented_sha256": "c345edb2098a64a1df8f01a4766ab53d6f90eb1a0257f362b2f108733df5e06d"
+  }
+}

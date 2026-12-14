@@ -1,0 +1,5 @@
+{
+  "exhaustive_bound_checks": 120,
+  "valid": 36,
+  "incremental_audit": "every scored child; ASan/UBSan"
+}

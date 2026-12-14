@@ -1,0 +1,13 @@
+{
+  "totals": {
+    "solver-v8-reference": 270.8530446273,
+    "solver-v9-holes": 270.6539133047
+  },
+  "gain": -0.19913132259999955,
+  "wins": 3,
+  "ties": 2,
+  "losses": 3,
+  "valid": 16,
+  "runs": 16,
+  "max_wall": 4.932987166
+}

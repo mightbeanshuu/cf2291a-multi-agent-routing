@@ -1,0 +1,16 @@
+{"tag": "sp_base", "inst": "sparse5/t10", "W": 2000, "scores": [37.6972], "secs": [2.989]}
+{"tag": "sp_base", "inst": "sparse5/t23", "W": 2000, "scores": [36.3486], "secs": [2.992]}
+{"tag": "sp_base", "inst": "sparse5/t30", "W": 2000, "scores": [37.6901], "secs": [3.03]}
+{"tag": "sp_base", "inst": "sparse5/t31", "W": 2000, "scores": [36.6876], "secs": [3.183]}
+{"tag": "sp_base", "inst": "sparse5/t41", "W": 2000, "scores": [38.1191], "secs": [3.187]}
+{"tag": "sp_base", "inst": "sparse5/t42", "W": 2000, "scores": [36.6095], "secs": [3.165]}
+{"tag": "sp_base", "inst": "sparse5/t43", "W": 2000, "scores": [37.9443], "secs": [3.183]}
+{"tag": "sp_base", "inst": "sparse5/t44", "W": 2000, "scores": [36.1291], "secs": [3.129]}
+{"tag": "sp_base", "inst": "sparse5/t10", "W": 1000, "scores": [37.2483], "secs": [1.586]}
+{"tag": "sp_base", "inst": "sparse5/t23", "W": 1000, "scores": [36.3241], "secs": [1.543]}
+{"tag": "sp_base", "inst": "sparse5/t30", "W": 1000, "scores": [37.2204], "secs": [1.546]}
+{"tag": "sp_base", "inst": "sparse5/t31", "W": 1000, "scores": [36.4359], "secs": [1.535]}
+{"tag": "sp_base", "inst": "sparse5/t41", "W": 1000, "scores": [37.9237], "secs": [1.542]}
+{"tag": "sp_base", "inst": "sparse5/t42", "W": 1000, "scores": [36.4693], "secs": [1.55]}
+{"tag": "sp_base", "inst": "sparse5/t43", "W": 1000, "scores": [37.8657], "secs": [1.57]}
+{"tag": "sp_base", "inst": "sparse5/t44", "W": 1000, "scores": [36.0932], "secs": [1.522]}

@@ -1,0 +1,14 @@
+ZERO
+neighborhood: segment relocate len 1..8, any feasible span; swap any distance
+passes=1 complete on each; applied=0
+
+instance                  baseline        polished        delta
+mirror7/t01       48.7394072971   48.7394072971   0
+mirror7/t03       35.5392050289   35.5392050289   0
+clu1/t06          36.5113917389   36.5113917389   0
+sparse5/t10       37.5243535653   37.5243535653   0
+sum               158.3143576302  158.3143576302  0
+
+best_dF  t01 -1.13e-4  t03 -2.21e-6  t06 -3.28e-6  t10 -6.68e-5
+max_span t01 274 (n=275)  t03 435 (n=440)  t06 448 (n=450)  t10 448 (n=450)
+DROP

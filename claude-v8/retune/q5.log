@@ -1,0 +1,4 @@
+c_pm20c        n=48 inst=12  A=475.273 B=475.100  delta -0.036% (se 0.050%)  per-25-tests -0.36 pts  wins 20/48 losses 28
+c_lm6c         n=48 inst=12  A=475.164 B=475.036  delta -0.027% (se 0.050%)  per-25-tests -0.27 pts  wins 23/48 losses 25
+c_dm160c       n=48 inst=12  A=474.854 B=474.712  delta -0.030% (se 0.031%)  per-25-tests -0.30 pts  wins 20/48 losses 28
+h_tail25       n=92 inst=46  A=1666.262 B=1666.226  delta -0.002% (se 0.011%)  per-25-tests -0.02 pts  wins 30/92 losses 36

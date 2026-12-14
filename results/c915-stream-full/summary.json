@@ -1,0 +1,13 @@
+{
+  "totals": {
+    "solver-c912-verified": 314.2178582446,
+    "solver-c915-stream": 313.9203716878
+  },
+  "gain": -0.2974865567999885,
+  "wins": 1,
+  "ties": 1,
+  "losses": 6,
+  "valid": 16,
+  "runs": 16,
+  "max_wall": 5.289609625000001
+}

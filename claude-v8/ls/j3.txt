@@ -1,0 +1,2 @@
+hb_15_2 1 ../gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=2 ./hb
+hb_8_1 1 ../gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=8 LS_T1=1 ./hb

@@ -1,0 +1,22 @@
+{
+  "tag": "outgoing-faithful",
+  "candidate": "full-outgoing",
+  "weight": "1",
+  "clock": "3.3",
+  "seed": "926",
+  "candidate_clock": null,
+  "cases": [
+    "mirror7/t10",
+    "mirror7/t23",
+    "sparse5/t10",
+    "sparse5/t23",
+    "sp11/t10",
+    "sp11/t23",
+    "sp11/t30",
+    "sp11/t31"
+  ],
+  "sources": {
+    "full-base": "77786388c40cab94995a28cbcfc2ab5719ed7e9a592d34e715653cf2cb1b493e",
+    "full-outgoing": "f9ef6811b7b7a349a8618c4cf60211d5e5f3c39a8a7c6c54672d2951d6cec9cd"
+  }
+}

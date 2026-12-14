@@ -1,0 +1,28 @@
+{
+  "seconds": 4.45,
+  "seeds": "1229",
+  "cases": [
+    "benchmarks/scattered/500-windows.in",
+    "benchmarks/v5-holdout/180-windows.in",
+    "benchmarks/v5-holdout/350-windows-mixed-output.in",
+    "benchmarks/v5-holdout/400-clusters.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-beamfast",
+      "source": "solver-beamfast.cpp",
+      "source_sha256": "991884fe8c58358cf6409c75d1c85797dc8c60647e54ed97fa291c2c5b8d3262",
+      "binary_sha256": "868c6abfb51b20f3ee5b862d7898062198d0332f64a5ecf75be4296b96d29c3b",
+      "env": {
+        "ROUTE_BEAM_WIDTH": "128"
+      }
+    },
+    {
+      "name": "solver-v6",
+      "source": "solver-v6.cpp",
+      "source_sha256": "bc10d7587e55a586247024dd2e2bcdbc095fc6e8d51359e4ad562323c82fe160",
+      "binary_sha256": "7f5ae5c540d042bec56c74747139b18b3b898520da2a77cb73a04ad9590061f9",
+      "env": {}
+    }
+  ]
+}

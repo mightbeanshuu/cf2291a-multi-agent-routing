@@ -1,0 +1,218 @@
+Analysis of sampling dev3g (pid 60702) every 1 millisecond
+Process:         dev3g [60702]
+Path:            /Users/USER/Desktop/*/dev3g
+Load Address:    0x1000f4000
+Identifier:      dev3g
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-12-12 14:04:46.756 +0530
+Launch Time:     2026-12-12 14:04:45.925 +0530
+OS Version:      macOS 26.2 (25C56)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         170.3M
+Physical footprint (peak):  170.3M
+Idle exit:                  untracked
+----
+
+Call graph:
+    2492 Thread_11147712   DispatchQueue_1: com.apple.main-thread  (serial)
+      2492 start  (in dyld) + 7184  [0x18049dd54]
+        2492 main  (in dev3g) + 28888  [0x1000fb814]  dev3.cpp:566
+          653 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23980  [0x1001142b4]  dev3.cpp:319
+          + 383 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 24636,24868,...  [0x100114544,0x10011462c,...]  dev3.cpp:319
+          + 253 _platform_memmove  (in libsystem_platform.dylib) + 180,200,...  [0x18086f414,0x18086f428,...]
+          + 10 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23980  [0x1001142b4]  dev3.cpp:0
+          + 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23308  [0x100114014]  vector.h:0
+          + 2 DYLD-STUB$$memcpy  (in dev3g) + 4  [0x10012d138]
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23316  [0x10011401c]  dev3.cpp:313
+          543 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 16440  [0x100112540]  dev3.cpp:261
+          + 536 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 16688,16916,...  [0x100112638,0x10011271c,...]  dev3.cpp:261
+          + 6 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18086f11c]
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17400  [0x100112900]  dev3.cpp:0
+          187 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 19588  [0x10011318c]  dev3.cpp:301
+          + 66 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 21532,21512,...  [0x100113924,0x100113910,...]  dev3.cpp:303
+          + 31 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 22072,22052,...  [0x100113b40,0x100113b2c,...]  dev3.cpp:307
+          + 31 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 22844,22864,...  [0x100113e44,0x100113e58,...]  dev3.cpp:312
+          + 22 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 22016,21984,...  [0x100113b08,0x100113ae8,...]  dev3.cpp:306
+          + 22 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 21960,22100,...  [0x100113ad0,0x100113b5c,...]  dev3.cpp:308
+          + 12 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 20264,20260  [0x100113430,0x10011342c]  dev3.cpp:301
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 22044  [0x100113b24]  dev3.cpp:0
+          + 1 <deduplicated_symbol>  (in dev3g) + 156  [0x1001219a4]
+          +   1 __bzero  (in libsystem_platform.dylib) + 68  [0x18086f074]
+          184 ???  (in <unknown binary>)  [0x3]
+          + 93 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18760,18780,...  [0x100112e50,0x100112e64,...]  dev3.cpp:275
+          + 40 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18784,18732,...  [0x100112e68,0x100112e34,...]  dev3.cpp:0
+          + 21 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18680,18712,...  [0x100112e00,0x100112e20,...]  dev3.cpp:274
+          + 15 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18308,18352,...  [0x100112c8c,0x100112cb8,...]  dev3.cpp:272
+          + 8 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18968,18504,...  [0x100112f20,0x100112d50,...]  dev3.cpp:279
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17212  [0x100112844]  dev3.cpp:263
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18796  [0x100112e74]  dev3.cpp:276
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 19880  [0x1001132b0]  dev3.cpp:300
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 19140  [0x100112fcc]  dev3.cpp:298
+          161 ???  (in <unknown binary>)  [0x4]
+          + 72 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18760,18780,...  [0x100112e50,0x100112e64,...]  dev3.cpp:275
+          + 41 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18732,18628,...  [0x100112e34,0x100112dcc,...]  dev3.cpp:0
+          + 27 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18680,18640,...  [0x100112e00,0x100112dd8,...]  dev3.cpp:274
+          + 10 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18308,18424,...  [0x100112c8c,0x100112d00,...]  dev3.cpp:272
+          + 5 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18528  [0x100112d68]  dev3.cpp:280
+          + 4 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18968,18972  [0x100112f20,0x100112f24]  dev3.cpp:279
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17212  [0x100112844]  dev3.cpp:263
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18560  [0x100112d88]  dev3.cpp:273
+          151 ???  (in <unknown binary>)  [0x2]
+          + 90 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18780,18760,...  [0x100112e64,0x100112e50,...]  dev3.cpp:275
+          + 25 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18784,18628,...  [0x100112e68,0x100112dcc,...]  dev3.cpp:0
+          + 19 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18680,18712,...  [0x100112e00,0x100112e20,...]  dev3.cpp:274
+          + 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18968,18468,...  [0x100112f20,0x100112d2c,...]  dev3.cpp:279
+          + 6 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18424,18308,...  [0x100112d00,0x100112c8c,...]  dev3.cpp:272
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18560  [0x100112d88]  dev3.cpp:273
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17288  [0x100112890]  dev3.cpp:265
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18528  [0x100112d68]  dev3.cpp:280
+          118 ???  (in <unknown binary>)  [0x1]
+          + 80 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18760,18780,...  [0x100112e50,0x100112e64,...]  dev3.cpp:275
+          + 18 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18680,18712,...  [0x100112e00,0x100112e20,...]  dev3.cpp:274
+          + 10 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18732,18552,...  [0x100112e34,0x100112d80,...]  dev3.cpp:0
+          + 6 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18308,18316,...  [0x100112c8c,0x100112c94,...]  dev3.cpp:272
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18480,18932  [0x100112d38,0x100112efc]  dev3.cpp:279
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18292  [0x100112c7c]  dev3.cpp:271
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18560  [0x100112d88]  dev3.cpp:273
+          114 ???  (in <unknown binary>)  [0x6]
+          + 32 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18732,18444,...  [0x100112e34,0x100112d14,...]  dev3.cpp:0
+          + 19 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18308,18424,...  [0x100112c8c,0x100112d00,...]  dev3.cpp:272
+          + 18 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18680,18712,...  [0x100112e00,0x100112e20,...]  dev3.cpp:274
+          + 14 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18780,18760,...  [0x100112e64,0x100112e50,...]  dev3.cpp:275
+          + 8 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18480,18508,...  [0x100112d38,0x100112d54,...]  dev3.cpp:279
+          + 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18560  [0x100112d88]  dev3.cpp:273
+          + 6 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 19880,19884,...  [0x1001132b0,0x1001132b4,...]  dev3.cpp:300
+          + 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18528  [0x100112d68]  dev3.cpp:280
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 19176  [0x100112ff0]  dev3.cpp:298
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17212  [0x100112844]  dev3.cpp:263
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17288  [0x100112890]  dev3.cpp:265
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17240  [0x100112860]  dev3.cpp:266
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17464  [0x100112940]  dev3.cpp:270
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17656  [0x100112a00]  dev3.cpp:271
+          90 ???  (in <unknown binary>)  [0x5]
+          + 27 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18780,18760,...  [0x100112e64,0x100112e50,...]  dev3.cpp:275
+          + 26 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18732,18628,...  [0x100112e34,0x100112dcc,...]  dev3.cpp:0
+          + 14 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18680,18712,...  [0x100112e00,0x100112e20,...]  dev3.cpp:274
+          + 8 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18308,18352,...  [0x100112c8c,0x100112cb8,...]  dev3.cpp:272
+          + 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18508,18968,...  [0x100112d54,0x100112f20,...]  dev3.cpp:279
+          + 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18560,18556  [0x100112d88,0x100112d84]  dev3.cpp:273
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 19872,19880  [0x1001132a8,0x1001132b0]  dev3.cpp:300
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17288  [0x100112890]  dev3.cpp:265
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 17620  [0x1001129dc]  dev3.cpp:271
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18536  [0x100112d70]  dev3.cpp:280
+          89 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23888  [0x100114258]  dev3.cpp:319
+          + 60 _platform_memmove  (in libsystem_platform.dylib) + 180,204,...  [0x18086f414,0x18086f42c,...]
+          + 20 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 24960,25000,...  [0x100114688,0x1001146b0,...]  dev3.cpp:319
+          + 5 DYLD-STUB$$memcpy  (in dev3g) + 4  [0x10012d138]
+          + 4 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23888  [0x100114258]  dev3.cpp:0
+          61 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23936  [0x100114288]  dev3.cpp:319
+          + 47 _platform_memmove  (in libsystem_platform.dylib) + 180,204,...  [0x18086f414,0x18086f42c,...]
+          + 12 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23936,23964  [0x100114288,0x1001142a4]  dev3.cpp:319
+          + 2 DYLD-STUB$$memcpy  (in dev3g) + 4  [0x10012d138]
+          28 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23372  [0x100114054]  dev3.cpp:313
+          + 13 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23564,23588,...  [0x100114114,0x10011412c,...]  dev3.cpp:315
+          + 10 <deduplicated_symbol>  (in dev3g) + 352,24,...  [0x100120150,0x100120008,...]
+          + 5 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23552,23460  [0x100114108,0x1001140ac]  dev3.cpp:314
+          26 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18760,18780,...  [0x100112e50,0x100112e64,...]  dev3.cpp:275
+          24 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23648  [0x100114168]  dev3.cpp:316
+          + 14 <deduplicated_symbol>  (in dev3g) + 528,700,...  [0x10011fe9c,0x10011ff48,...]
+          + 4 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23868,23708,...  [0x100114244,0x1001141a4,...]  dev3.cpp:0
+          + 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23684,23712,...  [0x10011418c,0x1001141a8,...]  dev3.cpp:317
+          + 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 23748,23760,...  [0x1001141cc,0x1001141d8,...]  dev3.cpp:318
+          15 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18452,18628,...  [0x100112d1c,0x100112dcc,...]  dev3.cpp:0
+          10 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18308,18424,...  [0x100112c8c,0x100112d00,...]  dev3.cpp:272
+          10 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18712,18680,...  [0x100112e20,0x100112e00,...]  dev3.cpp:274
+          7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 14516  [0x100111dbc]  dev3.cpp:246
+          + 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 14716,14708,...  [0x100111e84,0x100111e7c,...]  dev3.cpp:249
+          5 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18468,18484,...  [0x100112d2c,0x100112d3c,...]  dev3.cpp:279
+          4 <deduplicated_symbol>  (in dev3g) + 788  [0x10011ffa0]
+          4 ???  (in <unknown binary>)  [0x7]
+          + 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18680,18712  [0x100112e00,0x100112e20]  dev3.cpp:274
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18828  [0x100112e94]  dev3.cpp:0
+          + 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18352  [0x100112cb8]  dev3.cpp:272
+          2 <deduplicated_symbol>  (in dev3g) + 368  [0x100120160]
+          2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 13648  [0x100111a58]  dev3.cpp:237
+          + 2 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x180784ef0]
+          +   2 clock_gettime  (in libsystem_c.dylib) + 60  [0x1806ffe08]
+          +     1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 240  [0x1806f20d8]
+          +     ! 1 mach_timebase_info  (in libsystem_kernel.dylib) + 28  [0x180822fdc]
+          +     1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x1806f2178]
+          +       1 mach_continuous_time  (in libsystem_kernel.dylib) + 84  [0x18082306c]
+          1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 13668  [0x100111a6c]  dev3.cpp:237
+          + 1 clock  (in libsystem_c.dylib) + 52  [0x1807174c8]
+          +   1 getrusage  (in libsystem_kernel.dylib) + 8  [0x18082a7b8]
+          1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 15768  [0x1001122a0]  dev3.cpp:258
+          + 1 <deduplicated_symbol>  (in dev3g) + 2056  [0x100123050]
+          1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 18560  [0x100112d88]  dev3.cpp:273
+          1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 19392  [0x1001130c8]  dev3.cpp:296
+            1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 22880  [0x100113e68]  dev3.cpp:312
+
+Total number in stack (recursive counted multiple, when >=5):
+        13       fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 0  [0x10010e508]  dev3.cpp:0
+        8       fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 0  [0x10010e508]  dev3.cpp:272
+        8       fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 0  [0x10010e508]  dev3.cpp:274
+        7       fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 0  [0x10010e508]  dev3.cpp:275
+        7       fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 0  [0x10010e508]  dev3.cpp:279
+        6       fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g) + 0  [0x10010e508]  dev3.cpp:273
+
+Sort by top of stack, same collapsed (when >= 5):
+        fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in dev3g)        2082
+        _platform_memmove  (in libsystem_platform.dylib)        360
+        <deduplicated_symbol>  (in dev3g)        31
+        DYLD-STUB$$memcpy  (in dev3g)        9
+        _platform_memset  (in libsystem_platform.dylib)        6
+
+Binary Images:
+       0x1000f4000 -        0x10012efdf +dev3g (0) <F42C936E-187C-31F8-97E1-6975475F4BA0> /Users/*/Desktop/*/dev3g
+       0x180410000 -        0x18046348b  libobjc.A.dylib (951.1) <1E0A4B36-0701-3482-AA51-000F0ECC7506> /usr/lib/libobjc.A.dylib
+       0x180464000 -        0x180494bcb  libdyld.dylib (1335) <3A7FDAA5-69EC-3846-AA49-DE7BDEE00285> /usr/lib/system/libdyld.dylib
+       0x180495000 -        0x180533fc3  dyld (1.0.0 - 1335) <0975AFBA-C46B-364C-BD84-A75DAA9E455A> /usr/lib/dyld
+       0x180534000 -        0x1805371d0  libsystem_blocks.dylib (96) <B64F976B-5966-3643-9B57-0EB17D149482> /usr/lib/system/libsystem_blocks.dylib
+       0x180538000 -        0x18058cf7f  libxpc.dylib (3089.60.7) <4DB07AE5-6544-3D18-B44B-DCACA4D02FB8> /usr/lib/system/libxpc.dylib
+       0x18058d000 -        0x1805ad8df  libsystem_trace.dylib (1815.61.1) <16F2ABF3-27FC-3B12-AE3C-F039C083AE7B> /usr/lib/system/libsystem_trace.dylib
+       0x1805ae000 -        0x18065a96f  libcorecrypto.dylib (1922.60.11) <A925150E-A21F-3273-A38D-EB304C5D2D18> /usr/lib/system/libcorecrypto.dylib
+       0x18065b000 -        0x1806a6bff  libsystem_malloc.dylib (792.60.6) <F68E01CC-EC92-3F25-BAC8-956A3DE42627> /usr/lib/system/libsystem_malloc.dylib
+       0x1806a7000 -        0x1806ede5f  libdispatch.dylib (1542.0.4) <A4B349E8-DD6F-3B71-84D9-34F3B4ACD849> /usr/lib/system/libdispatch.dylib
+       0x1806ee000 -        0x1806f0feb  libsystem_featureflags.dylib (101) <6AD11065-D06A-3212-97FC-4EEC4AC48F51> /usr/lib/system/libsystem_featureflags.dylib
+       0x1806f1000 -        0x180773047  libsystem_c.dylib (1725.40.4) <FB5569A9-CB26-36C2-AA05-E99243692B60> /usr/lib/system/libsystem_c.dylib
+       0x180774000 -        0x180806ea3  libc++.1.dylib (2000.67) <BEBE1F75-49D4-32E9-9978-FF8D0E799801> /usr/lib/libc++.1.dylib
+       0x180807000 -        0x18082192f  libc++abi.dylib (2000.67) <51C9FB66-83AA-3C40-A806-99BC96BAFD7F> /usr/lib/libc++abi.dylib
+       0x180822000 -        0x18085e49f  libsystem_kernel.dylib (12377.61.12) <548C45C8-9733-3F0D-8EF4-C06DF1DF2AD0> /usr/lib/system/libsystem_kernel.dylib
+       0x18085f000 -        0x18086babb  libsystem_pthread.dylib (539) <527C4BA0-91A5-378B-B3E2-D38269CA5A66> /usr/lib/system/libsystem_pthread.dylib
+       0x18086c000 -        0x1808743ef  libsystem_platform.dylib (359.60.3) <4DBAF982-1576-3FFC-86BE-03A9D2C96BE5> /usr/lib/system/libsystem_platform.dylib
+       0x180875000 -        0x1808a4e23  libsystem_info.dylib (600) <363CFE03-0003-3DA6-BE41-820B917B7955> /usr/lib/system/libsystem_info.dylib
+       0x184818000 -        0x184822397  libsystem_darwin.dylib (1725.40.4) <C25292BB-AA30-37D2-8001-E7276ADBAF1E> /usr/lib/system/libsystem_darwin.dylib
+       0x184c89000 -        0x184c9aff3  libsystem_notify.dylib (344.0.1) <DF1ED23D-F338-306D-BD06-A7F9B4534B23> /usr/lib/system/libsystem_notify.dylib
+       0x186f68000 -        0x186f82fdb  libsystem_networkextension.dylib (2205.60.9.0.1) <C2085EB4-0A94-3D87-94ED-D5555D3FA837> /usr/lib/system/libsystem_networkextension.dylib
+       0x187006000 -        0x18701dff3  libsystem_asl.dylib (406) <867E699E-8CC6-3792-AC6E-35C5769FADBA> /usr/lib/system/libsystem_asl.dylib
+       0x188bb3000 -        0x188bbb3b7  libsystem_symptoms.dylib (2158.60.3) <8D869291-11B3-3D2A-BFDF-F1C1688E19F1> /usr/lib/system/libsystem_symptoms.dylib
+       0x18cb35000 -        0x18cb6d2b7  libsystem_containermanager.dylib (725.60.4) <FA1FC4AB-E5A0-391C-8951-41EFEE847E0D> /usr/lib/system/libsystem_containermanager.dylib
+       0x18df83000 -        0x18df8766f  libsystem_configuration.dylib (1385.60.3) <11F5CF47-6E93-3FF7-8E5E-E98F69742465> /usr/lib/system/libsystem_configuration.dylib
+       0x18df88000 -        0x18df8e6a7  libsystem_sandbox.dylib (2680.60.11) <FD4A58D2-D1AB-3936-86EE-CCB6852E0761> /usr/lib/system/libsystem_sandbox.dylib
+       0x18f502000 -        0x18f5051fb  libquarantine.dylib (196.40.3) <18BE2FA3-66CE-3EBF-9E13-8478DF73E146> /usr/lib/system/libquarantine.dylib
+       0x18fc85000 -        0x18fc8bf4f  libsystem_coreservices.dylib (191.2.4) <0646DDBF-346D-3273-9C9B-968121293B8A> /usr/lib/system/libsystem_coreservices.dylib
+       0x1901d8000 -        0x1902158b7  libsystem_m.dylib (3309) <42E15F5C-02B8-3B56-9889-5B59CADD45EB> /usr/lib/system/libsystem_m.dylib
+       0x190217000 -        0x19021a537  libmacho.dylib (1030.6.3) <D1DA6556-F3D8-3A33-96FF-0B8876A1F0B6> /usr/lib/system/libmacho.dylib
+       0x190234000 -        0x19024161f  libcommonCrypto.dylib (600035) <87FEBA92-8FE5-32C3-8317-F6F86489CCFB> /usr/lib/system/libcommonCrypto.dylib
+       0x190242000 -        0x19024bb0b  libunwind.dylib (1900.125) <33789B37-0F3B-389C-BF0A-80FB03A2FB31> /usr/lib/system/libunwind.dylib
+       0x190254000 -        0x19025e6ff  libcopyfile.dylib (230.0.1.0.1) <317DAF5E-A6BB-3DFF-BCA1-8053DE7A8A2C> /usr/lib/system/libcopyfile.dylib
+       0x19025f000 -        0x19026295f  libcompiler_rt.dylib (103.3) <E54BAD88-9E9A-3A4D-8E4A-6146B120C1EC> /usr/lib/system/libcompiler_rt.dylib
+       0x190263000 -        0x190267a1b  libsystem_collections.dylib (1725.40.4) <90FA7AF0-2D12-3FC1-A87A-C4EDE396FDC5> /usr/lib/system/libsystem_collections.dylib
+       0x190268000 -        0x19026b4bf  libsystem_secinit.dylib (168.40.2) <755B9674-5B57-39CE-B247-4183C3ED6613> /usr/lib/system/libsystem_secinit.dylib
+       0x19026c000 -        0x19026eb57  libremovefile.dylib (84) <2F92CF32-4C5F-3D57-AEBC-9655B810A23C> /usr/lib/system/libremovefile.dylib
+       0x19026f000 -        0x19026ff27  libkeymgr.dylib (31) <FBDDA038-D728-3E69-815A-333D6B00BBDF> /usr/lib/system/libkeymgr.dylib
+       0x190270000 -        0x190278f87  libsystem_dnssd.dylib (2881.60.4) <5DF6DD6A-358E-3170-97D7-EB2107F4DB89> /usr/lib/system/libsystem_dnssd.dylib
+       0x190279000 -        0x19027e0b3  libcache.dylib (95) <C8B9304A-229B-3775-B353-2333D154987B> /usr/lib/system/libcache.dylib
+       0x19027f000 -        0x190280cf3  libSystem.B.dylib (1356) <EF46521E-50DB-3B5D-A1F5-5294C83D9B25> /usr/lib/libSystem.B.dylib
+       0x27ad2c000 -        0x27ad33319  libRosetta.dylib (365.3) <4B2D840F-AD4B-3A47-9749-3CB480DF3717> /usr/lib/libRosetta.dylib
+       0x27c439000 -        0x27c43cdeb  libsystem_darwindirectory.dylib (122) <B6309151-0733-31ED-8150-92CE2BB7FEA5> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x27c43d000 -        0x27c446117  libsystem_eligibility.dylib (286.60.23) <65295E08-697D-334C-8A97-B6FE0D9797A0> /usr/lib/system/libsystem_eligibility.dylib
+       0x27c447000 -        0x27c44e873  libsystem_sanitizers.dylib (25) <D81DCFCF-61F5-3C56-ACA1-42C900E5364D> /usr/lib/system/libsystem_sanitizers.dylib
+       0x27c44f000 -        0x27c44fbb7  libsystem_trial.dylib (474.2.0.5) <820D601F-6489-32A9-9405-ECD7378C3570> /usr/lib/system/libsystem_trial.dylib

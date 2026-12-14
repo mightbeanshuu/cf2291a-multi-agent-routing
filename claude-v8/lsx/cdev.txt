@@ -1,0 +1,1 @@
+../fam/inst/c06_1.in ../fam/inst/c06_2.in ../fam/inst/g06_1.in ../fam/inst/g06_2.in ../fam/inst/g19_1.in ../fam/inst/g19_2.in ../../benchmarks/mirror7/t06.in ../../benchmarks/mirror7/t19.in

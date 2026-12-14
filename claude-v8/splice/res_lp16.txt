@@ -1,0 +1,16 @@
+c06a.in K=8 cutpairs=30 mean=38.8166 bestOf=38.9504 splice=38.9504 gainVsBest=+0.000%
+c06b.in K=8 cutpairs=21 mean=38.6562 bestOf=38.9839 splice=38.9839 gainVsBest=+0.000%
+s10a.in K=8 cutpairs=939 mean=36.1337 bestOf=36.3051 splice=36.3051 gainVsBest=+0.000%
+s10b.in K=8 cutpairs=6736 mean=35.8692 bestOf=35.9533 splice=35.9533 gainVsBest=+0.000%
+s23a.in K=8 cutpairs=126 mean=34.6536 bestOf=34.8117 splice=34.8117 gainVsBest=+0.000%
+s23b.in K=8 cutpairs=952 mean=34.4660 bestOf=34.8000 splice=34.8000 gainVsBest=+0.000%
+t01a.in K=8 cutpairs=1536 mean=48.4895 bestOf=48.5164 splice=48.5164 gainVsBest=+0.000%
+t01b.in K=8 cutpairs=1261 mean=48.4255 bestOf=48.5377 splice=48.5377 gainVsBest=+0.000%
+t03a.in K=8 cutpairs=705 mean=35.4134 bestOf=35.4676 splice=35.4676 gainVsBest=+0.000%
+t03b.in K=8 cutpairs=533 mean=35.3758 bestOf=35.4698 splice=35.4698 gainVsBest=+0.000%
+t14a.in K=8 cutpairs=421 mean=46.0962 bestOf=46.1806 splice=46.1806 gainVsBest=+0.000%
+t14b.in K=8 cutpairs=3005 mean=46.0762 bestOf=46.1440 splice=46.1440 gainVsBest=+0.000%
+t15a.in K=8 cutpairs=1442 mean=43.7911 bestOf=43.8729 splice=43.8729 gainVsBest=+0.000%
+t15b.in K=8 cutpairs=305 mean=43.7446 bestOf=43.7920 splice=43.7920 gainVsBest=+0.000%
+t17a.in K=8 cutpairs=2705 mean=33.2859 bestOf=33.3655 splice=33.3655 gainVsBest=+0.000%
+t17b.in K=8 cutpairs=1232 mean=33.2156 bestOf=33.2807 splice=33.2807 gainVsBest=+0.000%

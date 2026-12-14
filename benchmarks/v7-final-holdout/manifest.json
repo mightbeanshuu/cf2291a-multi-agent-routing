@@ -1,0 +1,50 @@
+[
+  {
+    "path": "benchmarks/v7-final-holdout/450-risk-conflict.in",
+    "seed": 20261210350,
+    "n": 450,
+    "family": "risk-conflict"
+  },
+  {
+    "path": "benchmarks/v7-final-holdout/500-risk.in",
+    "seed": 20261210351,
+    "n": 500,
+    "family": "risk"
+  },
+  {
+    "path": "benchmarks/v7-final-holdout/400-low-gain.in",
+    "seed": 20261210352,
+    "n": 400,
+    "family": "low-gain"
+  },
+  {
+    "path": "benchmarks/v7-final-holdout/480-random.in",
+    "seed": 20261210353,
+    "n": 480,
+    "family": "random"
+  },
+  {
+    "path": "benchmarks/v7-final-holdout/420-windows.in",
+    "seed": 20261210354,
+    "n": 420,
+    "family": "windows"
+  },
+  {
+    "path": "benchmarks/v7-final-holdout/300-dense.in",
+    "seed": 20261210355,
+    "n": 300,
+    "family": "dense"
+  },
+  {
+    "path": "benchmarks/v7-final-holdout/340-clusters.in",
+    "seed": 20261210356,
+    "n": 340,
+    "family": "clusters"
+  },
+  {
+    "path": "benchmarks/v7-final-holdout/175-tight.in",
+    "seed": 20261210357,
+    "n": 175,
+    "family": "tight"
+  }
+]

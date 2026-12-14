@@ -1,0 +1,28 @@
+{
+  "seconds": 4.45,
+  "seeds": [
+    71231
+  ],
+  "cases": [
+    "benchmarks/mirror2/t01.in",
+    "benchmarks/mirror2/t03.in",
+    "benchmarks/mirror2/t05.in",
+    "benchmarks/mirror2/t06.in",
+    "benchmarks/mirror2/t10.in",
+    "benchmarks/mirror2/t13.in",
+    "benchmarks/mirror2/t18.in",
+    "benchmarks/mirror2/t23.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-v8-reference",
+      "source_sha256": "f40d06178dfcbc4f3fa150e87c59a0f138248792bc2b0c04aca65b8204c2afad",
+      "binary_sha256": "89710b40defddef9912018a9abf090c3ec2436b0ca7ee7a4f40fafb97282a4d2"
+    },
+    {
+      "name": "solver-v9-swaps",
+      "source_sha256": "65e5500ff572a17adc586e2e413599f87fd6c4efd740566c6d329ea3b1eee70e",
+      "binary_sha256": "1b285585865a09f17052c39cfad57655ae9528a4c5c0db910e925eb4d52c4de8"
+    }
+  ]
+}

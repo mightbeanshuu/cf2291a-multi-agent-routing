@@ -1,0 +1,98 @@
+[
+  {
+    "case": "t05",
+    "config": "base",
+    "wall": 1.112007167,
+    "valid": true,
+    "official_score": 30.038885121,
+    "score_difference": 2.983568947456661e-11
+  },
+  {
+    "case": "t05",
+    "config": "mandatory",
+    "wall": 0.719489125,
+    "valid": true,
+    "official_score": 30.038885121,
+    "score_difference": 2.983568947456661e-11
+  },
+  {
+    "case": "t05",
+    "config": "combined",
+    "wall": 0.7548851669999999,
+    "valid": true,
+    "official_score": 30.04397198,
+    "score_difference": 2.0261126110199257e-11
+  },
+  {
+    "case": "t12",
+    "config": "base",
+    "wall": 0.6444160000000001,
+    "valid": true,
+    "official_score": 27.4902104838,
+    "score_difference": 4.179057100373029e-11
+  },
+  {
+    "case": "t12",
+    "config": "mandatory",
+    "wall": 0.6443654999999997,
+    "valid": true,
+    "official_score": 27.4902104838,
+    "score_difference": 4.179057100373029e-11
+  },
+  {
+    "case": "t12",
+    "config": "combined",
+    "wall": 0.6982037910000001,
+    "valid": true,
+    "official_score": 27.5036896826,
+    "score_difference": 9.595879646440153e-12
+  },
+  {
+    "case": "t18",
+    "config": "base",
+    "wall": 0.9695635830000002,
+    "valid": true,
+    "official_score": 30.4950793486,
+    "score_difference": 3.290523409305024e-11
+  },
+  {
+    "case": "t18",
+    "config": "mandatory",
+    "wall": 0.9483026670000001,
+    "valid": true,
+    "official_score": 30.4950793486,
+    "score_difference": 3.290523409305024e-11
+  },
+  {
+    "case": "t18",
+    "config": "combined",
+    "wall": 1.0089574579999994,
+    "valid": true,
+    "official_score": 30.4050999481,
+    "score_difference": 4.9251269729211344e-11
+  },
+  {
+    "case": "t25",
+    "config": "base",
+    "wall": 0.7294122910000009,
+    "valid": true,
+    "official_score": 27.0912630542,
+    "score_difference": 1.580602315698343e-11
+  },
+  {
+    "case": "t25",
+    "config": "mandatory",
+    "wall": 0.7266785000000002,
+    "valid": true,
+    "official_score": 27.0912630542,
+    "score_difference": 1.580602315698343e-11
+  },
+  {
+    "case": "t25",
+    "config": "combined",
+    "wall": 0.772072249999999,
+    "valid": true,
+    "official_score": 27.0912630542,
+    "score_difference": 1.580602315698343e-11
+  }
+]

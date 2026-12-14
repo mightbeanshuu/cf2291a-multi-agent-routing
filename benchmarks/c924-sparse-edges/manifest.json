@@ -1,0 +1,37 @@
+{
+  "purpose": "Combine the original sparse link distribution (closer to latest official assignment probe) with measured local precedence structure. Synthetic diagnostic instances, not exact copies of official tests.",
+  "cases": [
+    {
+      "case": "s10a",
+      "links_from": "mirror7/t10",
+      "constraints_from": "lp16/s10a",
+      "n": 450,
+      "edges": 112,
+      "sha256": "4f5900f4fc3ff98fa2d21af6d34bcb98dcdfaea71db70a5b2cc3b6e1d88054cb"
+    },
+    {
+      "case": "s10b",
+      "links_from": "mirror7/t10",
+      "constraints_from": "lp16/s10b",
+      "n": 450,
+      "edges": 135,
+      "sha256": "a48fc360f10c8c3ac722f87576143c6e3b55a0dbcb66263a7a22f011c46cbca7"
+    },
+    {
+      "case": "s23a",
+      "links_from": "mirror7/t23",
+      "constraints_from": "lp16/s23a",
+      "n": 450,
+      "edges": 112,
+      "sha256": "422766907ae9e1b44d819af4f8bf817ae289981817a9242c2cf8eb5332b0723f"
+    },
+    {
+      "case": "s23b",
+      "links_from": "mirror7/t23",
+      "constraints_from": "lp16/s23b",
+      "n": 450,
+      "edges": 135,
+      "sha256": "98170d860d44f2e9aeb4c5eb5664494e3a277cccdb4467eeef69d5c00bda1477"
+    }
+  ]
+}

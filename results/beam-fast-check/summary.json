@@ -1,0 +1,13 @@
+{
+  "totals": {
+    "solver-beamtune": 207.0160995958,
+    "solver-beamfast": 207.1642397523
+  },
+  "gain": 0.14814015650000556,
+  "wins": 2,
+  "ties": 1,
+  "losses": 1,
+  "valid": 8,
+  "runs": 8,
+  "max_wall": 4.441363208
+}

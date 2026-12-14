@@ -1,0 +1,236 @@
+[
+  {
+    "name": "v3",
+    "source": "solver-v3.cpp",
+    "sha256": "8cf6ab50e41b7fe30872c6297b5331aa05bd18ab7973d68363098c202222a9a6",
+    "status": "presumed first official submission",
+    "official_total": 846.709316014,
+    "submission_id": 401314711,
+    "displayed_score": 846.707
+  },
+  {
+    "name": "user-supplied",
+    "source": "user-submitted.cpp",
+    "sha256": "e834dba734dc67e5b1e0fef304891931648c45ff091928a8cd9033d052f47b35",
+    "status": "user supplied exact source and official protocol",
+    "official_total": 853.2147969104,
+    "submission_id": 401356167,
+    "displayed_score": 853.213
+  },
+  {
+    "name": "v4",
+    "source": "solver-v4.cpp",
+    "sha256": "f302680b2aa3c1a7e23addff1ffa36d20e1413ef090c1ef34031e4bf08793115",
+    "status": "previous official baseline; attributed to clipboard release",
+    "official_total": 862.17044815,
+    "submission_id": 401388184,
+    "displayed_score": 862.172
+  },
+  {
+    "name": "user-supplied-3",
+    "source": "user-submitted-3.cpp",
+    "sha256": "5c81045e3292da8f49658af6d07c3bca04e6eafdcc5a6d4bb1f833e0ba903138",
+    "status": "previous official submission; exact supplied source",
+    "submission_id": 401357004,
+    "official_total": 853.6489787927,
+    "displayed_score": 853.645
+  },
+  {
+    "name": "intermediate-unidentified",
+    "source": null,
+    "status": "screenshot only; source and per-test protocol not supplied",
+    "submission_id": 401386713,
+    "displayed_score": 858.349,
+    "official_total": null
+  },
+  {
+    "name": "v5",
+    "source": "solver-v5.cpp",
+    "sha256": "eddfdcecb2e8e4faecb1e524a43898001dec48bc8d4c43ef595d9a3c65a33023",
+    "status": "historical official result; attributed to clipboard release",
+    "official_total": 869.2221658595,
+    "release": "releases/v5/submission.cpp",
+    "submission_id": 401453836,
+    "displayed_score": 869.221
+  },
+  {
+    "name": "unidentified-401390297",
+    "source": null,
+    "status": "screenshot only; source and per-test protocol not supplied",
+    "submission_id": 401390297,
+    "displayed_score": 865.65,
+    "official_total": null
+  },
+  {
+    "name": "unidentified-401392072",
+    "source": null,
+    "status": "screenshot only; source and per-test protocol not supplied",
+    "submission_id": 401392072,
+    "displayed_score": 865.961,
+    "official_total": null
+  },
+  {
+    "name": "v6",
+    "source": "solver-v6.cpp",
+    "sha256": "ba62407e0f99d704f00ae51196cec8868eaa6382d57668a532cf70a796f95358",
+    "status": "official 881.081; source attributed to revised v6 clipboard release",
+    "release": "releases/v6/submission.cpp",
+    "official_total": 881.082005897,
+    "submission_id": 401518225,
+    "displayed_score": 881.081,
+    "revision": 2,
+    "previous_revision_source": "results/v6-revised-fresh/solver-v6.cpp",
+    "previous_revision_sha256": "637e963a8fd9b5850b32c3bd4fe1d670c49a5177ae60d75a34878ba1a5053726"
+  },
+  {
+    "name": "unidentified-401518041",
+    "submission_id": 401518041,
+    "displayed_score": 872.038,
+    "max_time_ms": 4671,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "unidentified-401488551",
+    "submission_id": 401488551,
+    "displayed_score": 871.663,
+    "max_time_ms": 4609,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "unidentified-401481175",
+    "submission_id": 401481175,
+    "displayed_score": 866.352,
+    "max_time_ms": 4562,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "unidentified-401480151",
+    "submission_id": 401480151,
+    "displayed_score": 870.095,
+    "max_time_ms": 4500,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "unidentified-401474023",
+    "submission_id": 401474023,
+    "displayed_score": 869.088,
+    "max_time_ms": 4390,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "unidentified-401469962",
+    "submission_id": 401469962,
+    "displayed_score": 868.884,
+    "max_time_ms": 4750,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "unidentified-401467728",
+    "submission_id": 401467728,
+    "displayed_score": 871.033,
+    "max_time_ms": 4703,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "unidentified-401466335",
+    "submission_id": 401466335,
+    "displayed_score": 866.009,
+    "max_time_ms": 4593,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "unidentified-401462564",
+    "submission_id": 401462564,
+    "displayed_score": 844.934,
+    "max_time_ms": 4484,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "unidentified-401459920",
+    "submission_id": 401459920,
+    "displayed_score": 805.529,
+    "max_time_ms": 4375,
+    "source": null,
+    "status": "screenshot only; source unidentified"
+  },
+  {
+    "name": "v12b-verified",
+    "source": "releases/v12b-verified/submission.cpp",
+    "sha256": "fdc2312d6a30a096748b6c08cc57632ced2892749b7bd4735a6a4d3f4d402195",
+    "status": "ready for user submission; official score unknown",
+    "displayed_score": null,
+    "manifest": "releases/v12b-verified/manifest.json"
+  },
+  {
+    "name": "v13f",
+    "source": "releases/v13f/submission.cpp",
+    "sha256": "7afaf820faf5a48e5ccbe3769915d875e9061be6e40709feab3241e2e9338563",
+    "status": "official result recorded in local protocol",
+    "submission_id": 401671503,
+    "displayed_score": 904.986,
+    "protocol": "results/official-v13f/protocol.txt"
+  },
+  {
+    "name": "v14-c920",
+    "source": "releases/v14-c920/submission.cpp",
+    "sha256": "9d695701a3e9f88ce4a479f0c86f73b861b90ec89ba4fa72188d65cdddd7325c",
+    "status": "official protocol supplied by user; superseded by later speed versions",
+    "displayed_score": 905.315,
+    "manifest": "releases/v14-c920/manifest.json",
+    "official_total": 905.3160789328,
+    "submission_id": 401679055
+  },
+  {
+    "name": "v14m",
+    "source": "releases/v14m/submission.cpp",
+    "sha256": "c8178c2b34bedc8765bc47e500b3854eff02607dd19bcdcd04a11622ce1b07ad",
+    "status": "shared-folder official records; no submission made by this continuation",
+    "displayed_score": 906.141,
+    "submission_ids": [
+      401728749
+    ],
+    "evidence": "claude-v8/FINDINGS.md"
+  },
+  {
+    "name": "v14s3",
+    "source": "releases/v14s3/submission.cpp",
+    "sha256": "45320d1665a23121213ab5ce304abaec8db8f6932394031f5153bdbc420106ae",
+    "status": "shared-folder official records; no submission made by this continuation",
+    "displayed_score": 907.236,
+    "submission_ids": [
+      401793151,
+      401793210
+    ],
+    "evidence": "results/official-ab-dec11/pertest.txt"
+  },
+  {
+    "name": "v14s4",
+    "source": "releases/v14s4/submission.cpp",
+    "sha256": "f3c28a62d6658e3cb3b50cf91f37a1cdfb9e50de7fadbd6b0012a2d1ee84ea0f",
+    "status": "shared-folder official records; no submission made by this continuation",
+    "displayed_score": 906.769,
+    "submission_ids": [
+      401795003,
+      401795030
+    ],
+    "evidence": "results/official-ab-dec11/pertest.txt"
+  },
+  {
+    "name": "v14s3-verified",
+    "source": "releases/v14s3-verified/submission.cpp",
+    "sha256": "45320d1665a23121213ab5ce304abaec8db8f6932394031f5153bdbc420106ae",
+    "status": "selected exact officially recorded source; independently revalidated",
+    "displayed_score": 907.236,
+    "repeat_displayed_score": 906.914,
+    "manifest": "releases/v14s3-verified/manifest.json"
+  }
+]

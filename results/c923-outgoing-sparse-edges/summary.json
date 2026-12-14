@@ -1,0 +1,26 @@
+{
+  "gain": -0.06677607409999098,
+  "wins": 3,
+  "ties": 0,
+  "losses": 1,
+  "valid": 8,
+  "max_cpu": 1.4321539999999995,
+  "pairs": {
+    "c924-sparse-edges/s10a": {
+      "full-base": 37.1041132605,
+      "full-outgoing": 37.1591041402
+    },
+    "c924-sparse-edges/s10b": {
+      "full-outgoing": 37.090321299,
+      "full-base": 37.0455050522
+    },
+    "c924-sparse-edges/s23a": {
+      "full-base": 36.16706994,
+      "full-outgoing": 36.2012486563
+    },
+    "c924-sparse-edges/s23b": {
+      "full-outgoing": 35.7846080925,
+      "full-base": 35.9853700094
+    }
+  }
+}

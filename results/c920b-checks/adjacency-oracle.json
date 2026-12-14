@@ -1,0 +1,6 @@
+{
+  "passed": 36,
+  "n": 7,
+  "enumerated_orders_per_case": 5040,
+  "implementation": "extracted from fb-iterative.h"
+}

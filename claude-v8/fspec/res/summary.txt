@@ -1,0 +1,9 @@
+gs30           n=36 inst=18  A=666.090 B=665.879  delta -0.032% (se 0.069%)  per-25-tests -0.29 pts  wins 17/36 losses 19
+gs30d280       n=36 inst=18  A=666.126 B=666.658  delta +0.080% (se 0.077%)  per-25-tests +0.74 pts  wins 22/36 losses 14
+pb1            n=36 inst=18  A=666.289 B=666.392  delta +0.015% (se 0.082%)  per-25-tests +0.14 pts  wins 16/36 losses 20
+pb2            n=36 inst=18  A=666.853 B=665.744  delta -0.166% (se 0.056%)  per-25-tests -1.54 pts  wins 13/36 losses 23
+gs30d280b      n=36 inst=18  A=665.968 B=666.331  delta +0.055% (se 0.092%)  per-25-tests +0.50 pts  wins 20/36 losses 16
+pe1            n=36 inst=18  A=570.999 B=570.988  delta -0.002% (se 0.007%)  per-25-tests -0.01 pts  wins 8/36 losses 10
+x2SP           n=36 inst=18  A=666.668 B=668.607  delta +0.291% (se 0.072%)  per-25-tests +2.69 pts  wins 29/36 losses 7
+x2PR           n=36 inst=18  A=571.037 B=571.575  delta +0.094% (se 0.022%)  per-25-tests +0.75 pts  wins 25/36 losses 0
+x2WN           n=60 inst=30  A=1027.152 B=1028.370  delta +0.119% (se 0.018%)  per-25-tests +1.02 pts  wins 46/60 losses 3

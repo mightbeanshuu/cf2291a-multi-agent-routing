@@ -1,0 +1,16 @@
+rr_t5 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 ./rr
+rr_t5 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 ./rr
+rr_t5 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 ./rr
+rr_t5 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 ./rr
+rr_t3 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=3 LS_T1=0.3 ./rr
+rr_t3 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=3 LS_T1=0.3 ./rr
+rr_t3 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=3 LS_T1=0.3 ./rr
+rr_t3 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=3 LS_T1=0.3 ./rr
+rr_k20 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 LS_KMAX=20 LS_RMAX=100 ./rr
+rr_k20 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 LS_KMAX=20 LS_RMAX=100 ./rr
+rr_k20 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 LS_KMAX=20 LS_RMAX=100 ./rr
+rr_k20 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 LS_KMAX=20 LS_RMAX=100 ./rr
+rr_ord1 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 LS_ORD=1 ./rr
+rr_ord1 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 LS_ORD=1 ./rr
+rr_ord1 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 LS_ORD=1 ./rr
+rr_ord1 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=5 LS_T1=0.5 LS_ORD=1 ./rr

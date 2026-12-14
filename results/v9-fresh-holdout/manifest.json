@@ -1,0 +1,38 @@
+{
+  "seconds": 4.45,
+  "seeds": [
+    83917,
+    95021
+  ],
+  "cases": [
+    "benchmarks/v9-holdout/t02.in",
+    "benchmarks/v9-holdout/t04.in",
+    "benchmarks/v9-holdout/t07.in",
+    "benchmarks/v9-holdout/t08.in",
+    "benchmarks/v9-holdout/t09.in",
+    "benchmarks/v9-holdout/t11.in",
+    "benchmarks/v9-holdout/t12.in",
+    "benchmarks/v9-holdout/t14.in",
+    "benchmarks/v9-holdout/t15.in",
+    "benchmarks/v9-holdout/t16.in",
+    "benchmarks/v9-holdout/t17.in",
+    "benchmarks/v9-holdout/t19.in",
+    "benchmarks/v9-holdout/t20.in",
+    "benchmarks/v9-holdout/t21.in",
+    "benchmarks/v9-holdout/t22.in",
+    "benchmarks/v9-holdout/t24.in",
+    "benchmarks/v9-holdout/t25.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-v8-reference",
+      "source_sha256": "f40d06178dfcbc4f3fa150e87c59a0f138248792bc2b0c04aca65b8204c2afad",
+      "binary_sha256": "89710b40defddef9912018a9abf090c3ec2436b0ca7ee7a4f40fafb97282a4d2"
+    },
+    {
+      "name": "solver-v9-groups2",
+      "source_sha256": "18c192288ebb64f6521e8a61f07c3bef0c99cb146d96308ae0746a71cc0a6e3b",
+      "binary_sha256": "d731d789dbba2ee307643c73d8bc9774c1ce5ee9ec3555bd1a9ea2b82543b4e3"
+    }
+  ]
+}

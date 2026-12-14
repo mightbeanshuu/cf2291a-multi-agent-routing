@@ -1,0 +1,20 @@
+{
+  "binary": "reach",
+  "tag": "reach",
+  "width": "1500",
+  "weights": [
+    "0",
+    "0.6",
+    "1.2",
+    "2.4"
+  ],
+  "cases": [
+    "mirror7/t01",
+    "mirror7/t03",
+    "mirror7/t05",
+    "mirror7/t15",
+    "sparse5/t10",
+    "sparse5/t23"
+  ],
+  "binary_sha256": "04d09882fbfdf4786527b12017f82294d7c9c559b03de10ac3fbec362ddecb98"
+}

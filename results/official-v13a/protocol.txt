@@ -1,0 +1,6 @@
+v13a (v12c + wide prefix beam 2.4 s as portfolio, +64 MB flag when the beam result beats the annealer's) submission 401643697 total 898.408 (NEW BEST)
+1 47.629 71MB | 2 43.118 72MB | 3 34.769 75MB | 4 32.497 71MB | 5 29.874 73MB | 6 37.479 10MB | 7 32.115 65MB | 8 39.717 69MB | 9 29.037 72MB | 10 35.411 10MB
+11 46.426 69MB | 12 27.404 73MB | 13 25.097 76MB | 14 45.992 72MB | 15 43.274 76MB | 16 36.067 66MB | 17 32.759 73MB | 18 29.815 76MB | 19 39.678 4MB | 20 29.281 65MB
+21 41.133 70MB | 22 29.431 74MB | 23 34.890 10MB | 24 47.793 66MB | 25 27.722 74MB       (time 4.67-4.75 s)
+vs v12b: #3 +0.78, #10 +0.42 (sparse cost weight 2 from v12c), #1 +0.26, #21 +0.19, #5 +0.17, #17 +0.14; #15 -0.38, #13 -0.21, #19 -0.14, #11 -0.11.
+Flag: all 21 non-sparse tests show 65-76 MB (n=25 test included) => the beam result was strictly better than the 2.3 s annealer result on every test it ran on.

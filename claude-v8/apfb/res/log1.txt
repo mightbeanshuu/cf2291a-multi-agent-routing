@@ -1,0 +1,12 @@
+== m7_e1 (fb APFB=6, seeds 1,2, M7)
+  dense       pairs  10 inst  5  delta +0.024% (se 0.020%)  wins 6 losses 4
+  windowed    pairs  12 inst  6  delta +0.003% (se 0.030%)  wins 6 losses 6
+  precedence  pairs  12 inst  6  delta -0.004% (se 0.009%)  wins 2 losses 6
+  sparse      pairs   4 inst  2  delta +0.479% (se 0.575%)  wins 2 losses 2
+  ALL         pairs  38 inst 19  delta +0.058% (se 0.057%)  wins 16 losses 18
+== h_e1 (fb APFB=6, seeds 1,2, HOLD)
+  dense       pairs  20 inst 10  delta -0.026% (se 0.019%)  wins 7 losses 13
+  windowed    pairs  48 inst 24  delta -0.001% (se 0.024%)  wins 21 losses 24
+  precedence  pairs  24 inst 12  delta +0.000% (se 0.021%)  wins 6 losses 6
+  sparse      pairs  32 inst 16  delta -0.036% (se 0.094%)  wins 14 losses 18
+  ALL         pairs 124 inst 62  delta -0.015% (se 0.026%)  wins 48 losses 61

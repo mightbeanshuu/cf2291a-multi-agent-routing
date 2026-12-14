@@ -1,0 +1,12 @@
+x 24 states 500 nf0 11 nfavg 11.8 nfmax 14 regret0/B 0.0001 links 14 val/link 80.99
+x 49 states 500 nf0 16 nfavg 16.8 nfmax 20 regret0/B 0.0008 links 34 val/link 80.80
+x 74 states 500 nf0 12 nfavg 12.2 nfmax 15 regret0/B 0.0030 links 63 val/link 82.63
+x 99 states 500 nf0 14 nfavg 13.4 nfmax 17 regret0/B 0.0043 links 86 val/link 83.48
+x 124 states 500 nf0 15 nfavg 16.3 nfmax 20 regret0/B 0.0062 links 110 val/link 83.07
+x 149 states 500 nf0 11 nfavg 11.1 nfmax 14 regret0/B 0.0110 links 139 val/link 83.24
+x 174 states 500 nf0 13 nfavg 13.9 nfmax 17 regret0/B 0.0132 links 162 val/link 84.04
+x 199 states 500 nf0 10 nfavg 9.0 nfmax 12 regret0/B 0.0169 links 190 val/link 83.90
+x 224 states 500 nf0 11 nfavg 10.0 nfmax 13 regret0/B 0.0175 links 214 val/link 84.15
+x 249 states 500 nf0 10 nfavg 10.5 nfmax 14 regret0/B 0.0194 links 240 val/link 83.96
+x 274 states 106 nf0 1 nfavg 1.0 nfmax 1 regret0/B 0.0228 links 274 val/link 83.61
+pass 0 obj 9.881225 score 48.2131

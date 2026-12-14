@@ -1,0 +1,110 @@
+[
+  {
+    "case": "t05",
+    "dag": "0",
+    "auction": "0",
+    "wall": 1.2368057499999998,
+    "valid": true,
+    "official_score": 29.9941981154,
+    "score_difference": 3.127098580080201e-11
+  },
+  {
+    "case": "t05",
+    "dag": "1",
+    "auction": "0",
+    "wall": 0.9549734999999999,
+    "valid": true,
+    "official_score": 30.038885121,
+    "score_difference": 2.983568947456661e-11
+  },
+  {
+    "case": "t05",
+    "dag": "1",
+    "auction": "1.5",
+    "wall": 1.1196376249999997,
+    "valid": true,
+    "official_score": 30.062546205,
+    "score_difference": 3.653255475910555e-11
+  },
+  {
+    "case": "t12",
+    "dag": "0",
+    "auction": "0",
+    "wall": 0.7863801659999998,
+    "valid": true,
+    "official_score": 27.4347365719,
+    "score_difference": 2.7757351972468314e-11
+  },
+  {
+    "case": "t12",
+    "dag": "1",
+    "auction": "0",
+    "wall": 0.7781401250000002,
+    "valid": true,
+    "official_score": 27.4902104838,
+    "score_difference": 4.179057100373029e-11
+  },
+  {
+    "case": "t12",
+    "dag": "1",
+    "auction": "1.5",
+    "wall": 0.7929789999999999,
+    "valid": true,
+    "official_score": 27.4936349995,
+    "score_difference": 4.518696528066357e-11
+  },
+  {
+    "case": "t18",
+    "dag": "0",
+    "auction": "0",
+    "wall": 1.0355695419999993,
+    "valid": true,
+    "official_score": 30.4256307114,
+    "score_difference": 3.240430146433937e-11
+  },
+  {
+    "case": "t18",
+    "dag": "1",
+    "auction": "0",
+    "wall": 1.0139347909999996,
+    "valid": true,
+    "official_score": 30.4950793486,
+    "score_difference": 3.290523409305024e-11
+  },
+  {
+    "case": "t18",
+    "dag": "1",
+    "auction": "1.5",
+    "wall": 1.034519249999999,
+    "valid": true,
+    "official_score": 30.4738040014,
+    "score_difference": 9.43245481721533e-12
+  },
+  {
+    "case": "t25",
+    "dag": "0",
+    "auction": "0",
+    "wall": 0.7687497499999996,
+    "valid": true,
+    "official_score": 27.065526208,
+    "score_difference": 1.8541612689659814e-11
+  },
+  {
+    "case": "t25",
+    "dag": "1",
+    "auction": "0",
+    "wall": 0.7752159999999986,
+    "valid": true,
+    "official_score": 27.0912630542,
+    "score_difference": 1.580602315698343e-11
+  },
+  {
+    "case": "t25",
+    "dag": "1",
+    "auction": "1.5",
+    "wall": 0.802405791,
+    "valid": true,
+    "official_score": 27.0912630542,
+    "score_difference": 1.580602315698343e-11
+  }
+]

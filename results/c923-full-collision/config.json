@@ -1,0 +1,21 @@
+{
+  "tag": "full-collision",
+  "candidate": "full-collision",
+  "weight": ".5",
+  "clock": "1.71",
+  "seed": "2291",
+  "cases": [
+    "lp16/s10a",
+    "lp16/s23a",
+    "lps12/s30c",
+    "lps12/s31c",
+    "lps12/s41c",
+    "lps12/s42c",
+    "lps12/s43c",
+    "lps12/s44c"
+  ],
+  "sources": {
+    "full-base": "77786388c40cab94995a28cbcfc2ab5719ed7e9a592d34e715653cf2cb1b493e",
+    "full-collision": "d2ef794e121b0d57bbce626ce65519401b97e43a0b6015a51c68a0b1d1a6e877"
+  }
+}

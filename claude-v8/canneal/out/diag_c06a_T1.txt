@@ -1,0 +1,4 @@
+c06a T=1 HIST all: <-1000 89184 | -1000..-100 10747037 | -100..-10 523489 | -10..-2 9314 | -2..0 1197 | >0 5907
+c06a T=1 HIST feas: 0 | 5445571 | 273075 | 3815 | 324 | 170
+c06a T=1 DIAG props=11376128 acc=340 near=6024 nearRejInf=5737 (95.24%) nearRejBud=0 impr=5907 imprRejInf=5737 (97.12%) imprRejBud=0
+c06a T=1 FINAL obj0=10.176276 best=10.176276 gain=+0.0000% W=0 P=0 C<=B=1 cpu=4.06

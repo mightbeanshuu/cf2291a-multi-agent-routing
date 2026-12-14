@@ -1,0 +1,16 @@
+{
+  "passed": 154,
+  "oracle_instances": 24,
+  "oracle_n": 7,
+  "sanitizer_cases": 10,
+  "binaries": {
+    "VERIFY_EXE": {
+      "path": "bin/solver-blockbeam",
+      "sha256": "8e84ab13b33468b8241e2a0be438377fc3b555b2731658c7ef8486bc11da8c9d"
+    },
+    "VERIFY_CHECK_EXE": {
+      "path": "bin/blockbeam-check",
+      "sha256": "ac6e39ebf583d8aedae97904a1ba83904346b48b4c838fff16f3c9b57f63a52c"
+    }
+  }
+}

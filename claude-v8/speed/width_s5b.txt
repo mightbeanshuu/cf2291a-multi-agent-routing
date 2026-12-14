@@ -1,0 +1,6 @@
+t01 base: r0 W=6368 r1 W=6710  "score":48.839 | new: r0 W=7017 r1 W=7084  "score":48.864
+t03 base: r0 W=4379 r1 W=4067  "score":35.591 | new: r0 W=4728 r1 W=4481  "score":35.591
+t05 base: r0 W=5279 r1 W=4903  "score":30.2239 | new: r0 W=5402 r1 W=5133  "score":30.2375
+t10 base: r0 W=4989  "score":37.7056 | new: r0 W=5663  "score":37.876
+t15 base: r0 W=3785 r1 W=3316  "score":44.2033 | new: r0 W=4328 r1 W=3794  "score":44.2029
+t19 base: r0 W=10780  "score":40.3199 | new: r0 W=11248  "score":40.3043

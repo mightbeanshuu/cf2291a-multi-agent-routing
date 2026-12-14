@@ -1,0 +1,182 @@
+[
+  {
+    "case": "c918-holdout/t01",
+    "name": "current-baseline-scaled",
+    "cpu": 1.828741,
+    "wall": 2.3291798750000003,
+    "valid": true,
+    "official_score": 48.6646384405,
+    "score_difference": 1.2995826637052232e-11
+  },
+  {
+    "case": "c918-holdout/t01",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8273149999999998,
+    "wall": 2.2613956670000004,
+    "valid": true,
+    "official_score": 48.6646384405,
+    "score_difference": 1.2995826637052232e-11
+  },
+  {
+    "case": "c918-holdout/t03",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8271839999999997,
+    "wall": 1.855289333,
+    "valid": true,
+    "official_score": 35.3012031763,
+    "score_difference": 2.702904566831421e-11
+  },
+  {
+    "case": "c918-holdout/t03",
+    "name": "current-baseline-scaled",
+    "cpu": 1.8253759999999997,
+    "wall": 1.8482686670000001,
+    "valid": true,
+    "official_score": 35.3634671366,
+    "score_difference": 3.431921413721284e-12
+  },
+  {
+    "case": "c918-holdout/t04",
+    "name": "current-baseline-scaled",
+    "cpu": 1.824931999999999,
+    "wall": 1.8443694579999992,
+    "valid": true,
+    "official_score": 33.4692640098,
+    "score_difference": 2.398081733190338e-11
+  },
+  {
+    "case": "c918-holdout/t04",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8245020000000016,
+    "wall": 1.8430618330000001,
+    "valid": true,
+    "official_score": 33.4941492353,
+    "score_difference": 1.9134915874019498e-11
+  },
+  {
+    "case": "c918-holdout/t05",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8270619999999995,
+    "wall": 1.850956,
+    "valid": true,
+    "official_score": 30.1841233882,
+    "score_difference": 2.2527757437273976e-11
+  },
+  {
+    "case": "c918-holdout/t05",
+    "name": "current-baseline-scaled",
+    "cpu": 1.8277779999999992,
+    "wall": 1.8475449589999986,
+    "valid": true,
+    "official_score": 30.1841233882,
+    "score_difference": 2.2527757437273976e-11
+  },
+  {
+    "case": "c918-holdout/t15",
+    "name": "current-baseline-scaled",
+    "cpu": 1.8264949999999998,
+    "wall": 1.8526848749999978,
+    "valid": true,
+    "official_score": 44.0775435463,
+    "score_difference": 3.061728648390272e-11
+  },
+  {
+    "case": "c918-holdout/t15",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8256240000000006,
+    "wall": 1.851324082999998,
+    "valid": true,
+    "official_score": 44.0726307196,
+    "score_difference": 2.2509993868879974e-11
+  },
+  {
+    "case": "c918-holdout/t17",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8254860000000006,
+    "wall": 1.8468345840000033,
+    "valid": true,
+    "official_score": 33.7503893117,
+    "score_difference": 4.8892445647652494e-11
+  },
+  {
+    "case": "c918-holdout/t17",
+    "name": "current-baseline-scaled",
+    "cpu": 1.8256229999999996,
+    "wall": 1.8458556669999986,
+    "valid": true,
+    "official_score": 33.8290988176,
+    "score_difference": 2.1884716261411086e-12
+  },
+  {
+    "case": "c918-holdout/t18",
+    "name": "current-baseline-scaled",
+    "cpu": 1.8239170000000007,
+    "wall": 1.8516240830000008,
+    "valid": true,
+    "official_score": 30.670364726,
+    "score_difference": 1.7355006320940447e-11
+  },
+  {
+    "case": "c918-holdout/t18",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8245339999999988,
+    "wall": 1.852973249999998,
+    "valid": true,
+    "official_score": 30.6745819143,
+    "score_difference": 4.0024872305366443e-11
+  },
+  {
+    "case": "c918-holdout/t22",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8280720000000001,
+    "wall": 1.850000792000003,
+    "valid": true,
+    "official_score": 29.9692618227,
+    "score_difference": 4.050448865200451e-11
+  },
+  {
+    "case": "c918-holdout/t22",
+    "name": "current-baseline-scaled",
+    "cpu": 1.8275930000000045,
+    "wall": 1.8695468749999975,
+    "valid": true,
+    "official_score": 29.9668433814,
+    "score_difference": 1.6054713114499464e-11
+  },
+  {
+    "case": "c918-holdout/t10",
+    "name": "current-baseline-scaled",
+    "cpu": 1.8302869999999982,
+    "wall": 1.8627099169999966,
+    "valid": true,
+    "official_score": 38.1990621551,
+    "score_difference": 2.7888802378583932e-11
+  },
+  {
+    "case": "c918-holdout/t10",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8259579999999982,
+    "wall": 1.858425750000002,
+    "valid": true,
+    "official_score": 38.1746398697,
+    "score_difference": 1.433164698028122e-11
+  },
+  {
+    "case": "c918-holdout/t23",
+    "name": "smooth-full-scaled",
+    "cpu": 1.8275229999999996,
+    "wall": 1.8563182079999976,
+    "valid": true,
+    "official_score": 36.9427277956,
+    "score_difference": 2.6155078103329288e-11
+  },
+  {
+    "case": "c918-holdout/t23",
+    "name": "current-baseline-scaled",
+    "cpu": 1.8250410000000041,
+    "wall": 1.8496819999999943,
+    "valid": true,
+    "official_score": 36.9423454613,
+    "score_difference": 3.7559289012278896e-11
+  }
+]

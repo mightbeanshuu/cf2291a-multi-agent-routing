@@ -1,0 +1,23 @@
+{
+  "binary": "backup-fast",
+  "tag": "holdout-backup",
+  "width": "1500",
+  "weights": [
+    "0",
+    "0.25",
+    "0.5"
+  ],
+  "cases": [
+    "c918-holdout/t01",
+    "c918-holdout/t03",
+    "c918-holdout/t04",
+    "c918-holdout/t05",
+    "c918-holdout/t15",
+    "c918-holdout/t17",
+    "c918-holdout/t18",
+    "c918-holdout/t22",
+    "c918-holdout/t10",
+    "c918-holdout/t23"
+  ],
+  "binary_sha256": "1f6fd6a531efeb6cb40af5e00d236ea8917a821e6acbf298880192c68ea4cea8"
+}

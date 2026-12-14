@@ -1,0 +1,19 @@
+{
+  "binary": "backup-in",
+  "tag": "backup-in",
+  "width": "1500",
+  "weights": [
+    "0",
+    "0.25",
+    "0.5"
+  ],
+  "cases": [
+    "mirror7/t01",
+    "mirror7/t03",
+    "mirror7/t05",
+    "mirror7/t15",
+    "sparse5/t10",
+    "sparse5/t23"
+  ],
+  "binary_sha256": "d486c840dfd8e2d71575fe084a3a1827804acb0de0add2bf47b0ce1cbc9e8aee"
+}

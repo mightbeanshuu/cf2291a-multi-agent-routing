@@ -1,0 +1,8 @@
+/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in
+/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in
+/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in
+/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in
+/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in
+/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in
+/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in
+/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in

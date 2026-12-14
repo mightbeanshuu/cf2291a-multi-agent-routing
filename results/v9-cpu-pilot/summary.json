@@ -1,0 +1,23 @@
+{
+  "totals": {
+    "solver-v8-reference-cpu": 270.7565542942,
+    "solver-v9-legal-cpu": 270.9603945087,
+    "solver-v9-groups2-cpu": 270.9845397092
+  },
+  "comparisons": {
+    "solver-v9-legal-cpu": {
+      "gain": 0.2038402145000049,
+      "wins": 4,
+      "ties": 2,
+      "losses": 2
+    },
+    "solver-v9-groups2-cpu": {
+      "gain": 0.22798541500000624,
+      "wins": 3,
+      "ties": 1,
+      "losses": 4
+    }
+  },
+  "valid": 24,
+  "max_wall": 4.997384209
+}

@@ -1,0 +1,25 @@
+base m9s/t01 s6 points: 48.6374614358
+base m9s/t01 s5 points: 48.6736480732
+base m9s/t01 s8 points: 48.7146846905
+base m9s/t01 s7 points: 48.7420181004
+base m9s/t17 s5 points: 33.4118330317
+base m9s/t17 s6 points: 33.4080413131
+base m9s/t17 s7 points: 33.4850323856
+base m9s/t17 s8 points: 33.5327247562
+base sp11/t10 s5 points: 36.4914949613
+base sp11/t10 s6 points: 36.4851805441
+base sp11/t10 s8 points: 36.4898705204
+base sp11/t10 s7 points: 36.4064578095
+wide.3 m9s/t01 s3 points: 48.7885872397
+wide.3 lp16/t01a s3 points: 48.5428730103
+wide.3 m9s/t17 s3 points: 33.6097109147
+wide.3 lp16/t17a s3 points: 33.5177684199
+wide.3 sp11/t10 s3 points: 36.7790033807
+wide.3 lp16/s10a s3 points: 36.3933882640
+wide.3 m9s/t01 s4 points: 48.8503817855
+wide.3 lp16/t01a s4 points: 48.5699519262
+wide.3 m9s/t17 s4 points: 33.6297045087
+wide.3 lp16/t17a s4 points: 33.4929930913
+wide.3 sp11/t10 s4 points: 36.7179738605
+wide.3 lp16/s10a s4 points: 36.4752682730
+DONE

@@ -1,0 +1,24 @@
+{
+  "binary": "schedule",
+  "tag": "schedule",
+  "width": "1500",
+  "weights": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "cases": [
+    "mirror7/t01",
+    "mirror7/t03",
+    "mirror7/t05",
+    "mirror7/t15",
+    "sparse5/t10",
+    "sparse5/t23"
+  ],
+  "binary_sha256": "799423e8b289692c96185f771817bee651683ae467021b585bab9a35321f2009"
+}

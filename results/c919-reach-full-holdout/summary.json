@@ -1,0 +1,50 @@
+{
+  "gain": -0.44669598090000306,
+  "wins": 1,
+  "ties": 0,
+  "losses": 9,
+  "valid": 20,
+  "max_cpu": 1.8288010000000006,
+  "pairs": {
+    "c918-holdout/t01": {
+      "baseline-scaled": 48.6646384405,
+      "reach-full-scaled": 48.6929444328
+    },
+    "c918-holdout/t03": {
+      "reach-full-scaled": 35.2791275273,
+      "baseline-scaled": 35.3712821159
+    },
+    "c918-holdout/t04": {
+      "baseline-scaled": 33.4692640098,
+      "reach-full-scaled": 33.4059785252
+    },
+    "c918-holdout/t05": {
+      "reach-full-scaled": 30.1686236298,
+      "baseline-scaled": 30.1880759815
+    },
+    "c918-holdout/t15": {
+      "baseline-scaled": 44.0499693518,
+      "reach-full-scaled": 44.0118971958
+    },
+    "c918-holdout/t17": {
+      "reach-full-scaled": 33.7462946275,
+      "baseline-scaled": 33.8304989826
+    },
+    "c918-holdout/t18": {
+      "baseline-scaled": 30.7291134168,
+      "reach-full-scaled": 30.6805606001
+    },
+    "c918-holdout/t22": {
+      "reach-full-scaled": 29.9845236081,
+      "baseline-scaled": 29.999867888
+    },
+    "c918-holdout/t10": {
+      "baseline-scaled": 38.1946428708,
+      "reach-full-scaled": 38.1659629139
+    },
+    "c918-holdout/t23": {
+      "reach-full-scaled": 36.9102619982,
+      "baseline-scaled": 36.9955179819
+    }
+  }
+}

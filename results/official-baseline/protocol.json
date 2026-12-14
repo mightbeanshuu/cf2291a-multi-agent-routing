@@ -1,0 +1,194 @@
+{
+  "origin": "User-provided Codeforces judgement protocol and standings screenshot",
+  "submission_url": null,
+  "source_attribution": "Presumed v3 copied to clipboard; submission ID/source not independently verified",
+  "source_sha256": "8cf6ab50e41b7fe30872c6297b5331aa05bd18ab7973d68363098c202222a9a6",
+  "rank_at_screenshot": 413,
+  "handle": "freakycoder_151",
+  "total": 846.709316014,
+  "all_valid": true,
+  "tests": [
+    {
+      "test": 1,
+      "verdict": "OK",
+      "milliseconds": 3625,
+      "memory_mb": 0,
+      "points": 44.7324708373
+    },
+    {
+      "test": 2,
+      "verdict": "OK",
+      "milliseconds": 3781,
+      "memory_mb": 0,
+      "points": 40.0835460721
+    },
+    {
+      "test": 3,
+      "verdict": "OK",
+      "milliseconds": 4343,
+      "memory_mb": 1,
+      "points": 31.206328746
+    },
+    {
+      "test": 4,
+      "verdict": "OK",
+      "milliseconds": 3906,
+      "memory_mb": 0,
+      "points": 30.7303951458
+    },
+    {
+      "test": 5,
+      "verdict": "OK",
+      "milliseconds": 3671,
+      "memory_mb": 1,
+      "points": 28.2593602699
+    },
+    {
+      "test": 6,
+      "verdict": "OK",
+      "milliseconds": 3890,
+      "memory_mb": 1,
+      "points": 34.2657327138
+    },
+    {
+      "test": 7,
+      "verdict": "OK",
+      "milliseconds": 3250,
+      "memory_mb": 0,
+      "points": 31.9124396089
+    },
+    {
+      "test": 8,
+      "verdict": "OK",
+      "milliseconds": 3796,
+      "memory_mb": 0,
+      "points": 38.6064718528
+    },
+    {
+      "test": 9,
+      "verdict": "OK",
+      "milliseconds": 3859,
+      "memory_mb": 0,
+      "points": 27.6509809394
+    },
+    {
+      "test": 10,
+      "verdict": "OK",
+      "milliseconds": 4171,
+      "memory_mb": 1,
+      "points": 29.9578910746
+    },
+    {
+      "test": 11,
+      "verdict": "OK",
+      "milliseconds": 3984,
+      "memory_mb": 0,
+      "points": 44.3925531284
+    },
+    {
+      "test": 12,
+      "verdict": "OK",
+      "milliseconds": 3859,
+      "memory_mb": 1,
+      "points": 26.3313679376
+    },
+    {
+      "test": 13,
+      "verdict": "OK",
+      "milliseconds": 4312,
+      "memory_mb": 1,
+      "points": 24.7834856735
+    },
+    {
+      "test": 14,
+      "verdict": "OK",
+      "milliseconds": 3250,
+      "memory_mb": 0,
+      "points": 43.0318791096
+    },
+    {
+      "test": 15,
+      "verdict": "OK",
+      "milliseconds": 4250,
+      "memory_mb": 1,
+      "points": 39.7794336485
+    },
+    {
+      "test": 16,
+      "verdict": "OK",
+      "milliseconds": 3718,
+      "memory_mb": 0,
+      "points": 34.9253326816
+    },
+    {
+      "test": 17,
+      "verdict": "OK",
+      "milliseconds": 4109,
+      "memory_mb": 0,
+      "points": 30.7822783032
+    },
+    {
+      "test": 18,
+      "verdict": "OK",
+      "milliseconds": 4281,
+      "memory_mb": 1,
+      "points": 28.0037306062
+    },
+    {
+      "test": 19,
+      "verdict": "OK",
+      "milliseconds": 3671,
+      "memory_mb": 0,
+      "points": 37.8736455689
+    },
+    {
+      "test": 20,
+      "verdict": "OK",
+      "milliseconds": 4265,
+      "memory_mb": 0,
+      "points": 29.2611989521
+    },
+    {
+      "test": 21,
+      "verdict": "OK",
+      "milliseconds": 4125,
+      "memory_mb": 0,
+      "points": 40.0627388992
+    },
+    {
+      "test": 22,
+      "verdict": "OK",
+      "milliseconds": 3531,
+      "memory_mb": 0,
+      "points": 28.0925521302
+    },
+    {
+      "test": 23,
+      "verdict": "OK",
+      "milliseconds": 3625,
+      "memory_mb": 1,
+      "points": 28.9582345379
+    },
+    {
+      "test": 24,
+      "verdict": "OK",
+      "milliseconds": 3890,
+      "memory_mb": 0,
+      "points": 46.6941735754
+    },
+    {
+      "test": 25,
+      "verdict": "OK",
+      "milliseconds": 3640,
+      "memory_mb": 1,
+      "points": 26.3310940011
+    }
+  ],
+  "standings_displayed_score": 846.707,
+  "score_discrepancy_note": "Pasted per-test sum is 846.709316014; screenshot displays 846.707. Retained separately pending submission URL.",
+  "user_confirmation": "User confirmed screenshot and pasted protocol refer to the same submission.",
+  "submission_id": 401314711,
+  "url": "https://codeforces.com/contest/2291/submission/401314711",
+  "displayed_score": 846.707,
+  "rounded_test_sum": 846.707
+}

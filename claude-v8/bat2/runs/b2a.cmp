@@ -1,0 +1,3 @@
+mirror7  method 1836.808 v14s4 1837.093 (-0.016%) runs=50 start-sum 0.00 mean overlap 0.67
+sparse5  method 596.726 v14s4 595.182 (+0.259%) runs=16 start-sum 0.00 mean overlap 0.35
+clu1     method 297.458 v14s4 297.298 (+0.054%) runs=8 start-sum 0.00 mean overlap 0.42

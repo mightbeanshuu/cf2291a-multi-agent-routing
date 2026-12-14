@@ -1,0 +1,16 @@
+hb3_mr3 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=500 ./hb3
+hb3_mr3 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=500 ./hb3
+hb3_mr3 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=500 ./hb3
+hb3_mr3 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=500 ./hb3
+hb3_mr3 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=500 ./hb3
+hb3_mr3 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t05.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=500 ./hb3
+hb3_mr3 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t13.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=500 ./hb3
+hb3_mr3 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=500 ./hb3
+hb3_mr3d 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=120 ./hb3
+hb3_mr3d 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=120 ./hb3
+hb3_mr3d 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=120 ./hb3
+hb3_mr3d 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=120 ./hb3
+hb3_mr3d 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=120 ./hb3
+hb3_mr3d 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t05.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=120 ./hb3
+hb3_mr3d 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t13.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=120 ./hb3
+hb3_mr3d 2 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 LS_MR=0.3 LS_D=120 ./hb3

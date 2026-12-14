@@ -1,0 +1,32 @@
+{
+  "seconds": 4.45,
+  "seeds": "913",
+  "cases": [
+    "benchmarks/scattered/500-random.in",
+    "benchmarks/scattered/500-risk.in",
+    "benchmarks/scattered/500-windows.in",
+    "benchmarks/v5-holdout/180-windows.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-beamtune",
+      "source": "solver-beamtune.cpp",
+      "source_sha256": "6b6d0e529fe1f8ab49b4e47ef58b3735bee15fa606709f73a2ec42e324dc8e3f",
+      "binary_sha256": "e5e08d9a9a091502b7ff277fbccd595550a91dd1d47d987feaad7367b00ef85d",
+      "env": {
+        "ROUTE_BEAM_WIDTH": "128",
+        "ROUTE_FINISH_SECONDS": "2.5"
+      }
+    },
+    {
+      "name": "solver-beamfast",
+      "source": "solver-beamfast.cpp",
+      "source_sha256": "991884fe8c58358cf6409c75d1c85797dc8c60647e54ed97fa291c2c5b8d3262",
+      "binary_sha256": "868c6abfb51b20f3ee5b862d7898062198d0332f64a5ecf75be4296b96d29c3b",
+      "env": {
+        "ROUTE_BEAM_WIDTH": "128",
+        "ROUTE_FINISH_SECONDS": "2.5"
+      }
+    }
+  ]
+}

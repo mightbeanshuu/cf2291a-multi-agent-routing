@@ -1,0 +1,7 @@
+v13c (v13b + sparse-iid family beam with candidate range 200 / lookahead band 128; S-R correlated family (#13) runs the annealer only)
+submission 401666356, 11 Dec 16:03 IST, total 903.989 (NEW BEST, +1.59 over v13b 902.395)
+1 47.808 71MB | 2 43.544 73MB | 3 35.005 76MB | 4 32.677 71MB | 5 29.846 74MB | 6 37.729 74MB | 7 32.115 65MB | 8 39.761 69MB | 9 29.291 71MB | 10 36.064 74MB
+11 46.716 69MB | 12 27.471 73MB | 13 25.308 12MB | 14 46.581 72MB | 15 44.126 76MB | 16 36.127 66MB | 17 32.990 73MB | 18 29.974 75MB | 19 39.956 15MB | 20 29.281 65MB
+21 41.235 70MB | 22 29.753 74MB | 23 35.211 74MB | 24 47.760 66MB | 25 27.660 74MB     (time 4.67-4.75 s, except #10 = 3.80 s)
+vs v13b: #23 +.75, #10 +.42 (wide beam on the sparse family), #13 +.28 (annealer only), #19 +.07 (annealer won there, 15 MB), #1 +.06, #2 +.07, #17 -.10; the rest identical to 3 decimals.
+Note: #10 stopped at 3.80 s (about 0.95 s unused) - not reproduced locally on sparse5 (4.68 s).

@@ -1,0 +1,2 @@
+cycle sizes: 2+:78 3+:48 4+:162 16+:132 64+:124
+repaired=314 K=10 bestParent=44.3133 meanABcycles=6.0 kids=322 valid=314 (bad: perm 0 win 322 prec 0 budget 0) bestKid=43.9008 (-0.931%) better=0 nearParent(.1%)=0

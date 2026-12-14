@@ -1,0 +1,38 @@
+{
+  "seed": 73331,
+  "seconds": 4.45,
+  "cases": [
+    "v5-holdout/300-dense.in",
+    "v5-holdout/350-windows-mixed-output.in",
+    "v5-holdout/400-clusters.in",
+    "scattered/500-windows.in"
+  ],
+  "configs": [
+    {
+      "name": "compact3",
+      "source": "solver-v7-compact",
+      "sha256": "1be66fce2406fb87eddd343e028659cd26305673fd296b91e472d3598818095a",
+      "binary_sha256": "999125ff13739ff13a4a37911499c32b4d23923a12747a26a85bad90aa0fc1d9",
+      "env": {
+        "ROUTE_BEAM_WIDTH": "512",
+        "ROUTE_GLOBAL_K": "0"
+      }
+    },
+    {
+      "name": "bound3",
+      "source": "solver-v7-bound",
+      "sha256": "1e45f7cf5946d32d9c51bf4e4321336e1a1aec26e7812df2f62791559d2cc23b",
+      "binary_sha256": "aca9ea08327249d21de789b4b322f84441993f9aff20c01cfdc9d8eb35db997c",
+      "env": {}
+    },
+    {
+      "name": "bound4",
+      "source": "solver-v7-bound",
+      "sha256": "1e45f7cf5946d32d9c51bf4e4321336e1a1aec26e7812df2f62791559d2cc23b",
+      "binary_sha256": "aca9ea08327249d21de789b4b322f84441993f9aff20c01cfdc9d8eb35db997c",
+      "env": {
+        "ROUTE_BEAM_BLOCK": "4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "seed": 44321,
+  "seconds": 4.45,
+  "cases": [
+    "v5-holdout/180-windows.in",
+    "v5-holdout/300-dense.in",
+    "v5-holdout/350-windows-mixed-output.in",
+    "v5-holdout/400-clusters.in",
+    "scattered/500-random.in",
+    "diverse/300-zero-output.in"
+  ],
+  "configs": [
+    {
+      "name": "block3",
+      "source": "solver-blockbeam",
+      "sha256": "ba62407e0f99d704f00ae51196cec8868eaa6382d57668a532cf70a796f95358",
+      "binary_sha256": "8e84ab13b33468b8241e2a0be438377fc3b555b2731658c7ef8486bc11da8c9d",
+      "env": {}
+    },
+    {
+      "name": "block2",
+      "source": "solver-blockbeam",
+      "sha256": "ba62407e0f99d704f00ae51196cec8868eaa6382d57668a532cf70a796f95358",
+      "binary_sha256": "8e84ab13b33468b8241e2a0be438377fc3b555b2731658c7ef8486bc11da8c9d",
+      "env": {
+        "ROUTE_BEAM_BLOCK": "2"
+      }
+    },
+    {
+      "name": "diverse3",
+      "source": "solver-blockdiverse",
+      "sha256": "b3fbac728117516080b0bc363d1e4872255b4337c9f5f3cab6cec245b62c9a3d",
+      "binary_sha256": "e00f8dee4e96f256df12be414bb8b79adc3c8025cf6de80e131a3cedee5d3ceb",
+      "env": {}
+    },
+    {
+      "name": "diverse2",
+      "source": "solver-blockdiverse",
+      "sha256": "b3fbac728117516080b0bc363d1e4872255b4337c9f5f3cab6cec245b62c9a3d",
+      "binary_sha256": "e00f8dee4e96f256df12be414bb8b79adc3c8025cf6de80e131a3cedee5d3ceb",
+      "env": {
+        "ROUTE_BEAM_BLOCK": "2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "lazy": {
+    "gain": 0.7290920969999988,
+    "pairs": 12,
+    "identical": 0,
+    "speedup_geomean": 0.4891102900667926
+  }
+}

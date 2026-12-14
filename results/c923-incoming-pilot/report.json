@@ -1,0 +1,110 @@
+[
+  {
+    "case": "lp16/s10a",
+    "name": "full-base",
+    "cpu": 2.768964,
+    "wall": 3.3940175839999998,
+    "valid": true,
+    "official_score": 36.0765593737,
+    "score_difference": 1.6413537196058314e-12
+  },
+  {
+    "case": "lp16/s10a",
+    "name": "full-incoming",
+    "cpu": 2.7665429999999995,
+    "wall": 3.8074335410000004,
+    "valid": true,
+    "official_score": 36.018350408,
+    "score_difference": 2.1181278953008587e-11
+  },
+  {
+    "case": "lp16/s23a",
+    "name": "full-incoming",
+    "cpu": 2.767704000000001,
+    "wall": 3.051966417,
+    "valid": true,
+    "official_score": 34.7572849191,
+    "score_difference": 2.9608315799123375e-11
+  },
+  {
+    "case": "lp16/s23a",
+    "name": "full-base",
+    "cpu": 2.7681190000000004,
+    "wall": 2.9384126669999997,
+    "valid": true,
+    "official_score": 34.833755452,
+    "score_difference": 2.5053736862901133e-11
+  },
+  {
+    "case": "lps12/s30c",
+    "name": "full-base",
+    "cpu": 2.7648170000000003,
+    "wall": 2.8633665000000015,
+    "valid": true,
+    "official_score": 36.0932167762,
+    "score_difference": 4.193623226456111e-11
+  },
+  {
+    "case": "lps12/s30c",
+    "name": "full-incoming",
+    "cpu": 2.761731000000003,
+    "wall": 2.7830480830000006,
+    "valid": true,
+    "official_score": 36.0280459207,
+    "score_difference": 3.3288927170360694e-11
+  },
+  {
+    "case": "lps12/s31c",
+    "name": "full-incoming",
+    "cpu": 2.761770000000002,
+    "wall": 2.7846532080000017,
+    "valid": true,
+    "official_score": 35.0987322484,
+    "score_difference": 4.290967581255245e-11
+  },
+  {
+    "case": "lps12/s31c",
+    "name": "full-base",
+    "cpu": 2.761353000000002,
+    "wall": 2.785181667,
+    "valid": true,
+    "official_score": 35.2353358414,
+    "score_difference": 3.240074875066057e-12
+  },
+  {
+    "case": "lps12/s41c",
+    "name": "full-base",
+    "cpu": 2.7628859999999977,
+    "wall": 2.7860388330000028,
+    "valid": true,
+    "official_score": 36.5988734016,
+    "score_difference": 3.715427965289564e-11
+  },
+  {
+    "case": "lps12/s41c",
+    "name": "full-incoming",
+    "cpu": 2.7614069999999993,
+    "wall": 2.7784144580000003,
+    "valid": true,
+    "official_score": 36.3554566962,
+    "score_difference": 1.538325022920617e-11
+  },
+  {
+    "case": "lps12/s42c",
+    "name": "full-incoming",
+    "cpu": 2.760812,
+    "wall": 2.778352083999998,
+    "valid": true,
+    "official_score": 34.9880945639,
+    "score_difference": 2.993516545757302e-11
+  },
+  {
+    "case": "lps12/s42c",
+    "name": "full-base",
+    "cpu": 2.762461000000001,
+    "wall": 2.7843320829999954,
+    "valid": true,
+    "official_score": 35.0574771714,
+    "score_difference": 4.5851322738599265e-11
+  }
+]

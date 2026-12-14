@@ -1,0 +1,1859 @@
+ChatGPT said:
+
+The new measurements change my diagnosis substantially.
+
+Your annealer is worse on every instance, and your beam solutions resist several quite different local-search neighbourhoods. That is stronger evidence of a construction advantage than of insufficient SA tuning.
+
+The most interesting clue is now the deterministic competitor scoring 910.45 in 1.5 seconds with approximately
+2
+𝑛
+3
+2n
+3
+bytes of memory. I would investigate that algorithm before spending another week tuning annealing.
+
+There are three specific hypotheses I would pursue:
+
+A dynamic program that constructs the permutation by interleaving two ordered subsequences.
+
+A repeated restricted-permutation DP that optimizes hundreds of agents simultaneously, rather than optimizing contiguous windows.
+
+A beam heuristic that accounts for competition between unplaced agents for the same high-quality successors.
+
+The first two are particularly interesting because they can escape your current local optimum without requiring any intermediate permutation to have a good score.
+
+(a) Reverse-engineering the cubic-memory deterministic competitor
+1. What the memory signature actually tells us
+
+n
+
+2
+𝑛
+3
+2n
+3
+bytes
+
+150
+
+6.75 MB
+
+250
+
+31.25 MB
+
+350
+
+85.75 MB
+
+425
+
+153.53 MB
+
+450
+
+182.25 MB
+
+500
+
+250.00 MB
+
+At
+𝑛
+=
+425
+n=425, there are 76.77 million entries.
+
+This is consistent with a flattened uint16_t array indexed by three agent-sized dimensions, or a four-byte array with roughly half of its cubic domain allocated.
+
+It is also consistent with precomputed interval information or a reconstruction table for a more complicated DP.
+
+It is not sufficient to uniquely identify the algorithm. In particular, the obvious two-subsequence interleaving DP only needs quadratic memory, so cubic memory would require an additional state dimension, stored iterations, or auxiliary precomputation.
+
+Nevertheless, there is a restricted-permutation DP family that fits your objective unusually well.
+
+2. Three-subsequence interleaving DP
+
+This is the first algorithm I would implement.
+
+Take a feasible permutation
+𝑝
+p, and partition its agents into three subsequences
+𝐴
+,
+𝐵
+,
+𝐶
+A,B,C, preserving their relative order within each subsequence.
+
+Now find the globally optimal interleaving of those three subsequences.
+
+Unlike window DP, the agents being optimized need not occupy consecutive positions.
+
+Unlike hole reassignment by LAP, this DP jointly optimizes adjacency, ordering regret, precedence and position windows.
+
+Unlike annealing, it does not need to traverse bad intermediate permutations.
+
+2.1 State definition
+
+Let the subsequence lengths be
+𝑎
+,
+𝑏
+,
+𝑐
+a,b,c.
+
+Define
+
+𝑑
+𝑝
+[
+𝑖
+]
+[
+𝑗
+]
+[
+𝑘
+]
+[
+𝑡
+]
+dp[i][j][k][t]
+
+as the maximum linearized objective achievable after placing:
+
+The first
+𝑖
+i agents of
+𝐴
+A.
+
+The first
+𝑗
+j agents of
+𝐵
+B.
+
+The first
+𝑘
+k agents of
+𝐶
+C.
+
+With the last placed agent belonging to subsequence
+𝑡
+t.
+
+Here
+𝑡
+∈
+{
+0
+,
+1
+,
+2
+}
+t∈{0,1,2}.
+
+The important property is that the placed set is uniquely determined by
+(
+𝑖
+,
+𝑗
+,
+𝑘
+)
+(i,j,k).
+
+There is no need to store a bitset, hash or full permutation.
+
+The next position, using one-based indexing, is
+
+𝑝
+𝑜
+𝑠
+=
+𝑖
++
+𝑗
++
+𝑘
++
+1.
+pos=i+j+k+1.
+
+The last agent is uniquely determined by the counts and
+𝑡
+t.
+
+2.2 Exact incremental cost
+
+Precompute output prefix sums for all three subsequences:
+
+𝑂
+𝐴
+[
+𝑖
+]
+,
+𝑂
+𝐵
+[
+𝑗
+]
+,
+𝑂
+𝐶
+[
+𝑘
+]
+.
+O
+A
+​
+
+[i],O
+B
+​
+
+[j],O
+C
+​
+
+[k].
+
+At state
+(
+𝑖
+,
+𝑗
+,
+𝑘
+)
+(i,j,k), the cumulative output is
+
+𝐿
+(
+𝑖
+,
+𝑗
+,
+𝑘
+)
+=
+𝐿
+0
++
+𝑂
+𝐴
+[
+𝑖
+]
++
+𝑂
+𝐵
+[
+𝑗
+]
++
+𝑂
+𝐶
+[
+𝑘
+]
+.
+L(i,j,k)=L
+0
+​
+
++O
+A
+​
+
+[i]+O
+B
+​
+
+[j]+O
+C
+​
+
+[k].
+
+If agent
+𝑣
+v is appended, its incremental cost is exactly
+
+Δ
+𝐶
+𝑣
+=
+𝑝
+𝑖
+𝑛
+𝑣
+𝐿
+(
+𝑖
+,
+𝑗
+,
+𝑘
+)
++
+𝑝
+𝑜
+𝑢
+𝑡
+𝑣
+𝑜
+𝑣
+.
+ΔC
+v
+​
+
+=pin
+v
+​
+
+L(i,j,k)+pout
+v
+​
+
+o
+v
+​
+
+.
+
+The output-price term is constant over all complete permutations, so omit it from the optimization.
+
+Freeze
+𝐻
+0
+=
+𝑄
++
+𝐺
+incumbent
+H
+0
+​
+
+=Q+G
+incumbent
+​
+
+, and define
+
+𝛾
+=
+0.002
+𝐻
+0
+,
+𝛼
+=
+𝐻
+0
+𝐵
+.
+γ=0.002H
+0
+​
+
+,α=
+B
+H
+0
+​
+
+​
+
+.
+
+Then
+
+𝑊
+(
+𝑢
+,
+𝑣
+)
+=
+𝑆
+[
+𝑢
+]
+[
+𝑣
+]
+−
+𝛾
+𝑅
+[
+𝑢
+]
+[
+𝑣
+]
+.
+W(u,v)=S[u][v]−γR[u][v].
+
+The transition value is
+
+𝑊
+(
+𝑢
+,
+𝑣
+)
+−
+𝛼
+𝑝
+𝑖
+𝑛
+𝑣
+𝐿
+(
+𝑖
+,
+𝑗
+,
+𝑘
+)
+.
+W(u,v)−αpin
+v
+​
+
+L(i,j,k).
+
+Alternatively, use the regret form. For every agent
+𝑣
+v and subsequence
+𝑇
+T, precompute
+
+𝐷
+𝑇
+[
+𝑣
+]
+[
+ℎ
+]
+=
+∑
+𝑥
+∈
+𝑇
+[
+1..
+ℎ
+]
+
+𝑟
+𝑎
+𝑛
+𝑘
+(
+𝑥
+)
+>
+𝑟
+𝑎
+𝑛
+𝑘
+(
+𝑣
+)
+(
+𝑜
+𝑥
+𝑝
+𝑖
+𝑛
+𝑣
+−
+𝑜
+𝑣
+𝑝
+𝑖
+𝑛
+𝑥
+)
+.
+D
+T
+​
+
+[v][h]=
+x∈T[1..h]
+rank(x)>rank(v)
+​
+
+∑
+​
+
+(o
+x
+​
+
+pin
+v
+​
+
+−o
+v
+​
+
+pin
+x
+​
+
+).
+
+Appending
+𝑣
+v creates exactly
+
+Δ
+𝑅
+𝑒
+𝑔
+𝑟
+𝑒
+𝑡
+=
+𝐷
+𝐴
+[
+𝑣
+]
+[
+𝑖
+]
++
+𝐷
+𝐵
+[
+𝑣
+]
+[
+𝑗
+]
++
+𝐷
+𝐶
+[
+𝑣
+]
+[
+𝑘
+]
+.
+ΔRegret=D
+A
+​
+
+[v][i]+D
+B
+​
+
+[v][j]+D
+C
+​
+
+[v][k].
+
+Both formulations are
+𝑂
+(
+1
+)
+O(1) per transition. The direct-cost version needs less auxiliary memory.
+
+2.3 Precedence constraints in constant time
+
+This is where the DP becomes especially attractive for your windowed instances.
+
+For every agent
+𝑣
+v, precompute
+
+𝑟
+𝑒
+𝑞
+[
+𝑣
+]
+[
+𝑡
+]
+=
+max
+⁡
+𝑢
+→
+𝑣
+
+𝑢
+∈
+𝑇
+𝑡
+𝑖
+𝑛
+𝑑
+𝑒
+𝑥
+𝑇
+𝑡
+(
+𝑢
+)
+.
+req[v][t]=
+u→v
+u∈T
+t
+​
+
+​
+
+max
+​
+
+index
+T
+t
+​
+
+​
+
+(u).
+
+Use zero if there are no predecessors in that subsequence.
+
+Then
+𝑣
+v can be appended precisely when
+
+𝑖
+≥
+𝑟
+𝑒
+𝑞
+[
+𝑣
+]
+[
+0
+]
+,
+i≥req[v][0],
+𝑗
+≥
+𝑟
+𝑒
+𝑞
+[
+𝑣
+]
+[
+1
+]
+,
+j≥req[v][1],
+𝑘
+≥
+𝑟
+𝑒
+𝑞
+[
+𝑣
+]
+[
+2
+]
+.
+k≥req[v][2].
+
+You only need the original DAG edges.
+
+No bitset intersections. No scanning predecessors. No transitive closure.
+
+Position windows are checked by
+
+𝑙
+𝑣
+≤
+𝑖
++
+𝑗
++
+𝑘
++
+1
+≤
+𝑟
+𝑣
+.
+l
+v
+​
+
+≤i+j+k+1≤r
+v
+​
+
+.
+2.4 Complete recurrence
+
+For example, appending the next agent of
+𝐴
+A:
+
+𝑣
+=
+𝐴
+𝑖
++
+1
+.
+v=A
+i+1
+​
+
+.
+
+If its window and predecessor requirements are satisfied,
+
+𝑑
+𝑝
+[
+𝑖
++
+1
+]
+[
+𝑗
+]
+[
+𝑘
+]
+[
+0
+]
+=
+
+max
+⁡
+𝑡
+=
+0
+,
+1
+,
+2
+[
+𝑑
+𝑝
+[
+𝑖
+]
+[
+𝑗
+]
+[
+𝑘
+]
+[
+𝑡
+]
+
++
+𝑊
+(
+𝑙
+𝑎
+𝑠
+𝑡
+𝑡
+,
+𝑣
+)
+−
+𝛼
+𝑝
+𝑖
+𝑛
+𝑣
+𝐿
+(
+𝑖
+,
+𝑗
+,
+𝑘
+)
+]
+.
+dp[i+1][j][k][0]=
+​
+
+t=0,1,2
+max
+​
+
+[dp[i][j][k][t]
++W(last
+t
+​
+
+,v)−αpin
+v
+​
+
+L(i,j,k)].
+​
+
+The transitions for
+𝐵
+B and
+𝐶
+C are identical.
+
+C++
+for (int i = 0; i <= na; ++i) {
+for (int j = 0; j <= nb; ++j) {
+for (int k = 0; k <= nc; ++k) {
+
+int cnt[3] = {i, j, k};
+int pos = i + j + k + 1;
+
+double load = L0
++ prefA[i]
++ prefB[j]
++ prefC[k];
+
+for (int s = 0; s < 3; ++s) {
+if (cnt[s] == len[s])
+continue;
+
+int v = seq[s][cnt[s]];
+
+if (pos < l[v] || pos > r[v])
+continue;
+
+if (i < req[v][0] ||
+j < req[v][1] ||
+k < req[v][2])
+continue;
+
+double penalty = alpha * pin[v] * load;
+
+double best = -INF;
+int parent = -1;
+
+for (int t = 0; t < 3; ++t) {
+if (cnt[t] == 0)
+continue;
+
+int u = seq[t][cnt[t] - 1];
+
+double val = dp[i][j][k][t]
++ W[u][v]
+- penalty;
+
+if (val > best) {
+best = val;
+parent = t;
+}
+}
+
+relaxNext(i, j, k, s, best, parent);
+}
+}
+}
+}
+
+Handle the empty state separately using a dummy predecessor with zero adjacency value.
+
+Reconstruction is trivial: the current last-subsequence identifier determines which count to decrement. The parent entry tells you the previous last-subsequence identifier.
+
+You only need two bits per parent, plus any encoding for unreachable states.
+
+2.5 Complexity and the cubic-memory clue
+
+For balanced subsequences:
+
+𝑁
+states
+≈
+3
+(
+𝑛
+3
+)
+3
+=
+𝑛
+3
+9
+.
+N
+states
+​
+
+≈3(
+3
+n
+​
+
+)
+3
+=
+9
+n
+3
+​
+
+.
+
+At
+𝑛
+=
+425
+n=425:
+
+Quantity
+
+Approximate size
+
+Count triples
+
+2.92 million
+
+States including last subsequence
+
+8.77 million
+
+Candidate transitions
+
+26.3 million
+
+Full double DP
+
+70 MB
+
+Full float DP
+
+35 MB
+
+Byte parent table
+
+8.8 MB
+
+A rolling DP over the first dimension reduces the value memory to
+𝑂
+(
+𝑛
+2
+)
+O(n
+2
+).
+
+The reconstruction table remains cubic unless compressed or recomputed.
+
+This is computationally plausible in 1.5 seconds, particularly with strong pruning from windows.
+
+However, the efficient memory footprint does not exactly match
+2
+𝑛
+3
+2n
+3
+. I would not present this as a positive identification of the competitor. It is a concrete algorithmic hypothesis suggested by the cubic scaling.
+
+3. How to choose the subsequences
+
+The partition is the actual neighbourhood design.
+
+Do not simply split the permutation into three consecutive thirds. That would preserve almost all of the incumbent's bad adjacency decisions.
+
+Try these partitions:
+
+Partition
+
+Definition
+
+Round-robin
+
+color[p[i]] = i % 3
+
+Random balanced
+
+Randomly assign agents to three equally sized chains
+
+Block-preserving
+
+Assign entire runs of 2–5 agents to the same chain
+
+Mobility-aware
+
+Put stiff agents in one chain, mobile agents in two others
+
+Smith-based
+
+Build subsequences from Smith order instead of the incumbent
+
+The first four preserve the incumbent as a feasible interleaving.
+
+The Smith-based variant may exclude it and can be used for construction or diversification.
+
+The size of this neighbourhood is enormous:
+
+𝑛
+!
+𝑎
+!
+𝑏
+!
+𝑐
+!
+.
+a!b!c!
+n!
+​
+
+.
+
+For balanced chains and
+𝑛
+=
+425
+n=425, this is approximately
+10
+200
+10
+200
+possible permutations before feasibility pruning.
+
+The DP optimizes over that space in polynomial time because many different prefixes share the same placed set.
+
+That is exactly the compression your existing beam is trying to achieve, but here the compression is structural rather than probabilistic.
+
+4. Is the DP exact?
+
+It is exact for the restricted interleaving neighbourhood and the frozen linearized objective, assuming you do not need to enforce the budget as an additional resource dimension.
+
+It is not exact for the unrestricted permutation problem.
+
+It is also not strictly exact for the logarithmic objective, since two prefixes with different accumulated synergy and cost can have different rankings under the final nonlinear objective.
+
+There is a useful safeguard, though.
+
+Let
+
+𝐽
+(
+𝑝
+)
+=
+𝐺
+(
+𝑝
+)
+−
+𝐻
+0
+(
+𝐶
+(
+𝑝
+)
+𝐵
++
+0.002
+𝐸
+(
+𝑝
+)
+)
+.
+J(p)=G(p)−H
+0
+​
+
+(
+B
+C(p)
+​
+
++0.002E(p)).
+
+After reconstructing the DP optimum, evaluate the actual log-score and accept only if it improves and satisfies the budget.
+
+For typical local improvements, the discrepancy between the tangent objective and exact objective is second order:
+
+Δ
+𝐹
+=
+Δ
+𝐽
+𝐻
+0
+−
+1
+2
+(
+Δ
+𝐺
+𝐻
+0
+)
+2
++
+𝑂
+(
+∣
+Δ
+𝐺
+𝐻
+0
+∣
+3
+)
+.
+ΔF=
+H
+0
+​
+
+ΔJ
+​
+
+−
+2
+1
+​
+
+(
+H
+0
+​
+
+ΔG
+​
+
+)
+2
++O(
+​
+
+H
+0
+​
+
+ΔG
+​
+
+​
+
+3
+).
+
+Refresh
+𝐻
+0
+H
+0
+​
+
+after accepted passes.
+
+Because you report that the budget never binds for good solutions, I would not add a budget dimension initially. Reject a budget-violating reconstructed solution rather than claiming the unconstrained DP enforces it.
+
+(b) What would a 3–6 MB search do differently?
+
+My leading hypothesis is no longer a better conventional SA.
+
+It is a repeated two-subsequence interleaving DP, possibly combined with block contraction or a narrow corridor around the current permutation.
+
+This is much cheaper than the three-chain version and is suitable for dozens or hundreds of global optimization passes.
+
+5. Two-chain shuffle search
+
+Partition the current permutation into two subsequences,
+𝐴
+A and
+𝐵
+B.
+
+Find their best possible interleaving using DP.
+
+Repeat with a different partition.
+
+One DP pass can change almost every adjacency simultaneously while preserving two partial orders.
+
+For balanced chains of length approximately 212:
+
+2
+(
+213
+)
+(
+214
+)
+≈
+91
+,
+000
+2(213)(214)≈91,000
+
+DP states.
+
+Approximately 180,000 candidate transitions per complete pass.
+
+Even with double-precision values, the DP occupies less than 1 MB.
+
+This is a much better fit for the leaders' reported memory usage.
+
+5.1 Recurrence
+
+Define
+
+𝐹
+𝐴
+(
+𝑖
+,
+𝑗
+)
+F
+A
+​
+
+(i,j)
+
+as the best objective after placing
+𝐴
+1
+,
+…
+,
+𝐴
+𝑖
+A
+1
+​
+
+,…,A
+i
+​
+
+and
+𝐵
+1
+,
+…
+,
+𝐵
+𝑗
+B
+1
+​
+
+,…,B
+j
+​
+
+, ending at
+𝐴
+𝑖
+A
+i
+​
+
+.
+
+Similarly define
+𝐹
+𝐵
+(
+𝑖
+,
+𝑗
+)
+F
+B
+​
+
+(i,j).
+
+Let
+
+𝐿
+(
+𝑖
+,
+𝑗
+)
+=
+𝐿
+0
++
+𝑂
+𝐴
+[
+𝑖
+]
++
+𝑂
+𝐵
+[
+𝑗
+]
+.
+L(i,j)=L
+0
+​
+
++O
+A
+​
+
+[i]+O
+B
+​
+
+[j].
+
+Then
+
+𝐹
+𝐴
+(
+𝑖
+,
+𝑗
+)
+=
+max
+⁡
+{
+
+𝐹
+𝐴
+(
+𝑖
+−
+1
+,
+𝑗
+)
++
+𝑊
+(
+𝐴
+𝑖
+−
+1
+,
+𝐴
+𝑖
+)
+,
+
+𝐹
+𝐵
+(
+𝑖
+−
+1
+,
+𝑗
+)
++
+𝑊
+(
+𝐵
+𝑗
+,
+𝐴
+𝑖
+)
+}
+
+−
+𝛼
+𝑝
+𝑖
+𝑛
+𝐴
+𝑖
+𝐿
+(
+𝑖
+−
+1
+,
+𝑗
+)
+.
+F
+A
+​
+
+(i,j)=max{
+​
+
+F
+A
+​
+
+(i−1,j)+W(A
+i−1
+​
+
+,A
+i
+​
+
+),
+F
+B
+​
+
+(i−1,j)+W(B
+j
+​
+
+,A
+i
+​
+
+)}
+−αpin
+A
+i
+​
+
+​
+
+L(i−1,j).
+​
+
+And
+
+𝐹
+𝐵
+(
+𝑖
+,
+𝑗
+)
+=
+max
+⁡
+{
+
+𝐹
+𝐴
+(
+𝑖
+,
+𝑗
+−
+1
+)
++
+𝑊
+(
+𝐴
+𝑖
+,
+𝐵
+𝑗
+)
+,
+
+𝐹
+𝐵
+(
+𝑖
+,
+𝑗
+−
+1
+)
++
+𝑊
+(
+𝐵
+𝑗
+−
+1
+,
+𝐵
+𝑗
+)
+}
+
+−
+𝛼
+𝑝
+𝑖
+𝑛
+𝐵
+𝑗
+𝐿
+(
+𝑖
+,
+𝑗
+−
+1
+)
+.
+F
+B
+​
+
+(i,j)=max{
+​
+
+F
+A
+​
+
+(i,j−1)+W(A
+i
+​
+
+,B
+j
+​
+
+),
+F
+B
+​
+
+(i,j−1)+W(B
+j−1
+​
+
+,B
+j
+​
+
+)}
+−αpin
+B
+j
+​
+
+​
+
+L(i,j−1).
+​
+
+Invalid transitions have value
+−
+∞
+−∞.
+
+For
+𝐹
+𝐴
+(
+𝑖
+,
+𝑗
+)
+F
+A
+​
+
+(i,j), check
+
+𝑙
+𝐴
+𝑖
+≤
+𝑖
++
+𝑗
+≤
+𝑟
+𝐴
+𝑖
+l
+A
+i
+​
+
+​
+
+≤i+j≤r
+A
+i
+​
+
+​
+
+and the predecessor requirements against
+(
+𝑖
+−
+1
+,
+𝑗
+)
+(i−1,j).
+
+For
+𝐹
+𝐵
+(
+𝑖
+,
+𝑗
+)
+F
+B
+​
+
+(i,j), check against
+(
+𝑖
+,
+𝑗
+−
+1
+)
+(i,j−1).
+
+5.2 Implementation
+C++
+bool shuffleDP(vector<int>& p, vector<int>& color) {
+buildTwoSubsequences(p, color);
+buildPrefixOutputs();
+buildPredecessorRequirements();
+
+double H = Q + currentG;
+double alpha = H / budget;
+double gamma = 0.002 * H;
+
+initializeDP();
+
+for (int i = 0; i <= na; ++i) {
+for (int j = 0; j <= nb; ++j) {
+
+if (i == 0 && j == 0)
+continue;
+
+int pos = i + j;
+
+if (i > 0) {
+int v = A[i];
+
+if (windowOK(v, pos) &&
+predecessorsOK(v, i - 1, j)) {
+
+double cost = alpha * pin[v] *
+(L0 + OA[i - 1] + OB[j]);
+
+double x = FA[i - 1][j]
++ edge(A[i - 1], v, gamma);
+
+double y = FB[i - 1][j]
++ edge(B[j], v, gamma);
+
+FA[i][j] = max(x, y) - cost;
+parA[i][j] = (y > x);
+}
+}
+
+if (j > 0) {
+int v = B[j];
+
+if (windowOK(v, pos) &&
+predecessorsOK(v, i, j - 1)) {
+
+double cost = alpha * pin[v] *
+(L0 + OA[i] + OB[j - 1]);
+
+double x = FA[i][j - 1]
++ edge(A[i], v, gamma);
+
+double y = FB[i][j - 1]
++ edge(B[j - 1], v, gamma);
+
+FB[i][j] = max(x, y) - cost;
+parB[i][j] = (y > x);
+}
+}
+}
+}
+
+vector<int> candidate = reconstruct();
+
+if (feasible(candidate) &&
+exactScore(candidate) > exactScore(p)) {
+p.swap(candidate);
+return true;
+}
+
+return false;
+}
+
+Use dummy entries and proper unreachable-state initialization for the first row and column.
+
+The key difference from your previous LNS is that this algorithm does not retain only 256 promising partial rearrangements. It retains every necessary state in a specifically constructed exponential neighbourhood.
+
+6. Make the DP substantially faster using a corridor
+
+The full two-chain shuffle allows very large displacements, most of which are unlikely to be useful.
+
+Represent each state
+(
+𝑖
+,
+𝑗
+)
+(i,j) as a point on a grid.
+
+The incumbent permutation corresponds to a monotone path through this grid.
+
+Restrict the new path to a corridor around that incumbent path.
+
+Corridor half-width
+
+3
+
+Blue: incumbent path
+Green: allowed states
+Illustrative grid states
+361
+States inside corridor
+121
+
+For each prefix length
+𝑠
+s, let
+𝑖
+0
+[
+𝑠
+]
+i
+0
+​
+
+[s] be the number of
+𝐴
+A-agents in the incumbent's first
+𝑠
+s positions.
+
+Allow only
+
+∣
+𝑖
+−
+𝑖
+0
+[
+𝑖
++
+𝑗
+]
+∣
+≤
+𝑑
+.
+∣i−i
+0
+​
+
+[i+j]∣≤d.
+
+Then complexity becomes
+
+𝑂
+(
+𝑛
+𝑑
+)
+O(nd)
+
+instead of
+𝑂
+(
+𝑛
+2
+)
+O(n
+2
+).
+
+At
+𝑛
+=
+425
+,
+𝑑
+=
+12
+n=425,d=12:
+
+At most approximately 10,650 count states.
+
+Approximately 21,300 DP values.
+
+Approximately 42,600 candidate transitions.
+
+You could execute many hundreds of these passes within the time limit, depending on implementation and hardware.
+
+Unlike a consecutive-position window DP, the corridor extends across the entire permutation. Improvements at opposite ends of the permutation can be coordinated in a single pass.
+
+Recommended search loop
+C++
+best = initial_feasible_permutation();
+
+while (time_remaining()) {
+int mode = choosePartitionMode();
+
+if (mode == 0)
+color = randomBalancedPartition(best);
+
+if (mode == 1)
+color = alternatingRuns(best, 1, 4);
+
+if (mode == 2)
+color = mobilityPartition(best);
+
+if (mode == 3)
+color = weakBoundaryPartition(best);
+
+int d = choose({4, 8, 16, 32});
+
+candidate = corridorShuffleDP(best, color, d);
+
+if (exactScore(candidate) > exactScore(best))
+best = candidate;
+}
+
+The most important partition to test initially is random balanced coloring. It provides a clean measurement of whether the neighbourhood itself has value.
+
+Do not immediately complicate it with temperature schedules, candidate lists or adaptive probabilities.
+
+[cut off here: this tool result is too long to check for sensitive data, so what follows is left out. Read a smaller part.]

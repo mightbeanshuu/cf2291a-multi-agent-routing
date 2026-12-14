@@ -1,0 +1,59 @@
+seed 0 pts=43.595 best=43.595 t=0.05
+seed 1 pts=45.525 best=45.525 t=0.10
+seed 2 pts=44.606 best=45.525 t=0.14
+seed 3 pts=44.800 best=45.525 t=0.17
+seed 4 pts=46.209 best=46.209 t=0.21
+seed 5 pts=46.196 best=46.209 t=0.23
+seed 6 pts=45.351 best=46.209 t=0.26
+seed 7 pts=45.101 best=46.209 t=0.29
+seed 8 pts=45.917 best=46.209 t=0.33
+seed 9 pts=44.901 best=46.209 t=0.37
+seed 10 pts=46.125 best=46.209 t=0.42
+seed 11 pts=44.510 best=46.209 t=0.46
+seed 12 pts=45.238 best=46.209 t=0.50
+seed 13 pts=45.393 best=46.209 t=0.56
+seed 14 pts=45.770 best=46.209 t=0.67
+seed 15 pts=46.336 best=46.336 t=0.72
+seed 16 pts=45.145 best=46.336 t=0.74
+seed 17 pts=45.545 best=46.336 t=0.84
+seed 18 pts=44.500 best=46.336 t=0.95
+seed 19 pts=45.746 best=46.336 t=1.03
+seed 20 pts=46.408 best=46.408 t=1.05
+seed 21 pts=45.555 best=46.408 t=1.08
+seed 22 pts=45.363 best=46.408 t=1.13
+seed 23 pts=45.475 best=46.408 t=1.17
+t=1.17 init best=46.4083 F=9.843073
+t=1.17 best=46.4083 F=9.843073 kids=0 acc=4770 trials=10507504 G=24311.2 E=39.12 C/B=0.6103
+t=4.04 best=46.4083 F=9.843073 kids=23 acc=676680 trials=30186570 G=24311.2 E=39.12 C/B=0.6103
+t=7.08 best=46.4083 F=9.843073 kids=35 acc=1048550 trials=43695213 G=24311.2 E=39.12 C/B=0.6103
+t=10.16 best=46.4083 F=9.843073 kids=46 acc=1420037 trials=56111234 G=24311.2 E=39.12 C/B=0.6103
+t=13.17 best=46.4083 F=9.843073 kids=65 acc=1958376 trials=72904483 G=24311.2 E=39.12 C/B=0.6103
+t=16.02 best=46.4083 F=9.843073 kids=84 acc=2496598 trials=88603895 G=24311.2 E=39.12 C/B=0.6103
+t=19.05 best=46.4608 F=9.844204 kids=100 acc=3002119 trials=103720923 G=24366.0 E=39.10 C/B=0.6106
+t=22.11 best=46.5958 F=9.847106 kids=121 acc=3608137 trials=122405404 G=24737.0 E=37.36 C/B=0.6210
+t=25.11 best=46.6137 F=9.847489 kids=136 acc=4010454 trials=134225022 G=24329.5 E=36.34 C/B=0.6119
+t=28.15 best=46.6949 F=9.849231 kids=153 acc=4515288 trials=149069679 G=24467.9 E=36.34 C/B=0.6138
+t=31.07 best=46.6949 F=9.849231 kids=170 acc=4986799 trials=163876271 G=24467.9 E=36.34 C/B=0.6138
+t=34.19 best=46.6949 F=9.849231 kids=189 acc=5559236 trials=181253966 G=24467.9 E=36.34 C/B=0.6138
+t=37.05 best=46.9242 F=9.854128 kids=204 acc=6030743 trials=196148097 G=24551.6 E=35.42 C/B=0.6130
+t=40.15 best=46.9242 F=9.854128 kids=224 acc=6567830 trials=211216148 G=24551.6 E=35.42 C/B=0.6130
+t=43.06 best=46.9242 F=9.854128 kids=261 acc=7508604 trials=238556522 G=24551.6 E=35.42 C/B=0.6130
+t=45.00 FINAL best=46.9242 F=9.854128 kids=287 acc=8165517 G=24551.6 E=35.42 C/B=0.6130
+       45.66 real        19.00 user         0.14 sys
+             3899392  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 514  page reclaims
+                   3  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   8  voluntary context switches
+               27972  involuntary context switches
+        114187654673  instructions retired
+         32121360239  cycles elapsed
+             3457288  peak memory footprint

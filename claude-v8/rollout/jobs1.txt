@@ -1,0 +1,65 @@
+s10 pool/s10_0_37.28352.out
+s10 pool/s10_1_37.58105.out
+s10 pool/s10_2_37.32180.out
+s10 pool/s10_3_37.06789.out
+s10 pool/s10_4_37.03353.out
+s10 pool/s10_5_36.94881.out
+s10 pool/s10_6_36.72789.out
+s23 pool/s23_0_36.35514.out
+s23 pool/s23_1_35.95019.out
+s23 pool/s23_2_35.84013.out
+s23 pool/s23_3_35.83400.out
+s23 pool/s23_4_35.81964.out
+s23 pool/s23_5_35.80021.out
+s23 pool/s23_6_35.69277.out
+s30 pool/s30_0_36.99331.out
+s30 pool/s30_1_37.28815.out
+s30 pool/s30_2_37.27994.out
+s30 pool/s30_3_37.23097.out
+s30 pool/s30_4_37.21666.out
+s30 pool/s30_5_37.17675.out
+s30 pool/s30_6_36.99939.out
+s31 pool/s31_0_36.10163.out
+s31 pool/s31_1_36.07790.out
+s31 pool/s31_2_36.04064.out
+s31 pool/s31_3_36.02284.out
+s31 pool/s31_4_35.84682.out
+s31 pool/s31_5_35.83287.out
+s31 pool/s31_6_35.71500.out
+s41 pool/s41_0_37.29176.out
+s41 pool/s41_1_37.74970.out
+s41 pool/s41_2_37.73331.out
+s41 pool/s41_3_37.61486.out
+s41 pool/s41_4_37.11126.out
+s41 pool/s41_5_37.11108.out
+s41 pool/s41_6_37.10983.out
+s42 pool/s42_0_36.23043.out
+s42 pool/s42_1_36.45069.out
+s42 pool/s42_2_36.09739.out
+s42 pool/s42_3_36.01790.out
+s42 pool/s42_4_35.98042.out
+s42 pool/s42_5_35.85986.out
+s42 pool/s42_6_35.57995.out
+s43 pool/s43_0_37.70419.out
+s43 pool/s43_1_37.73283.out
+s43 pool/s43_2_37.72784.out
+s43 pool/s43_3_37.65504.out
+s43 pool/s43_4_37.65439.out
+s43 pool/s43_5_37.59773.out
+s43 pool/s43_6_37.50463.out
+s44 pool/s44_0_35.77689.out
+s44 pool/s44_1_35.91937.out
+s44 pool/s44_2_35.84643.out
+s44 pool/s44_3_35.77385.out
+s44 pool/s44_4_35.73339.out
+s44 pool/s44_5_35.61799.out
+s44 pool/s44_6_35.61619.out
+s10 ../prune/best/S1_40_1.out
+../prune/best/S1_40_2.out
+../prune/best/S1_40_3.out
+s23 ../prune/best/S2_40_1.out
+../prune/best/S2_40_2.out
+../prune/best/S2_40_3.out
+s30 ../prune/best/S3_40_1.out
+../prune/best/S3_40_2.out
+../prune/best/S3_40_3.out

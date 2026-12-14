@@ -1,0 +1,158 @@
+{
+  "target": 910,
+  "achieved": false,
+  "scope": "Synthetic local instances only; no new official submission.",
+  "experiments": [
+    {
+      "method": "rank",
+      "runs": 40,
+      "valid": 40,
+      "report": "results/c918-rank/report.json",
+      "totals": {
+        "0": 305.72529376470004,
+        "0.25": 305.6762063918,
+        "0.5": 306.12683198009995,
+        "0.75": 306.26660657750006,
+        "1": 306.1860195895
+      }
+    },
+    {
+      "method": "gls",
+      "runs": 40,
+      "valid": 40,
+      "report": "results/c918-gls/report.json"
+    },
+    {
+      "method": "cycle",
+      "runs": 32,
+      "valid": 32,
+      "report": "results/c918-cycle/report.json",
+      "totals": {
+        "0": 305.72529376470004,
+        "0.5": 305.78432343520006,
+        "1": 305.68354573230005,
+        "2": 306.2127670819
+      }
+    },
+    {
+      "method": "rank-iterate",
+      "runs": 54,
+      "valid": 54,
+      "report": "results/c918-rank-iterate/report.json"
+    },
+    {
+      "method": "window",
+      "runs": 30,
+      "valid": 30,
+      "report": "results/c918-window/report.json"
+    },
+    {
+      "method": "edge",
+      "runs": 36,
+      "valid": 36,
+      "report": "results/c918-edge/report.json"
+    },
+    {
+      "method": "smooth",
+      "runs": 32,
+      "valid": 32,
+      "report": "results/c918-smooth/report.json",
+      "totals": {
+        "0": 305.72529376470004,
+        "0.2": 306.05862115589997,
+        "0.5": 305.8013391392,
+        "0.8": 304.9555500762
+      }
+    },
+    {
+      "method": "balance",
+      "runs": 40,
+      "valid": 40,
+      "report": "results/c918-balance/report.json",
+      "totals": {
+        "-1": 304.76467345480006,
+        "-0.5": 305.4453481654,
+        "0": 305.72529376470004,
+        "0.5": 305.61033357,
+        "1": 304.0648227109
+      }
+    },
+    {
+      "method": "reinforce",
+      "runs": 30,
+      "valid": 30,
+      "report": "results/c918-reinforce/report.json"
+    },
+    {
+      "method": "backbone",
+      "runs": 30,
+      "valid": 30,
+      "report": "results/c918-backbone/report.json"
+    },
+    {
+      "method": "curvature",
+      "runs": 32,
+      "valid": 32,
+      "report": "results/c918-curvature/report.json"
+    },
+    {
+      "method": "smooth-full",
+      "runs": 24,
+      "valid": 24,
+      "report": "results/c918-smooth-full/report.json"
+    },
+    {
+      "method": "smooth-holdout",
+      "runs": 20,
+      "valid": 20,
+      "report": "results/c918-smooth-holdout/report.json"
+    }
+  ],
+  "total_runs": 440,
+  "valid": 440,
+  "sources": {
+    "cycle.cpp": "6d3f2c0e99d4e979b90e30e6b3006cb2b16cd8efb0d0103c5387764a781aa7b7",
+    "build_gls.py": "9b61964d24f03031681048479e551cefe2af6e99be4d4177ec4bdc184e3bbf0d",
+    "beam-edge.h": "86b053e7a9a8d63f82c2f3fc55592ff7ac58fa41842e6be6379aefe5e79ecd1b",
+    "build_edge.py": "df4d44775a34a8231b8eb530df970121a3692616018c729df5eed0f3cb6f1648",
+    "build_smooth.py": "b1bfae199c86f24f1df74ba03f9a87f58cf37c2349c215cd1a27f906b7c75a3c",
+    "build_cycle.py": "b779cde526e5053d2fed184907bb170d500f8a087c8b1219834229cb1ab3aa40",
+    "smooth-full-fixed.cpp": "1cbead49effb9415d5c9c9946a9b4cde6c1753207f7022ec57edb88bafeb3666",
+    "pilot_cycle.py": "1ae806989d66237f311609395965e75e5ed886ccd628271054a810f8ece837b9",
+    "build_full_smooth.py": "4ed267533348fd8a0ee98aa1ff131a581aaae2548970cf9b0989db723644c2ea",
+    "window.cpp": "d71174b30e1457179ef681a7285e62c97e8572c6ffcb038a66003c4f65a949e2",
+    "balance.cpp": "69180d814adf6310bb35e07e3950c2f316ccec9991def9938f7b74fac7ff112b",
+    "pilot_curvature.py": "92684cbc729553bf553deea86fa5b90bc0805ecd0a2a44490efabbd1b251e742",
+    "pilot_reinforce.py": "ce640ff5def89a488d0ba088f28dd27fdba382249cb9737dafd41aa12bd84365",
+    "pilot_balance.py": "902d31045e54cec39abd55914429f7398e4fe173be6f13ab8a76f2f68db6c21a",
+    "smooth.cpp": "5957411758028d29e23347003bf3b8b21fa666d6b44499ad96f640c50544168e",
+    "beam-rank.h": "3aefa623e329ca42183e5a920ec4433c060c8f369f90bb6f26ac2d5d373a1af3",
+    "beam-curvature.h": "71dcf1ab74c331ef96bfa41befc435ad410ce09421cdc1ab1b3c9eec9ae8305f",
+    "curvature.cpp": "30414e3157b4db87638d857894602f445a62e1e54633d1b64520c3a59613258c",
+    "current-baseline-fixed.cpp": "ee46651012d361a195259e72320a905eb9994da1bf262f6a943fee325f0b3f7b",
+    "pilot_window.py": "95a53e21fe7458cb9240a1100c3576ac8c3377756c25c6f9889b2370ddf5b440",
+    "pilot_edge.py": "b3f48594b19d85a43ba7a60b715c09fb0456b9c46d0e30b9c275f103d5c4023c",
+    "build_fixed.py": "ed999fb516609a96212ce6b0706032cae7d18ee2583317b81808b03da635b1f6",
+    "gls.cpp": "5d503b76c651f20de2bd1aac9311dbae983e4af4029e63eed286696070ec00d0",
+    "rank.cpp": "f3dc6e5ead88c0dd35615e99c07e6ff8e83c1865ded2e4149b606f7db7bc73f8",
+    "build_backbone.py": "f0b2a5682892db851c6fab8778a82327c7418c8c032cea1df226fec92ab8e5c0",
+    "beam-smooth.h": "353becb5140d8fdc9262ddcf93d407b9cdc01441b780c31ee6b132f68c19bc53",
+    "make_holdout.py": "0dafade4a7400ccc8cd76b0231d6bde669c64394076c4a60d7e8d6a4b265e620",
+    "build_curvature.py": "7439eb666bed3974c755d11bcafc4faad969f6b3bfa07b95a9e24e4866cff386",
+    "current-baseline.cpp": "844faf27cce8f9621232f9450089848d9979eb814bd6f82f0df6d6343ee7fbb4",
+    "iterate_rank.py": "fbb46e75d7d45bb8b0bf5cbe2b39d7fbe596734006963a3ea75f14f918fd69c5",
+    "pilot_rank.py": "9eeae21db2d26f833b86e3f2b23b25ca95f1f1576658c28bc1e20376eb7c9151",
+    "build_balance.py": "9e4515155955c7cb9b6e7886d88a4572a33823127bd68cad2f5e469d69d37aee",
+    "record.py": "24ba8efa326a0b20d793665a115be5a85804a22f2bd2995b2f859f1b1ee2ed48",
+    "beam-cycle.h": "c573f093832b8ef6b3cdf0f328b122c214d88d8f87b070e4cfecd520b7bf890a",
+    "full_compare.py": "1e3b089cfffa7f7522b8833a4dcdc14d5dd3b60b5d90946114a38be7eba03636",
+    "pilot_backbone.py": "065ffb6462ab2db87537944f12c2b992f72640b54f1fcdecc40ff3c8f7494a50",
+    "smooth-full.cpp": "ea0584f5f306e172b3600979c1e1e2538a8fc703dd6e07841297869937b69150",
+    "build_rank.py": "4d10339fd338bc3e9ba9eea38a5bbd2f6b255499684f71944741160c0faf233a",
+    "pilot_smooth.py": "2a9cc9e8a8fd29c687d9c9fead53cc0e3eef254659db7d0a340da8a8f5116fb3",
+    "pilot_gls.py": "4d075081717c78ebfa3377070bd40d226e6bd57c694e885be3e2a777dfaee0f6",
+    "edge.cpp": "7680cb179f03abf56c29942b15d764cca32d3bc46dfb83676b42e7d41f929f58",
+    "backbone.cpp": "c10fc48dfb4cb105279ef946088056ba12a20012b184b8a140e6902099385f61",
+    "beam-balance.h": "4d99c9e853ae4bf8d97fb1ef0420960f659cdb79968f27b2fd792353fb8a62bd"
+  }
+}

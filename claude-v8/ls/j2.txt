@@ -1,0 +1,2 @@
+simpTr 1 ../gold/fresh/d15_1.in env SA_SEC=4.75 SA_CPU=1 SA_TRACE=1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/simple/sa
+simp15_4 1 ../gold/fresh/d15_1.in env SA_SEC=4.75 SA_CPU=1 SA_TAU0=15 SA_TAU1=4 SA_TRACE=1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/simple/sa

@@ -1,0 +1,4 @@
+hbpol 1 ../gold/fresh/d15_1.in env LS_SEC=2 LS_T0=4 LS_T1=0.5 LS_INIT=../gold/out/v14a1_4.75_1_fresh_d15_1.out ./hb2
+hbpol 1 ../gold/fresh/s10_1.in env LS_SEC=2 LS_T0=4 LS_T1=0.5 LS_INIT=../gold/out/v14a1_4.75_1_fresh_s10_1.out ./hb2
+hbpol 1 ../gold/fresh/w03_1.in env LS_SEC=2 LS_T0=4 LS_T1=0.5 LS_INIT=../gold/out/v14a1_4.75_1_fresh_w03_1.out ./hb2
+hbpol 1 ../gold/fresh/g06_1.in env LS_SEC=2 LS_T0=4 LS_T1=0.5 LS_INIT=../gold/out/v14a1_4.75_1_fresh_g06_1.out ./hb2

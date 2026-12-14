@@ -1,0 +1,28 @@
+{
+  "seconds": 4.45,
+  "seeds": "1842",
+  "cases": [
+    "benchmarks/v5-holdout/180-windows.in",
+    "benchmarks/v5-holdout/220-random.in",
+    "benchmarks/v5-holdout/300-dense.in",
+    "benchmarks/v5-holdout/350-windows-mixed-output.in",
+    "benchmarks/v5-holdout/400-clusters.in",
+    "benchmarks/v5-holdout/60-dense.in"
+  ],
+  "configs": [
+    {
+      "name": "v4",
+      "source": "solver-v4.cpp",
+      "source_sha256": "f302680b2aa3c1a7e23addff1ffa36d20e1413ef090c1ef34031e4bf08793115",
+      "binary_sha256": "ba6a7fa72b81ab0a95c023afa788df20482c4f30f56af1a3fd639485c126c2c0",
+      "env": {}
+    },
+    {
+      "name": "solver-v5",
+      "source": "solver-v5.cpp",
+      "source_sha256": "eddfdcecb2e8e4faecb1e524a43898001dec48bc8d4c43ef595d9a3c65a33023",
+      "binary_sha256": "aff779f57ccb750d039525fffd3565304affa955d807b16a2bfdfdd9df3819a8",
+      "env": {}
+    }
+  ]
+}

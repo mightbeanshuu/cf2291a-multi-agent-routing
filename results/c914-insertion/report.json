@@ -1,0 +1,110 @@
+[
+  {
+    "case": "t01",
+    "width": 200,
+    "returncode": 2,
+    "error": "no feasible insertion at 266\n"
+  },
+  {
+    "case": "t01",
+    "width": 1000,
+    "returncode": 2,
+    "error": "no feasible insertion at 273\n"
+  },
+  {
+    "case": "t03",
+    "width": 200,
+    "returncode": 2,
+    "error": "no feasible insertion at 240\n"
+  },
+  {
+    "case": "t03",
+    "width": 1000,
+    "returncode": 2,
+    "error": "no feasible insertion at 436\n"
+  },
+  {
+    "case": "t06",
+    "width": 200,
+    "returncode": 2,
+    "error": "no feasible insertion at 448\n"
+  },
+  {
+    "case": "t06",
+    "width": 1000,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 36.1842648889,
+    "score_difference": 4.545341880657361e-11,
+    "meta": {
+      "seconds": 0.69298,
+      "proposals": 14254763
+    }
+  },
+  {
+    "case": "t10",
+    "width": 200,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 26.533885027,
+    "score_difference": 2.6975754963132204e-11,
+    "meta": {
+      "seconds": 0.127745,
+      "proposals": 2718283
+    }
+  },
+  {
+    "case": "t10",
+    "width": 1000,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 27.6580377112,
+    "score_difference": 1.624655965315469e-11,
+    "meta": {
+      "seconds": 0.691221,
+      "proposals": 14872599
+    }
+  },
+  {
+    "case": "t15",
+    "width": 200,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 39.3472758934,
+    "score_difference": 2.0584423054970102e-11,
+    "meta": {
+      "seconds": 0.119661,
+      "proposals": 2741979
+    }
+  },
+  {
+    "case": "t15",
+    "width": 1000,
+    "returncode": 2,
+    "error": "no feasible insertion at 265\n"
+  },
+  {
+    "case": "t19",
+    "width": 200,
+    "returncode": 2,
+    "error": "no feasible insertion at 116\n"
+  },
+  {
+    "case": "t19",
+    "width": 1000,
+    "returncode": 2,
+    "error": "no feasible insertion at 264\n"
+  },
+  {
+    "case": "t23",
+    "width": 200,
+    "returncode": 2,
+    "error": "no feasible insertion at 446\n"
+  },
+  {
+    "case": "t23",
+    "width": 1000,
+    "returncode": 2,
+    "error": "no feasible insertion at 446\n"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "path": "benchmarks/v6-revised-holdout/160-windows.in",
+    "seed": 20261210100,
+    "n": 160,
+    "family": "windows"
+  },
+  {
+    "path": "benchmarks/v6-revised-holdout/225-dense.in",
+    "seed": 20261210101,
+    "n": 225,
+    "family": "dense"
+  },
+  {
+    "path": "benchmarks/v6-revised-holdout/320-random.in",
+    "seed": 20261210102,
+    "n": 320,
+    "family": "random"
+  },
+  {
+    "path": "benchmarks/v6-revised-holdout/450-windows.in",
+    "seed": 20261210103,
+    "n": 450,
+    "family": "windows"
+  },
+  {
+    "path": "benchmarks/v6-revised-holdout/500-low-gain.in",
+    "seed": 20261210104,
+    "n": 500,
+    "family": "low-gain"
+  },
+  {
+    "path": "benchmarks/v6-revised-holdout/330-clusters.in",
+    "seed": 20261210105,
+    "n": 330,
+    "family": "clusters"
+  },
+  {
+    "path": "benchmarks/v6-revised-holdout/125-tight.in",
+    "seed": 20261210106,
+    "n": 125,
+    "family": "tight"
+  },
+  {
+    "path": "benchmarks/v6-revised-holdout/280-risk-conflict.in",
+    "seed": 20261210107,
+    "n": 280,
+    "family": "risk-conflict"
+  }
+]

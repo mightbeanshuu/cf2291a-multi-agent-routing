@@ -1,0 +1,24 @@
+FB 300 a14dce2853e385e9 0.0741
+FB 300 003ed897e6247575 0.7559
+FBW 0 3000 3000 0.756
+FB 300 f370a355e7cd1a7d 0.8464
+FBW 1 3000 3000 0.846
+FBT 1.6945
+        1.72 real         1.71 user         0.00 sys
+            38404096  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2488  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 167  involuntary context switches
+         10497665898  instructions retired
+          3539971671  cycles elapsed
+            37830968  peak memory footprint

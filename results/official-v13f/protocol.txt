@@ -1,0 +1,7 @@
+v13f (v13e + regret multiplier search when the beam dies / ends against the budget; sparse family beam 4.2 s; second-round width from measured speed)
+submission 401671503, 11 Dec 16:57 IST, total 904.986 (best so far, +0.04 over v13d)
+1 47.879 70MB | 2 43.626 72MB | 3 35.091 75MB | 4 32.769 72MB | 5 29.835 73MB | 6 37.708 74MB | 7 32.115 65MB | 8 39.794 69MB | 9 29.268 72MB | 10 36.237 74MB
+11 46.815 69MB | 12 27.426 3406ms 73MB | 13 25.292 12MB | 14 46.598 72MB | 15 44.177 74MB | 16 36.127 66MB | 17 33.157 73MB | 18 29.918 75MB | 19 40.038 68MB | 20 29.281 65MB
+21 41.188 70MB | 22 29.701 73MB | 23 35.406 74MB | 24 47.821 65MB | 25 27.719 74MB     (time 4.64-4.75 s except #12 = 3.41 s)
+Memory flags: no test shows the +48 MB wall flag -> the budget wall search never triggers on the official tests (beam at multiplier 1 never dies nor ends against the budget).
+#12 stopped at 3.41 s CPU (27.426 vs 27.491 in v13d) - same kind of early stop as #10 in v13c (3.80 s, 36.06 vs 36.59): CPU time lost on a loaded judge because the deadline is wall-clock.

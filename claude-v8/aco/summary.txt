@@ -1,0 +1,18 @@
+ctrl ACO_K=0 | N 24 mean +0.0353% se 0.0347 wins 11/19 | m7 +0.0473 se 0.0377 | ho +0.0234 se 0.0598
+a_k4p5 ACO_K=4 ACO_P=5 | N 24 mean -0.1021% se 0.0393 wins 6/24 | m7 -0.1319 se 0.0492 | ho -0.0722 se 0.0623
+a_k4p15 ACO_K=4 ACO_P=15 | N 24 mean -0.1020% se 0.0538 wins 5/24 | m7 -0.2575 se 0.0394 | ho +0.0535 se 0.0785
+k4_plain ACO_K=4 | N 24 mean -0.1736% se 0.0511 wins 6/24 | m7 -0.2108 se 0.0812 | ho -0.1365 se 0.0639
+b_k4t2 ACO_K=4 ACO_T=2 | N 24 mean -0.0752% se 0.0498 wins 7/24 | m7 -0.1111 se 0.0675 | ho -0.0393 se 0.0748
+ab_k4p5t2 ACO_K=4 ACO_P=5 ACO_T=2 | N 24 mean -0.0155% se 0.0507 wins 8/24 | m7 -0.0313 se 0.0253 | ho +0.0004 se 0.1004
+c_k4p5t2f4 ACO_K=4 ACO_P=5 ACO_T=2 ACO_FIN=.4 | N 24 mean -0.0934% se 0.0439 wins 6/23 | m7 -0.1713 se 0.0585 | ho -0.0154 se 0.0596
+a_k6p5 ACO_K=6 ACO_P=5 | N 24 mean -0.1279% se 0.0472 wins 6/24 | m7 -0.1043 se 0.0625 | ho -0.1516 se 0.0727
+a_k2p5 ACO_K=2 ACO_P=5 | N 24 mean -0.0003% se 0.0601 wins 7/19 | m7 -0.0211 se 0.1082 | ho +0.0205 se 0.0576
+ab_k3p5t2 ACO_K=3 ACO_P=5 ACO_T=2 | N 24 mean -0.1319% se 0.0562 wins 5/24 | m7 -0.1644 se 0.0634 | ho -0.0994 se 0.0948
+ab_k4p10t3 ACO_K=4 ACO_P=10 ACO_T=3 | N 24 mean -0.1178% se 0.0683 wins 6/24 | m7 -0.1429 se 0.0583 | ho -0.0928 se 0.1265
+ab_k4p5t2wi0 ACO_K=4 ACO_P=5 ACO_T=2 ACO_WI=0 | N 24 mean -0.0131% se 0.0571 wins 10/22 | m7 -0.0735 se 0.0565 | ho +0.0473 se 0.0989
+ab_k8p5t2 ACO_K=8 ACO_P=5 ACO_T=2 | N 24 mean -0.2100% se 0.0555 wins 3/24 | m7 -0.3544 se 0.0796 | ho -0.0655 se 0.0523
+ab_k2p5t2 ACO_K=2 ACO_P=5 ACO_T=2 | N 24 mean -0.0736% se 0.0386 wins 4/20 | m7 -0.1393 se 0.0444 | ho -0.0079 se 0.0591
+ab_k4p5t1r5 ACO_K=4 ACO_P=5 ACO_T=1 ACO_RHO=.5 | N 24 mean -0.0835% se 0.0554 wins 6/23 | m7 -0.1272 se 0.0531 | ho -0.0398 se 0.0984
+ab_k4p2t4 ACO_K=4 ACO_P=2 ACO_T=4 | N 24 mean -0.1136% se 0.0542 wins 8/24 | m7 -0.2195 se 0.0594 | ho -0.0077 se 0.0818
+ab_k4p5t2wi1 ACO_K=4 ACO_P=5 ACO_T=2 ACO_WI=1 | N 24 mean -0.0814% se 0.0649 wins 4/22 | m7 -0.1208 se 0.0399 | ho -0.0419 se 0.1256
+c_k4p5t2f6pf2 ACO_K=4 ACO_P=5 ACO_T=2 ACO_FIN=.6 ACO_PF=2 | N 24 mean -0.0272% se 0.0463 wins 9/23 | m7 -0.0650 se 0.0724 | ho +0.0106 se 0.0589

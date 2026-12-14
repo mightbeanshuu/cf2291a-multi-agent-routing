@@ -1,0 +1,32 @@
+trace fr=0.00 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=0 C/B=0.7034 G=38755
+trace fr=0.05 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=0 C/B=0.7034 G=38755
+trace fr=0.10 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=0 C/B=0.7034 G=38755
+trace fr=0.15 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=2 C/B=0.7034 G=38755
+trace fr=0.20 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=2 C/B=0.7034 G=38755
+trace fr=0.25 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=4 C/B=0.7034 G=38755
+trace fr=0.30 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=8 C/B=0.7034 G=38755
+trace fr=0.35 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=8 C/B=0.7034 G=38755
+trace fr=0.40 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=8 C/B=0.7034 G=38755
+trace fr=0.45 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=8 C/B=0.7034 G=38755
+trace fr=0.50 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=8 C/B=0.7034 G=38755
+trace fr=0.55 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=10 C/B=0.7034 G=38755
+trace fr=0.60 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=10 C/B=0.7034 G=38755
+trace fr=0.65 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=14 C/B=0.7034 G=38755
+trace fr=0.70 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=14 C/B=0.7034 G=38755
+trace fr=0.75 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=16 C/B=0.7034 G=38755
+trace fr=0.80 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=16 C/B=0.7034 G=38755
+trace fr=0.85 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=16 C/B=0.7034 G=38755
+trace fr=0.90 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=16 C/B=0.7034 G=38755
+trace fr=0.95 T=5.39e-05 curF=10.24868 bestF=10.24868 acc=16 C/B=0.7034 G=38755
+move 0: invalid 137966 proposed 1362825 accepted 0 (0.0000%)
+move 1: invalid 137696 proposed 1365520 accepted 0 (0.0000%)
+move 2: invalid 135069 proposed 1367216 accepted 2 (0.0001%)
+move 3: invalid 135895 proposed 1365677 accepted 3 (0.0002%)
+move 4: invalid 140967 proposed 1360529 accepted 0 (0.0000%)
+move 5: invalid 147634 proposed 3025905 accepted 14 (0.0005%)
+move 6: invalid 17517 proposed 1490313 accepted 0 (0.0000%)
+move 7: invalid 305740 proposed 4218027 accepted 1 (0.0000%)
+{"score":44.008300,"F":10.24868035,"iters":16714496,"acc":20,"calib":0.00735,"cost_ratio":0.7034,"time":4.75}
+real 4.91
+user 4.70
+sys 0.04

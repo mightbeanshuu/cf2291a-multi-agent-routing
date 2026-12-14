@@ -1,0 +1,12 @@
+start 1 var 0 moves 360+3 kick 1 cur 34.8381 best 34.8512 stalls 0 elapsed 0.66
+start 2 var 3 moves 360+2 kick 1 cur 34.7913 best 34.8512 stalls 0 elapsed 1.38
+start 3 var 4 moves 323+5 kick 1 cur 34.5152 best 34.8512 stalls 0 elapsed 2.13
+start 4 var 5 moves 326+19 kick 1 cur 34.4585 best 34.8512 stalls 0 elapsed 2.92
+start 5 var 1 moves 327+4 kick 1 cur 34.4249 best 34.8512 stalls 0 elapsed 3.65
+start 6 var 2 moves 317+0 kick 1 cur 34.3911 best 34.8512 stalls 0 elapsed 4.26
+start 7 var 3 moves 333+2 kick 1 cur 34.1567 best 34.8512 stalls 0 elapsed 4.91
+start 8 var 5 moves 367+1 kick 1 cur 34.8839 best 34.8839 stalls 0 elapsed 5.77
+start 9 var 1 moves 304+7 kick 1 cur 34.0375 best 34.8839 stalls 0 elapsed 6.69
+start 10 var 2 moves 333+2 kick 1 cur 33.9377 best 34.8839 stalls 0 elapsed 7.35
+start 11 var 3 moves 327+0 kick 0 cur 34.1629 best 34.8839 stalls 0 elapsed 8.00
+DONE starts 11 attempts 12 refreshes 4 kicks 10 pts 34.883861 F 10.066445 elapsed 8.00

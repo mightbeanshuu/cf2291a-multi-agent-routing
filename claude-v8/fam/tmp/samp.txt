@@ -1,0 +1,385 @@
+Analysis of sampling v14a1g2 (pid 19034) every 1 millisecond
+Process:         v14a1g2 [19034]
+Path:            /Users/USER/Desktop/*/v14a1g2
+Load Address:    0x100128000
+Identifier:      v14a1g2
+Version:         ???
+Code Type:       ARM64
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-12-12 13:19:16.882 +0530
+Launch Time:     2026-12-12 13:19:16.480 +0530
+OS Version:      macOS 26.2 (25C56)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         176.6M
+Physical footprint (peak):  176.6M
+Idle exit:                  untracked
+----
+
+Call graph:
+    34 Thread_11014333: Main Thread
+    + 20 _dyld_start  (in dyld) + 0  [0x1003989c0]
+    + 7 start  (in dyld) + 7104  [0x18049dd04]
+    + ! 7 dyld4::prepare(dyld4::APIs&, mach_o::Header const*)  (in dyld) + 2996  [0x18049f0e4]
+    + !   7 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld) + 432  [0x1804ae2c4]
+    + !     6 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld) + 544  [0x1804e5964]
+    + !     : 5 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 264  [0x1804e5554]
+    + !     : | 5 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x1804ceaec]
+    + !     : |   5 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 220  [0x1804ce760]
+    + !     : |     5 mach_msg_overwrite  (in dyld) + 244  [0x18051d454]
+    + !     : |       5 mach_msg2_internal  (in dyld) + 76  [0x18051d2a8]
+    + !     : |         5 mach_msg2_trap  (in dyld) + 8  [0x18049672c]
+    + !     : 1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 580  [0x1804e5690]
+    + !     :   1 dyld4::RemoteNotificationResponder::notifyMonitorOfImageListChanges(bool, unsigned int, mach_header const**, char const**, unsigned long long)  (in dyld) + 484  [0x1804cea00]
+    + !     :     1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 220  [0x1804ce760]
+    + !     :       1 mach_msg_overwrite  (in dyld) + 244  [0x18051d454]
+    + !     :         1 mach_msg2_internal  (in dyld) + 76  [0x18051d2a8]
+    + !     :           1 mach_msg2_trap  (in dyld) + 8  [0x18049672c]
+    + !     1 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld) + 324  [0x1804e5888]
+    + !       1 dyld4::ExternallyViewableState::generateAtlas(lsl::Allocator&)  (in dyld) + 84  [0x1804e3e40]
+    + !         1 dyld4::ExternallyViewableState::generateCompactInfo(lsl::Allocator&, AAREncoder&)  (in dyld) + 652  [0x1804e3af0]
+    + !           1 dyld4::Atlas::ProcessSnapshot::addImages(dyld4::RuntimeState*, lsl::Vector<AuthenticatedValue<dyld4::Loader const*>>&)  (in dyld) + 204  [0x180502d60]
+    + !             1 dyld4::Atlas::Image::Image(dyld4::RuntimeState*, lsl::Allocator&, lsl::SharedPtr<dyld4::Atlas::Mapper>&, dyld4::Loader const*)  (in dyld) + 232  [0x180502270]
+    + !               1 dyld4::FileRecord::FileRecord(dyld4::FileManager&, unsigned long long, unsigned long long, unsigned long long)  (in dyld) + 44  [0x1805005a4]
+    + !                 1 dyld4::FileManager::uuidForFileSystem(unsigned long long) const  (in dyld) + 260  [0x1804fff04]
+    + !                   1 dyld4::FileManager::reloadFSInfos() const  (in dyld) + 744  [0x1804ffc5c]
+    + !                     1 <deduplicated_symbol>  (in dyld) + 8  [0x180497e90]
+    + 3 start  (in dyld) + 4076  [0x18049d130]
+    + ! 3 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 1660  [0x1804e4d80]
+    + !   3 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 264  [0x1804e5554]
+    + !     3 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x1804ceaec]
+    + !       3 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 220  [0x1804ce760]
+    + !         3 mach_msg_overwrite  (in dyld) + 244  [0x18051d454]
+    + !           3 mach_msg2_internal  (in dyld) + 76  [0x18051d2a8]
+    + !             3 mach_msg2_trap  (in dyld) + 8  [0x18049672c]
+    + 2 start  (in dyld) + 6060  [0x10039c8f0]
+    + ! 2 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 1660  [0x1003e3d80]
+    + !   1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 264  [0x1003e4554]
+    + !   : 1 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x1003cdaec]
+    + !   :   1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 220  [0x1003cd760]
+    + !   :     1 mach_msg_overwrite  (in dyld) + 244  [0x10041c454]
+    + !   :       1 mach_msg2_internal  (in dyld) + 76  [0x10041c2a8]
+    + !   :         1 mach_msg2_trap  (in dyld) + 8  [0x10039572c]
+    + !   1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 636  [0x1003e46c8]
+    + !     1 lsl::Allocator::~Allocator()  (in dyld) + 36  [0x1003c99c4]
+    + !       1 mach_vm_deallocate  (in dyld) + 40  [0x100397de4]
+    + !         1 _kernelrpc_mach_vm_deallocate_trap  (in dyld) + 8  [0x1003955a0]
+    + 1 start  (in dyld) + 4712  [0x10039c3ac]
+    + ! 1 lsl::Allocator::aligned_alloc(unsigned long long, unsigned long long)  (in dyld) + 160  [0x1003c9b00]
+    + !   1 lsl::Allocator::Pool::aligned_alloc(unsigned long long, unsigned long long)  (in dyld) + 200  [0x1003c9dc0]
+    + !     1 lsl::Allocator::AllocationMetadata::AllocationMetadata(lsl::Allocator::AllocationMetadata*, unsigned long long, unsigned long long, unsigned long long)  (in dyld) + 44  [0x1003ca588]
+    + 1 start  (in dyld) + 4752  [0x10039c3d4]
+    +   1 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 1660  [0x1003e3d80]
+    +     1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 580  [0x1003e4690]
+    +       1 dyld4::RemoteNotificationResponder::notifyMonitorOfImageListChanges(bool, unsigned int, mach_header const**, char const**, unsigned long long)  (in dyld) + 484  [0x1003cda00]
+    +         1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 220  [0x1003cd760]
+    +           1 mach_msg_overwrite  (in dyld) + 244  [0x10041c454]
+    +             1 mach_msg2_internal  (in dyld) + 76  [0x10041c2a8]
+    +               1 mach_msg2_trap  (in dyld) + 8  [0x10039572c]
+    2172 Thread_11014333   DispatchQueue_1: com.apple.main-thread  (serial)
+      2172 start  (in dyld) + 7184  [0x18049dd54]
+        1802 main  (in v14a1g2) + 28740  [0x10012f780]  submission.cpp:565
+        ! 704 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 13508  [0x100145768]  submission.cpp:236
+        ! : 384 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17976,17692,...  [0x1001468dc,0x1001467c0,...]  submission.cpp:0
+        ! : 249 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17788,17936,...  [0x100146820,0x1001468b4,...]  submission.cpp:288
+        ! : 30 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17948,17944,...  [0x1001468c0,0x1001468bc,...]  submission.cpp:289
+        ! : 10 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17576  [0x10014674c]  submission.cpp:284
+        ! : 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17516,17540  [0x100146710,0x100146728]  submission.cpp:282
+        ! : 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17696,17700,...  [0x1001467c4,0x1001467c8,...]  submission.cpp:287
+        ! : 6 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17668,17600,...  [0x1001467a8,0x100146764,...]  submission.cpp:286
+        ! : 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17092  [0x100146568]  submission.cpp:264
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17056  [0x100146544]  submission.cpp:262
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17236  [0x1001465f8]  submission.cpp:268
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 18852  [0x100146c48]  submission.cpp:297
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17440  [0x1001466c4]  submission.cpp:269
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19580  [0x100146f20]  submission.cpp:299
+        ! 344 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 16256  [0x100146224]  submission.cpp:260
+        ! : 244 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 16508,16612,...  [0x100146320,0x100146388,...]  submission.cpp:260
+        ! : 63 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17976,17564,...  [0x1001468dc,0x100146740,...]  submission.cpp:0
+        ! : 30 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17788,17856,...  [0x100146820,0x100146864,...]  submission.cpp:288
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17604,17668  [0x100146768,0x1001467a8]  submission.cpp:286
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17948  [0x1001468c0]  submission.cpp:289
+        ! : 1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18086f11c]
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17704  [0x1001467cc]  submission.cpp:287
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19592  [0x100146f2c]  submission.cpp:299
+        ! 299 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23668  [0x100147f18]  submission.cpp:318
+        ! : 167 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 24648,24324,...  [0x1001482ec,0x1001481a8,...]  submission.cpp:318
+        ! : 126 _platform_memmove  (in libsystem_platform.dylib) + 180,196,...  [0x18086f414,0x18086f424,...]
+        ! : 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23668  [0x100147f18]  submission.cpp:0
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 22992  [0x100147c74]  vector.h:0
+        ! : 1 DYLD-STUB$$memcpy  (in v14a1g2) + 4  [0x100160c2c]
+        ! 191 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19284  [0x100146df8]  submission.cpp:300
+        ! : 65 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19960,19956  [0x10014709c,0x100147098]  submission.cpp:300
+        ! : 49 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 21784,21808,...  [0x1001477bc,0x1001477d4,...]  submission.cpp:307
+        ! : 38 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 21200,21196,...  [0x100147574,0x100147570,...]  submission.cpp:302
+        ! : 12 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 22540,22524,...  [0x100147ab0,0x100147aa0,...]  submission.cpp:311
+        ! : 11 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 21744,21756,...  [0x100147794,0x1001477a0,...]  submission.cpp:306
+        ! : 8 <deduplicated_symbol>  (in v14a1g2) + 156  [0x100155498]
+        ! : | 8 __bzero  (in libsystem_platform.dylib) + 64,68  [0x18086f070,0x18086f074]
+        ! : 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 21700,21648  [0x100147768,0x100147734]  submission.cpp:305
+        ! : 1 <deduplicated_symbol>  (in v14a1g2) + 196  [0x1001554c0]
+        ! :   1 __bzero  (in libsystem_platform.dylib) + 64  [0x18086f070]
+        ! 62 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23576  [0x100147ebc]  submission.cpp:318
+        ! : 39 _platform_memmove  (in libsystem_platform.dylib) + 180,200,...  [0x18086f414,0x18086f428,...]
+        ! : 18 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23584,24648,...  [0x100147ec4,0x1001482ec,...]  submission.cpp:318
+        ! : 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23576  [0x100147ebc]  submission.cpp:0
+        ! : 2 DYLD-STUB$$memcpy  (in v14a1g2) + 4  [0x100160c2c]
+        ! 32 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23056  [0x100147cb4]  submission.cpp:312
+        ! : 20 <deduplicated_symbol>  (in v14a1g2) + 352,24,...  [0x100153c44,0x100153afc,...]
+        ! : 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23160,23172,...  [0x100147d1c,0x100147d28,...]  submission.cpp:313
+        ! : 5 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23248,23260  [0x100147d74,0x100147d80]  submission.cpp:314
+        ! 30 ???  (in <unknown binary>)  [0x3]
+        ! : 15 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17692,17976,...  [0x1001467c0,0x1001468dc,...]  submission.cpp:0
+        ! : 10 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17788,17908,...  [0x100146820,0x100146898,...]  submission.cpp:288
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17948  [0x1001468c0]  submission.cpp:289
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17668  [0x1001467a8]  submission.cpp:286
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17700  [0x1001467c8]  submission.cpp:287
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19568  [0x100146f14]  submission.cpp:299
+        ! 28 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23624  [0x100147eec]  submission.cpp:318
+        ! : 22 _platform_memmove  (in libsystem_platform.dylib) + 180,204,...  [0x18086f414,0x18086f42c,...]
+        ! : 5 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23624,23652  [0x100147eec,0x100147f08]  submission.cpp:318
+        ! : 1 DYLD-STUB$$memcpy  (in v14a1g2) + 4  [0x100160c2c]
+        ! 19 ???  (in <unknown binary>)  [0x1]
+        ! : 9 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17956,17512,...  [0x1001468c8,0x10014670c,...]  submission.cpp:0
+        ! : 6 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17788,17860,...  [0x100146820,0x100146868,...]  submission.cpp:288
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17668,17680  [0x1001467a8,0x1001467b4]  submission.cpp:286
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 18504  [0x100146aec]  submission.cpp:274
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17576  [0x10014674c]  submission.cpp:284
+        ! 19 ???  (in <unknown binary>)  [0x2]
+        ! : 12 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17692,17976,...  [0x1001467c0,0x1001468dc,...]  submission.cpp:0
+        ! : 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17788,17860,...  [0x100146820,0x100146868,...]  submission.cpp:288
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 18460,18504  [0x100146ac0,0x100146aec]  submission.cpp:274
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17576  [0x10014674c]  submission.cpp:284
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19576  [0x100146f1c]  submission.cpp:299
+        ! 19 ???  (in <unknown binary>)  [0x4]
+        ! : 11 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17512,17564,...  [0x10014670c,0x100146740,...]  submission.cpp:0
+        ! : 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17788,17908,...  [0x100146820,0x100146898,...]  submission.cpp:288
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17428  [0x1001466b8]  submission.cpp:269
+        ! 12 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23332  [0x100147dc8]  submission.cpp:315
+        ! : 6 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23484,23392,...  [0x100147e60,0x100147e04,...]  submission.cpp:0
+        ! : 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23368,23388,...  [0x100147dec,0x100147e00,...]  submission.cpp:316
+        ! : 2 <deduplicated_symbol>  (in v14a1g2) + 64,528  [0x1001537c0,0x100153990]
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23432  [0x100147e2c]  submission.cpp:317
+        ! 8 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 14328  [0x100145a9c]  submission.cpp:245
+        ! : 6 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 14528,14520,...  [0x100145b64,0x100145b5c,...]  submission.cpp:248
+        ! : 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 14432,14600  [0x100145b04,0x100145bac]  submission.cpp:249
+        ! 8 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 20072  [0x10014710c]  submission.cpp:301
+        ! : 7 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 21196,21180,...  [0x100147570,0x100147560,...]  submission.cpp:302
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 21808  [0x1001477d4]  submission.cpp:307
+        ! 6 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 18484,18460,...  [0x100146ad8,0x100146ac0,...]  submission.cpp:274
+        ! 3 <deduplicated_symbol>  (in v14a1g2) + 776,780,...  [0x100153a88,0x100153a8c,...]
+        ! 3 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 12020  [0x100145198]  submission.cpp:208
+        ! : 3 <deduplicated_symbol>  (in v14a1g2) + 152  [0x100153cfc]
+        ! :   3 __bzero  (in libsystem_platform.dylib) + 64  [0x18086f070]
+        ! 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 11904  [0x100145124]  submission.cpp:207
+        ! : 2 __bzero  (in libsystem_platform.dylib) + 64  [0x18086f070]
+        ! 2 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 12916  [0x100145518]  submission.cpp:216
+        ! : 2 <deduplicated_symbol>  (in v14a1g2) + 196  [0x1001554c0]
+        ! :   2 __bzero  (in libsystem_platform.dylib) + 64  [0x18086f070]
+        ! 1 <deduplicated_symbol>  (in v14a1g2) + 368  [0x100153c54]
+        ! 1 ???  (in <unknown binary>)  [0x7a8000059]
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 7736  [0x1001440dc]  submission.cpp:180
+        ! 1 ???  (in <unknown binary>)  [0x7a8000145]
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 8004  [0x1001441e8]  submission.cpp:179
+        ! 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 18456  [0x100146abc]  submission.cpp:0
+        ! 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 1400  [0x10014281c]  submission.cpp:158
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 1528  [0x10014289c]  submission.cpp:158
+        ! 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 3320  [0x100142f9c]  submission.cpp:166
+        ! : 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 3956  [0x100143218]  submission.cpp:167
+        ! 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 11928  [0x10014513c]  submission.cpp:207
+        ! : 1 __bzero  (in libsystem_platform.dylib) + 64  [0x18086f070]
+        ! 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 12068  [0x1001451c8]  submission.cpp:208
+        ! : 1 <deduplicated_symbol>  (in v14a1g2) + 196  [0x1001562ac]
+        ! :   1 __bzero  (in libsystem_platform.dylib) + 64  [0x18086f070]
+        ! 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 12844  [0x1001454d0]  submission.cpp:216
+        ! : 1 __bzero  (in libsystem_platform.dylib) + 64  [0x18086f070]
+        ! 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 12976  [0x100145554]  submission.cpp:216
+        ! : 1 <deduplicated_symbol>  (in v14a1g2) + 196  [0x1001554c0]
+        ! :   1 __bzero  (in libsystem_platform.dylib) + 64  [0x18086f070]
+        ! 1 fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 13080  [0x1001455bc]  submission.cpp:216
+        !   1 <deduplicated_symbol>  (in v14a1g2) + 196  [0x1001562ac]
+        !     1 __bzero  (in libsystem_platform.dylib) + 68  [0x18086f074]
+        175 main  (in v14a1g2) + 25968  [0x10012ecac]  submission.cpp:546
+        ! 88 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 13316  [0x10013e020]  submission.cpp:236
+        ! : 42 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17776,17364,...  [0x10013f18c,0x10013eff0,...]  submission.cpp:0
+        ! : 19 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17588,17660,...  [0x10013f0d0,0x10013f118,...]  submission.cpp:288
+        ! : 16 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19372,19388,...  [0x10013f7c8,0x10013f7d8,...]  submission.cpp:299
+        ! : 3 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17744,17748,...  [0x10013f16c,0x10013f170,...]  submission.cpp:289
+        ! : 3 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 18680  [0x10013f514]  submission.cpp:297
+        ! : 2 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17316  [0x10013efc0]  submission.cpp:282
+        ! : 1 clock  (in libsystem_c.dylib) + 52  [0x1807174c8]
+        ! : | 1 getrusage  (in libsystem_kernel.dylib) + 8  [0x18082a7b8]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17368  [0x10013eff4]  submission.cpp:283
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17500  [0x10013f078]  submission.cpp:287
+        ! 25 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 16056  [0x10013ead4]  submission.cpp:260
+        ! : 18 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 16188,16452,...  [0x10013eb58,0x10013ec60,...]  submission.cpp:260
+        ! : 3 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19360,19364,...  [0x10013f7bc,0x10013f7c0,...]  submission.cpp:299
+        ! : 2 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17312,17776  [0x10013efbc,0x10013f18c]  submission.cpp:0
+        ! : 2 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17660,17736  [0x10013f118,0x10013f164]  submission.cpp:288
+        ! 14 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 14140  [0x10013e358]  submission.cpp:245
+        ! : 9 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 14348,14372,...  [0x10013e428,0x10013e440,...]  submission.cpp:248
+        ! : 3 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 14408,14240  [0x10013e464,0x10013e3bc]  submission.cpp:249
+        ! : 2 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 14200,14208  [0x10013e394,0x10013e39c]  submission.cpp:246
+        ! 13 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23460  [0x1001407c0]  submission.cpp:318
+        ! : 10 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 24064,24480,...  [0x100140a1c,0x100140bbc,...]  submission.cpp:318
+        ! : 3 _platform_memmove  (in libsystem_platform.dylib) + 180,204  [0x18086f414,0x18086f42c]
+        ! 12 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19080  [0x10013f6a4]  submission.cpp:300
+        ! : 6 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 20996,21012,...  [0x10013fe20,0x10013fe30,...]  submission.cpp:302
+        ! : 4 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19756  [0x10013f948]  submission.cpp:300
+        ! : 2 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 22188,22352  [0x1001402c8,0x10014036c]  submission.cpp:311
+        ! 4 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23368  [0x100140764]  submission.cpp:318
+        ! : 3 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x18086f414]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 24440  [0x100140b94]  submission.cpp:318
+        ! 3 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 22848  [0x10014055c]  submission.cpp:312
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 22916  [0x1001405a0]  submission.cpp:0
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23028  [0x100140610]  submission.cpp:313
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23040  [0x10014061c]  submission.cpp:314
+        ! 2 ???  (in <unknown binary>)  [0x1]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17484  [0x10013f068]  submission.cpp:287
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17744  [0x10013f16c]  submission.cpp:289
+        ! 2 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 15372  [0x10013e828]  submission.cpp:257
+        ! : 1 <deduplicated_symbol>  (in v14a1g2) + 2056  [0x100156b44]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 15712  [0x10013e97c]  submission.cpp:257
+        ! 2 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23416  [0x100140794]  submission.cpp:318
+        ! : 1 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x18086f414]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 23416  [0x100140794]  submission.cpp:318
+        ! 1 <deduplicated_symbol>  (in v14a1g2) + 368  [0x100153c54]
+        ! 1 ???  (in <unknown binary>)  [0x2]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 18280  [0x10013f384]  submission.cpp:274
+        ! 1 ???  (in <unknown binary>)  [0x3]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 17484  [0x10013f068]  submission.cpp:287
+        ! 1 ???  (in <unknown binary>)  [0x7]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19372  [0x10013f7c8]  submission.cpp:299
+        ! 1 ???  (in <unknown binary>)  [0x7a80c807a]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 7268  [0x10013c880]  submission.cpp:175
+        ! 1 ???  (in <unknown binary>)  [0x7a80c816d]
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 8024  [0x10013cb74]  submission.cpp:179
+        ! 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 972  [0x10013afe8]  submission.cpp:155
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 1200  [0x10013b0cc]  submission.cpp:156
+        ! 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 3312  [0x10013b90c]  submission.cpp:166
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 3904  [0x10013bb5c]  submission.cpp:167
+        ! 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 18852  [0x10013f5c0]  submission.cpp:297
+        ! : 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19376  [0x10013f7cc]  submission.cpp:299
+        ! 1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 19868  [0x10013f9b8]  submission.cpp:301
+        !   1 fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 20980  [0x10013fe10]  submission.cpp:302
+        110 main  (in v14a1g2) + 66884  [0x100138c80]  submission.cpp:427
+        ! 47 main  (in v14a1g2) + 67224,67220,...  [0x100138dd4,0x100138dd0,...]  submission.cpp:428
+        ! 37 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 1380  [0x1001598f8]  sort.h:824
+        ! : 24 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 1380  [0x1001598f8]  sort.h:824
+        ! : | 8 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 1252,1264,...  [0x100159878,0x100159884,...]  sort.h:804
+        ! : | 8 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 1380  [0x1001598f8]  sort.h:824
+        ! : | + 4 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 2620,2696  [0x100159dd0,0x100159e1c]  sort.h:761
+        ! : | + 2 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 1380  [0x1001598f8]  sort.h:824
+        ! : | + ! 2 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 2668,2696  [0x100159e00,0x100159e1c]  sort.h:761
+        ! : | + 1 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 1840  [0x100159ac4]  sort.h:759
+        ! : | + 1 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 2940  [0x100159f10]  sort.h:829
+        ! : | 7 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 2696,2668  [0x100159e1c,0x100159e00]  sort.h:761
+        ! : | 1 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 80  [0x1001593e4]  sort.h:731
+        ! : 6 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 1264,1252  [0x100159884,0x100159878]  sort.h:804
+        ! : 5 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 2620,2684,...  [0x100159dd0,0x100159e10,...]  sort.h:761
+        ! : 1 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 1840  [0x100159ac4]  sort.h:759
+        ! : 1 std::__sort5[abi:ne200100]<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, 0>(std::pair<double, int>*, std::pair<double, int>*, std::pair<double, int>*, std::pair<double, int>*, std::pair<double, int>*, main::$_9&)  (in v14a1g2) + 252  [0x10015a024]  sort.h:213
+        ! 13 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 1252,1240,...  [0x100159878,0x10015986c,...]  sort.h:804
+        ! 6 main  (in v14a1g2) + 66528,66620,...  [0x100138b1c,0x100138b78,...]  submission.cpp:0
+        ! 2 main  (in v14a1g2) + 66440  [0x100138ac4]  submission.cpp:416
+        ! 2 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 2952  [0x100159f1c]  sort.h:829
+        ! 1 main  (in v14a1g2) + 66416  [0x100138aac]  submission.cpp:415
+        ! 1 main  (in v14a1g2) + 66580  [0x100138b50]  submission.cpp:419
+        ! 1 std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 2696  [0x100159e1c]  sort.h:761
+        33 ???  (in <unknown binary>)  [0x8]
+        ! 33 main  (in v14a1g2) + 23140,22992,...  [0x10012e1a0,0x10012e10c,...]  submission.cpp:545
+        21 main  (in v14a1g2) + 17764  [0x10012cca0]  submission.cpp:524
+        ! 14 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 1008  [0x10015d528]  sort.h:824
+        ! : 9 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 1008  [0x10015d528]  sort.h:824
+        ! : | 6 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 1008  [0x10015d528]  sort.h:824
+        ! : | + 2 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 836,876  [0x10015d47c,0x10015d4a4]  sort.h:804
+        ! : | + 2 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 1008  [0x10015d528]  sort.h:824
+        ! : | + ! 2 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 3444,3552  [0x10015deac,0x10015df18]  sort.h:761
+        ! : | + 1 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 3552  [0x10015df18]  sort.h:761
+        ! : | + 1 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 372  [0x10015d2ac]  sort.h:785
+        ! : | +   1 std::__sort3[abi:ne200100]<std::_ClassicAlgPolicy, main::$_15&, int*, 0>(int*, int*, int*, main::$_15&)  (in v14a1g2) + 204  [0x10015e010]  sort.h:117
+        ! : | 2 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 796,820  [0x10015d454,0x10015d46c]  sort.h:804
+        ! : | 1 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 3520  [0x10015def8]  sort.h:761
+        ! : 4 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 720,796,...  [0x10015d408,0x10015d454,...]  sort.h:804
+        ! : 1 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 3552  [0x10015df18]  sort.h:761
+        ! 6 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 836,796,...  [0x10015d47c,0x10015d454,...]  sort.h:804
+        ! 1 std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 3352  [0x10015de50]  sort.h:761
+        14 main  (in v14a1g2) + 17288  [0x10012cac4]  submission.cpp:523
+        ! 10 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 972  [0x10015bef8]  sort.h:824
+        ! : 8 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 972  [0x10015bef8]  sort.h:824
+        ! : | 5 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 972  [0x10015bef8]  sort.h:824
+        ! : | + 2 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 784,840  [0x10015be3c,0x10015be74]  sort.h:804
+        ! : | + 1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 1928  [0x10015c2b4]  sort.h:759
+        ! : | + 1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 3376  [0x10015c85c]  sort.h:761
+        ! : | + 1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 972  [0x10015bef8]  sort.h:824
+        ! : | +   1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 972  [0x10015bef8]  sort.h:824
+        ! : | +     1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 972  [0x10015bef8]  sort.h:824
+        ! : | +       1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 972  [0x10015bef8]  sort.h:824
+        ! : | +         1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 3376  [0x10015c85c]  sort.h:761
+        ! : | 2 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 3376  [0x10015c85c]  sort.h:761
+        ! : | 1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 812  [0x10015be58]  sort.h:804
+        ! : 1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 3184  [0x10015c79c]  sort.h:761
+        ! : 1 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 652  [0x10015bdb8]  sort.h:804
+        ! 4 std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 812  [0x10015be58]  sort.h:804
+        9 ???  (in <unknown binary>)  [0x7a8000020]
+        ! 9 main  (in v14a1g2) + 23660,23700,...  [0x10012e3a8,0x10012e3d0,...]  submission.cpp:545
+        2 main  (in v14a1g2) + 1036  [0x100128b48]  submission.cpp:343
+        ! 1 FastInput::number()  (in v14a1g2) + 224  [0x10013a2f8]  submission.cpp:91
+        ! : 1 fread  (in libsystem_c.dylib) + 148  [0x180705d78]
+        ! :   1 __fread  (in libsystem_c.dylib) + 348  [0x1806fd3b0]
+        ! :     1 __srefill1  (in libsystem_c.dylib) + 36  [0x1806fd18c]
+        ! :       1 _sread  (in libsystem_c.dylib) + 32  [0x1806fd1f8]
+        ! :         1 __sread  (in libsystem_c.dylib) + 24  [0x1807206e4]
+        ! :           1 __read_nocancel  (in libsystem_kernel.dylib) + 8  [0x180824c98]
+        ! 1 main  (in v14a1g2) + 1024  [0x100128b3c]  submission.cpp:343
+        2 main  (in v14a1g2) + 1100  [0x100128b88]  submission.cpp:344
+        ! 1 FastInput::number()  (in v14a1g2) + 340  [0x10013a36c]  submission.cpp:91
+        ! : 1 fread  (in libsystem_c.dylib) + 148  [0x180705d78]
+        ! :   1 __fread  (in libsystem_c.dylib) + 348  [0x1806fd3b0]
+        ! :     1 __srefill1  (in libsystem_c.dylib) + 36  [0x1806fd18c]
+        ! :       1 _sread  (in libsystem_c.dylib) + 32  [0x1806fd1f8]
+        ! :         1 __sread  (in libsystem_c.dylib) + 24  [0x1807206e4]
+        ! :           1 __read_nocancel  (in libsystem_kernel.dylib) + 8  [0x180824c98]
+        ! 1 FastInput::number()  (in v14a1g2) + 360  [0x10013a380]  submission.cpp:91
+        1 main  (in v14a1g2) + 432  [0x1001288ec]  submission.cpp:339
+        ! 1 FastInput::number()  (in v14a1g2) + 104  [0x10013a280]  submission.cpp:91
+        !   1 fread  (in libsystem_c.dylib) + 148  [0x180705d78]
+        !     1 __fread  (in libsystem_c.dylib) + 348  [0x1806fd3b0]
+        !       1 __srefill1  (in libsystem_c.dylib) + 36  [0x1806fd18c]
+        !         1 _sread  (in libsystem_c.dylib) + 32  [0x1806fd1f8]
+        !           1 __sread  (in libsystem_c.dylib) + 24  [0x1807206e4]
+        !             1 __read_nocancel  (in libsystem_kernel.dylib) + 8  [0x180824c98]
+        1 main  (in v14a1g2) + 1524  [0x100128d30]  submission.cpp:345
+        ! 1 std::vector<bool>::vector(std::vector<bool> const&)  (in v14a1g2) + 208  [0x100157d68]  vector_bool.h:707
+        1 main  (in v14a1g2) + 4576  [0x10012991c]  submission.cpp:364
+        ! 1 main  (in v14a1g2) + 8540  [0x10012a898]  submission.cpp:389
+        1 main  (in v14a1g2) + 16448  [0x10012c77c]  submission.cpp:517
+          1 main  (in v14a1g2) + 16624  [0x10012c82c]  submission.cpp:517
+
+Total number in stack (recursive counted multiple, when >=5):
+        10       __bzero  (in libsystem_platform.dylib) + 0  [0x18086f030]
+        10       fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 0  [0x1001422a4]  submission.cpp:0
+        7       std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 972  [0x10015bef8]  sort.h:824
+        6       _platform_memmove  (in libsystem_platform.dylib) + 0  [0x18086f360]
+        6       fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2) + 0  [0x1001422a4]  submission.cpp:288
+        5       std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2) + 0  [0x10015d138]  sort.h:761
+        5       std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2) + 0  [0x100159394]  sort.h:761
+
+Sort by top of stack, same collapsed (when >= 5):
+        fastBeam<main::$_21>(FBIn const&, int, int, int, int, double, double, main::$_21, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2)        1563
+        _platform_memmove  (in libsystem_platform.dylib)        194
+        fastBeam<main::$_17>(FBIn const&, int, int, int, int, double, double, main::$_17, FBStat*, int, double, double, double const*, double const*)  (in v14a1g2)        165
+        main  (in v14a1g2)        102
+        std::__introsort<std::_ClassicAlgPolicy, main::$_9&, std::pair<double, int>*, false>(std::pair<double, int>*, std::pair<double, int>*, main::$_9&, std::iterator_traits<std::pair<double, int>*>::difference_type, bool)  (in v14a1g2)        52
+        <deduplicated_symbol>  (in v14a1g2)        28
+        __bzero  (in libsystem_platform.dylib)        21
+        _dyld_start  (in dyld)        20
+        std::__introsort<std::_ClassicAlgPolicy, main::$_15&, int*, false>(int*, int*, main::$_15&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2)        20
+        std::__introsort<std::_ClassicAlgPolicy, main::$_14&, int*, false>(int*, int*, main::$_14&, std::iterator_traits<int*>::difference_type, bool)  (in v14a1g2)        14
+        mach_msg2_trap  (in dyld)        11
+
+Binary images description not available
+

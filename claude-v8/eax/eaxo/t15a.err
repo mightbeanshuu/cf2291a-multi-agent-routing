@@ -1,0 +1,4 @@
+pop=14 bestParent score=43.9134  t=0.1
+gen 7 t=60.1 bestChild-A dF mean -0.00906 max 0.01502 | child=668 feas=550 rep=492 impA=0 impBest=0 popF max 10.218547 mean 10.214548
+cycles by size [<=2,<=5,<=10,<=30,<=100,>100]: 24 62 71 77 124 44
+EAX: bestParent 43.9134 -> 43.9134 (+0.000%) feasible=1

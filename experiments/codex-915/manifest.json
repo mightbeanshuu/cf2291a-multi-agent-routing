@@ -1,0 +1,226 @@
+{
+  "status": "completed evaluation; no experimental candidate promoted; 910+ not achieved",
+  "target_official_score": 910,
+  "target_achieved": false,
+  "baseline_source": "releases/v14s3-verified/submission.cpp",
+  "baseline_sha256": "45320d1665a23121213ab5ce304abaec8db8f6932394031f5153bdbc420106ae",
+  "recorded_official_best": 907.236,
+  "reports": [
+    {
+      "method": "marginal",
+      "path": "results/c915-marginal/report.json",
+      "runs": 32,
+      "valid_outputs": 32,
+      "failed_constructions": 0,
+      "groups": {
+        "0": {
+          "runs": 8,
+          "score_sum": 312.7573642417,
+          "cpu_sum": 8.458808999999999
+        },
+        "0.5": {
+          "runs": 8,
+          "score_sum": 312.5415324693,
+          "cpu_sum": 15.312026999999999
+        },
+        "1": {
+          "runs": 8,
+          "score_sum": 312.8457518203999,
+          "cpu_sum": 15.470058
+        },
+        "2": {
+          "runs": 8,
+          "score_sum": 312.6428800362,
+          "cpu_sum": 15.30894
+        }
+      }
+    },
+    {
+      "method": "fragment",
+      "path": "results/c915-fragment/report.json",
+      "runs": 24,
+      "valid_outputs": 24,
+      "failed_constructions": 0,
+      "groups": {
+        "0.15": {
+          "runs": 8,
+          "score_sum": 312.7573642417,
+          "cpu_sum": 18.572751999999998
+        },
+        "0.3": {
+          "runs": 8,
+          "score_sum": 312.7628154705,
+          "cpu_sum": 21.679232
+        },
+        "0.5": {
+          "runs": 8,
+          "score_sum": 312.7649257499,
+          "cpu_sum": 24.018520000000002
+        }
+      }
+    },
+    {
+      "method": "stream",
+      "path": "results/c915-stream/report.json",
+      "runs": 32,
+      "valid_outputs": 32,
+      "failed_constructions": 0,
+      "groups": {
+        "0": {
+          "runs": 8,
+          "score_sum": 312.7372635981,
+          "cpu_sum": 10.597871
+        },
+        "4": {
+          "runs": 8,
+          "score_sum": 313.2458747566,
+          "cpu_sum": 13.166153000000001
+        },
+        "8": {
+          "runs": 8,
+          "score_sum": 313.099407582,
+          "cpu_sum": 12.999760000000002
+        },
+        "16": {
+          "runs": 8,
+          "score_sum": 313.3368062091,
+          "cpu_sum": 12.561354999999999
+        }
+      }
+    },
+    {
+      "method": "pool",
+      "path": "results/c915-pool/report.json",
+      "runs": 16,
+      "valid_outputs": 16,
+      "failed_constructions": 0,
+      "groups": {
+        "0": {
+          "runs": 8,
+          "score_sum": 312.7372635981,
+          "cpu_sum": 15.736360000000001
+        },
+        "1": {
+          "runs": 8,
+          "score_sum": 312.7372635981,
+          "cpu_sum": 16.091763999999998
+        }
+      }
+    },
+    {
+      "method": "matching",
+      "path": "results/c915-matching/report.json",
+      "runs": 24,
+      "valid_outputs": 10,
+      "failed_constructions": 14
+    },
+    {
+      "method": "matching-hub",
+      "path": "results/c915-matching-hub/report.json",
+      "runs": 24,
+      "valid_outputs": 14,
+      "failed_constructions": 10
+    },
+    {
+      "method": "matching-tune",
+      "path": "results/c915-matching-tune/report.json",
+      "runs": 18,
+      "valid_outputs": 18,
+      "failed_constructions": 0
+    },
+    {
+      "method": "matching-check",
+      "path": "results/c915-matching-check/report.json",
+      "runs": 18,
+      "valid_outputs": 18,
+      "failed_constructions": 0
+    },
+    {
+      "method": "carry",
+      "path": "results/c915-carry/report.json",
+      "runs": 32,
+      "valid_outputs": 32,
+      "failed_constructions": 0,
+      "groups": {
+        "0": {
+          "runs": 8,
+          "score_sum": 312.7573642417,
+          "cpu_sum": 8.11726
+        },
+        ".25": {
+          "runs": 8,
+          "score_sum": 312.5276010082,
+          "cpu_sum": 8.274211000000001
+        },
+        ".5": {
+          "runs": 8,
+          "score_sum": 312.67828875059996,
+          "cpu_sum": 8.27003
+        },
+        ".75": {
+          "runs": 8,
+          "score_sum": 312.7933732885,
+          "cpu_sum": 8.379892
+        }
+      }
+    }
+  ],
+  "completed_runs": 236,
+  "valid_outputs": 212,
+  "files": {
+    "experiments/codex-915/beam-marginal.h": "0f9bab7b457c2e17a3e3a7081f03c1755b63ba3e09547f3e31d4c9a1b57ad5b1",
+    "experiments/codex-915/pilot_matching.py": "4a300a43793a50e5faf55da7a8ff0df1aecc6cfe758217deb5fdab7a60e1803b",
+    "experiments/codex-915/pilot.py": "c5ce4128c83a0f8c13a1a2e7d0d67abe3e3717b5762dfd02b5c4a5dde7cbd863",
+    "experiments/codex-915/beam-pool.h": "1543e45505229126cb0371511b8b5a665d08158ac0c6e320df4f0012f9f52f85",
+    "experiments/codex-915/pilot_fragment.py": "82adb438f49b511ed781cc7a7d2a347d62d99a0d69db22941f96c7f7c478df51",
+    "experiments/codex-915/pilot_stream.py": "dbb1607c585bd8aab10b325791ae26b479e8bdf4fd6e928e958c291ec887dc69",
+    "experiments/codex-915/tune_matching.py": "1f0b5278f46257cb301602edae28644a835f0ea52554268c96b94dc0e31cdd4a",
+    "experiments/codex-915/build_carry.py": "6134c4b462e3185cfa721e48ea738ba620a77d8b867911b0b344d81a75866cfc",
+    "experiments/codex-915/pilot_carry.py": "12394b9a8bc1a425de2aa54411fd5562a3fac69289cb66b73ed026b296d1d693",
+    "experiments/codex-915/pool-full.cpp": "8d5f4ae8fc6500aadd7237765fccb9ba12e7a667127f0d6b443e917d8ecfdbb1",
+    "experiments/codex-915/beam-carry.h": "919ac303a79353ff6fe840f8b7da750177df119c2e2d092cc5a1770fefba9de2",
+    "experiments/codex-915/fragment.cpp": "78561944382b96a7f7ce3d08e4607f2b85bac803b8d91c76ad6e80971e164fa6",
+    "experiments/codex-915/beam-stream.h": "0582f48ebfd7e0f25c9077bc114179e946c5f5214a5f35fef54b11fea65fb2f4",
+    "experiments/codex-915/matching.cpp": "52443a2dacd13b20cd3b6b4b02f2fb33385abd6732bce8a618f8b920ab25b57a",
+    "experiments/codex-915/check_matching.py": "2ef4623c8f36fb3f1f5fcb85ca3181661552dbad47f413546ad5810c259f1ad2",
+    "experiments/codex-915/carry.cpp": "0bde6416636f04f0480e77c0f3782c4bdae6204fb5d848f0677d2976e7e80eed",
+    "experiments/codex-915/pilot_pool.py": "441ea30409ca2fdae1057da2e98092502a9188c6b89e06ae3f5947aea56b3f14",
+    "experiments/codex-915/stream-full.cpp": "779e7111bae710cb359111568fb074f923dfb213a0953d5e0ffc56b7707969a4",
+    "experiments/codex-915/stream.cpp": "16d90610285c6d982a6a24ad725c47e04825681c1fca59d64f156a3920333c2d",
+    "experiments/codex-915/pilot_matching_hub.py": "dafb962d3374a4c70eedc4b4ff5153ab3cd5056e70b071184731d0df794aec70",
+    "experiments/codex-915/matching-sparse.cpp": "a2a45e66e21778869bad4551cc8cebeaa4dcc45af8d67315db8d3ae81b9b6602",
+    "experiments/codex-915/pool.cpp": "e0f168a2a3ebbd90a2179345061bf858be5eb2d7c8fd092a7eb30beecacc994e",
+    "experiments/codex-915/build_marginal.py": "ed186f5ea933b1c3b1bb074f2ca2875140fcfb63eb312c828071c3c3943e6184",
+    "experiments/codex-915/matching-hub.cpp": "5a97b4db43be3b442d54ed928201cf02c5e43647207b29d5096d4d880deb3b14",
+    "experiments/codex-915/build_pool.py": "e050b0798d5d702c3c4091faa8fa91f562d855e5495af643b61a5477461d84b2",
+    "experiments/codex-915/beam.cpp": "29b43c642940423287cb8d5bf60306feb85116f49cd6e47b34470aba771388ef",
+    "experiments/codex-915/build_stream.py": "2c26a56efbb1abb870dbbd1010bf6d760608a517cfb53ccd27dce5b951462677",
+    "experiments/codex-915/carry-full.cpp": "0e095320bc488f32adefbd284008e15e1505168bf7c397af6f6c8ed25fa0826a"
+  },
+  "score_scope": "All new scores are local synthetic-instance results evaluated with both the independent judge and the official scorer binary; they are not Codeforces leaderboard scores.",
+  "decisions": {
+    "marginal": "Corrects repeated use of the same predecessor in the incoming lookahead. Weight 1 gained 0.088388 over 8 fixed-width cases but CPU increased 82.9%; rejected.",
+    "fragment": "Randomly contracts complete-route fragments, then jointly reorders all fragments by a variable-length beam with exact costs and deadline checks. Only 0.005451 or 0.007562 total gain across 8 cases using up to 3 extra CPU seconds per case; rejected.",
+    "stream": "Rejected: under the same 4.75-second CPU allowance, lost 0.2974865568 aggregate local points across 8 paired cases (1 win, 1 tie, 6 losses). All 16 outputs passed both judges. Wall times included startup and machine scheduling; no runtime-safety improvement is claimed.",
+    "pool": "Shares incoming/outgoing auxiliary arrays between states with the same placed set. All 8 fixed-width scores exactly match the unpooled control, but too few states share sets for overall speedup; rejected.",
+    "matching": "Maintains an optimal residual assignment using shortest augmenting paths and dual potentials. A relaxed fallback hub removes the sparse-support dead ends; critical-deadline filtering fixes candidate starvation. The final variant passed 18 sanitizer/primal-dual consistency cases and returned valid output in all 18 tuning runs, but larger-instance scores were lower than the existing beam; rejected.",
+    "carry": "Warm-starts link-competition prices with decay. Best coefficient .75 gained only 0.036009 over 8 cases; .25 and .5 regressed. No reproducible material improvement established; not promoted."
+  },
+  "full_budget_comparison": {
+    "totals": {
+      "solver-c912-verified": 314.2178582446,
+      "solver-c915-stream": 313.9203716878
+    },
+    "gain": -0.2974865567999885,
+    "wins": 1,
+    "ties": 1,
+    "losses": 6,
+    "valid": 16,
+    "runs": 16,
+    "max_wall": 5.289609625000001
+  },
+  "full_budget_report": "results/c915-stream-full/report.json",
+  "new_release": null,
+  "contest_submission_made": false,
+  "clipboard_changed": false
+}

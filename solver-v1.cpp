@@ -1,0 +1,127 @@
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cmath>
+#include <cstdlib>
+#include <cstdio>
+#include <functional>
+#include <iostream>
+#include <numeric>
+#include <random>
+#include <vector>
+using namespace std;
+using ll=long long;
+using Clock=chrono::steady_clock;
+struct FastInput {
+ char b[1<<16];int p=0,z=0;
+ int get(){if(p==z){z=fread(b,1,sizeof(b),stdin);p=0;if(!z)return -1;}return b[p++];}
+ double number(){int c;do{c=get();}while(c>=0&&c<=32);long long v=0;while(c>='0'&&c<='9'){v=v*10+c-'0';c=get();}double x=v;if(c=='.'){double d=.1;while((c=get())>='0'&&c<='9'){x+=(c-'0')*d;d*=.1;}}return x;}
+};
+int main(){
+ auto start=Clock::now(); double limit=4.45;
+ if(const char* s=getenv("ROUTE_SECONDS")) limit=max(0.001,atof(s));
+ auto elapsed=[&](){return chrono::duration<double>(Clock::now()-start).count();};
+ ios::sync_with_stdio(false);cin.tie(nullptr);
+ FastInput fi;int n=fi.number();ll L=fi.number(),B=fi.number();if(n<1||n>500)return 1;
+ vector<ll> o(n),pin(n),pout(n);double Q=0;
+ for(int i=0;i<n;i++){Q+=fi.number();o[i]=fi.number();pin[i]=fi.number();pout[i]=fi.number();}
+ vector<vector<double>> S(n,vector<double>(n)),R=S;
+ for(auto& row:S)for(auto& x:row)x=fi.number();
+ for(auto& row:R)for(auto& x:row)x=fi.number();
+ int m=fi.number();vector<vector<int>> out(n),in(n);vector<vector<bool>> edge(n,vector<bool>(n));
+ for(int k=0,u,v;k<m;k++){u=fi.number()-1;v=fi.number()-1;out[u].push_back(v);in[v].push_back(u);edge[u][v]=true;}
+ vector<int> l(n),r(n);for(int i=0;i<n;i++){l[i]=fi.number()-1;r[i]=fi.number()-1;}
+ vector<int> deg(n),top;for(int i=0;i<n;i++){deg[i]=in[i].size();if(!deg[i])top.push_back(i);}
+ for(int t=0;t<n;t++)for(int v:out[top[t]])if(!--deg[v])top.push_back(v);
+ // Necessary interval tightening; this makes releases and deadlines strictly
+ // ordered along every precedence edge. Unit-job EDF then respects the DAG.
+ for(int u:top)for(int v:out[u])l[v]=max(l[v],l[u]+1);
+ for(int t=n-1;t>=0;t--)for(int v:out[top[t]])r[top[t]]=min(r[top[t]],r[v]-1);
+ vector<int> p;vector<bool> used(n);
+ for(int t=0;t<n;t++){
+  int a=-1;for(int u=0;u<n;u++)if(!used[u]&&l[u]<=t&&(a<0||r[u]<r[a]||(r[u]==r[a]&&o[u]*pin[a]<o[a]*pin[u])))a=u;
+  if(a<0||r[a]<t){cerr<<"{\"error\":\"interval construction failed\"}\n";return 2;}
+  used[a]=true;p.push_back(a);
+ }
+ struct Eval{ll c=0;double g=0,e=0;};
+ auto eval=[&](const vector<int>& a){Eval z;ll tok=L;for(int k=0;k<n;k++){int u=a[k];z.c+=pin[u]*tok+pout[u]*o[u];tok+=o[u];if(k){z.g+=S[a[k-1]][u];z.e+=R[a[k-1]][u];}}return z;};
+ double U=Q+100*(n-1);
+ auto score=[&](Eval z){return z.c>B?0.:100*(U>0?(Q+z.g)/U:1.)*exp(-double(z.c)/B-.002*z.e);};
+ auto obj=[&](Eval z,bool costOnly){return costOnly?-double(z.c)/B:log(max(1e-100,Q+z.g))-double(z.c)/B-.002*z.e;};
+ Eval cur=eval(p),bestE=cur,minE=cur;vector<int> best=p,minP=p;bool found=cur.c<=B;
+ double initial=score(cur);uint64_t trials=0,legal=0,accepted=0,updates=0;
+ auto remember=[&](){if(cur.c<minE.c){minE=cur;minP=p;}if(cur.c<=B&&(!found||score(cur)>score(bestE)+1e-12)){found=true;best=p;bestE=cur;updates++;}};
+ bool exact=false;
+ if(n<=10){
+  vector<int> a;vector<bool> done(n);bool timeout=false;
+  function<void(ll,ll,double,double)> dfs=[&](ll tok,ll cost,double g,double e){
+   if((++trials&1023)==0&&elapsed()>limit){timeout=true;return;}if(timeout)return;
+   int k=a.size();if(k==n){p=a;cur={cost,g,e};remember();return;}
+   for(int u=0;u<n;u++)if(!done[u]&&r[u]<k)return;
+   for(int u=0;u<n;u++)if(!done[u]&&l[u]<=k&&k<=r[u]){
+    bool ok=true;for(int v:in[u])if(!done[v]){ok=false;break;}if(!ok)continue;
+    ll nc=cost+pin[u]*tok+pout[u]*o[u];if(nc>B)continue;
+    double ng=g+(k?S[a.back()][u]:0),ne=e+(k?R[a.back()][u]:0);
+    done[u]=true;a.push_back(u);dfs(tok+o[u],nc,ng,ne);a.pop_back();done[u]=false;
+   }
+  };dfs(L,0,0,0);exact=!timeout;
+ }
+ if(!exact&&n>1){
+  mt19937 rng(getenv("ROUTE_SEED")?strtoul(getenv("ROUTE_SEED"),nullptr,10):2291);
+  auto unif=[&](){return (rng()+.5)/4294967296.;};
+  vector<vector<int>> neighbors(n);vector<int> positions(n);
+  for(int u=0;u<n;u++){neighbors[u].resize(n);iota(neighbors[u].begin(),neighbors[u].end(),0);sort(neighbors[u].begin(),neighbors[u].end(),[&](int a,int b){return S[u][a]/max(1.,Q+70*n)-.002*R[u][a]>S[u][b]/max(1.,Q+70*n)-.002*R[u][b];});}
+  p=found?best:minP;cur=eval(p);
+  auto at=[&](int k){return k<0||k>=n?-1:p[k];};
+  auto s=[&](int a,int b){return a<0||b<0?0.:S[a][b];};
+  auto rr=[&](int a,int b){return a<0||b<0?0.:R[a][b];};
+  double epochStart=elapsed(),temp=1;int epoch=0;bool mode=!found;
+  while(true){
+   if((trials++&511)==0){double t=elapsed();if(t>limit)break;
+    if(t-epochStart>.45||mode!=!found){epochStart=t;epoch++;p=found?best:minP;cur=eval(p);mode=!found;}
+    double f=min(1.,(t-epochStart)/.45);temp=(mode?.025:2./n)*pow(1e-4,f);
+    if(limit-t<.10)temp=0;
+   }
+   int i=rng()%n,j=rng()%n;if(i==j)continue;
+   // A mix of short and global moves makes narrow windows cheap to explore.
+   if(rng()%3==0){j=clamp(i+int(rng()%21)-10,0,n-1);if(i==j)continue;}
+   if(rng()%3==0){for(int k=0;k<n;k++)positions[p[k]]=k;int anchor=rng()%n;int u=neighbors[p[anchor]][rng()%min(12,n)];i=positions[u];j=anchor+(i>anchor);if(j>=n||i==j)continue;}
+   bool swapMove=rng()%4==0;int a=p[i],b=p[j];
+   if(j<l[a]||j>r[a])continue;
+   Eval nxt=cur;bool ok=true;ll so=0,sp=0;
+   if(!swapMove){
+    if(i<j){for(int k=i+1;k<=j;k++){int u=p[k];if(l[u]>k-1||edge[a][u]){ok=false;break;}so+=o[u];sp+=pin[u];}nxt.c+=pin[a]*so-o[a]*sp;}
+    else {for(int k=j;k<i;k++){int u=p[k];if(r[u]<k+1||edge[u][a]){ok=false;break;}so+=o[u];sp+=pin[u];}nxt.c+=o[a]*sp-pin[a]*so;}
+    if(!ok)continue;
+    int pre=at(i-1),post=at(i+1),left=i<j?at(j):at(j-1),right=i<j?at(j+1):at(j);
+    nxt.g+=-s(pre,a)-s(a,post)+s(pre,post)-s(left,right)+s(left,a)+s(a,right);
+    nxt.e+=-rr(pre,a)-rr(a,post)+rr(pre,post)-rr(left,right)+rr(left,a)+rr(a,right);
+   }else{
+    if(i>j){std::swap(i,j);std::swap(a,b);}if(i<l[b]||i>r[b]||j<l[a]||j>r[a]||edge[a][b])continue;
+    for(int k=i+1;k<j;k++){int u=p[k];if(edge[a][u]||edge[u][b]){ok=false;break;}so+=o[u];sp+=pin[u];}if(!ok)continue;
+    nxt.c+=(o[b]-o[a])*sp+(pin[a]-pin[b])*so+o[b]*pin[a]-o[a]*pin[b];
+    array<int,4> ks={i-1,i,j-1,j};sort(ks.begin(),ks.end());
+    auto newAt=[&](int k){return k==i?b:k==j?a:at(k);};int last=-2;
+    for(int k:ks){if(k==last||k<0||k>=n-1)continue;last=k;nxt.g+=s(newAt(k),newAt(k+1))-s(at(k),at(k+1));nxt.e+=rr(newAt(k),newAt(k+1))-rr(at(k),at(k+1));}
+   }
+   legal++;if(found&&nxt.c>B)continue;
+   double delta=obj(nxt,!found)-obj(cur,!found);
+   if(delta>=0||(temp>0&&unif()<exp(delta/temp))){
+    if(swapMove)std::swap(p[i],p[j]);else if(i<j)rotate(p.begin()+i,p.begin()+i+1,p.begin()+j+1);else rotate(p.begin()+j,p.begin()+i,p.begin()+i+1);
+    cur=nxt;accepted++;
+#ifdef LOCAL_CHECK
+    vector<int> dbgpos(n);for(int k=0;k<n;k++)dbgpos[p[k]]=k;
+    for(int u=0;u<n;u++){if(dbgpos[u]<l[u]||dbgpos[u]>r[u])abort();for(int v:out[u])if(dbgpos[u]>=dbgpos[v])abort();}
+    Eval z=eval(p);if(z.c!=cur.c||abs(z.g-cur.g)>1e-6||abs(z.e-cur.e)>1e-6){cerr<<"delta mismatch\n";return 3;}
+#endif
+    remember();
+   }
+  }
+ }
+ if(!found){best=minP;bestE=eval(best);}else bestE=eval(best);
+ vector<int> pos(n);for(int k=0;k<n;k++)pos[best[k]]=k;
+ bool valid=bestE.c<=B;for(int u=0;u<n;u++){valid&=l[u]<=pos[u]&&pos[u]<=r[u];for(int v:out[u])valid&=pos[u]<pos[v];}
+ for(int k=0;k<n;k++)cout<<best[k]+1<<(k+1==n?'\n':' ');
+ cerr<<"{\"valid\":"<<(valid?"true":"false")<<",\"score\":"<<score(bestE)<<",\"initial_score\":"<<initial<<",\"cost\":"<<bestE.c<<",\"budget\":"<<B<<",\"trials\":"<<trials<<",\"legal\":"<<legal<<",\"accepted\":"<<accepted<<",\"improvements\":"<<updates<<",\"exact\":"<<(exact?"true":"false")<<",\"seconds\":"<<elapsed()<<"}\n";
+ return 0;
+}

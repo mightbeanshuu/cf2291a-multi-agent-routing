@@ -1,0 +1,26 @@
+[
+  {
+    "name": "v14s3",
+    "submission_id": 401793151,
+    "displayed_score": "907.236",
+    "tests": 25
+  },
+  {
+    "name": "v14s3b",
+    "submission_id": 401793210,
+    "displayed_score": "906.914",
+    "tests": 25
+  },
+  {
+    "name": "v14s4",
+    "submission_id": 401795003,
+    "displayed_score": "906.510",
+    "tests": 25
+  },
+  {
+    "name": "v14s4b",
+    "submission_id": 401795030,
+    "displayed_score": "906.769",
+    "tests": 25
+  }
+]

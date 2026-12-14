@@ -1,0 +1,3 @@
+n=425 m=0 free=0 start=44.1984 C/B=0.7005 regret/B=0.0202 meanS=91.78 meanR=0.069 top1=0.182 top6=0.642 tau=75.9 blocks=85 w-quantiles(5,20,50)=63.8 75.9 85.0
+dv hist (S-pts) <-100 2682392, -100..-30 58739, -30..-10 3456, -10..-3 0, -3..0 0, >=0 1253
+end=44.1984 gain=0.0000% it=3629056 imp=0 tried/acc: reloP 1089118/0 reloS 1088052/0 gap 725708/0 merge 726178/0

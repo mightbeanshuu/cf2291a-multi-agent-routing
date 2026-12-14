@@ -1,0 +1,15 @@
+ChatGPT said:
+
+The most important new measurement is not the leaderboard plateau. It is this:
+
+On dense instances, your beam spends only 0.005–0.012 of
+𝐵
+B on regret, with mean displacement of 12–18 positions, despite considering 128 unplaced Smith ranks.
+
+That suggests your effective search radius is much smaller than your nominal search radius.
+
+Combined with the negligible gains from increasing width and the failure of several exponential local-search neighbourhoods, I suspect a systematic bias in construction. Your beam may be very good at optimizing a more conservative ordering than the actual objective warrants.
+
+There is also a potentially important mismatch between your 128-agent expansion radius and your 12-entry lookahead lists. I would investigate that before changing the search algorithm again.
+
+[cut off here: this tool result is too long to check for sensitive data, so what follows is left out. Read a smaller part.]

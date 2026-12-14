@@ -1,0 +1,24 @@
+FB 445 6be1cd8a6bd02f70 0.1518
+FB 445 f8500527fe255c40 2.0098
+FBW 0 3000 3000 2.010
+FB 445 5cb0721eb23a1608 2.4656
+FBW 1 3000 3000 2.466
+FBT 4.6443
+        5.11 real         4.66 user         0.05 sys
+            64962560  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4354  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+                4657  involuntary context switches
+         15986419553  instructions retired
+          9242549544  cycles elapsed
+            64422248  peak memory footprint

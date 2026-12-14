@@ -1,0 +1,248 @@
+--- claude-v8/v12.cpp	2026-12-11 06:06:15
++++ claude-v8/agents/gaps/v12g.cpp	2026-12-11 11:15:04
+@@ -60,6 +60,17 @@
+ #define PATHGATE 1
+ #endif
+ #define LAMC0 3.0
++#ifndef WF0
++#define WF0 1
++#define TRUEFIN0 1
++#define NNFRAC1 0.0
++#define STAG0 1
++#define GSW0 1
++#define BOBJ0 0
++#define FD0 1
++#define STAGMAX0 2
++#endif
++static int TRUEFINg=0;
+ #define CB_ON 0
+ // v8l = v8k + constructive band beam (Smith-band, exact budget prune) as start; was: v8j + fast RNG (xorshift*, multiply-shift ranges) + flat S/R in SA; was: v8i (beam 3.2/.8 default) + soft budget in SA (BOVER over B, penalty MU); was: v8f + tunable beam share (FINCAP/FINSEC) and width (BEAMW, up to 1024); was: v8e with a fixed search cost weight LAMC0 (no portfolio); v8a (cost-weight portfolio) + O(1) window legality (v8d) + sparse-gain window-aware NN starts (v8c)
+ #ifndef FINCAP
+@@ -198,13 +209,13 @@
+  return p;
+ }
+ 
+-static int cbUsed=0;static double cbScore=0;
++static int cbUsed=0;static double cbScore=0;static double tSA0=0,tSA1=0,tBeam1=0,tDP1=0;static long long saTrials=0,saAcc=0,dpTrials=0,dpAcc=0,relAcc=0;
+ int main(){
+  auto start=Clock::now(); double limit=getenv("ROUTE_LIMIT")?atof(getenv("ROUTE_LIMIT")):4.75;if(getenv("ROUTE_LAMC"))LAMC=atof(getenv("ROUTE_LAMC"));
+  if(const char* s=getenv("ROUTE_SECONDS")) limit=max(0.001,atof(s));
+  // The judge charges CPU time, which on a busy machine can be far below wall time.
+  // Budget by process CPU time, with a wall-clock cap so a starved run still stops.
+- const double cpu0=processCpuSeconds(),wallCap=limit*1.4;
++ const double cpu0=processCpuSeconds(),wallCap=limit*(getenv("ROUTE_WALLCAP")?atof(getenv("ROUTE_WALLCAP")):1.4);
+  auto elapsed=[&](){double wall=chrono::duration<double>(Clock::now()-start).count();return max(processCpuSeconds()-cpu0,wall*limit/wallCap);};
+  ios::sync_with_stdio(false);cin.tie(nullptr);
+  FastInput fi;int n=fi.number();ll L=fi.number(),B=fi.number();if(n<1||n>500)return 1;
+@@ -262,7 +273,13 @@
+  }
+  bool sparseGain=false;{double sm=0,mx=0;for(int a=0;a<n;a++){double rm=0;for(int b=0;b<n;b++)if(a!=b){sm+=S[a][b];rm=max(rm,S[a][b]);}mx+=rm;}sparseGain=n>1&&sm/(double(n)*(n-1))<.3*mx/n;
+   if(sparseGain){double gm=0;for(int a=0;a<n;a++)for(int b=0;b<n;b++)if(a!=b)gm=max(gm,(double)S[a][b]);long long cnt=0;for(int a=0;a<n;a++)for(int b=0;b<n;b++)if(a!=b&&S[a][b]>=.5*gm)cnt++;gStrongRow=double(cnt)/n;}}
+- if(!unconstrained&&n>10&&NNW_ON&&sparseGain){
++ // gaps F2: the families that run ONE hot anneal (clustered, new sparse) erase any constructed start
++ bool prePath=false;if(PATHGATE&&!(getenv("ROUTE_PATHGATE")&&atoi(getenv("ROUTE_PATHGATE"))==0)&&n>40){ll hi=0;for(int a=0;a<n;a++)for(int b=0;b<n;b++)if(a!=b&&S[a][b]>=50)hi++;prePath=double(hi)<.05*double(n)*(n-1)&&Q>10.*n;
++  double sx=0,sy=0,sxx=0,syy=0,sxy=0;ll np=0;for(int a=0;a<n;a++)for(int b=a+1;b<n;b++){double x=S[a][b],y=S[b][a];sx+=x;sy+=y;sxx+=x*x;syy+=y*y;sxy+=x*y;np++;}
++  double cxy=sxy/np-(sx/np)*(sy/np),vx=sxx/np-(sx/np)*(sx/np),vy=syy/np-(sy/np)*(sy/np);double sym=(vx>1e-12&&vy>1e-12)?cxy/sqrt(vx*vy):0;if(sym>.3)prePath=true;}
++ const bool preSingle=(prePath||(sparseGain&&(getenv("ROUTE_SPNEW")?atoi(getenv("ROUTE_SPNEW")):(SPNEW0&&gStrongRow>=SPMINROW0))))&&!getenv("ROUTE_EPOCH");
++ const double nnFrac=preSingle?(getenv("ROUTE_NNFRAC")?atof(getenv("ROUTE_NNFRAC")):NNFRAC1):NNW_FRAC;
++ if(!unconstrained&&n>10&&NNW_ON&&sparseGain&&nnFrac>0){
+   vector<int> rem;rem.reserve(n);vector<int> heap;heap.reserve(n);
+   vector<int> byL(n);iota(byL.begin(),byL.end(),0);sort(byL.begin(),byL.end(),[&](int a,int b){return l[a]<l[b];});
+   vector<char> done(n);
+@@ -278,7 +295,7 @@
+   };
+   vector<int> starts(n);iota(starts.begin(),starts.end(),0);mt19937 startRng(2291);shuffle(starts.begin(),starts.end(),startRng);
+   const double weights[]={0.,.0625,.125,.25,.5,1.,2.};
+-  const double nnEnd=limit*NNW_FRAC;
++  const double nnEnd=limit*nnFrac;
+   for(int seed=0;seed<min(192,n*7)&&elapsed()<nnEnd;seed++){
+    double invQuality=1./max(1.,Q+bestE.g),costPressure=weights[seed%7];
+    vector<int> a;fill(done.begin(),done.end(),0);ll remO=accumulate(o.begin(),o.end(),0LL),remP=accumulate(pin.begin(),pin.end(),0LL);
+@@ -425,13 +442,14 @@
+    double fl=getenv("ROUTE_FLATLAM")?atof(getenv("ROUTE_FLATLAM")):FLATLAM0;
+    if(fl>0&&gSpread<FLATSPREAD&&!pathFam&&!sparseGain&&!getenv("ROUTE_LAMC")){LAMC=fl;gFlat=1;}}
+   // cost-aware partner lists: best successors/predecessors among agents within ORDF*n Smith ranks
++  const int WF=ORENV(WF,WF0),TRUEFIN=ORENV(TRUEFIN,TRUEFIN0);TRUEFINg=TRUEFIN;
+   vector<vector<int>> nb2(n),pnb2(n);{
+    double df=getenv("ROUTE_ORDF")?atof(getenv("ROUTE_ORDF")):ORDF0;int KK=min(n-1,ORENV(ORK2,ORK20));
+    vector<int> smo(n);iota(smo.begin(),smo.end(),0);sort(smo.begin(),smo.end(),[&](int a,int b){__int128 x=(__int128)o[a]*pin[b],y=(__int128)o[b]*pin[a];return x!=y?x<y:a<b;});
+    vector<int> srk(n);for(int k=0;k<n;k++)srk[smo[k]]=k;int D=df>=1?n:max(4,int(df*n));
+    for(int u=0;u<n;u++){
+-    for(int v:neighbors[u]){if(v==u)continue;int d=srk[v]-srk[u];if(d<-D||d>D)continue;if(r[v]<l[u]+1)continue;nb2[u].push_back(v);if((int)nb2[u].size()>=KK)break;}
+-    for(int v:pneighbors[u]){if(v==u)continue;int d=srk[v]-srk[u];if(d<-D||d>D)continue;if(l[v]>r[u]-1)continue;pnb2[u].push_back(v);if((int)pnb2[u].size()>=KK)break;}
++    for(int v:neighbors[u]){if(v==u)continue;int d=srk[v]-srk[u];if(d<-D||d>D)continue;if(r[v]<l[u]+1)continue;if(WF&&(l[v]>r[u]+1||edge[v][u]))continue;nb2[u].push_back(v);if((int)nb2[u].size()>=KK)break;}
++    for(int v:pneighbors[u]){if(v==u)continue;int d=srk[v]-srk[u];if(d<-D||d>D)continue;if(l[v]>r[u]-1)continue;if(WF&&(r[v]<l[u]-1||edge[u][v]))continue;pnb2[u].push_back(v);if((int)pnb2[u].size()>=KK)break;}
+     if(nb2[u].empty())nb2[u].push_back(neighbors[u][0]==u?neighbors[u][1%n]:neighbors[u][0]);
+     if(pnb2[u].empty())pnb2[u].push_back(pneighbors[u][0]==u?pneighbors[u][1%n]:pneighbors[u][0]);
+    }}
+@@ -445,6 +463,16 @@
+   if((pathFam||spNew)&&!getenv("ROUTE_FINISH_SECONDS"))finishReserve=.6;
+   double epochLength=getenv("ROUTE_EPOCH")?atof(getenv("ROUTE_EPOCH")):((pathFam||spNew)?max(.8,limit-finishReserve-elapsed()):.8);
+   double startTemp=getenv("ROUTE_TEMP")?atof(getenv("ROUTE_TEMP")):(spNew?SPTEMP0:.5);
++  // gaps F6: the two log() calls per trial were a third of the anneal's time; third-order series around the current G (exact fallback for big steps / over budget)
++  const int GSW=ORENV(GSW,GSW0);const int FD=ORENV(FD,FD0);const double invB=1.0/double(B);double cachedG=-1e300,invQG=0;
++  auto fdelta=[&](const Eval&nx)->double{
++   if(!found)return -double(nx.c-cur.c)*invB;
++   if(nx.c>B||cur.c>B)return obj(nx,false)-obj(cur,false);
++   if(cur.g!=cachedG){cachedG=cur.g;invQG=1.0/max(1e-100,Q+cur.g);}
++   const double x=(nx.g-cur.g)*invQG;if(x>.05||x<-.05)return obj(nx,false)-obj(cur,false);
++   return x*(1.-x*(.5-x*(1./3.)))-LAMC*double(nx.c-cur.c)*invB-LAMR*.002*(nx.e-cur.e);
++  };
++  tSA0=elapsed();
+   while(true){
+    if((trials++&511)==0){double t=elapsed();if(t>limit-min((!found||n<=22)?.65:finishReserve,limit*((!found||n<=22)?.30:FINCAP)))break;
+     if(t-epochStart>epochLength||mode!=!found){epochStart=t;p=found?best:minP;cur=eval(p);refresh(0,n-1);mode=!found;}
+@@ -462,7 +490,7 @@
+     if(found&&nxt.c>Bsoft)continue;
+     int x=at(i-1),y=at(j+1),a=p[i],b=p[j];
+     nxt.g+=s(x,b)+s(a,y)-s(x,a)-s(b,y)+(RG[j]-RG[i]);nxt.e+=rr(x,b)+rr(a,y)-rr(x,a)-rr(b,y)+(RE[j]-RE[i]);
+-    rvTrials++;double delta=obj(nxt,!found)-obj(cur,!found);
++    rvTrials++;double delta=FD?fdelta(nxt):obj(nxt,!found)-obj(cur,!found);
+     if(!(delta>=0||(temp>0&&unif()<exp(delta/temp))))continue;
+     bool ok=true;
+     if(!unconstrained){for(int k=i;k<=j;k++){int u=p[k],dest=i+j-k;if(dest<l[u]||dest>r[u]){ok=false;break;}}
+@@ -514,7 +542,7 @@
+     int x=at(a-1),af=at(a),al=at(b-1),bf=at(b),bl=at(c-1),y=at(c);
+     nxt.g+=s(x,bf)+s(bl,af)+s(al,y)-s(x,af)-s(al,bf)-s(bl,y);
+     nxt.e+=rr(x,bf)+rr(bl,af)+rr(al,y)-rr(x,af)-rr(al,bf)-rr(bl,y);
+-    double delta=obj(nxt,!found)-obj(cur,!found);
++    double delta=FD?fdelta(nxt):obj(nxt,!found)-obj(cur,!found);
+     if(!(delta>=0||(temp>0&&unif()<exp(delta/temp))))continue;
+     bool ok=true;
+     if(!unconstrained){
+@@ -542,11 +570,15 @@
+    }
+    // A mix of short and global moves makes narrow windows cheap to explore.
+    if(int(rb(uint32_t(3)))==0){j=clamp(i+int(int(rb(uint32_t(21))))-10,0,n-1);if(i==j)continue;}
+-   if(int(rb(uint32_t(GP)))<GQ){int anchor=int(rb(uint32_t(n)));bool predMove=GPRED&&int(rb(2));const auto&nb=predMove?pneighbors[p[anchor]]:neighbors[p[anchor]];int u=-1;
++   int gAnchor=-1;bool gPredMove=false;
++   if(int(rb(uint32_t(GP)))<GQ){int anchor=int(rb(uint32_t(n)));bool predMove=GPRED&&int(rb(2));gAnchor=anchor;gPredMove=predMove;const auto&nb=WF>=2?(predMove?pnb2[p[anchor]]:nb2[p[anchor]]):(predMove?pneighbors[p[anchor]]:neighbors[p[anchor]]);int u=-1;
+     if(GD>0){for(int t=0;t<GT;t++){int c=nb[int(rb(uint32_t(min(GK,n-1))))];int d=positions[c]-anchor;if(d<=GD&&d>=-GD){u=c;break;}}}
+-    if(u<0)u=nb[int(rb(uint32_t(min(12,n-1))))];
++    if(u<0)u=nb[int(rb(uint32_t(WF>=2?min(12,(int)nb.size()):min(12,n-1))))];
+     i=positions[u];if(predMove)j=anchor-(i<anchor);else j=anchor+(i>anchor);if(j>=n||j<0||i==j)continue;}
+-   bool swapMove=int(rb(uint32_t(4)))==0;int a=p[i],b=p[j];
++   bool swapMove=int(rb(uint32_t(4)))==0;
++   // gaps F8: a guided SWAP must put the partner next to the anchor (it used to land on the anchor's own slot when the partner sat before it)
++   if(GSW&&gAnchor>=0){if(GSW>=2&&!swapMove)swapMove=int(rb(3))==0;if(swapMove){j=gPredMove?gAnchor-1:gAnchor+1;if(j<0||j>=n||j==i)continue;}}
++   int a=p[i],b=p[j];
+    if(j<l[a]||j>r[a])continue;
+    Eval nxt=cur;bool ok=true;ll so=0,sp=0;
+    if(!swapMove){
+@@ -569,7 +601,7 @@
+     for(int k:ks){if(k==last||k<0||k>=n-1)continue;last=k;nxt.g+=s(newAt(k),newAt(k+1))-s(at(k),at(k+1));nxt.e+=rr(newAt(k),newAt(k+1))-rr(at(k),at(k+1));}
+    }
+    legal++;if(found&&nxt.c>Bsoft)continue;
+-   double delta=obj(nxt,!found)-obj(cur,!found);
++   double delta=FD?fdelta(nxt):obj(nxt,!found)-obj(cur,!found);
+    if(delta>=0||(temp>0&&unif()<exp(delta/temp))){
+     if(swapMove)std::swap(p[i],p[j]);else if(i<j)rotate(p.begin()+i,p.begin()+i+1,p.begin()+j+1);else rotate(p.begin()+j,p.begin()+i,p.begin()+i+1);
+     cur=nxt;refresh(min(i,j),max(i,j));accepted++;
+@@ -581,7 +613,7 @@
+     remember();
+    }
+   }
+-  gSaScore=score(bestE);
++  gSaScore=score(bestE);tSA1=elapsed();saTrials=trials;saAcc=accepted;
+   // Beam search can move a short, order-preserving block into the fixed
+   // prefix/suffix. Hash the remaining sequence, since block moves alter it.
+   if(found&&n>22){
+@@ -598,20 +630,29 @@
+    for(int i=0;i<6;i++)invBase*=2-base*invBase;
+    array<uint64_t,501> power;power[0]=1;for(int i=1;i<=n;i++)power[i]=power[i-1]*base;
+    double deadline=limit-min(.12,limit*.08);int pass=0;
++   // gaps F3: a pass is deterministic given (best, direction, horizon, cost weight); after 6 passes without a gain every further pass is an exact repeat
++   const int STAG=ORENV(STAG,STAG0),STAGMAX=ORENV(STAGMAX,STAGMAX0);int stagLevel=0,noGain=0;bool tailForced=false;double lastLam=-1;
++   // gaps F7: while the beam ranks by the search weight, restart passes from the best order BY THAT WEIGHT (true best is still tracked from every kept state)
++   const int BOBJ=ORENV(BOBJ,BOBJ0);vector<int> inc=best;Eval incE=bestE;uint64_t incGains=0;
++   auto objL=[&](const Eval&z,double lam){return log(max(1e-100,Q+z.g))-lam*double(z.c)/B-LAMR*.002*z.e;};double incObj=objL(incE,LAMC);
+    int exchangeRange=getenv("ROUTE_SWAP_RANGE")?atoi(getenv("ROUTE_SWAP_RANGE")):32;
+    exchangeRange=clamp(exchangeRange,0,128);if(sparseGain)exchangeRange=0;
+    vector<int> proposalIndex;vector<uint64_t> proposalKey;vector<BeamState> beam,next;vector<Proposal> proposals;
+    while(elapsed()<deadline){
+-    bool backward=pass++%2;beamPasses++;const double beamLam=sparseGain?min(LAMC,SPBEAMLAM):pathFam?LAMC:(elapsed()>limit-TRUETAIL)?min(LAMC,TAILLAM):LAMC;int width=getenv("ROUTE_BEAM_WIDTH")?atoi(getenv("ROUTE_BEAM_WIDTH")):BEAMW;
++    bool backward=pass++%2;beamPasses++;const double beamLam=sparseGain?min(LAMC,SPBEAMLAM):pathFam?LAMC:(tailForced||elapsed()>limit-TRUETAIL)?min(LAMC,TAILLAM):LAMC;if(beamLam!=lastLam){lastLam=beamLam;stagLevel=0;noGain=0;}const uint64_t gainsBefore=beamGains+incGains;const bool phaseA=BOBJ&&beamLam==LAMC&&LAMC>1.0+1e-9;const vector<int>&src=phaseA?inc:best;int xr=exchangeRange;int width=getenv("ROUTE_BEAM_WIDTH")?atoi(getenv("ROUTE_BEAM_WIDTH")):BEAMW;
+     int horizon=getenv("ROUTE_BEAM_HORIZON")?atoi(getenv("ROUTE_BEAM_HORIZON")):12+(pass%3)*6;
+     int maxBlock=getenv("ROUTE_BEAM_BLOCK")?atoi(getenv("ROUTE_BEAM_BLOCK")):3;
++    if(STAG&&stagLevel==1){width=512;horizon=30+(pass%3)*6;maxBlock=4;xr=xr?48:0;}
++    else if(STAG&&stagLevel>=2){width=1024;horizon=48+(pass%3)*8;maxBlock=4;xr=xr?64:0;}
+     width=clamp(width,1,1024);horizon=clamp(horizon,1,64);maxBlock=clamp(maxBlock,1,4);
+-    int tableSize=1;while(tableSize<2*width*(horizon*maxBlock+2*exchangeRange))tableSize*=2;
++    int tableSize=1;while(tableSize<2*width*(horizon*maxBlock+2*xr))tableSize*=2;
+     proposalIndex.resize(tableSize);proposalKey.resize(tableSize);
+-    BeamState initialState{};copy(best.begin(),best.end(),initialState.order.begin());initialState.e=eval(best);
+-    for(int d=0;d<n;d++)initialState.hash+=nodeHash[best[backward?n-1-d:d]]*power[d];
++    BeamState initialState{};copy(src.begin(),src.end(),initialState.order.begin());initialState.e=eval(src);
++    for(int d=0;d<n;d++)initialState.hash+=nodeHash[src[backward?n-1-d:d]]*power[d];
+     beam.assign(1,initialState);double alpha=1./max(1.,Q+initialState.e.g);
+-    for(int step=0;step<n&&elapsed()<deadline;step++){
++    // gaps F3: a widened pass is slow; never let one started under the search weight run into the true-weight tail
++    const double passDeadline=(STAG&&stagLevel>0&&!sparseGain&&!pathFam&&!tailForced&&beamLam!=min(LAMC,TAILLAM))?min(deadline,limit-TRUETAIL):deadline;
++    for(int step=0;step<n&&elapsed()<passDeadline;step++){
+      fill(proposalIndex.begin(),proposalIndex.end(),-1);
+      int k=backward?n-1-step:step;proposals.clear();
+      for(int parent=0;parent<int(beam.size());parent++){
+@@ -660,7 +701,7 @@
+       // Exchange equal-length separated groups, preserving links inside them.
+       // Middle positions stay fixed, so tight windows do not block this move.
+       ll crossedO=0,crossedP=0;array<uint64_t,8> crossed{};
+-      int range=exchangeRange;
++      int range=xr;
+       for(int dist=1;dist<range&&step+dist<n;dist++){
+        int before=k+(backward?1-dist:dist-1),bnode=order[before];
+        crossedO+=o[bnode];crossedP+=pin[bnode];crossed[bnode/64]|=1ULL<<(bnode%64);
+@@ -730,21 +771,27 @@
+       if(referenceHash!=state.hash){cerr<<"beam hash mismatch\n";abort();}
+ #endif
+       if(score(state.e)>score(bestE)+1e-12){p.assign(state.order.begin(),state.order.begin()+n);cur=state.e;accepted++;beamGains++;remember();}
++      if(phaseA){const double v=objL(state.e,beamLam);if(v>incObj+1e-12){incObj=v;incE=state.e;inc.assign(state.order.begin(),state.order.begin()+n);incGains++;}}
+       next.push_back(state);
+      }
+      if(next.empty())break;beam.swap(next);
+     }
++    if(getenv("ROUTE_DEBUG"))fprintf(stderr,"L%d pass %d back %d hor %d lam %.1f gains %llu score %.5f t %.3f\n",stagLevel,pass,int(backward),horizon,beamLam,(unsigned long long)beamGains,score(bestE),elapsed());if(getenv("ROUTE_DEBUG"))fprintf(stderr,"  incGains %llu incScore %.5f incObj %.6f bestObj %.6f\n",(unsigned long long)incGains,score(incE),incObj,objL(bestE,LAMC));
++    if(STAG){if(beamGains+incGains!=gainsBefore){noGain=0;stagLevel=0;}else if(++noGain>=6){noGain=0;if(++stagLevel>STAGMAX){const bool canTail=!sparseGain&&!pathFam&&!tailForced&&elapsed()<=limit-TRUETAIL&&min(LAMC,TAILLAM)!=beamLam;if(canTail){tailForced=true;stagLevel=0;}else break;}}}
+    }
+   }
+-  // Optimize short consecutive windows by subset DP. The linearization
++  tBeam1=elapsed();
++ if(TRUEFINg&&found)LAMC=1.0; // gaps F4: the two finishers start from the best-by-true-score order, so judge them by the true objective
++ // Optimize short consecutive windows by subset DP. The linearization
+   // proposes a permutation; exact score and budget decide whether to keep it.
+   p=found?best:minP;cur=eval(p);refresh(0,n-1);
++  vector<int> nodes,maskPred,sums,candidate;vector<double> dp;vector<signed char> parent; // gaps: buffers hoisted (the loop can now run for seconds on small n)
+   while(n>=4&&elapsed()<limit-min(.035,limit*.04)){
+    int k=min(n,10+int(int(rb(uint32_t(3))))),first=int(rb(uint32_t((n-k+1)))),count=1<<k;
+-   vector<int> nodes(p.begin()+first,p.begin()+first+k),maskPred(k),sums(count);
++   nodes.assign(p.begin()+first,p.begin()+first+k);maskPred.assign(k,0);sums.assign(count,0);
+    for(int u=0;u<k;u++)for(int v=0;v<k;v++)if(edge[nodes[v]][nodes[u]])maskPred[u]|=1<<v;
+    for(int mask=1;mask<count;mask++){int bit=mask&-mask;sums[mask]=sums[mask^bit]+o[nodes[__builtin_ctz(unsigned(bit))]];}
+-   const double NEG=-1e100;vector<double> dp(count*k,NEG);vector<signed char> parent(count*k,-1);
++   const double NEG=-1e100;dp.assign(size_t(count)*k,NEG);parent.assign(size_t(count)*k,-1);
+    double weight=found?1./max(1.,Q+cur.g):0.;
+    int left=at(first-1),right=at(first+k);ll tokens=L+prefixO[first];
+    auto reward=[&](int u,int v){return weight*s(u,v)-(found?.002*rr(u,v):0.);};
+@@ -760,12 +807,13 @@
+    }
+    int last=-1;double value=NEG;
+    for(int u=0;u<k;u++){double v=dp[(count-1)*k+u]+reward(nodes[u],right);if(v>value){value=v;last=u;}}
+-   if(last<0)continue;vector<int> candidate=p;int mask=count-1;
++   if(last<0)continue;candidate=p;int mask=count-1;
+    for(int place=first+k-1;place>=first;place--){candidate[place]=nodes[last];int next=parent[mask*k+last];mask^=1<<last;last=next;}
+    Eval z=eval(candidate);trials++;legal++;
+    if((!found||z.c<=B)&&obj(z,!found)>obj(cur,!found)+1e-12){p=candidate;cur=z;refresh(first,first+k-1);accepted++;remember();}
+   }
+-  // Finish with systematic relocation descent. Random proposals can miss
++  tDP1=elapsed();
++ // Finish with systematic relocation descent. Random proposals can miss
+   // isolated improvements, especially under narrow position windows.
+   p=found?best:minP;cur=eval(p);refresh(0,n-1);
+   bool changed=true;
+@@ -803,6 +851,6 @@
+  vector<int> pos(n);for(int k=0;k<n;k++)pos[best[k]]=k;
+  bool valid=bestE.c<=B;for(int u=0;u<n;u++){valid&=l[u]<=pos[u]&&pos[u]<=r[u];for(int v:out[u])valid&=pos[u]<pos[v];}
+  for(int k=0;k<n;k++)cout<<best[k]+1<<(k+1==n?'\n':' ');
+- cerr<<"{\"valid\":"<<(valid?"true":"false")<<",\"score\":"<<score(bestE)<<",\"initial_score\":"<<initial<<",\"construction_score\":"<<constructionScore<<",\"cost\":"<<bestE.c<<",\"budget\":"<<B<<",\"spread\":"<<gSpread<<",\"flat\":"<<gFlat<<",\"ch_trials\":"<<chTrials<<",\"rv_trials\":"<<rvTrials<<",\"rv_acc\":"<<rvAcc<<",\"sa\":"<<gSaScore<<",\"or_trials\":"<<orTrials<<",\"or_acc\":"<<orAcc<<",\"trials\":"<<trials<<",\"legal\":"<<legal<<",\"accepted\":"<<accepted<<",\"improvements\":"<<updates<<",\"beam_passes\":"<<beamPasses<<",\"beam_trials\":"<<beamTrials<<",\"beam_gains\":"<<beamGains<<",\"cost_optimal_start\":"<<(exactCost?"true":"false")<<",\"nnw\":"<<nnwBuilt<<",\"cb\":"<<cbUsed<<",\"cbScore\":"<<cbScore<<",\"exact\":"<<(exact?"true":"false")<<",\"seconds\":"<<elapsed()<<"}\n";
++ cerr<<"{\"valid\":"<<(valid?"true":"false")<<",\"score\":"<<score(bestE)<<",\"initial_score\":"<<initial<<",\"construction_score\":"<<constructionScore<<",\"cost\":"<<bestE.c<<",\"budget\":"<<B<<",\"spread\":"<<gSpread<<",\"flat\":"<<gFlat<<",\"ch_trials\":"<<chTrials<<",\"rv_trials\":"<<rvTrials<<",\"rv_acc\":"<<rvAcc<<",\"sa\":"<<gSaScore<<",\"or_trials\":"<<orTrials<<",\"or_acc\":"<<orAcc<<",\"trials\":"<<trials<<",\"legal\":"<<legal<<",\"accepted\":"<<accepted<<",\"improvements\":"<<updates<<",\"beam_passes\":"<<beamPasses<<",\"beam_trials\":"<<beamTrials<<",\"beam_gains\":"<<beamGains<<",\"cost_optimal_start\":"<<(exactCost?"true":"false")<<",\"nnw\":"<<nnwBuilt<<",\"cb\":"<<cbUsed<<",\"cbScore\":"<<cbScore<<",\"exact\":"<<(exact?"true":"false")<<",\"tSA0\":"<<tSA0<<",\"tSA1\":"<<tSA1<<",\"tBeam1\":"<<tBeam1<<",\"tDP1\":"<<tDP1<<",\"saTrials\":"<<saTrials<<",\"saAcc\":"<<saAcc<<",\"seconds\":"<<elapsed()<<"}\n";
+  return 0;
+ }

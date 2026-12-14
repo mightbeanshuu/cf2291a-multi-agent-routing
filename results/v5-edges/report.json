@@ -1,0 +1,50 @@
+[
+  {
+    "case": "one-zero-quality",
+    "valid": true,
+    "score": 36.7879,
+    "initial_score": 36.7879,
+    "construction_score": 36.7879,
+    "cost": 2500000000,
+    "budget": 2500000000,
+    "trials": 2,
+    "legal": 0,
+    "accepted": 0,
+    "improvements": 0,
+    "cost_optimal_start": false,
+    "exact": true,
+    "seconds": 5.525e-05
+  },
+  {
+    "case": "subset-22",
+    "valid": true,
+    "score": 34.4921,
+    "initial_score": 26.3733,
+    "construction_score": 34.0399,
+    "cost": 22,
+    "budget": 22,
+    "trials": 34713652,
+    "legal": 31721695,
+    "accepted": 1405500,
+    "improvements": 14,
+    "cost_optimal_start": true,
+    "exact": false,
+    "seconds": 4.41517
+  },
+  {
+    "case": "maximum-integers",
+    "valid": true,
+    "score": 13.5606,
+    "initial_score": 13.5606,
+    "construction_score": 13.5606,
+    "cost": 63625000000000,
+    "budget": 63625000000000,
+    "trials": 17708914,
+    "legal": 17475839,
+    "accepted": 5499278,
+    "improvements": 0,
+    "cost_optimal_start": false,
+    "exact": false,
+    "seconds": 4.42129
+  }
+]

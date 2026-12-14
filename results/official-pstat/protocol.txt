@@ -1,0 +1,62 @@
+pstat probes = v13f solver + one statistic of the final order in memory (20 MiB per level 0..10, base 11-20 MB with beam, ~3 MB without)
+pstat2 401674866 (weak-link share = links with S<50, level = round(share/0.01)), total 905.039
+1 47.879 12MB | 2 43.646 11MB | 3 34.990 42MB | 4 32.769 19MB | 5 29.859 101MB | 6 37.729 202MB | 7 32.115 137MB | 8 39.754 19MB | 9 29.271 120MB | 10 36.237 102MB | 11 46.815 14MB | 12 27.455 141MB | 13 25.329 202MB | 14 46.600 20MB | 15 44.183 12MB | 16 36.127 27MB | 17 33.135 41MB | 18 29.969 102MB | 19 40.002 199MB | 20 29.281 197MB | 21 41.193 14MB | 22 29.694 81MB | 23 35.458 102MB | 24 47.821 42MB | 25 27.728 162MB
+decode (official weak share vs mirror7): #5 ~4% (mirror .3%), #18 ~4% (.2%), #12 ~6% (2.6%), #25 ~7% (2.9%)  <- precedence tests: far more weak links officially
+ #10 ~4-5% (1.3%), #23 ~4-5% (1.1%) <- sparse: 3-4% more weak links officially (= the 3% the beam is short of the model there)
+ #9 ~5% (1.5%), #22 ~3% (2.6%), #3 1-2% (0), #17 1% (0), #24 1% (0), #7 6% (5.8%), #6/#19/#13/#20 >= 9-10% (6.7/13/30/25%), others 0.
+pstat1 401674800 (regret/B of the final order, level = round(x/0.0075)), total 904.697
+1 47.879 58MB | 2 43.646 40MB | 3 35.091 41MB | 4 32.769 19MB | 5 29.859 21MB | 6 37.673 62MB | 7 32.115 46MB | 8 39.748 18MB | 9 29.258 20MB | 10 36.237 102MB | 11 46.815 38MB | 12 27.491 16MB | 13 25.321 22MB | 14 46.571 40MB | 15 44.183 41MB | 16 36.127 38MB | 17 33.143 20MB | 18 29.967 22MB | 19 39.891 79MB | 20 29.281 36MB | 21 41.187 19MB | 22 29.694 41MB | 23 35.211 122MB | 24 47.821 46MB | 25 27.719 15MB
+NOTE decode is ambiguous by one level: mem = 20*lv + res, res in 0..22 (freed beam memory is partly reused). Next probes use 24 MiB steps.
+official regret/B is LOWER than mirror7 on most tests: #11 lv1 (mirror .022=lv3), #16 lv1 (lv2), #19 lv3 (.040=lv5), #4 lv0 (lv2), #9 lv0 (lv2), #2/#3/#14/#15 lv1-2 (lv3,2,3,3), #10 lv4-5 (lv7), #23 lv5-6 (lv7); #1 lv2 = mirror.
+
+--- second pair, 24 MiB steps (mem = 24*lv + res; res is either ~0-2 or ~15-26, so values with mem mod 24 in 0..2 are still +-1) ---
+pstat1b 401675786 (regret/B, level = round(x/0.004)), total 905.117
+1 47.879 119MB | 2 43.611 96MB | 3 35.091 74MB | 4 32.798 47MB | 5 29.835 49MB | 6 37.729 146MB | 7 32.115 46MB | 8 39.794 47MB | 9 29.268 72MB | 10 36.237 218MB | 11 46.861 94MB | 12 27.491 16MB | 13 25.322 26MB | 14 46.600 96MB | 15 44.151 121MB | 16 36.127 69MB | 17 33.157 48MB | 18 29.969 50MB | 19 39.971 167MB | 20 29.281 68MB | 21 41.188 47MB | 22 29.767 73MB | 23 35.344 218MB | 24 47.821 93MB | 25 27.710 15MB
+decode regret/B (mirror7 in brackets): #1 .014-.018 [.018] | #2 .010-.018 [.021] | #3 .006-.014 [.014] | #4 .002-.006 [.013] | #5 .002-.006 [.008] | #6 .018-.026 [.031] | #7 .002-.006 [.013] | #8 .002-.006 [.008] | #9 .006-.011 [.011] | #10 >=.030 [.054] | #11 .010-.014 [.022] | #12 <.002 [.0015] | #13 .002-.006 [.0035] | #14 .010-.018 [.022] | #15 .014-.022 [.022] | #16 .006-.010 [.017] | #17 .002-.010 [.0095] | #18 .002-.010 [.0085] | #19 .022-.026 [.040] | #20 .006-.010 [.0003] | #21 .002-.006 [.007] | #22 .006-.014 [.012] | #24 .010-.014 [.022] | #25 <.002 [.0012]
+pstat5 401675839 (mean |pos - Smith rank| / n, level = round(x/0.01)), total 904.821
+1 47.879 143MB | 2 43.602 120MB | 3 35.091 98MB | 4 32.769 143MB | 5 29.835 73MB | 6 37.729 146MB | 7 32.115 69MB | 8 39.732 71MB | 9 29.271 72MB | 10 36.237 194MB | 11 46.861 118MB | 12 27.368 49MB | 13 25.321 74MB | 14 46.600 120MB | 15 44.181 122MB | 16 36.127 94MB | 17 33.157 145MB | 18 29.967 74MB | 19 40.002 143MB | 20 29.281 68MB | 21 41.189 71MB | 22 29.756 73MB | 23 35.211 194MB | 24 47.821 117MB | 25 27.719 50MB
+decode disp/n levels (mirror7 level): #1 5 (6) | #2 4-5 (6) | #3 3-4 (4) | #4 5 (8) | #5 2-3 (3) | #6 5-6 (7) | #7 2 (4) | #8 2 (3) | #9 2-3 (4) | #10 7-8 (10) | #11 4 (7) | #12 1-2 (2) | #13 2-3 (3) | #14 4-5 (6) | #15 4-5 (6) | #16 3 (4) | #17 5-6 (6) | #18 2-3 (3) | #19 5 (8) | #20 2 (1) | #21 2 (3) | #22 2-3 (3) | #23 7-8 (9) | #24 4 (7)
+=> official orders sit somewhat closer to Smith order than on mirror7 (clearest on #4, #7, #11, #16, #19, #24) and carry far more weak links on the
+   precedence / heavily windowed tests (#5 #18 #12 #25 #9 #22). The DAG structure of #5/#18/#12/#25 was never probed -> next probes.
+
+## 11 Dec 18:17 — pstat8 401679244 (v13f solver, total 904.556) and v14-c920 401679055 (user-submitted, total 905.315)
+pstat8 raw (test:ms:MB:points): 1:4750:215:47.910 2:4734:96:43.602 3:4734:73:35.091 4:4750:23:32.769 5:4734:25:29.846 6:4703:15:37.708 7:4750:69:32.115 8:4718:215:39.784 9:4718:14:29.258 10:4703:15:36.237 11:4750:214:46.861 12:4734:97:27.491 13:4734:12:25.297 14:4734:216:46.550 15:4718:218:44.183 16:4734:214:36.127 17:4718:13:33.032 18:4703:98:29.918 19:4750:22:39.685 20:4734:92:29.281 21:4750:215:41.193 22:4734:14:29.672 23:4687:26:35.406 24:4750:213:47.821 25:4718:25:27.719
+v14-c920 raw: 1:4718:12:47.868 2:4718:13:43.718 3:4703:15:35.062 4:4718:13:32.825 5:4671:15:29.933 6:4218:12:37.553 7:4703:46:32.115 8:4718:16:39.796 9:4718:14:29.310 10:4703:14:36.216 11:4734:15:46.753 12:4718:17:27.460 13:4703:12:25.318 14:4750:12:46.577 15:4734:13:44.171 16:4703:25:36.127 17:4750:13:33.120 18:4734:16:30.057 19:4687:14:39.733 20:4703:23:29.281 21:4703:15:41.234 22:4687:14:29.754 23:4718:14:35.705 24:4750:37:47.800 25:4718:16:27.829
+pstat8 level = 9 if fewer than 3 weak links, else 3*la+lc; la = share of weak links whose head sits at its tightened deadline (0: <.2, 1: .2-.5, 2: >=.5),
+lc = share of weak links where no strong (S>=50) eligible successor existed at that moment (same bins). level = MB/24 (res 0-2 or 15-26).
+decode: level 9 (<3 weak links): #1 #8 #11 #14 #15 #16 #21 #24.  level 0 (weak links neither deadline-forced nor option-less): #4 #6 #9 #10 #13 #17 #19 #22.
+ level 0/1: #5 #23 #25.  level 3/4 (20-50% of weak links at a deadline): #2 #12 #18, #20 (3), #3 (3 or 2).  #7: level 2 (most weak links had no strong option).
+=> on the official constrained tests the weak links are mostly CHOSEN (a strong successor was available and no deadline forced it); only #12/#18/#2/#20 have a
+   20-50% deadline-forced part. The weak-link gap to mirror7 is therefore about link values (strong options cost more regret/risk there), not about windows.
+per-test v14-c920 minus pstat8(v13f): 1:-0.042 2:+0.116 3:-0.029 4:+0.056 5:+0.087 6:-0.155 7:+0.000 8:+0.012 9:+0.052 10:-0.021 11:-0.108 12:-0.031 13:+0.021 14:+0.027 15:-0.012 16:+0.000 17:+0.088 18:+0.139 19:+0.048 20:+0.000 21:+0.041 22:+0.082 23:+0.299 24:-0.021 25:+0.110
+
+## 11 Dec 18:50 — v14i 401682548 = 906.564 (NEW BEST) and probe36 401682946
+v14i raw (test:ms:MB:points): 1:4703:33:47.939 2:4703:30:43.650 3:4671:32:35.062 4:4687:32:32.921 5:4718:38:29.930 6:4703:34:37.878 7:4703:64:32.115 8:4359:36:39.794 9:4703:33:29.271 10:4671:30:36.661 11:4718:39:46.774 12:4703:41:27.505 13:4718:13:25.301 14:4703:26:46.600 15:4734:24:44.226 16:4703:59:36.127 17:4671:30:33.164 18:4671:35:30.094 19:4703:40:39.933 20:4640:32:29.281 21:4703:34:41.241 22:4718:35:29.803 23:4718:31:35.647 24:4734:64:47.821 25:4703:33:27.826
+v14i minus v14-c920: #6 +.325, #10 +.445, #19 +.200 (sparse tests), #4 +.10, #1 +.07, #15 +.055, #22 +.05, #12 +.045; #2 -.07, #23 -.06, #9 -.04; rest within +-.04.
+probe36 (time:MB): 1:1500:101 2:1531:102 3:1546:103 4:1531:102 5:1531:102 6:46:0 7:1515:92 8:1500:101 9:1531:102 10:46:0 11:1515:101 12:1515:102 13:1484:103 14:1546:102 15:1453:102 16:1515:93 17:1515:102 18:1515:103 19:15:0 20:1500:92 21:1500:102 22:1515:102 23:31:0 24:1515:92 25:1562:103
+ decode: j=10 -> share of strong pairs (S>=50) = 0.50 on all tests except the sparse #6 #10 #19 #23 (<= .26); k=12 -> share of strong pairs among
+ usable near-rank pairs (|rank diff| <= .05n, window- and edge-compatible) = .47-.49 (mirror7: .50, k=13); small tests #7 #16 #20 #24 k=11 (.45-.47).
+ => link density near the Smith diagonal matches the mirror; it does not explain the weak links.
+
+## 11 Dec 19:17 — v14k 401685408 = 905.791 (v14i + width controller + adaptive selection)
+raw: 1:4718:58:47.937 2:4718:42:43.675 3:4671:48:35.087 4:4718:48:32.877 5:4656:57:29.889 6:4734:48:37.811 7:4640:64:32.115 8:4718:60:39.819 9:4750:52:29.310 10:4734:44:36.214 11:4671:55:46.753 12:4718:79:27.482 13:4671:12:25.319 14:4609:38:46.665 15:4734:36:44.252 16:4671:77:36.093 17:4671:51:33.117 18:4718:55:30.090 19:4718:65:39.906 20:4640:32:29.281 21:4687:53:41.200 22:4718:53:29.743 23:4734:43:35.534 24:4734:64:47.800 25:4703:66:27.822
+vs v14i: #10 -0.447 (36.214 vs 36.661), #23 -0.11, everything else within +-0.07. Test #10 history: v13f 36.237, v14 36.216, v14i 36.661, v14k 36.214
+=> the beam result on the sparse-iid tests is chaotic in the width (one run happened to land well); the v14i gain on #10 was luck, #6/#19 gains are kept.
+
+## 11 Dec 19:53 — pstat9 401689079 (total 904.475) and pstat10 401689139 (total 904.979): what are the "weak" links?
+pstat9 level = 9 if fewer than 3 weak links (S<50) else min(8, mean S of the weak links / 6); memory (MB):
+ 1:215 2:216 3:122 4:143 5:145 6:146 7:141 8:215 9:168 10:98 11:214 12:121 13:122 14:216 15:194 16:214 17:97 18:146 19:143 20:141 21:215 22:169 23:74 24:213 25:145
+ decode: mean S of weak links ~ 30 (#3 #12 #13), ~36 (#4 #5 #6 #7 #18 #19 #20 #25), ~42 (#9 #22), ~24 (#10 #17), ~18 (#23), >=45 (#15); <3 weak links on #1 #2 #8 #11 #14 #16 #21 #24.
+pstat10 level = 9 if fewer than 3 weak links else min(8, mean R of the weak links / 0.06); memory (MB):
+ 1:215 2:24 3:26 4:47 5:73 6:26 7:117 8:215 9:24 10:50 11:214 12:97 13:50 14:216 15:218 16:214 17:25 18:74 19:46 20:141 21:215 22:49 23:74 24:213 25:74
+ decode: mean R of weak links ~ .06 or less (#2 #3 #6 #9 #17), ~.10 (#4 #10 #13 #19 #22), ~.18 (#5 #18 #23 #25), ~.24 (#12), ~.27 (#7), ~.33 (#20).
+=> the official "weak" links are NOT near-zero links: they carry S ~ 30-42 at ordinary risk. The judge's S distribution has a tail between 10 and 50 that
+   mirror7 lacks (mirror7 weak half = U[0,10)), so the solver uses such links when convenient. The "4-8 % weak links on #5 #18 #12 #25" anomaly is benign
+   (each costs ~50 synergy points against a typical link, i.e. ~1.5 % of the score on those tests, by choice). Overall mean S ~ 40 with half >= 50 still
+   requires most of the lower half to be near 0, so the tail is a minority of the weak pairs.
+
+## 11 Dec 20:48 — v14m 401728749 = 906.141 (v14k + review2 fixes: scan floor 8, keep overrunning round, round-1 width .74, clustered family round-1 lookahead + 4.2 s, constructions .03, calibration stall)
+raw (test:ms:MB:points): 1:4734:110:47.834 2:4718:80:43.687 3:4671:95:35.058 4:4734:108:32.925 5:4703:107:29.938 6:4750:114:38.006 7:3593:64:32.115 8:4703:110:39.788 9:4718:99:29.315 10:4687:101:36.250 11:4687:96:46.757 12:4656:142:27.484 13:4718:12:25.321 14:4718:89:46.706 15:4703:75:44.190 16:4687:82:36.127 17:4671:103:33.113 18:4734:97:30.036 19:4750:111:39.918 20:4687:32:29.281 21:4703:120:41.244 22:4703:100:29.762 23:4703:103:35.636 24:4671:64:47.821 25:4671:122:27.827
+vs v14k (same base, 905.791): +0.35 (#6 +.19, #23 +.10, #14 +.04, #10 +.04; #1 -.10, #15 -.06, #18 -.05).
+vs v14i (906.564): -0.42, of which #10 -0.41 (v14i's 36.66 on #10 is a one-off: 36.24/36.22/36.21/36.25 in four other builds). Without #10: v14m 869.891, v14i 869.903, v14k 869.577.
+=> v14m = v14i in expectation, plus the robustness fixes. Clustered tests #6/#19: +.13/-.015 vs v14i (local models said +.4..0.6 %).

@@ -1,0 +1,6 @@
+walk t01a from claude-v8/edge/ord/t01a.w3.1 T0=4 sec=60 -> points: 48.5844647687
+walk t01a from claude-v8/edge/ord/t01a.w3.2 T0=4 sec=60 -> points: 48.5650990474
+walk t17a from claude-v8/edge/ord/t17a.w3.2 T0=4 sec=60 -> points: 33.5051051433
+walk t17a from claude-v8/edge/ord/t17a.w3.1 T0=4 sec=60 -> points: 33.5366428656
+walk s10a from claude-v8/edge/ord/s10a.w3.2 T0=4 sec=60 -> points: 36.5276194612
+walk s10a from claude-v8/edge/ord/s10a.b.5 T0=4 sec=60 -> points: 36.4359448142

@@ -1,0 +1,11 @@
+n 450 D0 300 m 150 W 1000 K 20 | root DS -10575.7 M 71.13 (k 1) shared fails 0 | per link 70.03
+depth 0 states 117 cands 117 |U| 150 est 118 avgX 1.0 avgk 1.99 big 0 pen 8 skipU 0 aug 150 fail 0 dsteps 1249 | best 9469.9 worst 9279.1
+depth 20 states 1000 cands 102000 |U| 149 est 74249 avgX 11.4 avgk 6.05 big 0 pen 73660 skipU 0 aug 151 fail 0 dsteps 1380 | best 9411.5 worst 9350.2
+depth 40 states 1000 cands 88000 |U| 140 est 116466 avgX 16.5 avgk 7.92 big 0 pen 115877 skipU 0 aug 156 fail 0 dsteps 1604 | best 9420.7 worst 9353.9
+depth 60 states 1000 cands 72000 |U| 121 est 173490 avgX 21.4 avgk 9.71 big 0 pen 172901 skipU 0 aug 168 fail 0 dsteps 1838 | best 9436.6 worst 9372.5
+depth 80 states 1000 cands 56000 |U| 106 est 248709 avgX 25.0 avgk 10.68 big 0 pen 248109 skipU 0 aug 179 fail 0 dsteps 2248 | best 9435.1 worst 9355.8
+depth 100 states 1000 cands 43000 |U| 95 est 289030 avgX 27.3 avgk 10.89 big 0 pen 288418 skipU 0 aug 187 fail 0 dsteps 2535 | best 9496.2 worst 9427.4
+depth 120 states 1000 cands 27000 |U| 77 est 342465 avgX 31.0 avgk 11.09 big 0 pen 341812 skipU 10 aug 202 fail 0 dsteps 2903 | best 9543.9 worst 9258.1
+depth 140 states 1000 cands 9000 |U| 59 est 385748 avgX 32.4 avgk 10.68 big 0 pen 382363 skipU 10 aug 217 fail 0 dsteps 3286 | best 9634.9 worst 9493.3
+depth 149 states 51 cands 668 |U| 0 est 397672 avgX 32.9 avgk 10.48 big 0 pen 392068 skipU 10 aug 224 fail 0 dsteps 3451 | best 9665.6 worst 9319.3
+lsra n 450 D0 300 m 150 W 1000 K 20 lam 0.90 cost 2 cw 0.50 alpha 1.00 | input 36.8925 beam-best 36.8463 output 36.8925 pts | gain +0.000 % | cpu 3.222 s | cands 8882061 est 397671 (2.65/state) avgX 32.9 avgk 10.48 big 0.000 pen 0.986 skipU 10 avgU 108.9 aug 224 fail 0 tight/est 64.96 dij 0 mode 0

@@ -1,0 +1,79 @@
+{
+  "name": "v14-c920",
+  "target": 920,
+  "official_score": null,
+  "source_sha256": "9d695701a3e9f88ce4a479f0c86f73b861b90ec89ba4fa72188d65cdddd7325c",
+  "bytes": 61371,
+  "baseline": {
+    "version": "v13f",
+    "official_score": 904.986,
+    "submission_id": 401671503,
+    "latest_diagnostic_score": 905.117
+  },
+  "checks": {
+    "passed": 154,
+    "oracle_instances": 24,
+    "oracle_n": 7,
+    "sanitizer_cases": 10,
+    "binaries": {
+      "VERIFY_EXE": {
+        "path": "bin/solver-c920b",
+        "sha256": "efb52475b8a1c061cdad837f36391a5884af7f9e8bff992639970f76b06fcdec"
+      },
+      "VERIFY_CHECK_EXE": {
+        "path": "bin/solver-c920b-check",
+        "sha256": "2a5cf0cec9149735dfca6953894e9b5604ae39b1f6138cb1163e0684c92cf76d"
+      }
+    }
+  },
+  "paired_comparison": {
+    "totals": {
+      "solver-c920-base": 713.6904743058999,
+      "solver-c920b": 714.0718423120999
+    },
+    "gain": 0.38136800620001665,
+    "wins": 15,
+    "ties": 0,
+    "losses": 5,
+    "valid": 40,
+    "runs": 40,
+    "max_wall": 5.287742334000001
+  },
+  "runtime": {
+    "source_sha256": "9d695701a3e9f88ce4a479f0c86f73b861b90ec89ba4fa72188d65cdddd7325c",
+    "binary_sha256": "efb52475b8a1c061cdad837f36391a5884af7f9e8bff992639970f76b06fcdec",
+    "cases": 15,
+    "valid": 15,
+    "max_cpu": 4.721421000000002,
+    "max_wall": 4.794480708999998
+  },
+  "reports": [
+    "results/c920b-checks/verification.json",
+    "results/c920b-final/report.json",
+    "results/solver-c920b-runtime/report.json",
+    "results/c920b-checks/adjacency-oracle.json"
+  ],
+  "changes": [
+    "Precedence-feasible adjacency in lookahead",
+    "Four rounds of shared successor competition prices",
+    "Retain original first ordinary beam as portfolio member",
+    "Remove disabled old constructor and diagnostic memory allocation"
+  ],
+  "adjacency_oracle": {
+    "passed": 36,
+    "n": 7,
+    "enumerated_orders_per_case": 5040,
+    "implementation": "extracted from fb-iterative.h"
+  },
+  "clipboard": {
+    "verified_sha256": "9d695701a3e9f88ce4a479f0c86f73b861b90ec89ba4fa72188d65cdddd7325c",
+    "copied_at": "2026-12-11T18:07:35.250259+05:30"
+  },
+  "official_result": {
+    "displayed_score": "905.315",
+    "full_precision_score": "905.3160789328",
+    "tests_ok": 25,
+    "maximum_time_ms": 4750,
+    "protocol": "results/official-v14-c920/protocol.json"
+  }
+}

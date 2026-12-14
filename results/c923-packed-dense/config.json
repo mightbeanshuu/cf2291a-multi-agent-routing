@@ -1,0 +1,23 @@
+{
+  "tag": "packed-dense",
+  "candidate": "full-packedall",
+  "weight": ".5",
+  "clock": "1.71",
+  "seed": "591",
+  "cases": [
+    "lp16/t01a",
+    "lp16/t03a",
+    "lp16/t14a",
+    "lp16/t15a",
+    "lp16/t17a",
+    "lp16/t01b",
+    "lp16/t03b",
+    "lp16/t14b",
+    "lp16/t15b",
+    "lp16/t17b"
+  ],
+  "sources": {
+    "full-base": "77786388c40cab94995a28cbcfc2ab5719ed7e9a592d34e715653cf2cb1b493e",
+    "full-packedall": "5f550e23cb4ec509fdc17a84bbfe9c4e8cb2bc0d6cbf0506f625d27b55e56b29"
+  }
+}

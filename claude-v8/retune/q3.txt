@@ -1,0 +1,12 @@
+o_to20|exp|exp ROUTE_FBSECORD=9 ROUTE_FBTO=.2|1,2|ORD
+o_to10|exp|exp ROUTE_FBSECORD=9 ROUTE_FBTO=.1|1,2|ORD
+o_finb06|exp|exp ROUTE_FINB=.06|1,2|ORD
+o_finb20|exp|exp ROUTE_FINB=.2|1,2|ORD
+o_bw128|exp|exp ROUTE_BEAMW=128|1,2|ORD
+o_bw512|exp|exp ROUTE_BEAMW=512|1,2|ORD
+k_fin25|exp|exp ROUTE_FINSEC=2.5|1,2,3|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t13.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_3.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_4.in
+k_fin40|exp|exp ROUTE_FINSEC=4.0|1,2,3|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t13.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_3.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_4.in
+k_fc90|exp|exp ROUTE_FINSEC=9 ROUTE_FINCAP=.9|1,2,3|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t13.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_3.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_4.in
+k_fc97|exp|exp ROUTE_FINSEC=9 ROUTE_FINCAP=.97|1,2,3|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t13.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_3.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/retune/inst/k13_4.in
+o_tail25b|exp|exp ROUTE_FBSECORD=4.5|3,4|ORD
+o_combo|exp|exp ROUTE_FBSECORD=4.5 ROUTE_FBHG1=.45 ROUTE_FBAG=4|1,2,3|ORD

@@ -1,0 +1,7 @@
+v13b (v13a + dynamic best-partner lookahead in the beam ranking: weight .5, band 64, hard top-1; beam 3.0 s on every family; portfolio with the annealer; +64 MB flag when the beam wins)
+submission 401660855, 11 Dec 15:00 IST, total 902.395 (NEW BEST, +3.99 over v13a 898.408)
+1 47.746 70MB | 2 43.476 73MB | 3 35.005 76MB | 4 32.677 71MB | 5 29.844 74MB | 6 37.708 74MB | 7 32.115 65MB | 8 39.781 69MB | 9 29.272 72MB | 10 35.643 74MB
+11 46.716 69MB | 12 27.490 73MB | 13 25.031 77MB | 14 46.581 72MB | 15 44.112 76MB | 16 36.127 66MB | 17 33.089 74MB | 18 29.961 75MB | 19 39.891 68MB | 20 29.281 65MB
+21 41.235 70MB | 22 29.733 74MB | 23 34.461 74MB | 24 47.760 65MB | 25 27.660 74MB     (time 4.63-4.80 s)
+vs v13a: #15 +.84, #14 +.59, #2 +.36, #17 +.33, #22 +.30, #11 +.29, #3 +.24, #9 +.24, #6 +.23, #10 +.23, #19 +.21, #4 +.18, #18 +.15, #1 +.12; #23 -.43 (sparse: annealer had 1.75 s only), #13 -.07, #25 -.06.
+The beam result won on all 25 tests (memory flag).

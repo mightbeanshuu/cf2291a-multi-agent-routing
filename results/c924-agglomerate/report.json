@@ -1,0 +1,114 @@
+[
+  {
+    "case": "nw9/d01",
+    "eta": "0",
+    "code": 0,
+    "valid": true,
+    "official_score": 47.4276989882,
+    "score_difference": 3.660716174636036e-11,
+    "meta": {
+      "seconds": 0.080484,
+      "passes": 1,
+      "merges": 265,
+      "audit_checks": 0
+    }
+  },
+  {
+    "case": "nw9/d01",
+    "eta": ".25",
+    "code": 0,
+    "valid": true,
+    "official_score": 47.4276989882,
+    "score_difference": 3.660716174636036e-11,
+    "meta": {
+      "seconds": 0.080582,
+      "passes": 1,
+      "merges": 265,
+      "audit_checks": 0
+    }
+  },
+  {
+    "case": "nw9/d01",
+    "eta": ".5",
+    "code": 0,
+    "valid": true,
+    "official_score": 47.4223859206,
+    "score_difference": 1.5226930827338947e-11,
+    "meta": {
+      "seconds": 0.078363,
+      "passes": 1,
+      "merges": 265,
+      "audit_checks": 0
+    }
+  },
+  {
+    "case": "nw9/d01",
+    "eta": ".75",
+    "code": 0,
+    "valid": true,
+    "official_score": 47.2242156575,
+    "score_difference": 1.4587442365154857e-11,
+    "meta": {
+      "seconds": 0.079753,
+      "passes": 1,
+      "merges": 265,
+      "audit_checks": 0
+    }
+  },
+  {
+    "case": "nw9/s10",
+    "eta": "0",
+    "code": 0,
+    "valid": true,
+    "official_score": 34.8582834897,
+    "score_difference": 4.388311936054379e-11,
+    "meta": {
+      "seconds": 0.408653,
+      "passes": 1,
+      "merges": 440,
+      "audit_checks": 0
+    }
+  },
+  {
+    "case": "nw9/s10",
+    "eta": ".25",
+    "code": 0,
+    "valid": true,
+    "official_score": 34.8582834897,
+    "score_difference": 4.388311936054379e-11,
+    "meta": {
+      "seconds": 0.41124,
+      "passes": 1,
+      "merges": 440,
+      "audit_checks": 0
+    }
+  },
+  {
+    "case": "nw9/s10",
+    "eta": ".5",
+    "code": 0,
+    "valid": true,
+    "official_score": 34.9214706534,
+    "score_difference": 4.5424997097143205e-11,
+    "meta": {
+      "seconds": 0.411235,
+      "passes": 1,
+      "merges": 440,
+      "audit_checks": 0
+    }
+  },
+  {
+    "case": "nw9/s10",
+    "eta": ".75",
+    "code": 0,
+    "valid": true,
+    "official_score": 34.6147849485,
+    "score_difference": 1.1290524071227992e-11,
+    "meta": {
+      "seconds": 0.395081,
+      "passes": 1,
+      "merges": 440,
+      "audit_checks": 0
+    }
+  }
+]

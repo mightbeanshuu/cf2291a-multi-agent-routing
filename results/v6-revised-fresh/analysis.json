@@ -1,0 +1,167 @@
+{
+  "baseline": "solver-v6",
+  "candidate": "solver-v6-revised",
+  "complete_pairs": 16,
+  "timing": {
+    "solver-v6": {
+      "runs": 16,
+      "valid": 16,
+      "median_wall": 4.423033875000002,
+      "max_wall": 4.440512667000007,
+      "max_internal": 4.43425
+    },
+    "solver-v6-revised": {
+      "runs": 16,
+      "valid": 16,
+      "median_wall": 4.423799791500002,
+      "max_wall": 4.989689375,
+      "max_internal": 4.47542
+    }
+  },
+  "cases": [
+    {
+      "case": "benchmarks/v6-revised-holdout/160-windows.in",
+      "mean_gain": -0.03399578295000083,
+      "min_gain": -0.0410098332000004,
+      "max_gain": -0.02698173270000126,
+      "samples": [
+        {
+          "seed": 64111,
+          "gain": -0.0410098332000004,
+          "valid": true
+        },
+        {
+          "seed": 78217,
+          "gain": -0.02698173270000126,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v6-revised-holdout/125-tight.in",
+      "mean_gain": 0.0049909503999998606,
+      "min_gain": 0.003915869099998304,
+      "max_gain": 0.0060660317000014174,
+      "samples": [
+        {
+          "seed": 64111,
+          "gain": 0.0060660317000014174,
+          "valid": true
+        },
+        {
+          "seed": 78217,
+          "gain": 0.003915869099998304,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v6-revised-holdout/225-dense.in",
+      "mean_gain": 0.029049724850001013,
+      "min_gain": 0.014178648700003293,
+      "max_gain": 0.04392080099999873,
+      "samples": [
+        {
+          "seed": 64111,
+          "gain": 0.04392080099999873,
+          "valid": true
+        },
+        {
+          "seed": 78217,
+          "gain": 0.014178648700003293,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v6-revised-holdout/500-low-gain.in",
+      "mean_gain": 0.04511718899999906,
+      "min_gain": 0.02809403159999846,
+      "max_gain": 0.06214034639999966,
+      "samples": [
+        {
+          "seed": 64111,
+          "gain": 0.02809403159999846,
+          "valid": true
+        },
+        {
+          "seed": 78217,
+          "gain": 0.06214034639999966,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v6-revised-holdout/280-risk-conflict.in",
+      "mean_gain": 0.08698891015000143,
+      "min_gain": 0.07590010500000233,
+      "max_gain": 0.09807771530000053,
+      "samples": [
+        {
+          "seed": 64111,
+          "gain": 0.07590010500000233,
+          "valid": true
+        },
+        {
+          "seed": 78217,
+          "gain": 0.09807771530000053,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v6-revised-holdout/320-random.in",
+      "mean_gain": 0.12433967065000218,
+      "min_gain": 0.0731983292000038,
+      "max_gain": 0.17548101210000056,
+      "samples": [
+        {
+          "seed": 64111,
+          "gain": 0.17548101210000056,
+          "valid": true
+        },
+        {
+          "seed": 78217,
+          "gain": 0.0731983292000038,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v6-revised-holdout/450-windows.in",
+      "mean_gain": 0.21348148715000193,
+      "min_gain": 0.20715065419999945,
+      "max_gain": 0.2198123201000044,
+      "samples": [
+        {
+          "seed": 64111,
+          "gain": 0.2198123201000044,
+          "valid": true
+        },
+        {
+          "seed": 78217,
+          "gain": 0.20715065419999945,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v6-revised-holdout/330-clusters.in",
+      "mean_gain": 0.39082688159999535,
+      "min_gain": 0.3578972722999936,
+      "max_gain": 0.4237564908999971,
+      "samples": [
+        {
+          "seed": 64111,
+          "gain": 0.4237564908999971,
+          "valid": true
+        },
+        {
+          "seed": 78217,
+          "gain": 0.3578972722999936,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

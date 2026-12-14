@@ -1,0 +1,18 @@
+{
+  "binary": "backup-native",
+  "tag": "backup-native",
+  "width": "1500",
+  "weights": [
+    "0",
+    "0.25"
+  ],
+  "cases": [
+    "mirror7/t01",
+    "mirror7/t03",
+    "mirror7/t05",
+    "mirror7/t15",
+    "sparse5/t10",
+    "sparse5/t23"
+  ],
+  "binary_sha256": "307776a4758aa2fa57cc6e523fd93fd084a5c88798f5d09ff69a45a9cbcf1cb5"
+}

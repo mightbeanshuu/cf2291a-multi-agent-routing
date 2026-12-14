@@ -1,0 +1,34 @@
+{
+  "seconds": 4.45,
+  "seeds": "913,2218",
+  "cases": [
+    "benchmarks/scattered/100-dense.in",
+    "benchmarks/scattered/100-random.in",
+    "benchmarks/scattered/100-windows.in",
+    "benchmarks/scattered/500-random.in",
+    "benchmarks/scattered/500-risk.in",
+    "benchmarks/scattered/500-windows.in",
+    "benchmarks/v5-holdout/180-windows.in",
+    "benchmarks/v5-holdout/220-random.in",
+    "benchmarks/v5-holdout/300-dense.in",
+    "benchmarks/v5-holdout/350-windows-mixed-output.in",
+    "benchmarks/v5-holdout/400-clusters.in",
+    "benchmarks/v5-holdout/60-dense.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-v5",
+      "source": "solver-v5.cpp",
+      "source_sha256": "eddfdcecb2e8e4faecb1e524a43898001dec48bc8d4c43ef595d9a3c65a33023",
+      "binary_sha256": "aff779f57ccb750d039525fffd3565304affa955d807b16a2bfdfdd9df3819a8",
+      "env": {}
+    },
+    {
+      "name": "solver-v6",
+      "source": "solver-v6.cpp",
+      "source_sha256": "637e963a8fd9b5850b32c3bd4fe1d670c49a5177ae60d75a34878ba1a5053726",
+      "binary_sha256": "28f4baf3d48d4455966300437dae2b4e2538801db31d50bad414001c9aa4b645",
+      "env": {}
+    }
+  ]
+}

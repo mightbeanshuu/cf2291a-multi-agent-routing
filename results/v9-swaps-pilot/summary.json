@@ -1,0 +1,16 @@
+{
+  "totals": {
+    "solver-v8-reference": 270.62196112820004,
+    "solver-v9-swaps": 269.1243670732
+  },
+  "comparisons": {
+    "solver-v9-swaps": {
+      "gain": -1.497594055000004,
+      "wins": 5,
+      "ties": 0,
+      "losses": 3
+    }
+  },
+  "valid": 16,
+  "max_wall": 5.7533940419999965
+}

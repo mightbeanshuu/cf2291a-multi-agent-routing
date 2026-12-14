@@ -1,0 +1,49 @@
+{
+  "seed": 821,
+  "seconds": 4.45,
+  "cases": [
+    "v5-holdout/180-windows.in",
+    "v5-holdout/300-dense.in",
+    "v5-holdout/350-windows-mixed-output.in",
+    "v5-holdout/400-clusters.in",
+    "scattered/100-dense.in",
+    "scattered/500-windows.in",
+    "scattered/500-random.in",
+    "diverse/300-zero-output.in"
+  ],
+  "configs": [
+    {
+      "name": "v5",
+      "source": "solver-v5",
+      "sha256": "eddfdcecb2e8e4faecb1e524a43898001dec48bc8d4c43ef595d9a3c65a33023",
+      "env": {}
+    },
+    {
+      "name": "balanced",
+      "source": "solver-beamtune",
+      "sha256": "6b6d0e529fe1f8ab49b4e47ef58b3735bee15fa606709f73a2ec42e324dc8e3f",
+      "env": {
+        "ROUTE_FINISH_SECONDS": "1.5",
+        "ROUTE_BEAM_WIDTH": "64"
+      }
+    },
+    {
+      "name": "beam-heavy",
+      "source": "solver-beamtune",
+      "sha256": "6b6d0e529fe1f8ab49b4e47ef58b3735bee15fa606709f73a2ec42e324dc8e3f",
+      "env": {
+        "ROUTE_FINISH_SECONDS": "2.5",
+        "ROUTE_BEAM_WIDTH": "64"
+      }
+    },
+    {
+      "name": "wide-heavy",
+      "source": "solver-beamtune",
+      "sha256": "6b6d0e529fe1f8ab49b4e47ef58b3735bee15fa606709f73a2ec42e324dc8e3f",
+      "env": {
+        "ROUTE_FINISH_SECONDS": "2.5",
+        "ROUTE_BEAM_WIDTH": "128"
+      }
+    }
+  ]
+}

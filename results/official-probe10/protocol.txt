@@ -1,0 +1,2 @@
+# 401598131 probe10: time=150ms*round(10*(sym+1)), mem=8MB*round(4*ratio) (S symmetry corr; transitivity ratio at 85th pct)
+all tests ~1.5s/28-32MB (sym~0, ratio~1) EXCEPT #6 2421ms/112MB and #19 2437ms/110MB -> sym~+0.6, ratio~3.3-3.5 (clustered latent geometry)

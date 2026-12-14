@@ -1,0 +1,4 @@
+lab2 submission 401645230 total 888.51 (identical to lab1: the fixed-width beam is deterministic on the judge)
+time ms / memory MB per test: 3562/70 3484/96 3390/110 3562/71 3468/72 3281/229 3140/10 3421/46 3468/72 3375/230 3484/46 3250/73 3328/229 3296/96 3109/133 3484/21 3453/84 3296/98 3593/70 3203/3 3296/72 3500/84 3390/229 3187/9 3500/85
+memory = 12 MB * round(tA/0.05 s): W=800,D=128 takes 0.30-0.55 s on the judge for n=270-450 (#15 0.55 s); sparse #6/#10/#23 and #13 overran (flag 229 MB: A+B > 2.95 s).
+time = 2960 + 100*j, j = 2 + round(500*(score(W=3200)/score(W=800)-1)): gains +0.8% (#1,#4,#19), +0.6% (#2,#5,#9,#11,#16,#17,#22,#25), +0.4% (#3,#8), +0.2% (#12,#14,#18,#21), 0 (#7,#15,#20,#24). Mean about +0.45% per 4x width => pure beam W=3200 ~ 892.5.

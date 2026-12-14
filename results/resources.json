@@ -1,0 +1,7 @@
+{
+  "case": "500-random.in",
+  "max_rss_mb": 6.40625,
+  "user_cpu_seconds": 0.370148,
+  "system_cpu_seconds": 0.013356,
+  "exit_code": 0
+}

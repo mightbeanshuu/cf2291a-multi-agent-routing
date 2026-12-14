@@ -1,0 +1,9 @@
+t10 SAME gain +4.1%  (ratios: 1.05262 1.04115 1.03179)
+t23 SAME gain +4.0%  (ratios: 1.03392 1.03987 1.05927)
+t30 SAME gain +4.4%  (ratios: 1.03014 1.04382 1.04838)
+t31 SAME gain +3.1%  (ratios: 1.02898 1.03633 1.03118)
+t41 SAME gain +4.9%  (ratios: 1.03369 1.04876 1.05871)
+t42 SAME gain +4.3%  (ratios: 1.04283 1.03175 1.04832)
+t43 SAME gain +3.2%  (ratios: 1.03243 1.03291 1.02866)
+t44 SAME gain +4.5%  (ratios: 1.04547 1.05491 1.03698)
+TOTAL r3.cpp W=3000 geomean gain +4.1% identical=1

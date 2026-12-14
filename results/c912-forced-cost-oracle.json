@@ -1,0 +1,162 @@
+[
+  {
+    "trial": 0,
+    "feasible_orders": 86,
+    "prefix_bounds": 602
+  },
+  {
+    "trial": 1,
+    "feasible_orders": 18,
+    "prefix_bounds": 126
+  },
+  {
+    "trial": 2,
+    "feasible_orders": 6,
+    "prefix_bounds": 42
+  },
+  {
+    "trial": 3,
+    "feasible_orders": 5,
+    "prefix_bounds": 35
+  },
+  {
+    "trial": 4,
+    "feasible_orders": 16,
+    "prefix_bounds": 112
+  },
+  {
+    "trial": 5,
+    "feasible_orders": 2,
+    "prefix_bounds": 14
+  },
+  {
+    "trial": 6,
+    "feasible_orders": 4,
+    "prefix_bounds": 28
+  },
+  {
+    "trial": 7,
+    "feasible_orders": 9,
+    "prefix_bounds": 63
+  },
+  {
+    "trial": 8,
+    "feasible_orders": 8,
+    "prefix_bounds": 56
+  },
+  {
+    "trial": 9,
+    "feasible_orders": 26,
+    "prefix_bounds": 182
+  },
+  {
+    "trial": 10,
+    "feasible_orders": 30,
+    "prefix_bounds": 210
+  },
+  {
+    "trial": 11,
+    "feasible_orders": 48,
+    "prefix_bounds": 336
+  },
+  {
+    "trial": 12,
+    "feasible_orders": 3,
+    "prefix_bounds": 21
+  },
+  {
+    "trial": 13,
+    "feasible_orders": 6,
+    "prefix_bounds": 42
+  },
+  {
+    "trial": 14,
+    "feasible_orders": 4,
+    "prefix_bounds": 28
+  },
+  {
+    "trial": 15,
+    "feasible_orders": 55,
+    "prefix_bounds": 385
+  },
+  {
+    "trial": 16,
+    "feasible_orders": 88,
+    "prefix_bounds": 616
+  },
+  {
+    "trial": 17,
+    "feasible_orders": 60,
+    "prefix_bounds": 420
+  },
+  {
+    "trial": 18,
+    "feasible_orders": 2,
+    "prefix_bounds": 14
+  },
+  {
+    "trial": 19,
+    "feasible_orders": 216,
+    "prefix_bounds": 1512
+  },
+  {
+    "trial": 20,
+    "feasible_orders": 15,
+    "prefix_bounds": 105
+  },
+  {
+    "trial": 21,
+    "feasible_orders": 222,
+    "prefix_bounds": 1554
+  },
+  {
+    "trial": 22,
+    "feasible_orders": 140,
+    "prefix_bounds": 980
+  },
+  {
+    "trial": 23,
+    "feasible_orders": 4,
+    "prefix_bounds": 28
+  },
+  {
+    "trial": 24,
+    "feasible_orders": 10,
+    "prefix_bounds": 70
+  },
+  {
+    "trial": 25,
+    "feasible_orders": 55,
+    "prefix_bounds": 385
+  },
+  {
+    "trial": 26,
+    "feasible_orders": 60,
+    "prefix_bounds": 420
+  },
+  {
+    "trial": 27,
+    "feasible_orders": 60,
+    "prefix_bounds": 420
+  },
+  {
+    "trial": 28,
+    "feasible_orders": 66,
+    "prefix_bounds": 462
+  },
+  {
+    "trial": 29,
+    "feasible_orders": 4,
+    "prefix_bounds": 28
+  },
+  {
+    "trial": 30,
+    "feasible_orders": 18,
+    "prefix_bounds": 126
+  },
+  {
+    "trial": 31,
+    "feasible_orders": 16,
+    "prefix_bounds": 112
+  }
+]

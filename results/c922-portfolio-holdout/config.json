@@ -1,0 +1,21 @@
+{
+  "tag": "portfolio-holdout",
+  "candidate": "full-portfolio",
+  "weight": "0.25",
+  "clock": "1.71",
+  "seed": "2291",
+  "cases": [
+    "c918-holdout/t01",
+    "c918-holdout/t03",
+    "c918-holdout/t04",
+    "c918-holdout/t05",
+    "c918-holdout/t15",
+    "c918-holdout/t17",
+    "c918-holdout/t18",
+    "c918-holdout/t22"
+  ],
+  "sources": {
+    "full-base": "4aff224c86931ca35524fff69d40c0c4aafb978cb79a328067f9cfba1d407254",
+    "full-portfolio": "32e7af1250a432c4d3609f601a97384df6e85615dca221e4eb64c32607ca0e83"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "totals": {
+    "solver-v8-reference": 269.1580871991,
+    "solver-v9-groups": 269.3185182024
+  },
+  "comparisons": {
+    "solver-v9-groups": {
+      "gain": 0.16043100329999405,
+      "wins": 2,
+      "ties": 0,
+      "losses": 6
+    }
+  },
+  "valid": 16,
+  "max_wall": 6.2819497499999954
+}

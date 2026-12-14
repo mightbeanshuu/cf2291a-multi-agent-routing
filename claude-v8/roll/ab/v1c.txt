@@ -1,0 +1,44 @@
+t01 48.7945395354 48.7382419104
+t02 43.9424033592 43.8276624693
+t03 35.6027079996 35.3438348764
+t04 33.3275673383 33.3335723246
+t05 0.0000000000 0.0000000000
+./ab.sh: line 9: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t07.A.out: No space left on device
+./ab.sh: line 10: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t07.B.out: No space left on device
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t07.A.out
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t07.B.out
+t07  
+./ab.sh: line 9: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t08.A.out: No space left on device
+./ab.sh: line 10: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t08.B.out: No space left on device
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t08.A.out
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t08.B.out
+t08  
+./ab.sh: line 9: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t09.A.out: No space left on device
+./ab.sh: line 10: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t09.B.out: No space left on device
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t09.A.out
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t09.B.out
+t09  
+./ab.sh: line 9: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t10.A.out: No space left on device
+./ab.sh: line 10: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t10.B.out: No space left on device
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t10.A.out
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t10.B.out
+t10  
+./ab.sh: line 9: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t11.A.out: No space left on device
+./ab.sh: line 10: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t11.B.out: No space left on device
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t11.A.out
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t11.B.out
+t11  
+./ab.sh: line 9: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t12.A.out: No space left on device
+./ab.sh: line 10: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t12.B.out: No space left on device
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t12.A.out
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t12.B.out
+t12  
+./ab.sh: line 9: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t13.A.out: No space left on device
+./ab.sh: line 10: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t13.B.out: No space left on device
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t13.A.out
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t13.B.out
+t13  
+./ab.sh: line 10: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t14.B.out: No space left on device
+./ab.sh: line 9: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t14.A.out: No space left on device
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t14.A.out
+cannot open output file: /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/roll/ab/v1c/t14.B.out

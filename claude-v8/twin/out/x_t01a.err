@@ -1,0 +1,19 @@
+TW score 47.5063 cB 0.6127 Gpl 90.622 E 33.09 mdisp 18.7 maxdisp 64 Mprop/s 6.37 it 28388352 prop 19865928 acc 64027 | start0 cB 0.5885 Gpl 51.26 F 9.33172 start1 cB 0.6001 Gpl 84.95 F 9.78522 | acc 25822/6054651 31138/5957155 3756/5437731 3311/2416391
+        3.81 real         3.27 user         0.02 sys
+             5144576  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 461  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+                 788  involuntary context switches
+         19427154966  instructions retired
+          7002386948  cycles elapsed
+             4751672  peak memory footprint

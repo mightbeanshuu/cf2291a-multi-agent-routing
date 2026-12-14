@@ -1,0 +1,30 @@
+[
+  {
+    "case": "11-exact-budget",
+    "minimum_cost": 18667043120,
+    "valid": true,
+    "official_score": 29.5043238569,
+    "score_difference": 3.04964942188235e-11
+  },
+  {
+    "case": "14-exact-budget",
+    "minimum_cost": 17418241012,
+    "valid": true,
+    "official_score": 23.469477336,
+    "score_difference": 1.454480980100925e-11
+  },
+  {
+    "case": "16-exact-budget",
+    "minimum_cost": 26378925804,
+    "valid": true,
+    "official_score": 22.2547137493,
+    "score_difference": 6.554756737386924e-12
+  },
+  {
+    "case": "18-exact-budget",
+    "minimum_cost": 36312643062,
+    "valid": true,
+    "official_score": 26.6044401332,
+    "score_difference": 1.3653078667630325e-11
+  }
+]

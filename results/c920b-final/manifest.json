@@ -1,0 +1,32 @@
+{
+  "seconds": 4.75,
+  "seeds": "2291,91627",
+  "cases": [
+    "benchmarks/c920-final/t01.in",
+    "benchmarks/c920-final/t03.in",
+    "benchmarks/c920-final/t05.in",
+    "benchmarks/c920-final/t08.in",
+    "benchmarks/c920-final/t10.in",
+    "benchmarks/c920-final/t12.in",
+    "benchmarks/c920-final/t15.in",
+    "benchmarks/c920-final/t18.in",
+    "benchmarks/c920-final/t23.in",
+    "benchmarks/c920-final/t25.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-c920-base",
+      "source": "solver-c920-base.cpp",
+      "source_sha256": "7afaf820faf5a48e5ccbe3769915d875e9061be6e40709feab3241e2e9338563",
+      "binary_sha256": "0ec5997759b4949612c2cf29d7d1fe112e982b1269f07e0b88ffd8623d6e3082",
+      "env": {}
+    },
+    {
+      "name": "solver-c920b",
+      "source": "solver-c920b.cpp",
+      "source_sha256": "9d695701a3e9f88ce4a479f0c86f73b861b90ec89ba4fa72188d65cdddd7325c",
+      "binary_sha256": "efb52475b8a1c061cdad837f36391a5884af7f9e8bff992639970f76b06fcdec",
+      "env": {}
+    }
+  ]
+}

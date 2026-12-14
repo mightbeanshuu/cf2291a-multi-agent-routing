@@ -1,0 +1,258 @@
+[
+  {
+    "case": "t01",
+    "auction": "0",
+    "wall": 2.011617458,
+    "valid": true,
+    "official_score": 48.4530142848,
+    "score_difference": 2.927436071331613e-11
+  },
+  {
+    "case": "t01",
+    "auction": ".5",
+    "wall": 1.9766834580000001,
+    "valid": true,
+    "official_score": 48.7079945429,
+    "score_difference": 8.348877145181177e-12
+  },
+  {
+    "case": "t01",
+    "auction": "1",
+    "wall": 1.995200959,
+    "valid": true,
+    "official_score": 48.583984733,
+    "score_difference": 3.554134764272021e-11
+  },
+  {
+    "case": "t01",
+    "auction": "1.5",
+    "wall": 1.3199162920000003,
+    "valid": true,
+    "official_score": 48.6470938738,
+    "score_difference": 1.5276668818842154e-11
+  },
+  {
+    "case": "t03",
+    "auction": "0",
+    "wall": 1.9423236250000002,
+    "valid": true,
+    "official_score": 35.423061742,
+    "score_difference": 2.135891463694861e-11
+  },
+  {
+    "case": "t03",
+    "auction": ".5",
+    "wall": 2.5201987500000005,
+    "valid": true,
+    "official_score": 35.3797878136,
+    "score_difference": 3.554134764272021e-11
+  },
+  {
+    "case": "t03",
+    "auction": "1",
+    "wall": 2.6095852919999984,
+    "valid": true,
+    "official_score": 35.4152997163,
+    "score_difference": 1.4864554032101296e-11
+  },
+  {
+    "case": "t03",
+    "auction": "1.5",
+    "wall": 3.229158916000003,
+    "valid": true,
+    "official_score": 35.4751485468,
+    "score_difference": 2.3135271476348862e-11
+  },
+  {
+    "case": "t05",
+    "auction": "0",
+    "wall": 1.3609102499999999,
+    "valid": true,
+    "official_score": 30.064952214,
+    "score_difference": 1.8594903394841822e-11
+  },
+  {
+    "case": "t05",
+    "auction": ".5",
+    "wall": 1.8591945840000008,
+    "valid": true,
+    "official_score": 30.0626995112,
+    "score_difference": 4.622791038855212e-11
+  },
+  {
+    "case": "t05",
+    "auction": "1",
+    "wall": 1.7719232090000006,
+    "valid": true,
+    "official_score": 30.0465806204,
+    "score_difference": 1.1176837233506376e-11
+  },
+  {
+    "case": "t05",
+    "auction": "1.5",
+    "wall": 1.682643125000002,
+    "valid": true,
+    "official_score": 30.0626995112,
+    "score_difference": 4.622791038855212e-11
+  },
+  {
+    "case": "t10",
+    "auction": "0",
+    "wall": 1.6993238330000011,
+    "valid": true,
+    "official_score": 36.2230065011,
+    "score_difference": 3.149835947624524e-11
+  },
+  {
+    "case": "t10",
+    "auction": ".5",
+    "wall": 2.920571792000004,
+    "valid": true,
+    "official_score": 36.5877538008,
+    "score_difference": 4.221334393150755e-11
+  },
+  {
+    "case": "t10",
+    "auction": "1",
+    "wall": 3.2530921669999984,
+    "valid": true,
+    "official_score": 36.5209917022,
+    "score_difference": 7.339906460401835e-12
+  },
+  {
+    "case": "t10",
+    "auction": "1.5",
+    "wall": 3.752630125000003,
+    "valid": true,
+    "official_score": 36.6163653521,
+    "score_difference": 2.1330492927518208e-11
+  },
+  {
+    "case": "t12",
+    "auction": "0",
+    "wall": 1.0714992079999988,
+    "valid": true,
+    "official_score": 27.3702790728,
+    "score_difference": 2.7693403126249905e-11
+  },
+  {
+    "case": "t12",
+    "auction": ".5",
+    "wall": 1.2026911669999976,
+    "valid": true,
+    "official_score": 27.4347365719,
+    "score_difference": 2.7757351972468314e-11
+  },
+  {
+    "case": "t12",
+    "auction": "1",
+    "wall": 1.444203625,
+    "valid": true,
+    "official_score": 27.4347365719,
+    "score_difference": 2.7757351972468314e-11
+  },
+  {
+    "case": "t12",
+    "auction": "1.5",
+    "wall": 1.397000417000001,
+    "valid": true,
+    "official_score": 27.4347365719,
+    "score_difference": 2.7757351972468314e-11
+  },
+  {
+    "case": "t15",
+    "auction": "0",
+    "wall": 1.0470572079999982,
+    "valid": true,
+    "official_score": 44.0620574874,
+    "score_difference": 2.62474486589781e-11
+  },
+  {
+    "case": "t15",
+    "auction": ".5",
+    "wall": 2.3932582090000025,
+    "valid": true,
+    "official_score": 44.0659252673,
+    "score_difference": 4.625633209798252e-12
+  },
+  {
+    "case": "t15",
+    "auction": "1",
+    "wall": 1.6549317910000028,
+    "valid": true,
+    "official_score": 44.0427910476,
+    "score_difference": 1.4694023775518872e-11
+  },
+  {
+    "case": "t15",
+    "auction": "1.5",
+    "wall": 1.9730849169999942,
+    "valid": true,
+    "official_score": 44.0990600719,
+    "score_difference": 1.021049911287264e-11
+  },
+  {
+    "case": "t19",
+    "auction": "0",
+    "wall": 0.4521754169999994,
+    "valid": true,
+    "official_score": 39.8578668258,
+    "score_difference": 4.96243046654854e-11
+  },
+  {
+    "case": "t19",
+    "auction": ".5",
+    "wall": 1.1348101250000013,
+    "valid": true,
+    "official_score": 39.9062723774,
+    "score_difference": 1.1652900866465643e-12
+  },
+  {
+    "case": "t19",
+    "auction": "1",
+    "wall": 1.3322705839999998,
+    "valid": true,
+    "official_score": 39.4968188987,
+    "score_difference": 4.1239900383516215e-11
+  },
+  {
+    "case": "t19",
+    "auction": "1.5",
+    "wall": 1.100884457999996,
+    "valid": true,
+    "official_score": 39.9384137472,
+    "score_difference": 3.558398020686582e-11
+  },
+  {
+    "case": "t23",
+    "auction": "0",
+    "wall": 1.1754802499999997,
+    "valid": true,
+    "official_score": 35.5988310885,
+    "score_difference": 4.235545247865957e-11
+  },
+  {
+    "case": "t23",
+    "auction": ".5",
+    "wall": 1.6736025000000012,
+    "valid": true,
+    "official_score": 35.6833765795,
+    "score_difference": 4.971667522113421e-11
+  },
+  {
+    "case": "t23",
+    "auction": "1",
+    "wall": 1.6485529999999926,
+    "valid": true,
+    "official_score": 35.6221655032,
+    "score_difference": 4.4494186113297474e-11
+  },
+  {
+    "case": "t23",
+    "auction": "1.5",
+    "wall": 1.6054251249999965,
+    "valid": true,
+    "official_score": 35.5421727895,
+    "score_difference": 1.8474111129762605e-11
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "instances": 14,
+  "pair_checks": 232,
+  "valid": true,
+  "method": "Enumerate every permutation, compare minimum adjacency regret with extracted C++ helper."
+}

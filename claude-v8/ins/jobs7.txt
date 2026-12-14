@@ -1,0 +1,8 @@
+base benchmarks/mirror7/t06.in 3
+rel benchmarks/mirror7/t06.in 3
+base benchmarks/mirror7/t06.in 4
+rel benchmarks/mirror7/t06.in 4
+base benchmarks/mirror7/t19.in 3
+rel benchmarks/mirror7/t19.in 3
+base benchmarks/mirror7/t19.in 4
+rel benchmarks/mirror7/t19.in 4

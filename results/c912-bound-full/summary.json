@@ -1,0 +1,13 @@
+{
+  "totals": {
+    "solver-c912-base": 602.1817963775998,
+    "solver-c912-bound": 602.356085787
+  },
+  "gain": 0.1742894094000107,
+  "wins": 5,
+  "ties": 3,
+  "losses": 8,
+  "valid": 32,
+  "runs": 32,
+  "max_wall": 5.448150416
+}

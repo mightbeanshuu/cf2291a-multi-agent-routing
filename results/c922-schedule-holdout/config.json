@@ -1,0 +1,23 @@
+{
+  "binary": "schedule",
+  "tag": "schedule-holdout",
+  "width": "1500",
+  "weights": [
+    "0",
+    "2",
+    "4"
+  ],
+  "cases": [
+    "c918-holdout/t01",
+    "c918-holdout/t03",
+    "c918-holdout/t04",
+    "c918-holdout/t05",
+    "c918-holdout/t15",
+    "c918-holdout/t17",
+    "c918-holdout/t18",
+    "c918-holdout/t22",
+    "c918-holdout/t10",
+    "c918-holdout/t23"
+  ],
+  "binary_sha256": "799423e8b289692c96185f771817bee651683ae467021b585bab9a35321f2009"
+}

@@ -1,0 +1,42 @@
+{
+  "gain": -0.009146353700010934,
+  "wins": 4,
+  "ties": 0,
+  "losses": 4,
+  "valid": 16,
+  "max_cpu": 2.7638520000000013,
+  "pairs": {
+    "c918-holdout/t01": {
+      "full-base": 48.6925539615,
+      "full-portfolio": 48.687494486
+    },
+    "c918-holdout/t03": {
+      "full-portfolio": 35.3486230214,
+      "full-base": 35.3475563628
+    },
+    "c918-holdout/t04": {
+      "full-base": 33.4000198658,
+      "full-portfolio": 33.4917076167
+    },
+    "c918-holdout/t05": {
+      "full-portfolio": 30.177358835,
+      "full-base": 30.2204100303
+    },
+    "c918-holdout/t15": {
+      "full-base": 44.0543032276,
+      "full-portfolio": 44.0043818542
+    },
+    "c918-holdout/t17": {
+      "full-portfolio": 33.8622096472,
+      "full-base": 33.8998375318
+    },
+    "c918-holdout/t18": {
+      "full-base": 30.7011952165,
+      "full-portfolio": 30.7323687158
+    },
+    "c918-holdout/t22": {
+      "full-portfolio": 29.9899742703,
+      "full-base": 29.987388604
+    }
+  }
+}

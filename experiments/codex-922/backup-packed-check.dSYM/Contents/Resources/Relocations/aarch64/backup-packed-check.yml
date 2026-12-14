@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     'experiments/codex-922/backup-packed-check'
+relocations:     []
+...

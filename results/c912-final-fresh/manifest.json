@@ -1,0 +1,31 @@
+{
+  "configs": [
+    {
+      "name": "solver-c912-speed",
+      "source_sha256": "f3c28a62d6658e3cb3b50cf91f37a1cdfb9e50de7fadbd6b0012a2d1ee84ea0f"
+    },
+    {
+      "name": "solver-c912-float",
+      "source_sha256": "bc73929d55fbdfbc09e997193db4f0b94046086ba1d4f6f7494cdcd13bed5aa1"
+    }
+  ],
+  "cases": [
+    "benchmarks/c912-fresh/c06.in",
+    "benchmarks/c912-fresh/c19.in",
+    "benchmarks/c912-fresh/t01.in",
+    "benchmarks/c912-fresh/t03.in",
+    "benchmarks/c912-fresh/t05.in",
+    "benchmarks/c912-fresh/t08.in",
+    "benchmarks/c912-fresh/t10.in",
+    "benchmarks/c912-fresh/t12.in",
+    "benchmarks/c912-fresh/t15.in",
+    "benchmarks/c912-fresh/t18.in",
+    "benchmarks/c912-fresh/t23.in",
+    "benchmarks/c912-fresh/t25.in"
+  ],
+  "seeds": [
+    137,
+    241
+  ],
+  "seconds": 4.75
+}

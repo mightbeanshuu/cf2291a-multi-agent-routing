@@ -1,0 +1,33 @@
+{
+  "seconds": 4.45,
+  "seeds": [
+    71231
+  ],
+  "cases": [
+    "benchmarks/mirror2/t01.in",
+    "benchmarks/mirror2/t03.in",
+    "benchmarks/mirror2/t05.in",
+    "benchmarks/mirror2/t06.in",
+    "benchmarks/mirror2/t10.in",
+    "benchmarks/mirror2/t13.in",
+    "benchmarks/mirror2/t18.in",
+    "benchmarks/mirror2/t23.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-v8-reference-cpu",
+      "source_sha256": "9d1897a66599e35fe392c2d2a0937c9b48d611a3d5cf185046bed43f6b6b1beb",
+      "binary_sha256": "01ba827fd977bcdd8fac9fb169829999b66766f20c24e7f0ae9167314139c5a4"
+    },
+    {
+      "name": "solver-v9-legal-cpu",
+      "source_sha256": "2534bae9caefcbd5c6f78b99174d39736fdb79bd7e297102380132c982891b4e",
+      "binary_sha256": "e9b93744c2998e33ee1a50266d26ee694b12e45f24f3303a858397b284461435"
+    },
+    {
+      "name": "solver-v9-groups2-cpu",
+      "source_sha256": "ea045f3818c6e081a74085917316d6eeb03a8a420a35414c8cfb9cc9e040fd77",
+      "binary_sha256": "6cafa9340a98fa6e03889bb016fcbfef64c417250b17e003d54a06bf9e74b11b"
+    }
+  ]
+}

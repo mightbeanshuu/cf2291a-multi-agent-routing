@@ -1,0 +1,206 @@
+{
+  "beam-noise": {
+    "bytes": 109560,
+    "sha256": "c93123b970495d84e19641283e3bd52c6de8770aff8831fb0e89e7309f241122"
+  },
+  "beam-float": {
+    "bytes": 109928,
+    "sha256": "20456def99c993caeb177513fc071438dec9b6e841c17503105f5528400a8d0b"
+  },
+  "beam-joint": {
+    "bytes": 110616,
+    "sha256": "6a035c77fc0f32f30d00b2356864455e83cf5d848b616105c12b18516471afe6"
+  },
+  "pilot.py": {
+    "bytes": 1081,
+    "sha256": "b965acbd21642b6adc7a84b3a579fe3ec12b6ddb40f665e31b4fa59b4e314241"
+  },
+  "beam-reference": {
+    "bytes": 109760,
+    "sha256": "13b325043b01c8fc1ddccdf43fceeac2ce34bd038dc7d7e56a859ea2c40431fb"
+  },
+  "beam-mandatory.h": {
+    "bytes": 20130,
+    "sha256": "ef1be58c18a9ba84def32e047556fb0c4a9f4a03ef7e2eed86bfc731a8df814c"
+  },
+  "build_mandatory.py": {
+    "bytes": 1107,
+    "sha256": "4beb7ab7224f9c02e3e3f544489634b0a9b907994b941d4c68358c42a2617313"
+  },
+  "beam-rollout.h": {
+    "bytes": 21328,
+    "sha256": "a8caf50c76cd3d6700cef7422c1431d3fe4d2c170a081206f5eac61572d0d22c"
+  },
+  "rollout_pilot.py": {
+    "bytes": 1176,
+    "sha256": "911a8da3075df986066cc00e99c9e0d9c66468b89133af9af91ef7663500e294"
+  },
+  "noise_pilot.py": {
+    "bytes": 1003,
+    "sha256": "45ca68155a9748c13618f0e5fc6a9c7c3c6f0fbe5a1188ad3162807c30070fd7"
+  },
+  "dynamic-full.cpp": {
+    "bytes": 66065,
+    "sha256": "afbf83a6a97af560d3cccffd58dd39a21997e9c0233b2aff5705e79e9279c8a7"
+  },
+  "speed-latest.cpp": {
+    "bytes": 64300,
+    "sha256": "f3c28a62d6658e3cb3b50cf91f37a1cdfb9e50de7fadbd6b0012a2d1ee84ea0f"
+  },
+  "beam-rollout": {
+    "bytes": 109824,
+    "sha256": "5e2368985ae3d80ef2778860ab81b76476c694785201fe7690575a72b0d0c951"
+  },
+  "PROGRESS.md": {
+    "bytes": 4620,
+    "sha256": "e8eb39557c2acce6c15681c4a51d896ffe77b57c99c1673a51636cd7a099fb91"
+  },
+  "beam-rollout.cpp": {
+    "bytes": 2074,
+    "sha256": "92e9f078985b83e5b0cf8718574a55f0d1fca8e4c392728911b1f75ccd11ce1c"
+  },
+  "reinsert_sanity.py": {
+    "bytes": 1232,
+    "sha256": "6663d28dc03ed9bfce505507d601a7a8e403cb3298102de4bfb25e8ff403ef0f"
+  },
+  "beam-float.cpp": {
+    "bytes": 1408,
+    "sha256": "41adbf0c6fbb336a63658e8816403ba2e5e96c13aa9efc59e768a06dabae6c17"
+  },
+  "beam-dynamic.h": {
+    "bytes": 21862,
+    "sha256": "0b88abe3a2b972b7c8af90153b9a234996cf9657de1880d46d8865e8e72f340c"
+  },
+  "mandatory_pilot.py": {
+    "bytes": 981,
+    "sha256": "7e7898e1048b6e17db3aa1c0954e3c82304f849a42e7d1bc2807e2afdc4998db"
+  },
+  "build_joint.py": {
+    "bytes": 3078,
+    "sha256": "157febb4c406835489f1e2d0668ffe857e808a3a159dfa70ba6a88767862f041"
+  },
+  "beam-mandatory.cpp": {
+    "bytes": 1514,
+    "sha256": "5966be1af4640a13b6ef0910526d7586401e0a64bcb61e77c9089202153ec6e4"
+  },
+  "float_pilot.py": {
+    "bytes": 905,
+    "sha256": "5d8f1fe1547a4fa1f75e51e533916ed74a9fc1f606ce3e672aa6ff0a7adcae5f"
+  },
+  "beam-noise.cpp": {
+    "bytes": 1725,
+    "sha256": "70498b79ae783ed2328150c8e82e6f67adbf4f22a8abd89d534ff415e28cc37f"
+  },
+  "verify_forced_cost.py": {
+    "bytes": 2048,
+    "sha256": "be30ce5e8aec4a4fc73a8ccf477b92b6cd6c7750f2f99dac4ee2cbccdce8cb4c"
+  },
+  "baseline.cpp": {
+    "bytes": 64163,
+    "sha256": "c8178c2b34bedc8765bc47e500b3854eff02607dd19bcdcd04a11622ce1b07ad"
+  },
+  "FORCED_COST.md": {
+    "bytes": 1331,
+    "sha256": "46d9fac836e07e580c921b42923ffb998ad770a6842002b1992c11892576648e"
+  },
+  "build_reference.py": {
+    "bytes": 939,
+    "sha256": "1a9a6ab09f4635858d7db1593429ca4049fb0f06a864b870115c9686416f0da7"
+  },
+  "beam-reference.cpp": {
+    "bytes": 2093,
+    "sha256": "89ec25ef2da8f44d4b1b15d2246e4a066641015dc936ea779f4c5447e06214b5"
+  },
+  "reinsert": {
+    "bytes": 73992,
+    "sha256": "85a5b8462e2facaf7791c9cfbca3510c7e79498f56553c3b0b3687fc86a424ec"
+  },
+  "float-speed.cpp": {
+    "bytes": 62867,
+    "sha256": "b5cb12d9b9dec4e20fbee455569870c3c99fd182a1d3db5bc3fd27ecc9980f90"
+  },
+  "selection.json": {
+    "bytes": 1765,
+    "sha256": "00181b7342b00c35fe9630d6d5c9a6cd6cb2aeb438d70ef845fd51f718b31211"
+  },
+  "beam-mandatory": {
+    "bytes": 109568,
+    "sha256": "e2b14d3454d06d62a1363e94538dc1670968efbd2c54bff4fa505edf25a09b1a"
+  },
+  "beam-joint.h": {
+    "bytes": 21732,
+    "sha256": "d6e0de14db3667c871ad1efc3969e03a0754ae507af714bc38e19699d0fd7b0e"
+  },
+  "compare_fresh.py": {
+    "bytes": 2031,
+    "sha256": "de067d687150e258735f7cbd36203294a98548c764388d9875a6254f3328664e"
+  },
+  "build_dynamic.py": {
+    "bytes": 4525,
+    "sha256": "3b1cc419ff0b2100ba3b49afaf58c80d62fb3b17a760a0ff005870d74057e138"
+  },
+  "beam": {
+    "bytes": 109608,
+    "sha256": "93ea1e3d7445cd0f7f5c2f8255b6b9aec9a4b04dca00001e82412011f45bae7c"
+  },
+  "reference_pilot.py": {
+    "bytes": 1262,
+    "sha256": "48cc790caa4fef9d3e49658909c76519ccc96fe5b6fa10ac47a35d760583a7e2"
+  },
+  "speed-snapshot.cpp": {
+    "bytes": 62843,
+    "sha256": "33bb1d871cf953d06132055cfd327d8be1a6a628d0567fa62344f37249591761"
+  },
+  "tail_pilot.py": {
+    "bytes": 1028,
+    "sha256": "150434213f077c1f7af1c8393c3e304525943ffea799f2d0969ae49220a87289"
+  },
+  "joint_pilot.py": {
+    "bytes": 1037,
+    "sha256": "e26e589e9095e56762a100c019e5392f44ebf0e85c4f91269a148c550b502de8"
+  },
+  "beam.cpp": {
+    "bytes": 1474,
+    "sha256": "ec61b9df0a4bb87f46bc6a11cfa6b35438ecdfb0ad7abddceebfcace05e4a8e5"
+  },
+  "speed-final-snapshot.cpp": {
+    "bytes": 62869,
+    "sha256": "ae6cbfefcc555e63627dccc5a3a214df60f915860eb5312b235bcb5741440988"
+  },
+  "build_rollout.py": {
+    "bytes": 2528,
+    "sha256": "248a06e283c04712fbf51a67b8dd7b653a80329834099dd6a5fe7d9817e467a6"
+  },
+  "beam-float.h": {
+    "bytes": 18664,
+    "sha256": "39a1470e547b05a5da0b57201db8c812cafdd123dd3a230c1fa075809e629e19"
+  },
+  "reinsert.cpp": {
+    "bytes": 5273,
+    "sha256": "af8a9c4c38e6ed80ea201f2b22f7cdc78d2b02029a4afb766ea44356605e21aa"
+  },
+  "beam-joint.cpp": {
+    "bytes": 1494,
+    "sha256": "ee6a223bee266062818c2aa8a0286e1976ac3488968d2ccb05ec28d6533c3524"
+  },
+  "reinsert_pilot.py": {
+    "bytes": 1144,
+    "sha256": "148a8891528d66d5cfdb171b2c4cd10a50126554a8be54a75aa33e93229c67f3"
+  },
+  "package_verified.py": {
+    "bytes": 6045,
+    "sha256": "b5348ebf7fcdd426c1d7ad7397bc88217a5623237ca8b854572d55d15e256392"
+  },
+  "twoended/pilot.py": {
+    "bytes": 1081,
+    "sha256": "c218152a5dfdebd70862771819391f46253c21fc3515feb703ab589af9154d41"
+  },
+  "twoended/beam": {
+    "bytes": 74520,
+    "sha256": "7554435b2d25764637186157dda7b179630b62a02117ec92fa8c4b6778bd9f2c"
+  },
+  "twoended/beam.cpp": {
+    "bytes": 8208,
+    "sha256": "f1f800907cad58752c8baa0079debd2bb75967df180d50a075c68abaeb1df39b"
+  }
+}

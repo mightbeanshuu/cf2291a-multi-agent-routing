@@ -1,0 +1,34 @@
+{
+  "official_baseline": {
+    "path": "releases/v13f/submission.cpp",
+    "score": 904.986,
+    "submission_id": 401671503
+  },
+  "latest_reported_probe_score": 905.117,
+  "target": 920,
+  "status": "154 checks passed; second fresh full-budget comparison running",
+  "snapshots": {
+    "development.cpp": "4323e50ad592b448367e5df6ed8b11e3175d8308a4ff440bc68fe1790eb5953e",
+    "fb-original.h": "1773aa32a7ed89d3f59f77d9518c1d73ac44a4505f82748983ad4950ec51c874",
+    "fb-layer.h": "642dfddf437e306a8487c5b5f95b48f07eef0b5e38ffcb499e4add7dcce87e19",
+    "fb.h": "dda96eafc9743491ac7fa9d501e53176810d98cdf6dff1cbe0a12627f4354bcc",
+    "baseline.cpp": "7afaf820faf5a48e5ccbe3769915d875e9061be6e40709feab3241e2e9338563",
+    "beam.cpp": "1c78fb60980b8cb47740d5863e2dfc7eb45f631667cfc2279fd5df1d367ff4cd",
+    "fb-parent.h": "7fbaf39f046ff95a302badbd11ecf178ce7384fe5f748487283c9be83a28d17e"
+  },
+  "candidate": "solver-c920b.cpp",
+  "candidate_sha256": "9d695701a3e9f88ce4a479f0c86f73b861b90ec89ba4fa72188d65cdddd7325c",
+  "first_candidate_result": {
+    "totals": {
+      "solver-c920-base": 716.7382946020001,
+      "solver-c920": 716.8413207089
+    },
+    "gain": 0.10302610689998204,
+    "wins": 9,
+    "ties": 4,
+    "losses": 7,
+    "valid": 40,
+    "runs": 40,
+    "max_wall": 6.536777292
+  }
+}

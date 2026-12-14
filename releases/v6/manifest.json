@@ -1,0 +1,85 @@
+{
+  "version": "v6",
+  "revision": 2,
+  "date": "2026-12-10",
+  "target": 900,
+  "status": "official result supplied; source attributed to clipboard release",
+  "official_score": 881.081,
+  "sha256": "ba62407e0f99d704f00ae51196cec8868eaa6382d57668a532cf70a796f95358",
+  "binary_sha256": "8e84ab13b33468b8241e2a0be438377fc3b555b2731658c7ef8486bc11da8c9d",
+  "settings": {
+    "seconds": 4.45,
+    "beam_width": 256,
+    "max_block": 3,
+    "finish_reserve": 2.5
+  },
+  "changes": [
+    "Beam can relocate groups of up to three consecutive agents while preserving their internal order",
+    "Ordered remaining-sequence hash replaces selected-set-only merging",
+    "Exact block cost/adjacency deltas and interval/precedence/budget checks",
+    "Local diagnostics independently recompute route and sequence hash"
+  ],
+  "comparisons": {
+    "v6-revised-fresh": {
+      "totals": {
+        "solver-v6": 596.5835775267999,
+        "solver-v6-revised": 598.3051755885001
+      },
+      "gain": 1.7215980617,
+      "wins": 14,
+      "ties": 0,
+      "losses": 2,
+      "valid": 32,
+      "runs": 32,
+      "max_wall": 4.989689375
+    },
+    "v6-revised-repeat": {
+      "totals": {
+        "solver-v6": 241.2567806019,
+        "solver-v6-revised": 242.36383977010001
+      },
+      "gain": 1.1070591681999957,
+      "wins": 5,
+      "ties": 1,
+      "losses": 0,
+      "valid": 12,
+      "runs": 12,
+      "max_wall": 4.431127708000005
+    }
+  },
+  "timings": {
+    "v6-revised-fresh": {
+      "runs": 16,
+      "valid": 16,
+      "median_wall": 4.423799791500002,
+      "max_wall": 4.989689375,
+      "max_internal": 4.47542
+    },
+    "v6-revised-repeat": {
+      "runs": 6,
+      "valid": 6,
+      "median_wall": 4.421387499499999,
+      "max_wall": 4.430073457999995,
+      "max_internal": 4.42295
+    }
+  },
+  "validation": [
+    "results/v6-revised-checks/",
+    "results/v6-revised-edges/",
+    "results/v6-revised-exact-cost/",
+    "results/v6-revised-budget/"
+  ],
+  "previous_revision": {
+    "sha256": "637e963a8fd9b5850b32c3bd4fe1d670c49a5177ae60d75a34878ba1a5053726",
+    "source": "results/v6-revised-fresh/solver-v6.cpp"
+  },
+  "attribution": "No official result has been supplied for either v6 revision; latest known official score is v5 at 869.221",
+  "limitations": [
+    "Synthetic benchmarks cannot establish a 900-point official score",
+    "Bounded beam search is heuristic and cannot guarantee budget feasibility for every large constrained input",
+    "One cold process launch measured 4.989689 seconds; final repeated comparison maximum was 4.430073 seconds"
+  ],
+  "clipboard_copy": "completed successfully for revision 2",
+  "submission_id": 401518225,
+  "official_protocol": "results/official-v6/protocol.json"
+}

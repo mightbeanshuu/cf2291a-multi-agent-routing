@@ -1,0 +1,13 @@
+{
+  "totals": {
+    "solver-v12a-audit": 901.022392887,
+    "solver-v12b-audit": 919.2762770352
+  },
+  "gain": 18.253884148200004,
+  "wins": 16,
+  "ties": 2,
+  "losses": 6,
+  "valid": 48,
+  "runs": 48,
+  "max_wall": 5.619022957999999
+}

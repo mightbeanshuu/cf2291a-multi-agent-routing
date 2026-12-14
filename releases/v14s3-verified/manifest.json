@@ -1,0 +1,47 @@
+{
+  "source_sha256": "45320d1665a23121213ab5ce304abaec8db8f6932394031f5153bdbc420106ae",
+  "source_bytes": 64304,
+  "source": "releases/v14s3/submission.cpp",
+  "changes": "Exact verified copy; no algorithm changes to the recorded source.",
+  "official_results": [
+    {
+      "submission_id": 401793151,
+      "displayed_score": 907.236
+    },
+    {
+      "submission_id": 401793210,
+      "displayed_score": 906.914
+    }
+  ],
+  "official_evidence": "results/official-ab-dec11/pertest.txt",
+  "target": "910+/912+",
+  "target_achieved": false,
+  "verification": {
+    "passed": 154,
+    "oracle_instances": 24,
+    "oracle_n": 7,
+    "sanitizer_cases": 10,
+    "binaries": {
+      "VERIFY_EXE": {
+        "path": "bin/solver-c912-verified",
+        "sha256": "fec4b0667ea6d61e9b06b9d98067992e3941a2720a4ac9eab13f836fdcdddf61"
+      },
+      "VERIFY_CHECK_EXE": {
+        "path": "bin/solver-c912-verified-check",
+        "sha256": "39789ab97fd079b89ca70f7d520283d7c4a4e4f9c797cb44fc1645f84da2feb9"
+      }
+    }
+  },
+  "runtime": {
+    "source_sha256": "45320d1665a23121213ab5ce304abaec8db8f6932394031f5153bdbc420106ae",
+    "binary_sha256": "fec4b0667ea6d61e9b06b9d98067992e3941a2720a4ac9eab13f836fdcdddf61",
+    "cases": 15,
+    "valid": 15,
+    "max_cpu": 4.722777000000007,
+    "max_wall": 4.744699916999998
+  },
+  "experiments": "experiments/codex-912/PROGRESS.md",
+  "fresh_comparison": "results/c912-final-fresh/summary.json",
+  "clipboard": "Copied with pbcopy; command exited 0.",
+  "submitted_by_this_continuation": false
+}

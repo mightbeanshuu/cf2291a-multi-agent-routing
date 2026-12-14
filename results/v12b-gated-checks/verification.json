@@ -1,0 +1,16 @@
+{
+  "passed": 154,
+  "oracle_instances": 24,
+  "oracle_n": 7,
+  "sanitizer_cases": 10,
+  "binaries": {
+    "VERIFY_EXE": {
+      "path": "bin/solver-v12b-gated-audit",
+      "sha256": "cf84b610b5e12ec18a87594e66d22d03bcc5cb9d8cebbb12f9124862d1385c88"
+    },
+    "VERIFY_CHECK_EXE": {
+      "path": "bin/v12b-gated-check",
+      "sha256": "b010f674b86784eb556ce7ab086ec434157a0c5b52b23ff10103326caecbf283"
+    }
+  }
+}

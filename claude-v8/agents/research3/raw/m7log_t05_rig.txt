@@ -1,0 +1,28 @@
+n=390 ours_true=9.76073 regret/B=0.00768 relaxed_regret/B=0.00327 kappa=None G=33277.6 E=63.36
+it   0 UB=9.88917 best=9.88917 gap_best=+0.12843 distinct=132 once=59 maxvis=18 t=1s
+it  10 UB=9.85440 best=9.85130 gap_best=+0.09057 distinct=194 once=100 maxvis=13 t=6s
+it  20 UB=9.85416 best=9.85008 gap_best=+0.08935 distinct=184 once=81 maxvis=7 t=12s
+it  30 UB=9.85496 best=9.84555 gap_best=+0.08481 distinct=189 once=79 maxvis=7 t=18s
+it  40 UB=9.83952 best=9.83829 gap_best=+0.07756 distinct=212 once=104 maxvis=7 t=23s
+it  50 UB=9.83806 best=9.83514 gap_best=+0.07440 distinct=220 once=112 maxvis=6 t=29s
+it  60 UB=9.83041 best=9.83041 gap_best=+0.06967 distinct=233 once=119 maxvis=5 t=35s
+it  70 UB=9.83204 best=9.82584 gap_best=+0.06510 distinct=218 once=109 maxvis=9 t=39s
+it  80 UB=9.82636 best=9.82504 gap_best=+0.06431 distinct=236 once=129 maxvis=5 t=44s
+it  90 UB=9.82502 best=9.82344 gap_best=+0.06270 distinct=204 once=107 maxvis=17 t=49s
+it 100 UB=9.82232 best=9.82232 gap_best=+0.06158 distinct=247 once=145 maxvis=8 t=54s
+it 110 UB=9.82143 best=9.82118 gap_best=+0.06045 distinct=236 once=129 maxvis=10 t=59s
+it 120 UB=9.82120 best=9.82013 gap_best=+0.05940 distinct=235 once=145 maxvis=6 t=68s
+it 130 UB=9.82019 best=9.81982 gap_best=+0.05909 distinct=258 once=149 maxvis=4 t=74s
+it 140 UB=9.81922 best=9.81911 gap_best=+0.05837 distinct=260 once=164 maxvis=4 t=79s
+it 150 UB=9.81891 best=9.81891 gap_best=+0.05817 distinct=250 once=154 maxvis=8 t=84s
+it 160 UB=9.81875 best=9.81853 gap_best=+0.05780 distinct=265 once=169 maxvis=5 t=89s
+it 170 UB=9.81817 best=9.81817 gap_best=+0.05744 distinct=265 once=166 maxvis=5 t=94s
+it 180 UB=9.81812 best=9.81812 gap_best=+0.05739 distinct=258 once=154 maxvis=8 t=98s
+it 190 UB=9.81817 best=9.81805 gap_best=+0.05732 distinct=256 once=151 maxvis=5 t=102s
+it 200 UB=9.81810 best=9.81799 gap_best=+0.05726 distinct=268 once=167 maxvis=4 t=107s
+it 210 UB=9.81792 best=9.81784 gap_best=+0.05710 distinct=274 once=183 maxvis=4 t=112s
+it 220 UB=9.81776 best=9.81772 gap_best=+0.05698 distinct=281 once=191 maxvis=5 t=116s
+it 230 UB=9.81777 best=9.81767 gap_best=+0.05694 distinct=268 once=179 maxvis=11 t=121s
+it 240 UB=9.81766 best=9.81761 gap_best=+0.05687 distinct=264 once=167 maxvis=5 t=126s
+it 249 UB=9.81760 best=9.81758 gap_best=+0.05685 distinct=274 once=177 maxvis=4 t=130s
+RESULT mode=rig alpha=0.5 ours=9.76073 UB=9.81758 gap=+0.05685 slack_from_regret_relaxation=+0.00441

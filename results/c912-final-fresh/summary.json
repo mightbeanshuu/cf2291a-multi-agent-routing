@@ -1,0 +1,14 @@
+{
+  "totals": {
+    "solver-c912-speed": 866.7243262421999,
+    "solver-c912-float": 866.6276228718001
+  },
+  "runs": 48,
+  "all_valid": true,
+  "max_internal": 4.71897,
+  "pairs": 24,
+  "gain": -0.09670337039998955,
+  "wins": 7,
+  "ties": 7,
+  "losses": 10
+}

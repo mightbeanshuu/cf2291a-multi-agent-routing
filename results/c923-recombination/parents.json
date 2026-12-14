@@ -1,0 +1,92 @@
+[
+  {
+    "case": "m9s/t01",
+    "parents": [
+      {
+        "score": 48.79871724914434,
+        "path": "results/c922-combined-faithful/m9s-t01-full-base.out"
+      },
+      {
+        "score": 48.792254948761595,
+        "path": "results/c922-vulnerability-full-faithful/m9s-t01-full-vulnerability.out"
+      },
+      {
+        "score": 48.79179338760222,
+        "path": "results/c922-vulnerability-full-faithful/m9s-t01-full-base.out"
+      },
+      {
+        "score": 48.784448584326675,
+        "path": "results/c922-vulnerability-full-repeat/m9s-t01-full-base.out"
+      },
+      {
+        "score": 48.77289316649944,
+        "path": "results/c922-schedule-faithful/m9s-t01-full-schedule.out"
+      },
+      {
+        "score": 48.762775778719565,
+        "path": "results/c922-combined-faithful/m9s-t01-full-combined.out"
+      },
+      {
+        "score": 48.67686392138169,
+        "path": "results/c922-vulnerability-faithful/m9s-t01-1.out"
+      },
+      {
+        "score": 48.64181943357523,
+        "path": "results/c922-vulnerability-faithful/m9s-t01-0.5.out"
+      },
+      {
+        "score": 48.626354392842465,
+        "path": "results/c922-vulnerability-faithful/m9s-t01-0.out"
+      }
+    ]
+  },
+  {
+    "case": "sp11/t10",
+    "parents": [
+      {
+        "score": 36.82595582256419,
+        "path": "results/c922-vulnerability-full-faithful/sp11-t10-full-vulnerability.out"
+      },
+      {
+        "score": 36.80387335831339,
+        "path": "results/c922-vulnerability-full-faithful/sp11-t10-full-base.out"
+      },
+      {
+        "score": 36.757672015938056,
+        "path": "results/c922-vulnerability-full-repeat/sp11-t10-full-base.out"
+      },
+      {
+        "score": 36.70048094542447,
+        "path": "results/c922-combined-faithful/sp11-t10-full-base.out"
+      },
+      {
+        "score": 36.67178551594766,
+        "path": "results/c922-schedule-faithful/sp11-t10-full-schedule.out"
+      },
+      {
+        "score": 36.60990896824635,
+        "path": "results/c922-vulnerability-full-repeat/sp11-t10-full-vulnerability.out"
+      },
+      {
+        "score": 36.600494019362394,
+        "path": "results/c922-schedule-faithful/sp11-t10-full-base.out"
+      },
+      {
+        "score": 36.56411509571011,
+        "path": "results/c922-combined-faithful/sp11-t10-full-combined.out"
+      },
+      {
+        "score": 36.30542762112787,
+        "path": "results/c922-vulnerability-faithful/sp11-t10-0.5.out"
+      },
+      {
+        "score": 36.199142991836084,
+        "path": "results/c922-vulnerability-faithful/sp11-t10-0.out"
+      },
+      {
+        "score": 35.80425196379743,
+        "path": "results/c922-vulnerability-faithful/sp11-t10-1.out"
+      }
+    ]
+  }
+]

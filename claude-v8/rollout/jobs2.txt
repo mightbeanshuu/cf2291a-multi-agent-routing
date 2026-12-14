@@ -1,0 +1,14 @@
+s41 pool/s41_1_37.74970.out
+s41 pool/s41_1_37.74970.out
+s42 pool/s42_4_35.98042.out
+s42 pool/s42_4_35.98042.out
+s43 pool/s43_0_37.70419.out
+s43 pool/s43_0_37.70419.out
+s43 pool/s43_2_37.72784.out
+s43 pool/s43_2_37.72784.out
+s10 ../prune/best/S1_40_2.out
+s10 ../prune/best/S1_40_3.out
+s23 ../prune/best/S2_40_3.out
+s23 ../prune/best/S2_40_2.out
+s30 ../prune/best/S3_40_1.out
+s30 ../prune/best/S3_40_3.out

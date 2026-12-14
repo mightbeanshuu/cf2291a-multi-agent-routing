@@ -1,0 +1,80 @@
+{
+  "version": "v7",
+  "date": "2026-12-10",
+  "target": 900,
+  "status": "released for submission; official score pending",
+  "sha256": "5c48b7375b68a115bd96cc6be2cff9793eaed715b898685b7096a8ad793241f6",
+  "binary_sha256": "5ec0892074da0fd238ed2996a49a4757bc1f299c9cf7a98896fcc08767b01f5f",
+  "settings": {
+    "seconds": 4.45,
+    "beam_width": "512 (256 if risk-dominated)",
+    "max_block": "4 (3 if risk-dominated)",
+    "horizon": "36 for N>=400 else 12-24 cycling",
+    "finish_reserve": 2.5
+  },
+  "changes": [
+    "Compact 16-bit beam orders, width 512",
+    "Groups of up to four agents in the beam",
+    "Fixed 36-position horizon for N>=400",
+    "Concave log-score upper bound skips proposals that cannot improve",
+    "Risk-dominated instances (risk std > 2x gain std) use width 256 / group 3 / 12-24 horizon"
+  ],
+  "checks": {
+    "suite": "154/154 passed from exact release source; results/v7-resume-audit/verification.json",
+    "samples": "both match statement",
+    "cxx23_pedantic": "no warnings",
+    "beam_directions": "6 sanitizer-checked runs, block lengths 2/3/4; minimum 175 passes",
+    "quality_extremes": "2 valid zero/tiny-quality cases",
+    "numeric_edges": "3 valid cases, including maximum integer parameters",
+    "budget_and_samples": "12/12 valid: 2 samples, 4 exact-budget cases, 6 budget-stress cases"
+  },
+  "comparisons": {
+    "v7-fresh-holdout": {
+      "totals": {
+        "solver-v6": 668.0491108994001,
+        "solver-v7": 668.9885649274
+      },
+      "gain": 0.9394540279999966,
+      "wins": 13,
+      "ties": 0,
+      "losses": 5,
+      "valid": 36,
+      "runs": 36,
+      "max_wall": 4.47292620799999
+    },
+    "v7-adaptive-pilot": {
+      "totals": {
+        "solver-v7": 311.12210841639995,
+        "solver-v7-adaptive": 311.2791165358
+      },
+      "gain": 0.15700811939999326,
+      "wins": 6,
+      "ties": 0,
+      "losses": 2,
+      "valid": 16,
+      "runs": 16,
+      "max_wall": 5.046011249999999
+    },
+    "v7-final-holdout": {
+      "totals": {
+        "solver-v6": 686.6792068125,
+        "solver-v7": 687.4763414271999
+      },
+      "gain": 0.7971346146999778,
+      "wins": 10,
+      "ties": 2,
+      "losses": 4,
+      "valid": 32,
+      "runs": 32,
+      "max_wall": 4.785353209008463
+    }
+  },
+  "notes": "v7-final-holdout is untouched by selection; first-launch wall 4.785s (solver timer 4.42s).",
+  "resume_audit": {
+    "path": "results/v7-resume-audit/release-audit.json",
+    "source_sha256": "5c48b7375b68a115bd96cc6be2cff9793eaed715b898685b7096a8ad793241f6",
+    "saved_holdout_outputs_rechecked": 32,
+    "max_budget_check_wall": 4.425973665999997,
+    "numeric_report": "results/v7-resume-audit-edges/report.json"
+  }
+}

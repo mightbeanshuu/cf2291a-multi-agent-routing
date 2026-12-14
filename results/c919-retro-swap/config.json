@@ -1,0 +1,20 @@
+{
+  "binary": "retro",
+  "tag": "retro-swap",
+  "width": "1500",
+  "weights": [
+    "0",
+    "-2",
+    "-4",
+    "-8"
+  ],
+  "cases": [
+    "mirror7/t01",
+    "mirror7/t03",
+    "mirror7/t05",
+    "mirror7/t15",
+    "sparse5/t10",
+    "sparse5/t23"
+  ],
+  "binary_sha256": "b40fa3152980f47b6f5c630eb006589af5750d8f8747a17e529b2f4ee4ff7c1e"
+}

@@ -1,0 +1,6 @@
+wide.3 t01a s1 points: 48.5844647687
+wide.3 t01a s2 points: 48.5632439716
+wide.3 t17a s1 points: 33.5366428656
+wide.3 t17a s2 points: 33.5051051433
+wide.3 s10a s1 points: 36.3352217243
+wide.3 s10a s2 points: 36.5276194612

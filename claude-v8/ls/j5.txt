@@ -1,0 +1,32 @@
+hb2_t30_2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=30 LS_T1=2 ./hb2
+hb2_t30_2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=30 LS_T1=2 ./hb2
+hb2_t30_2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=30 LS_T1=2 ./hb2
+hb2_t30_2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=30 LS_T1=2 ./hb2
+hb2_t8_2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=8 LS_T1=2 ./hb2
+hb2_t8_2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=8 LS_T1=2 ./hb2
+hb2_t8_2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=8 LS_T1=2 ./hb2
+hb2_t8_2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=8 LS_T1=2 ./hb2
+hb2_t15_05 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=0.5 ./hb2
+hb2_t15_05 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=0.5 ./hb2
+hb2_t15_05 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=0.5 ./hb2
+hb2_t15_05 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=15 LS_T1=0.5 ./hb2
+hb2_t15_4 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 ./hb2
+hb2_t15_4 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 ./hb2
+hb2_t15_4 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 ./hb2
+hb2_t15_4 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_T0=15 LS_T1=4 ./hb2
+hb2_d30 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_D=30 ./hb2
+hb2_d30 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_D=30 ./hb2
+hb2_d30 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_D=30 ./hb2
+hb2_d30 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_D=30 ./hb2
+hb2_d120 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_D=120 ./hb2
+hb2_d120 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_D=120 ./hb2
+hb2_d120 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_D=120 ./hb2
+hb2_d120 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_D=120 ./hb2
+hb2_l2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_L=2 ./hb2
+hb2_l2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_L=2 ./hb2
+hb2_l2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_L=2 ./hb2
+hb2_l2 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_L=2 ./hb2
+hb2_l8 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_L=8 ./hb2
+hb2_l8 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_L=8 ./hb2
+hb2_l8 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_L=8 ./hb2
+hb2_l8 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75 LS_L=8 ./hb2

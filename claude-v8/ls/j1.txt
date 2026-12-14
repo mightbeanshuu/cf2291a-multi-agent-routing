@@ -1,0 +1,4 @@
+simpT1 1 ../gold/fresh/d15_1.in env SA_SEC=4.75 SA_CPU=1 SA_TAU0=1 SA_TAU1=1 SA_TRACE=1 SA_INIT=../gold/out/v14a1_4.75_1_fresh_d15_1.out /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/simple/sa
+simpT3 1 ../gold/fresh/d15_1.in env SA_SEC=4.75 SA_CPU=1 SA_TAU0=3 SA_TAU1=3 SA_TRACE=1 SA_INIT=../gold/out/v14a1_4.75_1_fresh_d15_1.out /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/simple/sa
+simpT6 1 ../gold/fresh/d15_1.in env SA_SEC=4.75 SA_CPU=1 SA_TAU0=6 SA_TAU1=6 SA_TRACE=1 SA_INIT=../gold/out/v14a1_4.75_1_fresh_d15_1.out /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/simple/sa
+simpT12 1 ../gold/fresh/d15_1.in env SA_SEC=4.75 SA_CPU=1 SA_TAU0=12 SA_TAU1=12 SA_TRACE=1 SA_INIT=../gold/out/v14a1_4.75_1_fresh_d15_1.out /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/simple/sa

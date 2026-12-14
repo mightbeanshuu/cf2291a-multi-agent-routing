@@ -1,0 +1,69 @@
+{
+  "version": "v5",
+  "sha256": "eddfdcecb2e8e4faecb1e524a43898001dec48bc8d4c43ef595d9a3c65a33023",
+  "status": "official baseline; attributed to copied release and user-supplied protocol",
+  "official_score": 869.221,
+  "official_fallback": {
+    "version": "v4",
+    "submission_id": 401388184,
+    "displayed_score": 862.172,
+    "source": "releases/v4/submission.cpp"
+  },
+  "changes": [
+    "Feasible-completion beam preserving prefix/suffix alternatives",
+    "True-score and hard-budget acceptance",
+    "Uses more of the existing 4.45-second internal budget"
+  ],
+  "comparisons": {
+    "v5-full": {
+      "totals": {
+        "v4": 1330.6109292893002,
+        "solver-v5": 1331.9766989390002
+      },
+      "gain": 1.365769649699999,
+      "wins": 16,
+      "ties": 6,
+      "losses": 6,
+      "valid": 56,
+      "runs": 56,
+      "max_wall": 4.441100167000002
+    },
+    "v5-holdout": {
+      "totals": {
+        "v4": 239.6599412525,
+        "solver-v5": 240.5571810277
+      },
+      "gain": 0.8972397751999992,
+      "wins": 5,
+      "ties": 1,
+      "losses": 0,
+      "valid": 12,
+      "runs": 12,
+      "max_wall": 4.979204666999999
+    },
+    "v5-final-holdout": {
+      "totals": {
+        "v4": 239.23633611979997,
+        "solver-v5": 240.3096934972
+      },
+      "gain": 1.0733573774000078,
+      "wins": 4,
+      "ties": 1,
+      "losses": 1,
+      "valid": 12,
+      "runs": 12,
+      "max_wall": 4.429578999999997
+    }
+  },
+  "validation": "results/v5-release-checks/",
+  "source_fix": "Value-initialize the full fixed-size beam state array before copying.",
+  "official_result": {
+    "submission_id": 401453836,
+    "displayed_score": 869.221,
+    "full_precision_total": 869.2221658595,
+    "valid_tests": 25,
+    "max_time_ms": 4437,
+    "evidence": "results/official-v5/",
+    "source_attribution": "clipboard release; not downloaded from Codeforces"
+  }
+}

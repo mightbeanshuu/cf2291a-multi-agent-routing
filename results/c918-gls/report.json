@@ -1,0 +1,402 @@
+[
+  {
+    "case": "mirror7/t01",
+    "weight": 0,
+    "cost": 0,
+    "baseline": 48.7232582019,
+    "valid": true,
+    "official_score": 48.7386653232,
+    "score_difference": 4.852296342505724e-11,
+    "meta": "{\"cs\":1,\"iters\":53800960,\"acc\":2,\"scale\":0.002488,\"start_valid\":1,\"best\":9.892068,\"have_best\":1}\nGLS penalties 0\n"
+  },
+  {
+    "case": "mirror7/t01",
+    "weight": 0.01,
+    "cost": 0,
+    "baseline": 48.7232582019,
+    "valid": true,
+    "official_score": 48.7386653232,
+    "score_difference": 4.852296342505724e-11,
+    "meta": "{\"cs\":1,\"iters\":50526208,\"acc\":1474,\"scale\":0.002488,\"start_valid\":1,\"best\":9.892068,\"have_best\":1}\nGLS penalties 11015\n"
+  },
+  {
+    "case": "mirror7/t01",
+    "weight": 0.03,
+    "cost": 0,
+    "baseline": 48.7232582019,
+    "valid": true,
+    "official_score": 48.7386653232,
+    "score_difference": 4.852296342505724e-11,
+    "meta": "{\"cs\":1,\"iters\":51020800,\"acc\":3039,\"scale\":0.002488,\"start_valid\":1,\"best\":9.892068,\"have_best\":1}\nGLS penalties 9868\n"
+  },
+  {
+    "case": "mirror7/t01",
+    "weight": 0.1,
+    "cost": 0,
+    "baseline": 48.7232582019,
+    "valid": true,
+    "official_score": 48.7386653232,
+    "score_difference": 4.852296342505724e-11,
+    "meta": "{\"cs\":1,\"iters\":55199744,\"acc\":6462,\"scale\":0.002488,\"start_valid\":1,\"best\":9.892068,\"have_best\":1}\nGLS penalties 8486\n"
+  },
+  {
+    "case": "mirror7/t01",
+    "weight": 0.03,
+    "cost": 1,
+    "baseline": 48.7232582019,
+    "valid": true,
+    "official_score": 48.7386653232,
+    "score_difference": 4.852296342505724e-11,
+    "meta": "{\"cs\":1,\"iters\":37190656,\"acc\":2277,\"scale\":0.002488,\"start_valid\":1,\"best\":9.892068,\"have_best\":1}\nGLS penalties 7162\n"
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": 0,
+    "cost": 0,
+    "baseline": 35.4712600025,
+    "valid": true,
+    "official_score": 35.4712600025,
+    "score_difference": 3.470290721452329e-11,
+    "meta": "{\"cs\":1,\"iters\":57446400,\"acc\":0,\"scale\":0.001865,\"start_valid\":1,\"best\":10.060522,\"have_best\":1}\nGLS penalties 0\n"
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": 0.01,
+    "cost": 0,
+    "baseline": 35.4712600025,
+    "valid": true,
+    "official_score": 35.4712600025,
+    "score_difference": 3.470290721452329e-11,
+    "meta": "{\"cs\":1,\"iters\":57259008,\"acc\":1136,\"scale\":0.001865,\"start_valid\":1,\"best\":10.060522,\"have_best\":1}\nGLS penalties 12924\n"
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": 0.03,
+    "cost": 0,
+    "baseline": 35.4712600025,
+    "valid": true,
+    "official_score": 35.4712600025,
+    "score_difference": 3.470290721452329e-11,
+    "meta": "{\"cs\":1,\"iters\":55967744,\"acc\":2445,\"scale\":0.001865,\"start_valid\":1,\"best\":10.060522,\"have_best\":1}\nGLS penalties 11535\n"
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": 0.1,
+    "cost": 0,
+    "baseline": 35.4712600025,
+    "valid": true,
+    "official_score": 35.4712600025,
+    "score_difference": 3.470290721452329e-11,
+    "meta": "{\"cs\":1,\"iters\":55944192,\"acc\":5470,\"scale\":0.001865,\"start_valid\":1,\"best\":10.060522,\"have_best\":1}\nGLS penalties 9271\n"
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": 0.03,
+    "cost": 1,
+    "baseline": 35.4712600025,
+    "valid": true,
+    "official_score": 35.4712600025,
+    "score_difference": 3.470290721452329e-11,
+    "meta": "{\"cs\":1,\"iters\":25900032,\"acc\":995,\"scale\":0.001865,\"start_valid\":1,\"best\":10.060522,\"have_best\":1}\nGLS penalties 5444\n"
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": 0,
+    "cost": 0,
+    "baseline": 30.1091409006,
+    "valid": true,
+    "official_score": 30.1091409006,
+    "score_difference": 1.1365131058482802e-11,
+    "meta": "{\"cs\":1,\"iters\":58411008,\"acc\":0,\"scale\":0.001998,\"start_valid\":1,\"best\":9.759224,\"have_best\":1}\nGLS penalties 0\n"
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": 0.01,
+    "cost": 0,
+    "baseline": 30.1091409006,
+    "valid": true,
+    "official_score": 30.1153858359,
+    "score_difference": 9.826806035562186e-12,
+    "meta": "{\"cs\":1,\"iters\":57951232,\"acc\":1318,\"scale\":0.001998,\"start_valid\":1,\"best\":9.759431,\"have_best\":1}\nGLS penalties 12923\n"
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": 0.03,
+    "cost": 0,
+    "baseline": 30.1091409006,
+    "valid": true,
+    "official_score": 30.1091409006,
+    "score_difference": 1.1365131058482802e-11,
+    "meta": "{\"cs\":1,\"iters\":58825728,\"acc\":2817,\"scale\":0.001998,\"start_valid\":1,\"best\":9.759224,\"have_best\":1}\nGLS penalties 11918\n"
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": 0.1,
+    "cost": 0,
+    "baseline": 30.1091409006,
+    "valid": true,
+    "official_score": 30.1091409006,
+    "score_difference": 1.1365131058482802e-11,
+    "meta": "{\"cs\":1,\"iters\":58930176,\"acc\":5759,\"scale\":0.001998,\"start_valid\":1,\"best\":9.759224,\"have_best\":1}\nGLS penalties 9812\n"
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": 0.03,
+    "cost": 1,
+    "baseline": 30.1091409006,
+    "valid": true,
+    "official_score": 30.1091409006,
+    "score_difference": 1.1365131058482802e-11,
+    "meta": "{\"cs\":1,\"iters\":31237120,\"acc\":1414,\"scale\":0.001998,\"start_valid\":1,\"best\":9.759224,\"have_best\":1}\nGLS penalties 6381\n"
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": 0,
+    "cost": 0,
+    "baseline": 44.1935801166,
+    "valid": true,
+    "official_score": 44.1935801166,
+    "score_difference": 4.803268893738277e-11,
+    "meta": "{\"cs\":1,\"iters\":57255936,\"acc\":0,\"scale\":0.001921,\"start_valid\":1,\"best\":10.224907,\"have_best\":1}\nGLS penalties 0\n"
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": 0.01,
+    "cost": 0,
+    "baseline": 44.1935801166,
+    "valid": true,
+    "official_score": 44.1935801166,
+    "score_difference": 4.803268893738277e-11,
+    "meta": "{\"cs\":1,\"iters\":57238528,\"acc\":1399,\"scale\":0.001921,\"start_valid\":1,\"best\":10.224907,\"have_best\":1}\nGLS penalties 12686\n"
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": 0.03,
+    "cost": 0,
+    "baseline": 44.1935801166,
+    "valid": true,
+    "official_score": 44.1935801166,
+    "score_difference": 4.803268893738277e-11,
+    "meta": "{\"cs\":1,\"iters\":57634816,\"acc\":3037,\"scale\":0.001921,\"start_valid\":1,\"best\":10.224907,\"have_best\":1}\nGLS penalties 11415\n"
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": 0.1,
+    "cost": 0,
+    "baseline": 44.1935801166,
+    "valid": true,
+    "official_score": 44.1935801166,
+    "score_difference": 4.803268893738277e-11,
+    "meta": "{\"cs\":1,\"iters\":57853952,\"acc\":6292,\"scale\":0.001921,\"start_valid\":1,\"best\":10.224907,\"have_best\":1}\nGLS penalties 9206\n"
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": 0.03,
+    "cost": 1,
+    "baseline": 44.1935801166,
+    "valid": true,
+    "official_score": 44.1935801166,
+    "score_difference": 4.803268893738277e-11,
+    "meta": "{\"cs\":1,\"iters\":25229312,\"acc\":1148,\"scale\":0.001921,\"start_valid\":1,\"best\":10.224907,\"have_best\":1}\nGLS penalties 5140\n"
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": 0,
+    "cost": 0,
+    "baseline": 37.3577707432,
+    "valid": true,
+    "official_score": 37.3577707432,
+    "score_difference": 3.466738007773529e-11,
+    "meta": "{\"cs\":1,\"iters\":57649152,\"acc\":0,\"scale\":0.003089,\"start_valid\":1,\"best\":9.732817,\"have_best\":1}\nGLS penalties 0\n"
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": 0.01,
+    "cost": 0,
+    "baseline": 37.3577707432,
+    "valid": true,
+    "official_score": 37.3719150741,
+    "score_difference": 3.113598268100759e-11,
+    "meta": "{\"cs\":1,\"iters\":58461184,\"acc\":1216,\"scale\":0.003089,\"start_valid\":1,\"best\":9.733195,\"have_best\":1}\nGLS penalties 13151\n"
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": 0.03,
+    "cost": 0,
+    "baseline": 37.3577707432,
+    "valid": true,
+    "official_score": 37.3577707432,
+    "score_difference": 3.466738007773529e-11,
+    "meta": "{\"cs\":1,\"iters\":57037824,\"acc\":2384,\"scale\":0.003089,\"start_valid\":1,\"best\":9.732817,\"have_best\":1}\nGLS penalties 11783\n"
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": 0.1,
+    "cost": 0,
+    "baseline": 37.3577707432,
+    "valid": true,
+    "official_score": 37.3577707432,
+    "score_difference": 3.466738007773529e-11,
+    "meta": "{\"cs\":1,\"iters\":57975808,\"acc\":5890,\"scale\":0.003089,\"start_valid\":1,\"best\":9.732817,\"have_best\":1}\nGLS penalties 9458\n"
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": 0.03,
+    "cost": 1,
+    "baseline": 37.3577707432,
+    "valid": true,
+    "official_score": 37.3719150741,
+    "score_difference": 3.113598268100759e-11,
+    "meta": "{\"cs\":1,\"iters\":20321280,\"acc\":788,\"scale\":0.003089,\"start_valid\":1,\"best\":9.733195,\"have_best\":1}\nGLS penalties 4257\n"
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": 0,
+    "cost": 0,
+    "baseline": 36.3534929781,
+    "valid": true,
+    "official_score": 36.3534929781,
+    "score_difference": 4.3570480556809343e-11,
+    "meta": "{\"cs\":1,\"iters\":58036224,\"acc\":0,\"scale\":0.003089,\"start_valid\":1,\"best\":9.705294,\"have_best\":1}\nGLS penalties 0\n"
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": 0.01,
+    "cost": 0,
+    "baseline": 36.3534929781,
+    "valid": true,
+    "official_score": 36.3776735184,
+    "score_difference": 4.402522790769581e-11,
+    "meta": "{\"cs\":1,\"iters\":57945088,\"acc\":1077,\"scale\":0.003089,\"start_valid\":1,\"best\":9.705959,\"have_best\":1}\nGLS penalties 13127\n"
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": 0.03,
+    "cost": 0,
+    "baseline": 36.3534929781,
+    "valid": true,
+    "official_score": 36.3534929781,
+    "score_difference": 4.3570480556809343e-11,
+    "meta": "{\"cs\":1,\"iters\":57679872,\"acc\":2546,\"scale\":0.003089,\"start_valid\":1,\"best\":9.705294,\"have_best\":1}\nGLS penalties 11808\n"
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": 0.1,
+    "cost": 0,
+    "baseline": 36.3534929781,
+    "valid": true,
+    "official_score": 36.3534929781,
+    "score_difference": 4.3570480556809343e-11,
+    "meta": "{\"cs\":1,\"iters\":58053632,\"acc\":5642,\"scale\":0.003089,\"start_valid\":1,\"best\":9.705294,\"have_best\":1}\nGLS penalties 9613\n"
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": 0.03,
+    "cost": 1,
+    "baseline": 36.3534929781,
+    "valid": true,
+    "official_score": 36.3590174253,
+    "score_difference": 9.599432360118954e-12,
+    "meta": "{\"cs\":1,\"iters\":20907008,\"acc\":724,\"scale\":0.003089,\"start_valid\":1,\"best\":9.705446,\"have_best\":1}\nGLS penalties 4444\n"
+  },
+  {
+    "case": "clu1/t06",
+    "weight": 0,
+    "cost": 0,
+    "baseline": 36.0955822112,
+    "valid": true,
+    "official_score": 36.144346988,
+    "score_difference": 1.4836132322670892e-11,
+    "meta": "{\"cs\":1,\"iters\":61635584,\"acc\":8,\"scale\":0.002038,\"start_valid\":1,\"best\":10.101941,\"have_best\":1}\nGLS penalties 0\n"
+  },
+  {
+    "case": "clu1/t06",
+    "weight": 0.01,
+    "cost": 0,
+    "baseline": 36.0955822112,
+    "valid": true,
+    "official_score": 36.3802466853,
+    "score_difference": 4.46931380793103e-12,
+    "meta": "{\"cs\":1,\"iters\":66553856,\"acc\":2124,\"scale\":0.002038,\"start_valid\":1,\"best\":10.108446,\"have_best\":1}\nGLS penalties 14309\n"
+  },
+  {
+    "case": "clu1/t06",
+    "weight": 0.03,
+    "cost": 0,
+    "baseline": 36.0955822112,
+    "valid": true,
+    "official_score": 36.6510487565,
+    "score_difference": 1.0295764241163852e-11,
+    "meta": "{\"cs\":1,\"iters\":66216960,\"acc\":4286,\"scale\":0.002038,\"start_valid\":1,\"best\":10.115862,\"have_best\":1}\nGLS penalties 12506\n"
+  },
+  {
+    "case": "clu1/t06",
+    "weight": 0.1,
+    "cost": 0,
+    "baseline": 36.0955822112,
+    "valid": true,
+    "official_score": 36.4191713031,
+    "score_difference": 3.730349362740526e-11,
+    "meta": "{\"cs\":1,\"iters\":65146880,\"acc\":8193,\"scale\":0.002038,\"start_valid\":1,\"best\":10.109516,\"have_best\":1}\nGLS penalties 9741\n"
+  },
+  {
+    "case": "clu1/t06",
+    "weight": 0.03,
+    "cost": 1,
+    "baseline": 36.0955822112,
+    "valid": true,
+    "official_score": 36.3325872602,
+    "score_difference": 1.504218971604132e-11,
+    "meta": "{\"cs\":1,\"iters\":25295872,\"acc\":1569,\"scale\":0.002038,\"start_valid\":1,\"best\":10.107135,\"have_best\":1}\nGLS penalties 4823\n"
+  },
+  {
+    "case": "clu1/t19",
+    "weight": 0,
+    "cost": 0,
+    "baseline": 37.4212086106,
+    "valid": true,
+    "official_score": 37.4289310802,
+    "score_difference": 1.3002932064409833e-11,
+    "meta": "{\"cs\":1,\"iters\":67355648,\"acc\":2,\"scale\":0.002758,\"start_valid\":1,\"best\":9.638737,\"have_best\":1}\nGLS penalties 0\n"
+  },
+  {
+    "case": "clu1/t19",
+    "weight": 0.01,
+    "cost": 0,
+    "baseline": 37.4212086106,
+    "valid": true,
+    "official_score": 37.5085708203,
+    "score_difference": 3.6905589695379604e-11,
+    "meta": "{\"cs\":1,\"iters\":68874240,\"acc\":3061,\"scale\":0.002758,\"start_valid\":1,\"best\":9.640863,\"have_best\":1}\nGLS penalties 14114\n"
+  },
+  {
+    "case": "clu1/t19",
+    "weight": 0.03,
+    "cost": 0,
+    "baseline": 37.4212086106,
+    "valid": true,
+    "official_score": 37.6193530283,
+    "score_difference": 7.94386778579792e-12,
+    "meta": "{\"cs\":1,\"iters\":68823040,\"acc\":5378,\"scale\":0.002758,\"start_valid\":1,\"best\":9.643812,\"have_best\":1}\nGLS penalties 12458\n"
+  },
+  {
+    "case": "clu1/t19",
+    "weight": 0.1,
+    "cost": 0,
+    "baseline": 37.4212086106,
+    "valid": true,
+    "official_score": 37.4349410001,
+    "score_difference": 3.886668764607748e-12,
+    "meta": "{\"cs\":1,\"iters\":60196864,\"acc\":8576,\"scale\":0.002758,\"start_valid\":1,\"best\":9.638898,\"have_best\":1}\nGLS penalties 8527\n"
+  },
+  {
+    "case": "clu1/t19",
+    "weight": 0.03,
+    "cost": 1,
+    "baseline": 37.4212086106,
+    "valid": true,
+    "official_score": 37.4304795187,
+    "score_difference": 7.325695605686633e-12,
+    "meta": "{\"cs\":1,\"iters\":35382272,\"acc\":2777,\"scale\":0.002758,\"start_valid\":1,\"best\":9.638779,\"have_best\":1}\nGLS penalties 6381\n"
+  }
+]

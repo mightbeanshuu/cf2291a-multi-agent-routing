@@ -1,0 +1,21 @@
+=== clu1_t06 anneal 14:38:16 ===
+ann_rc=0
+=== clu1_t06 dbrel 14:38:17 ===
+db_rc=0
+=== clu1_t06 beam 14:38:21 ===
+beam_rc=0
+clu1_t06 anneal=36.3255475832 incr=36.3322709198 beam=36.4819334478
+=== sparse5_t10 anneal 14:38:26 ===
+ann_rc=0
+=== sparse5_t10 dbrel 14:38:27 ===
+db_rc=0
+=== sparse5_t10 beam 14:38:31 ===
+beam_rc=0
+sparse5_t10 anneal=34.9194573274 incr=34.9748518406 beam=37.6447665852
+=== mirror7_t01 anneal 14:38:36 ===
+ann_rc=0
+=== mirror7_t01 dbrel 14:38:38 ===
+db_rc=0
+=== mirror7_t01 beam 14:38:41 ===
+beam_rc=0
+mirror7_t01 anneal=47.4330423676 incr=47.5073705347 beam=48.8068910627

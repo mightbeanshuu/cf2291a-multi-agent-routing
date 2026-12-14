@@ -1,0 +1,110 @@
+[
+  {
+    "case": "nw9/d01",
+    "name": "base",
+    "cpu": 0.984647,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 48.2489709912,
+    "score_difference": 4.285283239369164e-11
+  },
+  {
+    "case": "nw9/d01",
+    "name": "group1",
+    "cpu": 1.1531010000000004,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 47.7660003995,
+    "score_difference": 3.97193389289896e-12
+  },
+  {
+    "case": "nw9/d01",
+    "name": "group2",
+    "cpu": 1.1534909999999998,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 48.119896567,
+    "score_difference": 1.2953194072906626e-11
+  },
+  {
+    "case": "nw9/d01",
+    "name": "group4",
+    "cpu": 1.088064,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 47.6440319032,
+    "score_difference": 2.9174884730309714e-11
+  },
+  {
+    "case": "nw9/d01",
+    "name": "wide1",
+    "cpu": 3.523033,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 48.0745265514,
+    "score_difference": 7.318590178329032e-13
+  },
+  {
+    "case": "nw9/d01",
+    "name": "wide4",
+    "cpu": 3.5482309999999986,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 48.1204065937,
+    "score_difference": 4.551736765279202e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "base",
+    "cpu": 1.9013839999999986,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 34.6945148349,
+    "score_difference": 3.0027536013221834e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "group1",
+    "cpu": 1.9803180000000005,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 34.6988961181,
+    "score_difference": 4.647660034606815e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "group2",
+    "cpu": 2.082676999999998,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 34.5414932276,
+    "score_difference": 2.5686119897727622e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "group4",
+    "cpu": 2.1256350000000004,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 34.0697730255,
+    "score_difference": 1.4942713733034907e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "wide1",
+    "cpu": 6.3125490000000015,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 34.7757411028,
+    "score_difference": 1.5219825399981346e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "wide4",
+    "cpu": 6.190454999999999,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 34.7300585082,
+    "score_difference": 4.922640073345974e-11
+  }
+]

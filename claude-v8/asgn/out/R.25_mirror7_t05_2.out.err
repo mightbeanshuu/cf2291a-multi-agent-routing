@@ -1,0 +1,2 @@
+asgn: kappa 1 APvalue 0.548588 cycles 16 top 163 86 36 29 19 12 time 0.008044
+{"valid":true,"score":30.2366,"initial_score":15.107,"construction_score":15.107,"cost":5700272805801,"budget":5882395741255,"spread":1.53422,"flat":0,"ch_trials":0,"rv_trials":0,"rv_acc":0,"sa":15.107,"or_trials":0,"or_acc":0,"trials":4320703,"legal":4320702,"accepted":0,"improvements":0,"beam_passes":2,"beam_trials":4313715,"beam_gains":0,"cost_optimal_start":false,"nnw":0,"cb":0,"cbScore":0,"exact":false,"seconds":4.71636}

@@ -1,0 +1,5 @@
+t01 SAME base 4.199G new 3.821G gain +9.9%
+t03 SAME base 7.231G new 7.826G gain -7.6%
+t05 SAME base 6.477G new 7.808G gain -17.0%
+t10 SAME base 6.549G new 5.859G gain +11.8%
+t15 SAME base 7.856G new 7.018G gain +11.9%

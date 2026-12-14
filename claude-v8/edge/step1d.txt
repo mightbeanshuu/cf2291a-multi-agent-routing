@@ -1,0 +1,3 @@
+wide.1 t01a s1 points: 48.5956311416
+wide.1 t17a s1 points: 33.5136410997
+wide.1 s10a s1 points: 36.5150858351

@@ -1,0 +1,275 @@
+{
+  "baseline": "solver-v6",
+  "candidate": "solver-v7",
+  "complete_pairs": 18,
+  "timing": {
+    "solver-v6": {
+      "runs": 18,
+      "valid": 18,
+      "median_wall": 4.424119749999999,
+      "max_wall": 4.435787624999989,
+      "max_internal": 4.42819
+    },
+    "solver-v7": {
+      "runs": 18,
+      "valid": 18,
+      "median_wall": 4.424218729000003,
+      "max_wall": 4.47292620799999,
+      "max_internal": 4.42892
+    }
+  },
+  "cases": [
+    {
+      "case": "benchmarks/v7-holdout/500-risk-conflict.in",
+      "mean_gain": -0.16531453790000228,
+      "min_gain": -0.2679177374000048,
+      "max_gain": -0.06271133839999976,
+      "samples": [
+        {
+          "seed": 81317,
+          "gain": -0.06271133839999976,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.0012766117984606997,
+            "cost": -0.0023640273786426544,
+            "risk": -0.0002879999999999754
+          }
+        },
+        {
+          "seed": 92381,
+          "gain": -0.2679177374000048,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.0015158001087164647,
+            "cost": -0.005237560663022358,
+            "risk": -0.002144000000000027
+          }
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v7-holdout/100-tight.in",
+      "mean_gain": 0.0032756431499993965,
+      "min_gain": -0.016657458000000958,
+      "max_gain": 0.02320874429999975,
+      "samples": [
+        {
+          "seed": 81317,
+          "gain": -0.016657458000000958,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": -0.005546504194931585,
+            "cost": -2.4045332729264015e-07,
+            "risk": 0.004894000000000006
+          }
+        },
+        {
+          "seed": 92381,
+          "gain": 0.02320874429999975,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": -0.005391147058215974,
+            "cost": -1.677026911310985e-06,
+            "risk": 0.006303999999999974
+          }
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v7-holdout/300-zero-output.in",
+      "mean_gain": 0.004631293999999286,
+      "min_gain": 0.004631293999999286,
+      "max_gain": 0.004631293999999286,
+      "samples": [
+        {
+          "seed": 81317,
+          "gain": 0.004631293999999286,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.00039953911572354167,
+            "cost": 0.0,
+            "risk": -0.00026600000000000533
+          }
+        },
+        {
+          "seed": 92381,
+          "gain": 0.004631293999999286,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.00039953911572354167,
+            "cost": 0.0,
+            "risk": -0.00026600000000000533
+          }
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v7-holdout/190-dense.in",
+      "mean_gain": 0.006820980149996103,
+      "min_gain": 0.0021033876999965173,
+      "max_gain": 0.011538572599995689,
+      "samples": [
+        {
+          "seed": 81317,
+          "gain": 0.0021033876999965173,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": -0.004999678648295341,
+            "cost": 0.0013411637842444897,
+            "risk": 0.003721999999999966
+          }
+        },
+        {
+          "seed": 92381,
+          "gain": 0.011538572599995689,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": -0.003523411801823405,
+            "cost": -0.0005243768078394537,
+            "risk": 0.004396000000000001
+          }
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v7-holdout/300-low-gain.in",
+      "mean_gain": 0.01084636699999919,
+      "min_gain": -0.003178722400001277,
+      "max_gain": 0.02487145639999966,
+      "samples": [
+        {
+          "seed": 81317,
+          "gain": 0.02487145639999966,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.000999895208902786,
+            "cost": -0.0005982944107915401,
+            "risk": 0.0007159999999999904
+          }
+        },
+        {
+          "seed": 92381,
+          "gain": -0.003178722400001277,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": -0.002536550961380531,
+            "cost": 0.0002917147004111132,
+            "risk": 0.002102000000000011
+          }
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v7-holdout/380-clusters.in",
+      "mean_gain": 0.03981031570000226,
+      "min_gain": -0.09762159790000169,
+      "max_gain": 0.17724222930000622,
+      "samples": [
+        {
+          "seed": 81317,
+          "gain": -0.09762159790000169,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.006132443946249794,
+            "cost": -0.009609566277612818,
+            "risk": 0.0014359999999999928
+          }
+        },
+        {
+          "seed": 92381,
+          "gain": 0.17724222930000622,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.0037610493268739995,
+            "cost": 0.005497572252242821,
+            "risk": -0.005559999999999945
+          }
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v7-holdout/140-windows.in",
+      "mean_gain": 0.09212784965000154,
+      "min_gain": 0.052441348500003926,
+      "max_gain": 0.13181435079999915,
+      "samples": [
+        {
+          "seed": 81317,
+          "gain": 0.052441348500003926,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": -0.010368960851633255,
+            "cost": 0.00010035385716660398,
+            "risk": 0.011667999999999963
+          }
+        },
+        {
+          "seed": 92381,
+          "gain": 0.13181435079999915,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.001877745343395343,
+            "cost": 0.0043898925846451945,
+            "risk": -0.002747999999999976
+          }
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v7-holdout/470-windows.in",
+      "mean_gain": 0.21683521330000133,
+      "min_gain": 0.181256061900001,
+      "max_gain": 0.25241436470000167,
+      "samples": [
+        {
+          "seed": 81317,
+          "gain": 0.181256061900001,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": -0.0003055602957661654,
+            "cost": 0.004804387693036441,
+            "risk": 0.0010219999999999771
+          }
+        },
+        {
+          "seed": 92381,
+          "gain": 0.25241436470000167,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": -0.002395895966362311,
+            "cost": 0.004963998465632762,
+            "risk": 0.005069999999999908
+          }
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v7-holdout/275-random.in",
+      "mean_gain": 0.26069388895000145,
+      "min_gain": 0.0675562252000006,
+      "max_gain": 0.4538315527000023,
+      "samples": [
+        {
+          "seed": 81317,
+          "gain": 0.0675562252000006,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.003193489629255257,
+            "cost": -0.0015480800472324158,
+            "risk": -0.0004140000000000299
+          }
+        },
+        {
+          "seed": 92381,
+          "gain": 0.4538315527000023,
+          "valid": true,
+          "log_score_contributions": {
+            "quality": 0.00455657031934613,
+            "cost": 0.0037772951117581825,
+            "risk": -3.800000000004644e-05
+          }
+        }
+      ]
+    }
+  ]
+}

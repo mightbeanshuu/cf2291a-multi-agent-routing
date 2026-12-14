@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     w14_7000.fx
+relocations:     []
+...

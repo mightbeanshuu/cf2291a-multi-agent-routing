@@ -1,0 +1,88 @@
+{
+  "version": "v12b-verified",
+  "date": "2026-12-11",
+  "target": 900,
+  "official_score": null,
+  "status": "validated; ready for user submission",
+  "source_sha256": "fdc2312d6a30a096748b6c08cc57632ced2892749b7bd4735a6a4d3f4d402195",
+  "binary_sha256": "cf84b610b5e12ec18a87594e66d22d03bcc5cb9d8cebbb12f9124862d1385c88",
+  "source_origin": "releases/v12b/submission.cpp, copied to immutable audit location after concurrent revision detected",
+  "latest_recorded_official": {
+    "version": "v12a",
+    "displayed_score": 894.806,
+    "submission_id": 401614300,
+    "protocol": "results/official-v12a/protocol.txt"
+  },
+  "changes": [
+    "Guided segment moves preserve useful neighboring links",
+    "Whole-chain sparse moves and a longer annealing schedule activate only with at least two strong entries per row",
+    "Sparse-chain gate uses input values; low-density path cases retain the previous search regime",
+    "Reusable beam buffers and true-cost finishing phase inherited from v12a"
+  ],
+  "settings": {
+    "default_cpu_seconds": 4.75,
+    "strong_entry_threshold": "half the maximum off-diagonal S",
+    "mean_strong_entries_gate": 2,
+    "chain_maximum": 64
+  },
+  "validation": {
+    "verification": "results/v12b-gated-checks/verification.json",
+    "checks": 154,
+    "gate_checks": "results/v12b-gated-checks/gate-checks.json",
+    "runtime": {
+      "source_sha256": "fdc2312d6a30a096748b6c08cc57632ced2892749b7bd4735a6a4d3f4d402195",
+      "binary_sha256": "cf84b610b5e12ec18a87594e66d22d03bcc5cb9d8cebbb12f9124862d1385c88",
+      "cases": 15,
+      "valid": 15,
+      "max_cpu": 4.725147000000005,
+      "max_wall": 4.834597124999998,
+      "max_internal": 4.72177
+    }
+  },
+  "comparisons": {
+    "v12b-gated-comparison": {
+      "totals": {
+        "solver-v12a-audit": 571.5938169343001,
+        "solver-v12b-gated-audit": 584.1267799226999
+      },
+      "gain": 12.532962988400005,
+      "wins": 11,
+      "ties": 3,
+      "losses": 2,
+      "valid": 32,
+      "runs": 32,
+      "max_wall": 4.865479959000005
+    },
+    "v12b-legacy-repeat": {
+      "totals": {
+        "solver-v12a-audit": 137.7376767828,
+        "solver-v12b-gated-audit": 137.7376767828
+      },
+      "gain": 0.0,
+      "wins": 0,
+      "ties": 4,
+      "losses": 0,
+      "valid": 8,
+      "runs": 8,
+      "max_wall": 4.792201625000001
+    }
+  },
+  "combined": {
+    "gain": 12.532962988400005,
+    "wins": 11,
+    "ties": 7,
+    "losses": 2,
+    "valid": 40,
+    "runs": 40
+  },
+  "limitations": [
+    "Local synthetic scores do not establish an official 900-point result",
+    "One legacy sparse seed lost 2.3938 points; four additional comparisons, including default seed 2291, tied the baseline",
+    "Earlier ungated v12b tests are separate evidence under results/v12b-fresh-comparison and do not identify this final source"
+  ],
+  "reproduce": [
+    "VERIFY_EXE=bin/solver-v12b-gated-audit VERIFY_CHECK_EXE=bin/v12b-gated-check VERIFY_REPORT=v12b-gated-checks/verification.json python3 verify.py",
+    "python3 experiments/v9/check_v12b_gate.py",
+    "python3 experiments/v9/audit_v12b_runtime.py"
+  ]
+}

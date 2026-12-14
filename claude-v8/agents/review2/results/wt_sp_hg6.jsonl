@@ -1,0 +1,16 @@
+{"tag": "sp_hg6", "inst": "sparse5/t10", "W": 2000, "scores": [37.5834], "secs": [1.946]}
+{"tag": "sp_hg6", "inst": "sparse5/t23", "W": 2000, "scores": [36.6846], "secs": [1.921]}
+{"tag": "sp_hg6", "inst": "sparse5/t30", "W": 2000, "scores": [37.7013], "secs": [1.952]}
+{"tag": "sp_hg6", "inst": "sparse5/t31", "W": 2000, "scores": [36.6871], "secs": [1.964]}
+{"tag": "sp_hg6", "inst": "sparse5/t41", "W": 2000, "scores": [37.9883], "secs": [1.98]}
+{"tag": "sp_hg6", "inst": "sparse5/t42", "W": 2000, "scores": [36.7576], "secs": [1.976]}
+{"tag": "sp_hg6", "inst": "sparse5/t43", "W": 2000, "scores": [38.1121], "secs": [1.94]}
+{"tag": "sp_hg6", "inst": "sparse5/t44", "W": 2000, "scores": [36.2289], "secs": [1.903]}
+{"tag": "sp_hg6", "inst": "sparse5/t10", "W": 1000, "scores": [37.4356], "secs": [0.953]}
+{"tag": "sp_hg6", "inst": "sparse5/t23", "W": 1000, "scores": [36.1578], "secs": [0.852]}
+{"tag": "sp_hg6", "inst": "sparse5/t30", "W": 1000, "scores": [37.6213], "secs": [0.896]}
+{"tag": "sp_hg6", "inst": "sparse5/t31", "W": 1000, "scores": [36.6236], "secs": [0.891]}
+{"tag": "sp_hg6", "inst": "sparse5/t41", "W": 1000, "scores": [37.6738], "secs": [0.862]}
+{"tag": "sp_hg6", "inst": "sparse5/t42", "W": 1000, "scores": [36.45], "secs": [0.882]}
+{"tag": "sp_hg6", "inst": "sparse5/t43", "W": 1000, "scores": [37.9782], "secs": [0.91]}
+{"tag": "sp_hg6", "inst": "sparse5/t44", "W": 1000, "scores": [36.0854], "secs": [0.664]}

@@ -1,0 +1,18 @@
+{
+  "seconds": 4.45,
+  "seeds": "619,1014",
+  "configs": [
+    {
+      "name": "v4",
+      "source": "solver-v4.cpp",
+      "exe": "bin/solver",
+      "sha256": "f302680b2aa3c1a7e23addff1ffa36d20e1413ef090c1ef34031e4bf08793115"
+    },
+    {
+      "name": "blocks",
+      "source": "solver-blocks.cpp",
+      "exe": "bin/solver-blocks",
+      "sha256": "98003952c9f16d35b598741bf842f7720f1797bdc060df30df16fd1f711cf9da"
+    }
+  ]
+}

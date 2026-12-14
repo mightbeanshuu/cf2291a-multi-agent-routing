@@ -1,0 +1,101 @@
+{
+  "baseline": "solver-v6",
+  "candidate": "solver-v6-revised",
+  "complete_pairs": 6,
+  "timing": {
+    "solver-v6": {
+      "runs": 6,
+      "valid": 6,
+      "median_wall": 4.421985771000001,
+      "max_wall": 4.431127708000005,
+      "max_internal": 4.42419
+    },
+    "solver-v6-revised": {
+      "runs": 6,
+      "valid": 6,
+      "median_wall": 4.421387499499999,
+      "max_wall": 4.430073457999995,
+      "max_internal": 4.42295
+    }
+  },
+  "cases": [
+    {
+      "case": "benchmarks/v5-holdout/60-dense.in",
+      "mean_gain": 0.0,
+      "min_gain": 0.0,
+      "max_gain": 0.0,
+      "samples": [
+        {
+          "seed": 92821,
+          "gain": 0.0,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v5-holdout/300-dense.in",
+      "mean_gain": 0.003716272599994852,
+      "min_gain": 0.003716272599994852,
+      "max_gain": 0.003716272599994852,
+      "samples": [
+        {
+          "seed": 92821,
+          "gain": 0.003716272599994852,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v5-holdout/180-windows.in",
+      "mean_gain": 0.23536307410000035,
+      "min_gain": 0.23536307410000035,
+      "max_gain": 0.23536307410000035,
+      "samples": [
+        {
+          "seed": 92821,
+          "gain": 0.23536307410000035,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v5-holdout/400-clusters.in",
+      "mean_gain": 0.2365720864000025,
+      "min_gain": 0.2365720864000025,
+      "max_gain": 0.2365720864000025,
+      "samples": [
+        {
+          "seed": 92821,
+          "gain": 0.2365720864000025,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v5-holdout/350-windows-mixed-output.in",
+      "mean_gain": 0.24224391060000272,
+      "min_gain": 0.24224391060000272,
+      "max_gain": 0.24224391060000272,
+      "samples": [
+        {
+          "seed": 92821,
+          "gain": 0.24224391060000272,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "case": "benchmarks/v5-holdout/220-random.in",
+      "mean_gain": 0.3891638244999953,
+      "min_gain": 0.3891638244999953,
+      "max_gain": 0.3891638244999953,
+      "samples": [
+        {
+          "seed": 92821,
+          "gain": 0.3891638244999953,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

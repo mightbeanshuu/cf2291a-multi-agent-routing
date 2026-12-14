@@ -1,0 +1,64 @@
+pfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+pfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+pfc 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fc
+qfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 11 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t36.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/clu1/t39.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t06.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t19.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_1.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/c06_2.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_1.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb
+qfb2 12 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/g06_2.in env LS_SEC=9.5 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/clu2/bin/fb

@@ -1,0 +1,9 @@
+{
+  "source_sha256": "fdc2312d6a30a096748b6c08cc57632ced2892749b7bd4735a6a4d3f4d402195",
+  "binary_sha256": "cf84b610b5e12ec18a87594e66d22d03bcc5cb9d8cebbb12f9124862d1385c88",
+  "cases": 15,
+  "valid": 15,
+  "max_cpu": 4.725147000000005,
+  "max_wall": 4.834597124999998,
+  "max_internal": 4.72177
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "case": "benchmarks/c912-fresh/c06.in",
+    "seed": 137,
+    "baseline": 37.3954033132,
+    "candidate": 37.5267608021,
+    "gain": 0.13135748890000087
+  },
+  {
+    "case": "benchmarks/c912-fresh/c06.in",
+    "seed": 241,
+    "baseline": 37.4983908323,
+    "candidate": 37.4707811,
+    "gain": -0.027609732299993084
+  },
+  {
+    "case": "benchmarks/c912-fresh/c19.in",
+    "seed": 137,
+    "baseline": 37.7058862875,
+    "candidate": 37.6476058594,
+    "gain": -0.058280428099998005
+  },
+  {
+    "case": "benchmarks/c912-fresh/c19.in",
+    "seed": 241,
+    "baseline": 37.6583123048,
+    "candidate": 37.5624514923,
+    "gain": -0.09586081249999978
+  },
+  {
+    "case": "benchmarks/c912-fresh/t01.in",
+    "seed": 137,
+    "baseline": 48.7056177409,
+    "candidate": 48.6704037405,
+    "gain": -0.03521400040000344
+  },
+  {
+    "case": "benchmarks/c912-fresh/t01.in",
+    "seed": 241,
+    "baseline": 48.6968710655,
+    "candidate": 48.7056177409,
+    "gain": 0.008746675400004733
+  },
+  {
+    "case": "benchmarks/c912-fresh/t03.in",
+    "seed": 137,
+    "baseline": 35.6163842675,
+    "candidate": 35.5797610041,
+    "gain": -0.03662326340000277
+  },
+  {
+    "case": "benchmarks/c912-fresh/t03.in",
+    "seed": 241,
+    "baseline": 35.5900968002,
+    "candidate": 35.5811180008,
+    "gain": -0.008978799400004789
+  },
+  {
+    "case": "benchmarks/c912-fresh/t05.in",
+    "seed": 137,
+    "baseline": 30.183831086,
+    "candidate": 30.183831086,
+    "gain": 0.0
+  },
+  {
+    "case": "benchmarks/c912-fresh/t05.in",
+    "seed": 241,
+    "baseline": 30.1738041427,
+    "candidate": 30.1710690748,
+    "gain": -0.002735067900001553
+  },
+  {
+    "case": "benchmarks/c912-fresh/t08.in",
+    "seed": 137,
+    "baseline": 40.0907949255,
+    "candidate": 40.0907949255,
+    "gain": 0.0
+  },
+  {
+    "case": "benchmarks/c912-fresh/t08.in",
+    "seed": 241,
+    "baseline": 40.0907949255,
+    "candidate": 40.0907949255,
+    "gain": 0.0
+  },
+  {
+    "case": "benchmarks/c912-fresh/t10.in",
+    "seed": 137,
+    "baseline": 37.9099650183,
+    "candidate": 38.0077300417,
+    "gain": 0.09776502340000093
+  },
+  {
+    "case": "benchmarks/c912-fresh/t10.in",
+    "seed": 241,
+    "baseline": 38.1874539055,
+    "candidate": 37.8759685567,
+    "gain": -0.311485348799998
+  },
+  {
+    "case": "benchmarks/c912-fresh/t12.in",
+    "seed": 137,
+    "baseline": 27.3110192961,
+    "candidate": 27.3110192961,
+    "gain": 0.0
+  },
+  {
+    "case": "benchmarks/c912-fresh/t12.in",
+    "seed": 241,
+    "baseline": 27.3110192961,
+    "candidate": 27.3110192961,
+    "gain": 0.0
+  },
+  {
+    "case": "benchmarks/c912-fresh/t15.in",
+    "seed": 137,
+    "baseline": 43.8022218204,
+    "candidate": 43.8937665164,
+    "gain": 0.0915446959999997
+  },
+  {
+    "case": "benchmarks/c912-fresh/t15.in",
+    "seed": 241,
+    "baseline": 43.9315223439,
+    "candidate": 43.880085658,
+    "gain": -0.05143668590000061
+  },
+  {
+    "case": "benchmarks/c912-fresh/t18.in",
+    "seed": 137,
+    "baseline": 30.8859251089,
+    "candidate": 30.8959948088,
+    "gain": 0.010069699900000728
+  },
+  {
+    "case": "benchmarks/c912-fresh/t18.in",
+    "seed": 241,
+    "baseline": 30.9102290614,
+    "candidate": 30.9114691131,
+    "gain": 0.001240051700001743
+  },
+  {
+    "case": "benchmarks/c912-fresh/t23.in",
+    "seed": 137,
+    "baseline": 36.6709432827,
+    "candidate": 36.6650190178,
+    "gain": -0.00592426490000264
+  },
+  {
+    "case": "benchmarks/c912-fresh/t23.in",
+    "seed": 241,
+    "baseline": 36.4016652705,
+    "candidate": 36.5983866684,
+    "gain": 0.19672139790000642
+  },
+  {
+    "case": "benchmarks/c912-fresh/t25.in",
+    "seed": 137,
+    "baseline": 26.9980870734,
+    "candidate": 26.9980870734,
+    "gain": 0.0
+  },
+  {
+    "case": "benchmarks/c912-fresh/t25.in",
+    "seed": 241,
+    "baseline": 26.9980870734,
+    "candidate": 26.9980870734,
+    "gain": 0.0
+  }
+]

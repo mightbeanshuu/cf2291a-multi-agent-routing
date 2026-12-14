@@ -1,0 +1,4 @@
+K=10 best_in=43.9901 mean_in=43.9600 union_edges=1101 (deg 3.15) forced=93 (26.6%)
+  props=64241037 dead=0 steps=350
+beam W=20000 lam=1.00 score=43.6183 (-0.85% vs best in) sec=10.3
+RESULT best_in=43.9901 out=43.9901 gain=0.000%

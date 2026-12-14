@@ -1,0 +1,12 @@
+base benchmarks/mirror7/t13.in 1
+base benchmarks/mirror7/t13.in 2
+base benchmarks/mirror7/t13.in 3
+base benchmarks/mirror7/t13.in 4
+ins01 benchmarks/mirror7/t13.in 1
+ins01 benchmarks/mirror7/t13.in 2
+ins01 benchmarks/mirror7/t13.in 3
+ins01 benchmarks/mirror7/t13.in 4
+ins01f1 benchmarks/mirror7/t13.in 1
+ins01f1 benchmarks/mirror7/t13.in 2
+ins01f1 benchmarks/mirror7/t13.in 3
+ins01f1 benchmarks/mirror7/t13.in 4

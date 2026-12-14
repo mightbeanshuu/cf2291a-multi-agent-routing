@@ -1,0 +1,23 @@
+dbg delta=-102.56 Spts (cost 4.41, gain 5.26) T=14.42
+dbg delta=-108.44 Spts (cost 1.04, gain -91.56) T=11.22
+dbg delta=-350.97 Spts (cost 6.22, gain -208.15) T=8.97
+dbg delta=-271.50 Spts (cost -3.85, gain -158.00) T=7.18
+dbg delta=-333.95 Spts (cost 4.84, gain -81.59) T=5.77
+dbg delta=-154.37 Spts (cost 4.58, gain -51.02) T=4.60
+dbg delta=-91.18 Spts (cost 0.95, gain -40.71) T=3.69
+dbg delta=-35.76 Spts (cost 1.13, gain -5.68) T=2.97
+dbg delta=-136.17 Spts (cost -4.97, gain -70.58) T=2.36
+dbg delta=-317.29 Spts (cost -22.26, gain -46.34) T=1.88
+dbg delta=-292.48 Spts (cost -13.80, gain -118.43) T=1.46
+dbg delta=-370.28 Spts (cost -3.07, gain -222.19) T=1.16
+dbg delta=-99.96 Spts (cost 1.62, gain -76.90) T=0.93
+dbg delta=-27.12 Spts (cost -4.60, gain 9.11) T=0.74
+dbg delta=-301.29 Spts (cost -0.47, gain -142.34) T=0.58
+dbg delta=-228.47 Spts (cost 3.05, gain -66.59) T=0.46
+dbg delta=-258.53 Spts (cost -0.93, gain -141.05) T=0.36
+dbg delta=-470.84 Spts (cost -4.51, gain -210.27) T=0.27
+dbg delta=-90.40 Spts (cost 5.93, gain 18.38) T=0.21
+dbg delta=-228.44 Spts (cost 3.61, gain -56.11) T=0.17
+dbg delta=-298.22 Spts (cost -8.17, gain -92.18) T=0.13
+dbg delta=-291.31 Spts (cost -2.75, gain -137.31) T=0.10
+evals 22005210 start 35.101632 -> best 35.101632 (recomputed 35.101632) iters 362246144 acc 24843 costfrac 0.8493 G 42810.3 E 48.51

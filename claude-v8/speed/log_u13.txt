@@ -1,0 +1,14 @@
+t01 SAME gain +0.3%  (ratios: 1.01156 1.00339 0.999257)
+t03 SAME gain +0.1%  (ratios: 1.00129 1.00292 0.994297)
+t05 SAME gain +14.6%  (ratios: 1.14553 1.11701 1.15428)
+t10 SAME gain +0.2%  (ratios: 0.99497 1.00154 1.00167)
+t15 SAME gain -0.9%  (ratios: 0.9967 0.990983 0.982249)
+t19 SAME gain -0.3%  (ratios: 0.996791 1.00012 0.989736)
+TOTAL u1c.cpp W=3000 geomean gain +2.2% identical=1
+t01 SAME gain +0.8%  (ratios: 1.02253 1.00155 1.00751)
+t03 SAME gain +3.6%  (ratios: 1.03609 1.03237 1.03911)
+t05 SAME gain +34.2%  (ratios: 1.33022 1.34198 1.34504)
+t10 SAME gain -0.5%  (ratios: 0.995263 0.988912 0.995406)
+t15 SAME gain +0.1%  (ratios: 1.00387 0.999977 1.00099)
+t19 SAME gain +0.2%  (ratios: 1.00212 1.00076 1.00292)
+TOTAL u3n.cpp W=3000 geomean gain +5.7% identical=1

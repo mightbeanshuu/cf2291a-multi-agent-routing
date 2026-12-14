@@ -1,0 +1,11 @@
+{
+  "initial": 48.79871724914434,
+  "final": 48.80092778952242,
+  "gain": 0.002210540378079884,
+  "attempts": 1,
+  "valid": {
+    "valid": true,
+    "official_score": 48.8009277895,
+    "score_difference": 2.241762331323116e-11
+  }
+}

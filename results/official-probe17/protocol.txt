@@ -1,0 +1,3 @@
+probe17 401612348: time=30+150*round(10*(rho(windowCentre, rank pin desc)+1)); mem=6+8*round(13*(rho(windowCentre, rank o asc)+1))
+1:2578/165 2:2578/158 3:2437/175 4:2578/182 5:2578/174 6:2453/175 7:2609/165 8:2578/173 9:2406/182 10:2562/175 11:1968/189 12:2593/174 13:2421/175 14:2390/174 15:2562/166 16:2421/165 17:2406/174 18:2640/167 19:2687/157 20:2546/164 21:2593/166 22:2578/182 23:2281/175 24:2125/197 25:2546/166
+decode: rho(centre, pin desc) ~ .6-.7 (j 16-17; #11 .3, #24 .4, #23 .5); rho(centre, o asc) ~ .46-.69 (k 19-22; #11 .77, #24 .85). => centre follows the Smith ratio o/pin with o and pin contributing about equally (as with independent uniform o, pin); not a pure sort by o.

@@ -1,0 +1,402 @@
+[
+  {
+    "case": "mirror7/t01",
+    "weight": 0,
+    "valid": true,
+    "official_score": 48.7232582019,
+    "score_difference": 9.00968188943807e-12,
+    "meta": {
+      "seconds": 0.286667
+    }
+  },
+  {
+    "case": "mirror7/t01",
+    "weight": -1,
+    "valid": true,
+    "official_score": 48.592218146,
+    "score_difference": 1.6839862837514374e-11,
+    "meta": {
+      "seconds": 0.333123
+    }
+  },
+  {
+    "case": "mirror7/t01",
+    "weight": -0.5,
+    "valid": true,
+    "official_score": 48.7084986376,
+    "score_difference": 7.744915819785092e-12,
+    "meta": {
+      "seconds": 0.33942
+    }
+  },
+  {
+    "case": "mirror7/t01",
+    "weight": 0.5,
+    "valid": true,
+    "official_score": 48.701536891,
+    "score_difference": 1.3862688774679555e-11,
+    "meta": {
+      "seconds": 0.338359
+    }
+  },
+  {
+    "case": "mirror7/t01",
+    "weight": 1,
+    "valid": true,
+    "official_score": 48.6251398553,
+    "score_difference": 1.907096702780109e-11,
+    "meta": {
+      "seconds": 0.336891
+    }
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": 0,
+    "valid": true,
+    "official_score": 35.4712600025,
+    "score_difference": 3.470290721452329e-11,
+    "meta": {
+      "seconds": 0.443127
+    }
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": -1,
+    "valid": true,
+    "official_score": 35.5043597711,
+    "score_difference": 3.4994229736184934e-11,
+    "meta": {
+      "seconds": 0.468908
+    }
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": -0.5,
+    "valid": true,
+    "official_score": 35.5377527106,
+    "score_difference": 1.8388846001471393e-11,
+    "meta": {
+      "seconds": 0.467679
+    }
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": 0.5,
+    "valid": true,
+    "official_score": 35.5257841155,
+    "score_difference": 2.1870505406695884e-11,
+    "meta": {
+      "seconds": 0.463333
+    }
+  },
+  {
+    "case": "mirror7/t03",
+    "weight": 1,
+    "valid": true,
+    "official_score": 35.4044947278,
+    "score_difference": 3.161204631396686e-11,
+    "meta": {
+      "seconds": 0.452378
+    }
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": 0,
+    "valid": true,
+    "official_score": 30.1091409006,
+    "score_difference": 1.1365131058482802e-11,
+    "meta": {
+      "seconds": 0.41839
+    }
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": -1,
+    "valid": true,
+    "official_score": 30.0709440809,
+    "score_difference": 1.0206946399193839e-11,
+    "meta": {
+      "seconds": 0.421328
+    }
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": -0.5,
+    "valid": true,
+    "official_score": 30.1046223226,
+    "score_difference": 1.0064837852041819e-11,
+    "meta": {
+      "seconds": 0.424152
+    }
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": 0.5,
+    "valid": true,
+    "official_score": 30.0626849061,
+    "score_difference": 2.34123831432953e-12,
+    "meta": {
+      "seconds": 0.438796
+    }
+  },
+  {
+    "case": "mirror7/t05",
+    "weight": 1,
+    "valid": true,
+    "official_score": 30.0805640857,
+    "score_difference": 2.2531310150952777e-11,
+    "meta": {
+      "seconds": 0.427533
+    }
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": 0,
+    "valid": true,
+    "official_score": 44.1935801166,
+    "score_difference": 4.803268893738277e-11,
+    "meta": {
+      "seconds": 0.562995
+    }
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": -1,
+    "valid": true,
+    "official_score": 44.0392020956,
+    "score_difference": 1.06439301816863e-11,
+    "meta": {
+      "seconds": 0.610354
+    }
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": -0.5,
+    "valid": true,
+    "official_score": 44.099522166,
+    "score_difference": 3.466738007773529e-11,
+    "meta": {
+      "seconds": 0.627293
+    }
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": 0.5,
+    "valid": true,
+    "official_score": 44.1325831293,
+    "score_difference": 1.4274803561420413e-11,
+    "meta": {
+      "seconds": 0.620234
+    }
+  },
+  {
+    "case": "mirror7/t15",
+    "weight": 1,
+    "valid": true,
+    "official_score": 44.0372095167,
+    "score_difference": 2.6410873488202924e-11,
+    "meta": {
+      "seconds": 0.605163
+    }
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": 0,
+    "valid": true,
+    "official_score": 37.3577707432,
+    "score_difference": 3.466738007773529e-11,
+    "meta": {
+      "seconds": 0.610573
+    }
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": -1,
+    "valid": true,
+    "official_score": 37.1593910461,
+    "score_difference": 2.3590018827235326e-11,
+    "meta": {
+      "seconds": 0.671914
+    }
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": -0.5,
+    "valid": true,
+    "official_score": 37.0647082183,
+    "score_difference": 1.3322676295501878e-11,
+    "meta": {
+      "seconds": 0.660208
+    }
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": 0.5,
+    "valid": true,
+    "official_score": 37.0772959124,
+    "score_difference": 4.0188297134591267e-11,
+    "meta": {
+      "seconds": 0.67294
+    }
+  },
+  {
+    "case": "sparse5/t10",
+    "weight": 1,
+    "valid": true,
+    "official_score": 36.6817467118,
+    "score_difference": 4.8395065732620424e-11,
+    "meta": {
+      "seconds": 0.660676
+    }
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": 0,
+    "valid": true,
+    "official_score": 36.3534929781,
+    "score_difference": 4.3570480556809343e-11,
+    "meta": {
+      "seconds": 0.582993
+    }
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": -1,
+    "valid": true,
+    "official_score": 36.0581743891,
+    "score_difference": 3.915801016773912e-11,
+    "meta": {
+      "seconds": 0.651026
+    }
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": -0.5,
+    "valid": true,
+    "official_score": 36.1129895334,
+    "score_difference": 1.0899725566559937e-11,
+    "meta": {
+      "seconds": 0.658493
+    }
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": 0.5,
+    "valid": true,
+    "official_score": 36.4730027207,
+    "score_difference": 4.767741756950272e-12,
+    "meta": {
+      "seconds": 0.647498
+    }
+  },
+  {
+    "case": "sparse5/t23",
+    "weight": 1,
+    "valid": true,
+    "official_score": 35.7673081039,
+    "score_difference": 1.865885224106023e-11,
+    "meta": {
+      "seconds": 0.636556
+    }
+  },
+  {
+    "case": "clu1/t06",
+    "weight": 0,
+    "valid": true,
+    "official_score": 36.0955822112,
+    "score_difference": 1.3457679415296298e-11,
+    "meta": {
+      "seconds": 0.544132
+    }
+  },
+  {
+    "case": "clu1/t06",
+    "weight": -1,
+    "valid": true,
+    "official_score": 36.0959424376,
+    "score_difference": 1.6981971384666394e-11,
+    "meta": {
+      "seconds": 0.614396
+    }
+  },
+  {
+    "case": "clu1/t06",
+    "weight": -0.5,
+    "valid": true,
+    "official_score": 36.4358277958,
+    "score_difference": 4.718003765447065e-12,
+    "meta": {
+      "seconds": 0.62852
+    }
+  },
+  {
+    "case": "clu1/t06",
+    "weight": 0.5,
+    "valid": true,
+    "official_score": 36.3892505624,
+    "score_difference": 2.3604229681950528e-11,
+    "meta": {
+      "seconds": 0.603577
+    }
+  },
+  {
+    "case": "clu1/t06",
+    "weight": 1,
+    "valid": true,
+    "official_score": 36.1386380759,
+    "score_difference": 8.114398042380344e-12,
+    "meta": {
+      "seconds": 0.605747
+    }
+  },
+  {
+    "case": "clu1/t19",
+    "weight": 0,
+    "valid": true,
+    "official_score": 37.4212086106,
+    "score_difference": 6.0609295360336546e-12,
+    "meta": {
+      "seconds": 0.27958
+    }
+  },
+  {
+    "case": "clu1/t19",
+    "weight": -1,
+    "valid": true,
+    "official_score": 37.2444414884,
+    "score_difference": 4.8892445647652494e-11,
+    "meta": {
+      "seconds": 0.315786
+    }
+  },
+  {
+    "case": "clu1/t19",
+    "weight": -0.5,
+    "valid": true,
+    "official_score": 37.3814267811,
+    "score_difference": 3.3651303965598345e-11,
+    "meta": {
+      "seconds": 0.312916
+    }
+  },
+  {
+    "case": "clu1/t19",
+    "weight": 0.5,
+    "valid": true,
+    "official_score": 37.2481953326,
+    "score_difference": 1.9802826045633992e-11,
+    "meta": {
+      "seconds": 0.311055
+    }
+  },
+  {
+    "case": "clu1/t19",
+    "weight": 1,
+    "valid": true,
+    "official_score": 37.3297216338,
+    "score_difference": 4.0238035126094474e-11,
+    "meta": {
+      "seconds": 0.312636
+    }
+  }
+]

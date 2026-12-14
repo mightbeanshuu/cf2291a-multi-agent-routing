@@ -1,0 +1,12 @@
+Sx 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_PX=0 LS_T0=15 LS_T1=6 LS_D=120 LS_PG=0.3 ./hb3
+Sh 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75 LS_PX=0 LS_T0=30 LS_T1=4 LS_D=120 LS_PG=0.4 LS_L=8 ./hb3
+Sx 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_2.in env LS_SEC=4.75 LS_PX=0 LS_T0=15 LS_T1=6 LS_D=120 LS_PG=0.3 ./hb3
+Sh 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_2.in env LS_SEC=4.75 LS_PX=0 LS_T0=30 LS_T1=4 LS_D=120 LS_PG=0.4 LS_L=8 ./hb3
+Sx 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_3.in env LS_SEC=4.75 LS_PX=0 LS_T0=15 LS_T1=6 LS_D=120 LS_PG=0.3 ./hb3
+Sh 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_3.in env LS_SEC=4.75 LS_PX=0 LS_T0=30 LS_T1=4 LS_D=120 LS_PG=0.4 LS_L=8 ./hb3
+Sx 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_4.in env LS_SEC=4.75 LS_PX=0 LS_T0=15 LS_T1=6 LS_D=120 LS_PG=0.3 ./hb3
+Sh 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_4.in env LS_SEC=4.75 LS_PX=0 LS_T0=30 LS_T1=4 LS_D=120 LS_PG=0.4 LS_L=8 ./hb3
+Sx 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_PX=0 LS_T0=15 LS_T1=6 LS_D=120 LS_PG=0.3 ./hb3
+Sh 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75 LS_PX=0 LS_T0=30 LS_T1=4 LS_D=120 LS_PG=0.4 LS_L=8 ./hb3
+Sx 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_PX=0 LS_T0=15 LS_T1=6 LS_D=120 LS_PG=0.3 ./hb3
+Sh 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75 LS_PX=0 LS_T0=30 LS_T1=4 LS_D=120 LS_PG=0.4 LS_L=8 ./hb3

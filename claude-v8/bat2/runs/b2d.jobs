@@ -1,0 +1,12 @@
+mirror7 t06 none runs/b2d/mirror7_t06_1.out 0 1
+mirror7 t06 none runs/b2d/mirror7_t06_2.out 0 2
+mirror7 t19 none runs/b2d/mirror7_t19_1.out 0 1
+mirror7 t19 none runs/b2d/mirror7_t19_2.out 0 2
+clu1 t06 none runs/b2d/clu1_t06_1.out 0 1
+clu1 t06 none runs/b2d/clu1_t06_2.out 0 2
+clu1 t19 none runs/b2d/clu1_t19_1.out 0 1
+clu1 t19 none runs/b2d/clu1_t19_2.out 0 2
+clu1 t36 none runs/b2d/clu1_t36_1.out 0 1
+clu1 t36 none runs/b2d/clu1_t36_2.out 0 2
+clu1 t39 none runs/b2d/clu1_t39_1.out 0 1
+clu1 t39 none runs/b2d/clu1_t39_2.out 0 2

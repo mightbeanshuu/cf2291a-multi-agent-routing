@@ -1,0 +1,30 @@
+{
+  "tag": "schedule-faithful",
+  "candidate": "full-schedule",
+  "weight": "2",
+  "clock": "1.71",
+  "seed": "2291",
+  "cases": [
+    "m9s/t01",
+    "m9s/t02",
+    "m9s/t03",
+    "m9s/t04",
+    "m9s/t11",
+    "m9s/t14",
+    "m9s/t15",
+    "m9s/t16",
+    "m9s/t17",
+    "sp11/t10",
+    "sp11/t23",
+    "sp11/t30",
+    "sp11/t31",
+    "sp11/t41",
+    "sp11/t42",
+    "sp11/t43",
+    "sp11/t44"
+  ],
+  "sources": {
+    "full-base": "4aff224c86931ca35524fff69d40c0c4aafb978cb79a328067f9cfba1d407254",
+    "full-schedule": "a4eb334560bf694eefe479ea25cfb67855a70725b38cfd75031204203f702ba6"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "names": [
+    "baseline",
+    "lazy"
+  ],
+  "tag": "lazy",
+  "width": "3000",
+  "band": "96",
+  "repeat": 2,
+  "cases": [
+    "mirror7/t01",
+    "mirror7/t03",
+    "mirror7/t05",
+    "mirror7/t15",
+    "sparse5/t10",
+    "sparse5/t23"
+  ],
+  "binaries": {
+    "baseline": "2b5e11309979a82275acf1c0262cc3874959d3c079439e2002a4848340c09724",
+    "lazy": "30242841ecc7a4e132f2086fc2353821cc3fe77ff971c66de0720bece8847e04"
+  }
+}

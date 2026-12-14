@@ -1,0 +1,10 @@
+FB 270 1b6f42adbf3b7e98 0.1638
+FB 270 813c4cd147444032 1.4136
+FBW 0 3000 3000 1.414
+FBT 1.5776
+        1.75 real         1.73 user         0.01 sys
+            34816000  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2269  page reclaims

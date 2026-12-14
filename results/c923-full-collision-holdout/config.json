@@ -1,0 +1,21 @@
+{
+  "tag": "full-collision-holdout",
+  "candidate": "full-collision",
+  "weight": ".5",
+  "clock": "1.71",
+  "seed": "418",
+  "cases": [
+    "lps12/s10d",
+    "lps12/s23d",
+    "lps12/s30d",
+    "lps12/s41d",
+    "lps12/s10c",
+    "lps12/s23c",
+    "lp16/s10b",
+    "lp16/s23b"
+  ],
+  "sources": {
+    "full-base": "77786388c40cab94995a28cbcfc2ab5719ed7e9a592d34e715653cf2cb1b493e",
+    "full-collision": "d2ef794e121b0d57bbce626ce65519401b97e43a0b6015a51c68a0b1d1a6e877"
+  }
+}

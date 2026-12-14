@@ -1,0 +1,92 @@
+[
+  {
+    "case": "nw9/d01",
+    "name": "old",
+    "cpu": 0.986389,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 48.2489709912,
+    "score_difference": 4.285283239369164e-11
+  },
+  {
+    "case": "nw9/d01",
+    "name": "priced",
+    "cpu": 0.9921530000000001,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 43.7746606092,
+    "score_difference": 4.312994406063808e-11
+  },
+  {
+    "case": "nw9/d01",
+    "name": "priced-bridge",
+    "cpu": 1.1375769999999996,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 46.4484441733,
+    "score_difference": 4.625633209798252e-11
+  },
+  {
+    "case": "nw9/d01",
+    "name": "priced-hot",
+    "cpu": 1.7182880000000003,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 39.2542493624,
+    "score_difference": 2.2382096176443156e-12
+  },
+  {
+    "case": "nw9/d01",
+    "name": "blend",
+    "cpu": 1.175302,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 46.5635126585,
+    "score_difference": 4.445155354915187e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "old",
+    "cpu": 2.069697,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 34.6945148349,
+    "score_difference": 3.0027536013221834e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "priced",
+    "cpu": 3.1779529999999987,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 31.9460244762,
+    "score_difference": 1.2168044349891716e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "priced-bridge",
+    "cpu": 3.962868,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 34.1016220734,
+    "score_difference": 1.2583711850311374e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "priced-hot",
+    "cpu": 5.2346509999999995,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 32.0777727026,
+    "score_difference": 4.150990662310505e-11
+  },
+  {
+    "case": "nw9/s10",
+    "name": "blend",
+    "cpu": 3.938850999999997,
+    "returncode": 0,
+    "valid": true,
+    "official_score": 34.0480843134,
+    "score_difference": 1.9021229036297882e-11
+  }
+]

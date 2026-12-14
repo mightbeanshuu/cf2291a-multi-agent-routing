@@ -1,0 +1,20 @@
+{
+  "tag": "incoming-pilot",
+  "candidate": "full-incoming",
+  "weight": "1",
+  "clock": "1.71",
+  "seed": "1891",
+  "candidate_clock": null,
+  "cases": [
+    "lp16/s10a",
+    "lp16/s23a",
+    "lps12/s30c",
+    "lps12/s31c",
+    "lps12/s41c",
+    "lps12/s42c"
+  ],
+  "sources": {
+    "full-base": "77786388c40cab94995a28cbcfc2ab5719ed7e9a592d34e715653cf2cb1b493e",
+    "full-incoming": "33616c3657ac90ce67a8fbedee70e7970bfd63328ab7f3b5897dc82736de8a0b"
+  }
+}

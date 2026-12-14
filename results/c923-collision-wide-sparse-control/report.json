@@ -1,0 +1,50 @@
+[
+  {
+    "case": "lp16/s10a",
+    "weight": "0",
+    "width": "4500",
+    "code": 0,
+    "valid": true,
+    "official_score": 36.157247385,
+    "score_difference": 6.153300091682468e-12,
+    "meta": {
+      "seconds": 2.21787
+    }
+  },
+  {
+    "case": "lp16/s23a",
+    "weight": "0",
+    "width": "4500",
+    "code": 0,
+    "valid": true,
+    "official_score": 34.8991580831,
+    "score_difference": 4.730082991954987e-11,
+    "meta": {
+      "seconds": 2.381893
+    }
+  },
+  {
+    "case": "lps12/s10c",
+    "weight": "0",
+    "width": "4500",
+    "code": 0,
+    "valid": true,
+    "official_score": 35.8620792843,
+    "score_difference": 4.984457291357103e-11,
+    "meta": {
+      "seconds": 2.538477
+    }
+  },
+  {
+    "case": "lps12/s23c",
+    "weight": "0",
+    "width": "4500",
+    "code": 0,
+    "valid": true,
+    "official_score": 34.9199457981,
+    "score_difference": 3.1022295843285974e-11,
+    "meta": {
+      "seconds": 3.118266
+    }
+  }
+]

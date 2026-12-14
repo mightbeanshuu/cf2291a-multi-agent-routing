@@ -1,0 +1,2 @@
+{"eaxW":2,"eaxK":127,"pool":2}
+{"valid":true,"score":40.6376,"initial_score":16.4997,"construction_score":34.7208,"cost":7128104678768,"budget":9958437479066,"spread":1.196,"flat":0,"ch_trials":0,"rv_trials":0,"rv_acc":0,"sa":40.6278,"or_trials":0,"or_acc":0,"trials":12744037,"legal":12744036,"accepted":3,"improvements":7,"beam_passes":4,"beam_trials":12593499,"beam_gains":1,"cost_optimal_start":false,"nnw":25,"cb":0,"cbScore":0,"exact":false,"seconds":4.72037}

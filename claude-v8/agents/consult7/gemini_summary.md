@@ -1,0 +1,8 @@
+# Gemini round 7 summary (12 Dec ~07:00 UTC)
+KEY INSIGHT: v14a1's W - .5*min(rc,cap) = 1.5W - .5(u_a+v_b) - .5*kappa*c/B: distorts W (x1.5) and double-counts surrogate cost; cap breaks telescoping. Explains fragility (cap 200 lost gain).
+Stronger version: PURE POTENTIAL SHAPING: keep exact W, add -beta*(u_a+v_b) per transition (max-form duals) -> sums to constant Z_AP over complete tours (zero terminal bias). h_AP(S,a) = u_a + v_0 + sum_{x in U}(u_x+v_x).
+ + Dual centering: average duals of Hungarian on w and w^T (gauge freedom; standard Hungarian dumps slack on u).
+ + Lagrangian DFJ subtour cuts mu_C on AP cycles (15-25 subgradient iters, <=40 cuts); suffix bound adds sum_C mu_C*m_C(U,a) with m_C = k_C or k_C-1 -> fixes clustered #6.
+ + broken-mate penalty: when a->b steals b from its AP mate p in U, subtract eta*reg2_out[p] (eta .25-.5).
+Ideas ranked: (1) potential-shaped dual-centred DFJ AP (+0.8-2, 2h); (2) position-indexed 2-cycle-free Lagrangian DP V_bwd[t][u] + sum_{U} lambda (window/precedence aware, phi(t,u) rank-displacement regret, 40-60 subgradient iters ~0.25 s) (+1.5-3.5, 4h); (3) RC sparse candidates (top 18-24 RC successors + 6 Smith frontier + urgent) -> branching 20 instead of 80 -> beam width x4-6 (W 4000-10000), per-last cap max(3,W/120) (+0.8-2); (4) reverse guided beam + union-edge ultra-wide final beam (W 12-15k on union graph of top 30-50 fwd/bwd paths) (+0.6-1.8); (5) KKT budget shadow price tau 1.12-1.5 when cost_ratio>.96 + 25 % cost-stratified slots (+0.5-1.5).
+Leaders' 18-60 MB: Chokudai search (all 500 layer queues kept, 500x500-1500x88 B = 22-66 MB) or ultra-wide sparse-pruned guided beam (arena 500 x 8000 x 8 B = 32 MB + 2^20-2^21 hash table) or ng-route layered DP.

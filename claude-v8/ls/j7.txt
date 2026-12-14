@@ -1,0 +1,4 @@
+rr0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/d15_1.in env LS_SEC=4.75  ./rr
+rr0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/s10_1.in env LS_SEC=4.75  ./rr
+rr0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gold/fresh/w03_1.in env LS_SEC=4.75  ./rr
+rr0 1 /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/benchmarks/mirror7/t15.in env LS_SEC=4.75  ./rr

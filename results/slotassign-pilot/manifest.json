@@ -1,0 +1,36 @@
+{
+  "seconds": 2.0,
+  "seeds": "137",
+  "cases": [
+    "benchmarks/diverse/120-low-gain.in",
+    "benchmarks/diverse/120-risk-conflict.in",
+    "benchmarks/diverse/160-clustered.in",
+    "benchmarks/diverse/160-constrained-path.in",
+    "benchmarks/diverse/300-equal-cost.in",
+    "benchmarks/diverse/300-zero-output.in",
+    "benchmarks/diverse/500-narrow-gain.in",
+    "benchmarks/diverse/500-tight-path.in",
+    "benchmarks/scattered/100-dense.in",
+    "benchmarks/scattered/100-random.in",
+    "benchmarks/scattered/100-windows.in",
+    "benchmarks/scattered/500-random.in",
+    "benchmarks/scattered/500-risk.in",
+    "benchmarks/scattered/500-windows.in"
+  ],
+  "configs": [
+    {
+      "name": "v4",
+      "source": "solver-v4.cpp",
+      "source_sha256": "f302680b2aa3c1a7e23addff1ffa36d20e1413ef090c1ef34031e4bf08793115",
+      "binary_sha256": "ba6a7fa72b81ab0a95c023afa788df20482c4f30f56af1a3fd639485c126c2c0",
+      "env": {}
+    },
+    {
+      "name": "solver-slotassign",
+      "source": "solver-slotassign.cpp",
+      "source_sha256": "36473739e3d929df6cbc1a07208dfb3aa0d656e667fe94fbb2d50dad29c6d65b",
+      "binary_sha256": "5a7ae5dd81dcf464d88e2edda83e96225df5e280f8206ff59a389cd1ffb4a803",
+      "env": {}
+    }
+  ]
+}

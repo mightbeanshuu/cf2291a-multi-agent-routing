@@ -1,0 +1,58 @@
+{
+  "gain": 0.080406277999991,
+  "wins": 5,
+  "ties": 3,
+  "losses": 4,
+  "valid": 24,
+  "max_cpu": 4.723309000000001,
+  "pairs": {
+    "mirror7/t01": {
+      "current-baseline": 48.811303251,
+      "smooth-full": 48.8817523272
+    },
+    "mirror7/t03": {
+      "smooth-full": 35.629371591,
+      "current-baseline": 35.6459300296
+    },
+    "mirror7/t04": {
+      "current-baseline": 33.3629573539,
+      "smooth-full": 33.3741693589
+    },
+    "mirror7/t05": {
+      "smooth-full": 30.2866175639,
+      "current-baseline": 30.2709675072
+    },
+    "mirror7/t08": {
+      "current-baseline": 40.0714154841,
+      "smooth-full": 40.0714154841
+    },
+    "mirror7/t12": {
+      "smooth-full": 27.5243280864,
+      "current-baseline": 27.5243280864
+    },
+    "mirror7/t15": {
+      "current-baseline": 44.3305616354,
+      "smooth-full": 44.2874969513
+    },
+    "mirror7/t16": {
+      "smooth-full": 36.2848350103,
+      "current-baseline": 36.2848350103
+    },
+    "mirror7/t17": {
+      "current-baseline": 33.6787773589,
+      "smooth-full": 33.6543746436
+    },
+    "mirror7/t18": {
+      "smooth-full": 30.5490792777,
+      "current-baseline": 30.5622669915
+    },
+    "sparse5/t10": {
+      "current-baseline": 37.9283845253,
+      "smooth-full": 37.9870666483
+    },
+    "sparse5/t23": {
+      "smooth-full": 36.8186063912,
+      "current-baseline": 36.7969798223
+    }
+  }
+}

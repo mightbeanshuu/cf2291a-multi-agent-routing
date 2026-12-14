@@ -1,0 +1,1 @@
+tailbeam n 450 D0 300 m 150 W 200 lam 0.90 cost 2 cw 0.50 | input 36.1154 beam-best 36.1755 output 36.1755 pts | gain +0.166 % | cpu 0.131 s | cands 1602257 exact 68976 augments 92737

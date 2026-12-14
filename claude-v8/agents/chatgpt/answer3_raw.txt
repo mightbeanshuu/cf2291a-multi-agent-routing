@@ -1,0 +1,2295 @@
+ChatGPT said:
+
+Your latest results are decisive enough that I would change the development strategy entirely.
+
+You have now falsified ordinary local search, guided annealing, compound block moves, and repeated exact optimization over exponential interleaving neighbourhoods. Meanwhile, improvements to beam throughput and heuristic accuracy have translated directly into official points.
+
+I would allocate approximately 90% of the remaining development effort to the beam and 10% to offline upper bounds. I would stop developing new annealers.
+
+Your current position:
+
+Milestone
+
+Official total
+
+Gap from current
+
+Original pipeline
+
+905.30
+
+−1.26
+
+Current pipeline
+
+906.56
+
+—
+
+Deterministic competitor
+
+910.45
+
++3.89
+
+Rank 10 benchmark
+
+911.90
+
++5.34
+
+Leader
+
+913.60
+
++7.04
+
+Proposed stretch target
+
+920.00
+
++13.44
+
+Hypothetical ceiling
+
+950.00
+
++43.44
+
+The leader is only 0.777% ahead of you. That is small enough to recover through several engineering and heuristic improvements, without necessarily discovering a fundamentally different solver.
+
+1. Mathematical ceiling: is 950 actually reachable?
+1.1 The correct upper-bound formula
+
+For test
+𝑡
+t, define
+
+𝑏
+𝑡
+=
+𝐵
+𝑡
+𝐶
+smith
+,
+𝑡
+b
+t
+​
+
+=
+C
+smith,t
+​
+
+B
+t
+​
+
+​
+
+and
+
+𝐴
+𝑡
+(
+𝑠
+)
+=
+𝑄
+𝑡
++
+𝑠
+(
+𝑛
+𝑡
+−
+1
+)
+𝑈
+𝑡
+.
+A
+t
+​
+
+(s)=
+U
+t
+​
+
+Q
+t
+​
+
++s(n
+t
+​
+
+−1)
+​
+
+.
+
+If mean selected synergy is
+𝑠
+s, mean selected risk is
+𝑟
+r, and normalized regret is
+𝛿
+δ, then
+
+𝑆
+𝑐
+𝑜
+𝑟
+𝑒
+𝑡
+=
+100
+𝐴
+𝑡
+(
+𝑠
+)
+exp
+⁡
+[
+−
+1
+𝑏
+𝑡
+−
+𝛿
+−
+0.002
+(
+𝑛
+𝑡
+−
+1
+)
+𝑟
+]
+Score
+t
+​
+
+=100A
+t
+​
+
+(s)exp[−
+b
+t
+​
+
+1
+​
+
+−δ−0.002(n
+t
+​
+
+−1)r]
+​
+
+where
+
+𝛿
+=
+𝐶
+−
+𝐶
+smith
+𝐵
+.
+δ=
+B
+C−C
+smith
+​
+
+​
+
+.
+
+This separates the four things determining your score:
+
+Instance normalization.
+
+Unavoidable Smith cost.
+
+Additional ordering regret.
+
+Adjacency quality and risk.
+
+The unconditional rigorous upper bound is
+
+𝑈
+𝐵
+𝑡
+=
+100
+𝐴
+𝑡
+(
+100
+)
+𝑒
+−
+1
+/
+𝑏
+𝑡
+UB
+t
+​
+
+=100A
+t
+​
+
+(100)e
+−1/b
+t
+​
+
+​
+
+because synergy cannot exceed 100 per link, risk cannot be negative, and regret cannot be negative.
+
+The missing quantity in your question is
+𝑈
+𝑡
+U
+t
+​
+
+, together with
+𝑄
+𝑡
+Q
+t
+​
+
+. Unless you know that
+𝑈
+𝑡
+=
+𝑄
+𝑡
++
+100
+(
+𝑛
+𝑡
+−
+1
+)
+U
+t
+​
+
+=Q
+t
+​
+
++100(n
+t
+​
+
+−1), you cannot assume that the normalized quality factor is at most one.
+
+I will use that normalization as an illustrative assumption below, not as an established fact about the contest.
+
+1.2 Budget alone imposes a substantial ceiling
+
+Assuming
+𝐴
+𝑡
+(
+100
+)
+=
+1
+A
+t
+​
+
+(100)=1, zero risk and zero regret:
+
+35 pts
+42 pts
+49 pts
+56 pts
+63 pts
+1.01
+1.21
+1.41
+1.61
+1.7
+1.01: Maximum score 37.2 pts
+1.02: Maximum score 37.5 pts
+1.05: Maximum score 39 pts
+1.1: Maximum score 40.3 pts
+1.2: Maximum score 43.5 pts
+1.3: Maximum score 46.3 pts
+1.4: Maximum score 49 pts
+1.45: Maximum score 50.2 pts
+1.5: Maximum score 51.3 pts
+1.6: Maximum score 53.5 pts
+1.7: Maximum score 55.5 pts
+
+Test class
+
+Budget slack
+
+Ideal maximum per test
+
+Tight windowed
+
+1.02–1.05
+
+37.52–38.58
+
+Unconstrained-ish
+
+1.45–1.70
+
+50.17–55.53
+
+Notice that the theoretical maximum for a tight-budget test is approximately 38, not 31–33.
+
+The latter is a practical ceiling after accounting for nonzero risk, imperfect synergy and unavoidable constrained regret.
+
+1.3 Estimate with realistic edge quality
+
+For illustration, take:
+
+𝑛
+=
+425
+n=425.
+
+Mean quality per agent approximately 40.
+
+Mean synergy 90.
+
+𝑈
+=
+𝑄
++
+100
+(
+𝑛
+−
+1
+)
+U=Q+100(n−1).
+
+Then
+
+𝑄
+=
+17000
+Q=17000
+𝐴
+(
+90
+)
+=
+17000
++
+90
+(
+424
+)
+17000
++
+100
+(
+424
+)
+=
+0.92862.
+A(90)=
+17000+100(424)
+17000+90(424)
+​
+
+=0.92862.
+
+If mean risk is 0.05:
+
+𝑒
+−
+0.002
+(
+424
+)
+(
+0.05
+)
+=
+𝑒
+−
+0.0424
+=
+0.95849.
+e
+−0.002(424)(0.05)
+=e
+−0.0424
+=0.95849.
+
+Combined:
+
+𝐴
+(
+90
+)
+𝑒
+−
+0.0424
+=
+0.8901.
+A(90)e
+−0.0424
+=0.8901.
+
+With zero additional regret, this gives:
+
+Budget slack
+
+Perfect-edge bound
+
+S=90, R=0.05
+
+1.02
+
+37.52
+
+33.40
+
+1.05
+
+38.58
+
+34.34
+
+1.45
+
+50.17
+
+44.66
+
+1.70
+
+55.53
+
+49.43
+
+These figures are consistent with the broad score ranges you are observing.
+
+But
+𝐶
+=
+𝐶
+smith
+C=C
+smith
+​
+
+, mean synergy 90 and mean risk 0.05 generally cannot all be achieved simultaneously. The calculation is an optimistic scenario, not a feasible construction.
+
+1.4 Estimate the total across the 25 tests
+
+Using the midpoint of your reported score ranges gives the following approximate distribution:
+
+Class
+
+Tests
+
+Current estimated subtotal
+
+Unconstrained-ish
+
+7
+
+322.00
+
+Windowed
+
+9
+
+272.25
+
+Sparse
+
+4
+
+152.00
+
+Other
+
+5
+
+160.31
+
+Total
+
+25
+
+906.56
+
+The first three subtotals use range midpoints; the last is the residual needed to match your actual total.
+
+For the 16 tests whose budget ranges you provided, the illustrative ideal upper bound is:
+
+𝑈
+𝐵
+loose
+=
+7
+(
+50.17
+to
+55.53
+)
+=
+351.19
+to
+388.71
+UB
+loose
+​
+
+=7(50.17 to 55.53)=351.19 to 388.71
+𝑈
+𝐵
+windowed
+=
+9
+(
+37.52
+to
+38.58
+)
+=
+337.68
+to
+347.22.
+UB
+windowed
+​
+
+=9(37.52 to 38.58)=337.68 to 347.22.
+
+Their combined ideal maximum is approximately 689–736 points, compared with an estimated current subtotal of 594.25.
+
+Even leaving the remaining nine tests unchanged, the optimistic total exceeds 1000.
+
+Therefore:
+
+950 cannot be ruled out by the budget and scoring formula alone. The limiting factor is the incompatibility between excellent adjacency edges, low regret and feasible ordering.
+
+For numerical consistency, the tight-budget endpoint at slack 1.05 is 38.58; the corresponding chart value above should also be 38.58.
+
+1.5 How much improvement would 950 require?
+Target official total
+920
+907
+920
+935
+950
+Additional points
++13.44
+Relative improvement
+1.483%
+Equivalent log-score gain
+0.01472
+Equivalent mean risk reduction at n=425
+0.0174
+The risk calculation assumes synergy and cost remain unchanged, with equal relative gains across tests.
+
+For 950 specifically,
+
+log
+⁡
+(
+950
+/
+906.56
+)
+=
+0.04681.
+log(950/906.56)=0.04681.
+
+At
+𝑛
+=
+425
+n=425, this is equivalent to reducing mean risk by
+
+Δ
+𝑟
+=
+0.04681
+0.848
+=
+0.0552.
+Δr=
+0.848
+0.04681
+​
+
+=0.0552.
+
+Your current mean risk is approximately 0.071 on representative instances.
+
+You would need to reduce it to about 0.016 while preserving synergy and regret.
+
+That is an enormous improvement in this random-edge landscape.
+
+Alternatively, with
+𝐻
+=
+𝑄
++
+𝐺
+=
+58000
+H=Q+G=58000, the required improvement in effective edge value is approximately
+
+58000
+(
+0.04681
+)
+424
+=
+6.40
+424
+58000(0.04681)
+​
+
+=6.40
+
+points per edge.
+
+Your measured beam loss is 16.4. You would need to bring it down to approximately 10.0 at unchanged regret.
+
+Your rank-band-128 assignment relaxation only achieves 11.7, before enforcing a single Hamiltonian path and all ordering constraints.
+
+That is the strongest evidence against 950 being realistic.
+
+1.6 My current ceiling estimate
+
+Total
+
+Assessment
+
+910–914
+
+Strongly plausible; competitors have demonstrated it
+
+915–918
+
+Reasonable stretch target
+
+918–922
+
+Aggressive target requiring better construction
+
+925–930
+
+Uncertain; needs evidence of additional headroom
+
+950
+
+Very unlikely under your measured instance model
+
+These are engineering estimates, not mathematical bounds.
+
+1.7 Compute a genuinely rigorous ceiling offline
+
+This should be your first research experiment, because it determines whether another 100 submissions are worth making.
+
+Use a tangent-linearized assignment bound, strengthened with unavoidable ordering regret.
+
+Let
+𝑖
+<
+𝑗
+i<j denote Smith order and define
+
+𝑑
+𝑖
+𝑗
+=
+𝑜
+𝑗
+𝑝
+𝑖
+𝑛
+𝑖
+−
+𝑜
+𝑖
+𝑝
+𝑖
+𝑛
+𝑗
+≥
+0.
+d
+ij
+​
+
+=o
+j
+​
+
+pin
+i
+​
+
+−o
+i
+​
+
+pin
+j
+​
+
+≥0.
+
+If precedence forces
+𝑗
+j before
+𝑖
+i, that inversion is unavoidable.
+
+Likewise, if
+
+𝑟
+𝑗
+<
+𝑙
+𝑖
+,
+r
+j
+​
+
+<l
+i
+​
+
+,
+
+then
+𝑗
+j must precede
+𝑖
+i.
+
+Calculate
+
+𝑅
+forced
+=
+∑
+𝑖
+<
+𝑗
+
+𝑗
+necessarily before
+𝑖
+𝑑
+𝑖
+𝑗
+.
+R
+forced
+​
+
+=
+i<j
+j necessarily before i
+​
+
+∑
+​
+
+d
+ij
+​
+
+.
+
+Count each pair only once.
+
+You can then strengthen the bound further by charging for adjacency-induced inversions.
+
+For a proposed edge
+𝑎
+→
+𝑏
+a→b with Smith rank
+𝑎
+>
+𝑏
+a>b, the inversion between
+𝑎
+a and
+𝑏
+b is necessarily present.
+
+Define
+
+𝑊
+𝑎
+𝑏
+=
+𝑆
+𝑎
+𝑏
+𝐻
+0
+−
+0.002
+𝑅
+𝑎
+𝑏
+−
+𝑑
+𝑏
+𝑎
+𝐵
+W
+ab
+​
+
+=
+H
+0
+​
+
+S
+ab
+​
+
+​
+
+−0.002R
+ab
+​
+
+−
+B
+d
+ba
+​
+
+​
+
+for backward edges whose inversion is not already included in
+𝑅
+forced
+R
+forced
+​
+
+.
+
+Forward edges receive no direct inversion charge.
+
+Solve a maximum-weight assignment with a dummy node representing the path endpoints.
+
+The resulting rigorous log-score bound is
+
+𝐹
+𝑈
+𝐵
+=
+log
+⁡
+𝐻
+0
++
+𝑄
+−
+𝐻
+0
+𝐻
+0
++
+𝐴
+𝑠
+𝑠
+𝑖
+𝑔
+𝑛
+𝑚
+𝑒
+𝑛
+𝑡
+(
+𝑊
+)
+−
+𝐶
+smith
++
+𝑅
+forced
+𝐵
+F
+UB
+​
+
+=logH
+0
+​
+
++
+H
+0
+​
+
+Q−H
+0
+​
+
+​
+
++Assignment(W)−
+B
+C
+smith
+​
+
++R
+forced
+​
+
+​
+
+​
+
+Remove adjacency edges that are impossible under windows and precedence.
+
+This bound is still optimistic, but unlike your existing cost-aware assignment estimate, it does not require assuming a particular rank band or regret level.
+
+C++
+tightenWindowsByDAG();
+
+forcedRegret = 0;
+
+for (int i = 0; i < n; ++i) {
+for (int j = i + 1; j < n; ++j) {
+forced[i][j] =
+reachable[j][i] || r[j] < l[i];
+
+if (forced[i][j])
+forcedRegret += inversionCost(i, j);
+}
+}
+
+for (int a = 0; a < n; ++a) {
+for (int b = 0; b < n; ++b) {
+if (a == b || impossibleAdjacency(a, b)) {
+W[a][b] = -INF;
+continue;
+}
+
+W[a][b] = S[a][b] / H0 - 0.002 * R[a][b];
+
+if (a > b && !forced[b][a])
+W[a][b] -= inversionCost(b, a) / B;
+}
+}
+
+double ub = log(H0) + (Q - H0) / H0
++ hungarianMaxWithDummy(W)
+- (smithCost + forcedRegret) / B;
+
+Sum the exponentiated, properly normalized bounds over the 25 tests.
+
+If you obtain an upper bound of 925, for example, then the leader at 913.6 has already recovered most of the available headroom.
+
+2. Complete development roadmap from 906.56
+
+I would divide the remaining work into throughput, state retention, and constraint-aware construction.
+
+The point estimates below are speculative marginal gains for successful implementations. They are not guaranteed, independent, or experimentally measured. Some will overlap.
+
+Proposed development trajectory
+
+Current solver
+
+906.56
+
+Compact state + deduplication
+
+907.60
+
+Lazy exact candidate evaluation
+
+908.80
+
+Adaptive candidate generation
+
+909.60
+
+Constraint-aware lookahead
+
+911.10
+
+Adaptive beam allocation
+
+912.00
+
+Alternative construction paths
+
+913.00
+
+Instance-specific optimization
+
+914.00
+Illustrative successful development path, not a validated score forecast.
+
+Priority
+
+Change
+
+Potential official gain
+
+1
+
+Descriptor-only child generation and delayed materialization
+
++0.3–1.0
+
+2
+
+Deduplicate before expensive heuristic updates
+
++0.2–0.7
+
+3
+
+Upper-bound-driven lazy candidate evaluation
+
++0.3–1.2
+
+4
+
+State-dependent candidate expansion
+
++0.2–0.8
+
+5
+
+Hall-slack and deadline-aware construction
+
++0.4–1.5
+
+6
+
+Adaptive beam width across depths
+
++0.2–0.7
+
+7
+
+Forced-prefix propagation
+
++0.1–0.5
+
+8
+
+Dominance across different last agents
+
++0.1–0.5
+
+9
+
+Beam search with recoverable discarded branches
+
++0.2–1.0
+
+10
+
+Instance-specific time and parameter allocation
+
++0.3–1.0
+
+I would target 912–915 first, and pursue 918–920 only if the upper-bound experiments support that target.
+
+The following sections specify how to implement each change.
+
+3. Make the beam substantially faster
+
+At this point, throughput is not merely an engineering concern. You have empirical evidence that throughput converts to official score.
+
+For
+𝑛
+=
+425
+n=425, width 6000 and candidate count 128, a naive upper estimate is
+
+425
+×
+6000
+×
+128
+=
+326.4
+million children
+.
+425×6000×128=326.4 million children.
+
+You cannot afford to copy a full state or perform substantial heuristic maintenance for every child.
+
+3.1 Separate retained states from candidate descriptors
+
+Priority: highest.
+
+A retained state needs the complete placed set and your incremental heuristic information.
+
+A proposed child does not.
+
+C++
+constexpr int WORDS = 8;
+
+struct StateCore {
+uint64_t used[WORDS];
+
+uint64_t hash;
+
+double g;
+double h;
+
+int64_t outputSum;
+
+uint16_t last;
+uint16_t firstHole;
+};
+
+struct Child {
+uint64_t hash;
+
+float key;
+
+uint16_t parent;
+uint16_t agent;
+};
+
+The child descriptor can occupy 16 bytes with a suitable layout.
+
+The child's placed set is represented implicitly by
+
+C++
+parent.used | bit(agent)
+
+Do not copy the bitset, pointer arrays, predecessor counts, regret arrays or heuristic sums during candidate generation.
+
+Instead:
+
+C++
+generateChildDescriptors();
+
+deduplicateDescriptors();
+
+evaluateRequiredHeuristicCorrections();
+
+selectTopW();
+
+for (Child c : survivors) {
+materializeChild(parent[c.parent], c.agent);
+}
+
+This is particularly important now that your retained states contain incremental in/out-candidate pointers and regret arrays.
+
+For example, if a full state occupies 3 KB:
+
+768000
+×
+3000
+≈
+2.3
+GB
+768000×3000≈2.3 GB
+
+of potential copying per layer.
+
+With 16-byte descriptors:
+
+768000
+×
+16
+≈
+12.3
+MB
+.
+768000×16≈12.3 MB.
+
+The exact saving depends on how much copying your implementation already avoids.
+
+One experiment: run the same width, same ranking, same tie-breaking and same candidate set. Compare runtime and require identical selected states at every layer.
+
+3.2 Structure of arrays for retained states
+
+Avoid a single enormous structure containing every state field.
+
+Separate hot data from cold data.
+
+C++
+alignas(64) uint64_t used[WMAX][8];
+
+alignas(64) double g[WMAX];
+alignas(64) double h[WMAX];
+
+alignas(64) uint16_t last[WMAX];
+alignas(64) uint16_t firstHole[WMAX];
+
+alignas(64) int64_t outputSum[WMAX];
+
+alignas(64) uint8_t outPtr[WMAX][N];
+alignas(64) uint8_t inPtr[WMAX][N];
+
+alignas(64) float regret[WMAX][N];
+
+Use two buffers for the current and next beam.
+
+C++
+StateStorage cur, nxt;
+
+Hot fields are accessed for nearly every child. Cold arrays should primarily be accessed when a child survives screening or is materialized.
+
+For
+𝑊
+=
+6000
+,
+𝑛
+=
+425
+W=6000,n=425, approximate retained-state memory is:
+
+Field
+
+Memory
+
+Placed bitsets
+
+384 KB
+
+Incoming/outgoing pointers
+
+5.1 MB
+
+Float regret arrays
+
+10.2 MB
+
+Hot scalar fields
+
+Under 500 KB
+
+Total per beam buffer
+
+Approximately 16 MB
+
+Double buffering remains comfortable under 256 MB.
+
+Use 8-bit candidate pointers only if the candidate-list length and exhausted-list sentinel fit. Otherwise use 16 bits.
+
+3.3 Deduplicate before updating the heuristic
+
+Your state identity is
+
+(
+placed set
+,
+𝑙
+𝑎
+𝑠
+𝑡
+)
+.
+(placed set,last).
+
+For two prefixes with the same identity:
+
+The remaining agents are identical.
+
+The cumulative output is identical.
+
+Future cost increments are identical.
+
+Future feasibility is identical.
+
+A set-dependent lookahead is identical.
+
+Therefore, under a frozen linearized objective, only the prefix with the best accumulated
+𝑔
+g needs to survive.
+
+This gives a valuable optimization:
+
+Deduplicate using accumulated
+𝑔
+g, before calculating the full heuristic correction.
+
+C++
+for (int s = 0; s < beamSize; ++s) {
+for (int v : candidates(s)) {
+if (!feasible(s, v))
+continue;
+
+double ng = g[s] + exactIncrement(s, v);
+
+uint64_t nh = hash[s] ^ zobrist[v];
+
+insertOrImprove(
+nh, v,
+s, ng
+);
+}
+}
+
+Only after deduplication:
+
+C++
+for (Entry e : uniqueChildren) {
+e.key = e.g + exactChildHeuristic(e);
+}
+
+If your current heuristic is genuinely a function only of the placed set and last agent, this preserves the existing ranking exactly.
+
+If it includes path-dependent information or you use the exact nonlinear prefix objective, this dominance rule is not necessarily exact.
+
+Hashing
+
+Use an incremental Zobrist hash:
+
+C++
+newHash = parentHash ^ Z[v];
+
+Mix the last agent into the hash-table index:
+
+C++
+key = newHash ^ lastHash[v];
+
+Use a flat open-addressing hash table, not unordered_map.
+
+C++
+struct Entry {
+uint64_t hash;
+float g;
+uint16_t parent;
+uint16_t last;
+};
+
+Allocate a power-of-two capacity with a load factor around 0.5–0.7.
+
+Use generation counters or a list of occupied slots to avoid clearing the entire table every layer.
+
+A 64-bit hash collision is unlikely but not impossible. For exact deduplication, compare the eight implied bitset words when the hash and last agent match.
+
+One experiment: log the ratio
+
+unique children
+generated children
+.
+generated children
+unique children
+​
+
+.
+
+If this is 0.6, you potentially avoid 40% of expensive child heuristic evaluations.
+
+3.4 Share heuristic calculations across different last agents
+
+This is an additional compression opportunity beyond your current deduplication.
+
+Suppose you have two states
+
+(
+𝑃
+,
+𝑎
+)
+,
+(
+𝑃
+,
+𝑏
+)
+.
+(P,a),(P,b).
+
+They have the same placed set
+𝑃
+P, but different last agents.
+
+Most of your state data depends only on
+𝑃
+P:
+
+Output sum.
+
+Unplaced agents.
+
+Candidate-list pointers.
+
+Regret increments.
+
+Precedence availability.
+
+Remaining-window feasibility.
+
+Most of the in/out lookahead sum.
+
+Only the accumulated path score and endpoint correction differ.
+
+Instead of storing independent full states, use:
+
+C++
+struct SetState {
+uint64_t used[8];
+uint64_t hash;
+
+int64_t outputSum;
+
+float baseHeuristic;
+
+// Shared candidate pointers, regret arrays, etc.
+};
+
+struct EndpointState {
+uint32_t setID;
+uint16_t last;
+
+double g;
+float key;
+};
+
+Group candidate children by their new placed-set hash, then compute the set-dependent heuristic once.
+
+C++
+for (Group group : childrenGroupedByPlacedSet) {
+sharedH = evaluateSetHeuristic(group);
+
+for (Child c : group) {
+c.key = c.g + sharedH
++ endpointCorrection(c);
+}
+}
+
+This could be particularly useful near the end of the permutation, where different paths increasingly converge to identical placed sets.
+
+One experiment: measure both:
+
+C++
+distinctPlacedSets
+distinctPlacedSetLastPairs
+
+If their ratio is close to one, abandon the optimization. If several endpoint states share each set, it is worth implementing.
+
+4. Lazy exact evaluation: my strongest throughput bet
+
+Your incremental lookahead is faster now, but updating it for every child may still be the dominant expense.
+
+You need a cheap optimistic key that lets you reject most children without updating their heuristic.
+
+4.1 Derive an upper bound from monotonic candidate maxima
+
+Let
+𝑈
+U be the unplaced set.
+
+Define
+
+𝐼
+𝑈
+(
+𝑣
+)
+=
+max
+⁡
+𝑢
+∈
+𝑈
+∖
+{
+𝑣
+}
+𝑊
+(
+𝑢
+,
+𝑣
+)
+I
+U
+​
+
+(v)=
+u∈U∖{v}
+max
+​
+
+W(u,v)
+
+and
+
+𝑂
+𝑈
+(
+𝑣
+)
+=
+max
+⁡
+𝑢
+∈
+𝑈
+∖
+{
+𝑣
+}
+𝑊
+(
+𝑣
+,
+𝑢
+)
+.
+O
+U
+​
+
+(v)=
+u∈U∖{v}
+max
+​
+
+W(v,u).
+
+Your basic heuristic is
+
+𝐻
+(
+𝑈
+)
+=
+1
+2
+∑
+𝑣
+∈
+𝑈
+[
+𝐼
+𝑈
+(
+𝑣
+)
++
+𝑂
+𝑈
+(
+𝑣
+)
+]
+.
+H(U)=
+2
+1
+​
+
+v∈U
+∑
+​
+
+[I
+U
+​
+
+(v)+O
+U
+​
+
+(v)].
+
+When agent
+𝑥
+x is removed from
+𝑈
+U, the remaining maxima cannot increase.
+
+Therefore,
+
+𝐻
+(
+𝑈
+∖
+{
+𝑥
+}
+)
+≤
+𝐻
+(
+𝑈
+)
+−
+1
+2
+[
+𝐼
+𝑈
+(
+𝑥
+)
++
+𝑂
+𝑈
+(
+𝑥
+)
+]
+.
+H(U∖{x})≤H(U)−
+2
+1
+​
+
+[I
+U
+​
+
+(x)+O
+U
+​
+
+(x)].
+
+This is a cheap upper bound on the child heuristic.
+
+The exact heuristic can be written as
+
+𝐻
+(
+𝑈
+∖
+{
+𝑥
+}
+)
+=
+𝐻
+(
+𝑈
+)
+−
+1
+2
+[
+𝐼
+𝑈
+(
+𝑥
+)
++
+𝑂
+𝑈
+(
+𝑥
+)
+]
+−
+Δ
+competition
+.
+H(U∖{x})=H(U)−
+2
+1
+​
+
+[I
+U
+​
+
+(x)+O
+U
+​
+
+(x)]−Δ
+competition
+​
+
+.
+
+Here
+Δ
+competition
+≥
+0
+Δ
+competition
+​
+
+≥0 is the loss from other agents whose best available candidate was
+𝑥
+x.
+
+You already maintain reverse candidate lists, so you have the machinery to calculate that loss exactly.
+
+Cheap child key
+𝐾
+upper
+=
+𝑔
+child
++
+𝐻
+(
+𝑈
+)
+−
+1
+2
+[
+𝐼
+𝑈
+(
+𝑥
+)
++
+𝑂
+𝑈
+(
+𝑥
+)
+]
++
+endpoint correction
+K
+upper
+​
+
+=g
+child
+​
+
++H(U)−
+2
+1
+​
+
+[I
+U
+​
+
+(x)+O
+U
+​
+
+(x)]+endpoint correction
+​
+
+The endpoint correction must be calculated exactly or upper-bounded separately.
+
+If you have additional state-dependent auction terms, use frozen prices for the layer or establish a separate bound for those terms. Otherwise, the monotonicity argument may not apply to the entire ranking function.
+
+4.2 Exact top-W selection with lazy updates
+C++
+for (Child& c : uniqueChildren) {
+c.upper = cheapUpperKey(c);
+}
+
+sortDescendingByUpper(uniqueChildren);
+
+MinHeap<Child> best(W);
+
+for (Child& c : uniqueChildren) {
+if (best.full() &&
+c.upper < best.minKey()) {
+break;
+}
+
+c.exactKey =
+c.upper - exactCompetitionLoss(c);
+
+if (!best.full() ||
+c.exactKey > best.minKey()) {
+best.insertOrReplace(c);
+}
+}
+
+If the cheap key is a valid upper bound, this returns exactly the same top
+𝑊
+W states as full evaluation, apart from tie-breaking.
+
+It is not a heuristic approximation.
+
+Avoid sorting all candidates
+
+Sorting hundreds of thousands of candidates could erase the saving.
+
+Instead, use batches:
+
+C++
+int batchSize = 2 * W;
+
+while (!finished) {
+extractNextHighestUpperBatch(batchSize);
+
+for (Child c : batch) {
+if (c.upper < cutoff)
+continue;
+
+evaluateExactKey(c);
+updateTopW(c);
+}
+
+if (maxRemainingUpper < cutoff)
+break;
+}
+
+Use nth_element to extract batches or radix buckets for optimistic keys.
+
+A practical alternative is to build a coarse histogram of upper keys, then process buckets from highest to lowest.
+
+4.3 What this could save
+Children needing exact heuristic
+
+15%
+
+Current runtime spent in expensive evaluation
+
+80%
+
+Idealized throughput improvement
+3.13×
+Excludes extra selection, hashing and screening overhead.
+
+If this achieves another 2× throughput improvement, your measured width scaling suggests roughly another 0.2% relative gain on responsive tests.
+
+That is potentially around 1–2 official points if the improvement transfers broadly, although your previous speedup benefited mostly sparse instances.
+
+Verification: compare the entire retained beam against the original implementation at every layer. Then measure how many children actually need exact heuristic evaluation.
+
+5. Candidate generation: stop using the same D=128 for every state
+
+Your first-128-unplaced rule is simple, but it spends evaluations on many agents that are either infeasible or uncompetitive.
+
+I would use a union of several candidate sources.
+
+5.1 Four-source candidate generation
+
+For state
+𝑠
+s, generate:
+
+Source
+
+Initial count
+
+Earliest feasible Smith ranks
+
+24–48
+
+Best available successors of last
+
+16–32
+
+Urgent window/deadline agents
+
+All required, otherwise 8–16
+
+Low incremental regret agents
+
+8–16
+
+Deduplicate candidates with a temporary bitset.
+
+C++
+CandidateMask cand = {};
+
+cand |= firstFeasibleSmith(s, 32);
+
+cand |= bestAvailableOutgoing(
+s.last, s.used, 24
+);
+
+cand |= urgentDeadlineAgents(s, 12);
+
+cand |= cheapestRegretAgents(s, 12);
+
+cand &= feasibleMask(s);
+
+This gives perhaps 40–80 distinct candidates rather than 128.
+
+The crucial difference is that you may also discover excellent agents outside the first 128 unplaced ranks.
+
+Use adaptive expansion
+
+Do not make the reduced candidate list a hard restriction.
+
+Start with the small candidate set, then expand if:
+
+C++
+if (numPromisingChildren < threshold ||
+noStrongSuccessor ||
+deadlinePressureHigh ||
+layerHasLowUniqueStateCount) {
+
+expandCandidateSet();
+}
+
+For sparse instances, use larger outgoing candidate lists because there may be only a few useful edges.
+
+For dense instances, aggressively reduce the number of ordinary Smith candidates.
+
+Verification: at fixed beam width, measure the fraction of children selected by the full-D=128 baseline that your reduced candidate generator would have omitted.
+
+That is more informative than comparing only final scores.
+
+5.2 Bitset-based candidate enumeration
+
+Store all sets as eight 64-bit words.
+
+Precompute:
+
+C++
+uint64_t windowMask[N][8];
+uint64_t strongOut[N][8];
+uint64_t candidateOut[N][8];
+uint64_t predMask[N][8];
+
+Then:
+
+C++
+mask = windowMask[pos]
+& availableMask
+& ~used;
+
+Enumerate set bits using:
+
+C++
+while (word) {
+int b = __builtin_ctzll(word);
+word &= word - 1;
+
+int v = 64 * block + b;
+
+evaluate(v);
+}
+
+For strong successors:
+
+C++
+strongFeasible =
+feasibleMask & strongOut[last];
+
+Avoid scanning all
+𝑛
+n agents or repeatedly testing already placed agents.
+
+6. Selection: nth_element, radix or buckets?
+
+At your scale, the right answer depends on whether you are selecting from all children or from a much smaller lazy-evaluated shortlist.
+
+Method
+
+Use case
+
+Complexity
+
+std::sort
+
+Small finalist set
+
+𝑂
+(
+𝑀
+log
+⁡
+𝑀
+)
+O(MlogM)
+
+nth_element
+
+One exact top-W extraction
+
+Average
+𝑂
+(
+𝑀
+)
+O(M)
+
+Size-W heap
+
+Streaming candidates
+
+𝑂
+(
+𝑀
+log
+⁡
+𝑊
+)
+O(MlogW)
+
+Radix selection
+
+Large float-key arrays
+
+Fixed number of linear passes
+
+Histogram/bucket selection
+
+Lazy optimistic ranking
+
+Approximately linear
+
+Per-parent top-K
+
+Reducing candidate storage
+
+Approximate unless safely bounded
+
+6.1 My default implementation
+
+Use nth_element if all exact keys are already available.
+
+C++
+if (children.size() > W) {
+nth_element(
+children.begin(),
+children.begin() + W,
+children.end(),
+greaterKey
+);
+
+children.resize(W);
+}
+
+There is no need to sort the selected beam unless your next stage benefits from score order.
+
+6.2 Radix selection for large layers
+
+For finite IEEE float keys, convert the bit representation to an unsigned integer whose order matches numerical order.
+
+C++
+uint32_t sortableFloat(float x) {
+uint32_t u = bit_cast<uint32_t>(x);
+
+return u ^ (
+(u >> 31)
+? 0xffffffffu
+: 0x80000000u
+);
+}
+
+Then use a most-significant-digit histogram to locate the bucket containing the W-th best candidate.
+
+C++
+active = allCandidates;
+need = W;
+
+for (int shift = 24; shift >= 0; shift -= 8) {
+count[256] = {};
+
+for (Child c : active)
+++count[(c.sortKey >> shift) & 255];
+
+int boundary = findBoundaryBucket(count, need);
+
+retainAllHigherBuckets();
+
+active = candidatesInBoundaryBucket();
+
+need -= retainedCount;
+}
+
+Unlike full radix sort, this only recursively processes the boundary bucket.
+
+It can be substantially cheaper when candidate counts are large.
+
+If your keys are double precision, either radix-select doubles or use floats for provisional selection followed by exact double comparison near the cutoff.
+
+6.3 Bucket selection for lazy evaluation
+
+Use 256 or 1024 buckets over the optimistic key range.
+
+Process the highest bucket first.
+
+Within each bucket:
+
+Evaluate exact keys.
+
+Update the current W-th-best exact threshold.
+
+Stop when the maximum possible key of every remaining bucket falls below that threshold.
+
+This is the selection scheme I would pair with the lazy evaluation from Section 4.
+
+7. SIMD and low-level optimization
+
+Do not start by vectorizing the whole solver. Vectorize the hot arithmetic loop that generates child keys.
+
+7.1 Precompute a single effective edge matrix
+
+Freeze the tangent multiplier for a beam round:
+
+𝑉
+𝑎
+𝑏
+=
+𝑆
+𝑎
+𝑏
+−
+0.002
+𝐻
+0
+𝑅
+𝑎
+𝑏
+.
+V
+ab
+​
+
+=S
+ab
+​
+
+−0.002H
+0
+​
+
+R
+ab
+​
+
+.
+
+Store:
+
+C++
+alignas(64) float V[512][512];
+
+At
+𝑛
+=
+425
+n=425, this occupies approximately 1 MB.
+
+If you use auction prices refreshed every eight steps, keep those prices in a separate vector rather than rebuilding the entire matrix for every state.
+
+7.2 Vectorize contiguous candidate scoring
+
+For a state with last agent
+𝑎
+a:
+
+𝑘
+𝑒
+𝑦
+𝑣
+=
+𝑔
++
+𝑉
+𝑎
+𝑣
+−
+𝛼
+𝑟
+𝑒
+𝑔
+𝑟
+𝑒
+𝑡
+𝑣
++
+ℎ
+𝑣
+.
+key
+v
+​
+
+=g+V
+av
+​
+
+−αregret
+v
+​
+
++h
+v
+​
+
+.
+
+Store candidate-specific arrays contiguously.
+
+C++
+for (int v = 0; v < paddedN; ++v) {
+keys[v] = base
++ V[last][v]
+- alpha * regret[v]
++ cheapH[v];
+}
+
+This is suitable for compiler auto-vectorization or AVX2.
+
+A simplified AVX2 implementation:
+
+C++
+__m256 base8 = _mm256_set1_ps(base);
+__m256 alpha8 = _mm256_set1_ps(alpha);
+
+for (int v = 0; v < paddedN; v += 8) {
+__m256 e = _mm256_load_ps(&V[last][v]);
+__m256 r = _mm256_load_ps(&regret[v]);
+__m256 h = _mm256_load_ps(&cheapH[v]);
+
+__m256 val = _mm256_add_ps(base8, e);
+
+val = _mm256_sub_ps(
+val,
+_mm256_mul_ps(alpha8, r)
+);
+
+val = _mm256_add_ps(val, h);
+
+_mm256_store_ps(&keys[v], val);
+}
+
+The trade-off is important: evaluating 425 contiguous entries with SIMD can sometimes be faster than evaluating 128 irregularly gathered entries with branches.
+
+Benchmark both.
+
+Only use architecture-specific
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+GPT-6.2

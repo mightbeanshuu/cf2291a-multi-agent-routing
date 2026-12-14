@@ -1,0 +1,13 @@
+{
+  "source": "solver-v4.cpp",
+  "sha256": "f302680b2aa3c1a7e23addff1ffa36d20e1413ef090c1ef34031e4bf08793115",
+  "official_score": null,
+  "internal_seconds": 4.45,
+  "validation_reports": [
+    "results/next-full/report.json",
+    "results/finalist-comparison/report.json",
+    "results/scattered-pilot/report.json",
+    "results/blocks-full/report.json",
+    "results/diverse-full/report.json"
+  ]
+}

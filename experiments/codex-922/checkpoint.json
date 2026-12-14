@@ -1,0 +1,699 @@
+{
+  "status": "active; c922 pilot gains failed full-budget validation; no source promoted",
+  "official_best_recorded": 908.626,
+  "target": 911,
+  "target_verified": false,
+  "results": {
+    "c922-backup": {
+      "totals": {
+        "0": 231.9022195516,
+        "0.1": 232.1572154705,
+        "0.25": 232.2638467663,
+        "0.5": 232.17456968469997
+      },
+      "gains": {
+        "0": 0.0,
+        "0.1": 0.2549959188999935,
+        "0.25": 0.36162721469997905,
+        "0.5": 0.2723501330999625
+      },
+      "valid": 24
+    },
+    "c922-backup-fast": {
+      "totals": {
+        "0": 231.9022195516,
+        "0.25": 232.6436495726,
+        "0.5": 232.45108886420002
+      },
+      "gains": {
+        "0": 0.0,
+        "0.25": 0.7414300209999851,
+        "0.5": 0.5488693126000044
+      },
+      "valid": 18
+    },
+    "c922-backup-in": {
+      "totals": {
+        "0": 231.9022195516,
+        "0.25": 232.1587224959,
+        "0.5": 232.27945191770002
+      },
+      "gains": {
+        "0": 0.0,
+        "0.25": 0.25650294429999576,
+        "0.5": 0.377232366100003
+      },
+      "valid": 18
+    },
+    "c922-backup-native": {
+      "totals": {
+        "0": 231.94603878029997,
+        "0.25": 232.6436495726
+      },
+      "gains": {
+        "0": 0.0,
+        "0.25": 0.6976107923000257
+      },
+      "valid": 12
+    },
+    "c922-backup-packed": {
+      "totals": {
+        "0.25": 232.6436495726
+      },
+      "gains": {
+        "0.25": 0.0
+      },
+      "valid": 6
+    },
+    "c922-combined-faithful": {
+      "gain": -0.4572220766000257,
+      "wins": 7,
+      "ties": 0,
+      "losses": 10,
+      "valid": 34,
+      "max_cpu": 2.7728710000000003,
+      "pairs": {
+        "m9s/t01": {
+          "full-base": 48.7987172491,
+          "full-combined": 48.7627757787
+        },
+        "m9s/t02": {
+          "full-combined": 44.2480994651,
+          "full-base": 44.2407623197
+        },
+        "m9s/t03": {
+          "full-base": 35.7036955203,
+          "full-combined": 35.7131890023
+        },
+        "m9s/t04": {
+          "full-combined": 33.1219948261,
+          "full-base": 33.1441118602
+        },
+        "m9s/t11": {
+          "full-base": 47.8637594291,
+          "full-combined": 47.8850720205
+        },
+        "m9s/t14": {
+          "full-combined": 46.2820285241,
+          "full-base": 46.3546595351
+        },
+        "m9s/t15": {
+          "full-base": 44.005120842,
+          "full-combined": 43.9786072249
+        },
+        "m9s/t16": {
+          "full-combined": 36.5954716214,
+          "full-base": 36.58373808
+        },
+        "m9s/t17": {
+          "full-base": 33.493187768,
+          "full-combined": 33.5178470169
+        },
+        "sp11/t10": {
+          "full-combined": 36.5641150957,
+          "full-base": 36.7004809454
+        },
+        "sp11/t23": {
+          "full-base": 35.3638915461,
+          "full-combined": 35.6251484787
+        },
+        "sp11/t30": {
+          "full-combined": 36.7899184259,
+          "full-base": 36.8505939816
+        },
+        "sp11/t31": {
+          "full-base": 35.5604371915,
+          "full-combined": 35.2965385555
+        },
+        "sp11/t41": {
+          "full-combined": 36.7913162439,
+          "full-base": 36.6646597359
+        },
+        "sp11/t42": {
+          "full-base": 35.7606045758,
+          "full-combined": 35.7229147336
+        },
+        "sp11/t43": {
+          "full-combined": 36.8840167454,
+          "full-base": 36.931208286
+        },
+        "sp11/t44": {
+          "full-base": 35.3742407122,
+          "full-combined": 35.1575937427
+        }
+      }
+    },
+    "c922-full-both": {
+      "gain": 0.028009710400013432,
+      "wins": 5,
+      "ties": 2,
+      "losses": 5,
+      "valid": 24,
+      "max_cpu": 2.763270999999992,
+      "pairs": {
+        "mirror7/t01": {
+          "full-base": 48.7945395354,
+          "full-both": 48.8817523272
+        },
+        "mirror7/t03": {
+          "full-both": 35.6451109496,
+          "full-base": 35.60979045
+        },
+        "mirror7/t04": {
+          "full-base": 33.3191034265,
+          "full-both": 33.2987229239
+        },
+        "mirror7/t05": {
+          "full-both": 30.249730797,
+          "full-base": 30.2709675072
+        },
+        "mirror7/t08": {
+          "full-base": 40.0714154841,
+          "full-both": 40.0693853977
+        },
+        "mirror7/t12": {
+          "full-both": 27.5243280864,
+          "full-base": 27.5243280864
+        },
+        "mirror7/t15": {
+          "full-base": 44.2704301646,
+          "full-both": 44.287564539
+        },
+        "mirror7/t16": {
+          "full-both": 36.2848350103,
+          "full-base": 36.2848350103
+        },
+        "mirror7/t17": {
+          "full-base": 33.5884470321,
+          "full-both": 33.6700550308
+        },
+        "mirror7/t18": {
+          "full-both": 30.5750786242,
+          "full-base": 30.577878779
+        },
+        "sparse5/t10": {
+          "full-base": 38.0546892124,
+          "full-both": 37.873466362
+        },
+        "sparse5/t23": {
+          "full-both": 36.7606757533,
+          "full-base": 36.726271403
+        }
+      }
+    },
+    "c922-full-incoming": {
+      "gain": -0.24190880569999607,
+      "wins": 4,
+      "ties": 2,
+      "losses": 6,
+      "valid": 24,
+      "max_cpu": 2.7630970000000006,
+      "pairs": {
+        "mirror7/t01": {
+          "full-base": 48.7758537418,
+          "full-incoming": 48.8721608348
+        },
+        "mirror7/t03": {
+          "full-incoming": 35.5950408044,
+          "full-base": 35.6926784295
+        },
+        "mirror7/t04": {
+          "full-base": 33.2664349298,
+          "full-incoming": 33.3384210085
+        },
+        "mirror7/t05": {
+          "full-incoming": 30.2148453115,
+          "full-base": 30.2711483896
+        },
+        "mirror7/t08": {
+          "full-base": 40.0714154841,
+          "full-incoming": 40.0687503194
+        },
+        "mirror7/t12": {
+          "full-incoming": 27.5243280864,
+          "full-base": 27.5243280864
+        },
+        "mirror7/t15": {
+          "full-base": 44.2874969513,
+          "full-incoming": 44.2035369881
+        },
+        "mirror7/t16": {
+          "full-incoming": 36.2848350103,
+          "full-base": 36.2848350103
+        },
+        "mirror7/t17": {
+          "full-base": 33.6477578792,
+          "full-incoming": 33.7623429316
+        },
+        "mirror7/t18": {
+          "full-incoming": 30.5850495822,
+          "full-base": 30.5490792777
+        },
+        "sparse5/t10": {
+          "full-base": 37.8750498984,
+          "full-incoming": 37.7932797381
+        },
+        "sparse5/t23": {
+          "full-incoming": 36.5678102723,
+          "full-base": 36.8062316152
+        }
+      }
+    },
+    "c922-full-portfolio": {
+      "gain": 0.49211339560000766,
+      "wins": 6,
+      "ties": 4,
+      "losses": 2,
+      "valid": 24,
+      "max_cpu": 2.762296999999999,
+      "pairs": {
+        "mirror7/t01": {
+          "full-base": 48.7920043626,
+          "full-portfolio": 48.8767867117
+        },
+        "mirror7/t03": {
+          "full-portfolio": 35.638929005,
+          "full-base": 35.6926784295
+        },
+        "mirror7/t04": {
+          "full-base": 33.3408585589,
+          "full-portfolio": 33.359287787
+        },
+        "mirror7/t05": {
+          "full-portfolio": 30.2709675072,
+          "full-base": 30.2709675072
+        },
+        "mirror7/t08": {
+          "full-base": 40.0714154841,
+          "full-portfolio": 40.0714154841
+        },
+        "mirror7/t12": {
+          "full-portfolio": 27.5243280864,
+          "full-base": 27.5243280864
+        },
+        "mirror7/t15": {
+          "full-base": 44.2776134314,
+          "full-portfolio": 44.2050788252
+        },
+        "mirror7/t16": {
+          "full-portfolio": 36.2848350103,
+          "full-base": 36.2848350103
+        },
+        "mirror7/t17": {
+          "full-base": 33.6695406685,
+          "full-portfolio": 33.7148603018
+        },
+        "mirror7/t18": {
+          "full-portfolio": 30.5781663746,
+          "full-base": 30.5490792777
+        },
+        "sparse5/t10": {
+          "full-base": 37.6365225179,
+          "full-portfolio": 37.9701286159
+        },
+        "sparse5/t23": {
+          "full-portfolio": 36.7970895482,
+          "full-base": 36.6899165273
+        }
+      }
+    },
+    "c922-holdout-backup": {
+      "totals": {
+        "0": 359.54667447559996,
+        "0.25": 360.0269515379,
+        "0.5": 359.6474431673
+      },
+      "gains": {
+        "0": 0.0,
+        "0.25": 0.48027706230004696,
+        "0.5": 0.1007686917000683
+      },
+      "valid": 30
+    },
+    "c922-portfolio-holdout": {
+      "gain": -0.009146353700010934,
+      "wins": 4,
+      "ties": 0,
+      "losses": 4,
+      "valid": 16,
+      "max_cpu": 2.7638520000000013,
+      "pairs": {
+        "c918-holdout/t01": {
+          "full-base": 48.6925539615,
+          "full-portfolio": 48.687494486
+        },
+        "c918-holdout/t03": {
+          "full-portfolio": 35.3486230214,
+          "full-base": 35.3475563628
+        },
+        "c918-holdout/t04": {
+          "full-base": 33.4000198658,
+          "full-portfolio": 33.4917076167
+        },
+        "c918-holdout/t05": {
+          "full-portfolio": 30.177358835,
+          "full-base": 30.2204100303
+        },
+        "c918-holdout/t15": {
+          "full-base": 44.0543032276,
+          "full-portfolio": 44.0043818542
+        },
+        "c918-holdout/t17": {
+          "full-portfolio": 33.8622096472,
+          "full-base": 33.8998375318
+        },
+        "c918-holdout/t18": {
+          "full-base": 30.7011952165,
+          "full-portfolio": 30.7323687158
+        },
+        "c918-holdout/t22": {
+          "full-portfolio": 29.9899742703,
+          "full-base": 29.987388604
+        }
+      }
+    },
+    "c922-schedule": {
+      "totals": {
+        "0": 231.9022195516,
+        "1": 231.93478465779998,
+        "2": 232.2940433983,
+        "3": 231.7786315478,
+        "4": 232.03755840300002,
+        "5": 231.8191529373,
+        "6": 231.7483871224,
+        "7": 231.62815719390002
+      },
+      "gains": {
+        "0": 0.0,
+        "1": 0.032565106199967886,
+        "2": 0.3918238466999924,
+        "3": -0.12358800380002322,
+        "4": 0.13533885140000734,
+        "5": -0.08306661430000872,
+        "6": -0.1538324292000084,
+        "7": -0.27406235769998943
+      },
+      "valid": 48
+    },
+    "c922-schedule-faithful": {
+      "gain": 0.03400358559999006,
+      "wins": 9,
+      "ties": 0,
+      "losses": 8,
+      "valid": 34,
+      "max_cpu": 2.762409999999998,
+      "pairs": {
+        "m9s/t01": {
+          "full-base": 48.7917933876,
+          "full-schedule": 48.7728931665
+        },
+        "m9s/t02": {
+          "full-schedule": 44.2158597313,
+          "full-base": 44.2519993938
+        },
+        "m9s/t03": {
+          "full-base": 35.7756208525,
+          "full-schedule": 35.7480213303
+        },
+        "m9s/t04": {
+          "full-schedule": 33.1958013379,
+          "full-base": 33.1807112245
+        },
+        "m9s/t11": {
+          "full-base": 47.9160652805,
+          "full-schedule": 47.8904080931
+        },
+        "m9s/t14": {
+          "full-schedule": 46.452714882,
+          "full-base": 46.3226406691
+        },
+        "m9s/t15": {
+          "full-base": 43.9816302596,
+          "full-schedule": 44.0500257687
+        },
+        "m9s/t16": {
+          "full-schedule": 36.5954716214,
+          "full-base": 36.58373808
+        },
+        "m9s/t17": {
+          "full-base": 33.5524241519,
+          "full-schedule": 33.6180703322
+        },
+        "sp11/t10": {
+          "full-schedule": 36.6717855159,
+          "full-base": 36.6004940194
+        },
+        "sp11/t23": {
+          "full-base": 35.5310470414,
+          "full-schedule": 35.4259643867
+        },
+        "sp11/t30": {
+          "full-schedule": 36.8868743304,
+          "full-base": 36.9480329619
+        },
+        "sp11/t31": {
+          "full-base": 35.551474269,
+          "full-schedule": 35.4447735928
+        },
+        "sp11/t41": {
+          "full-schedule": 36.8976533644,
+          "full-base": 36.8596937347
+        },
+        "sp11/t42": {
+          "full-base": 35.7355908116,
+          "full-schedule": 35.7440158087
+        },
+        "sp11/t43": {
+          "full-schedule": 36.9718990033,
+          "full-base": 37.0871963526
+        },
+        "sp11/t44": {
+          "full-base": 35.3541563369,
+          "full-schedule": 35.476080147
+        }
+      }
+    },
+    "c922-schedule-holdout": {
+      "totals": {
+        "0": 359.54667447559996,
+        "2": 359.83017915399995,
+        "4": 359.1122364664
+      },
+      "gains": {
+        "0": 0.0,
+        "2": 0.2835046783999928,
+        "4": -0.4344380091999369
+      },
+      "valid": 30
+    },
+    "c922-vulnerability": {
+      "totals": {
+        "0": 231.9022195516,
+        "0.5": 232.1562821065,
+        "1": 232.0664478386,
+        "2": 231.9774154138,
+        "4": 230.8937137748
+      },
+      "gains": {
+        "0": 0.0,
+        "0.5": 0.2540625548999742,
+        "1": 0.16422828699998604,
+        "2": 0.07519586219999042,
+        "4": -1.008505776800007
+      },
+      "valid": 30
+    },
+    "c922-vulnerability-faithful": {
+      "totals": {
+        "0": 383.8655901196,
+        "0.5": 383.9665346972001,
+        "1": 383.15441017679996
+      },
+      "gains": {
+        "0": 0.0,
+        "0.5": 0.100944577600103,
+        "1": -0.7111799428000154
+      },
+      "valid": 30
+    },
+    "c922-vulnerability-full-faithful": {
+      "gain": 0.2860291739999852,
+      "wins": 9,
+      "ties": 1,
+      "losses": 7,
+      "valid": 34,
+      "max_cpu": 2.7633190000000027,
+      "pairs": {
+        "m9s/t01": {
+          "full-base": 48.7917933876,
+          "full-vulnerability": 48.7922549488
+        },
+        "m9s/t02": {
+          "full-vulnerability": 44.2564187149,
+          "full-base": 44.2703268623
+        },
+        "m9s/t03": {
+          "full-base": 35.7756208525,
+          "full-vulnerability": 35.6761839538
+        },
+        "m9s/t04": {
+          "full-vulnerability": 33.1742556293,
+          "full-base": 33.0833185768
+        },
+        "m9s/t11": {
+          "full-base": 47.9417818183,
+          "full-vulnerability": 47.9262407372
+        },
+        "m9s/t14": {
+          "full-vulnerability": 46.3456901361,
+          "full-base": 46.347554051
+        },
+        "m9s/t15": {
+          "full-base": 44.0656337022,
+          "full-vulnerability": 44.0601778741
+        },
+        "m9s/t16": {
+          "full-vulnerability": 36.58373808,
+          "full-base": 36.58373808
+        },
+        "m9s/t17": {
+          "full-base": 33.5562118561,
+          "full-vulnerability": 33.6149782821
+        },
+        "sp11/t10": {
+          "full-vulnerability": 36.8259558226,
+          "full-base": 36.8038733583
+        },
+        "sp11/t23": {
+          "full-base": 35.362033916,
+          "full-vulnerability": 35.5626592237
+        },
+        "sp11/t30": {
+          "full-vulnerability": 36.9903759392,
+          "full-base": 36.9739706628
+        },
+        "sp11/t31": {
+          "full-base": 35.3958208268,
+          "full-vulnerability": 35.5223923938
+        },
+        "sp11/t41": {
+          "full-vulnerability": 36.8618636171,
+          "full-base": 36.9524976175
+        },
+        "sp11/t42": {
+          "full-base": 35.6153277913,
+          "full-vulnerability": 35.7513316132
+        },
+        "sp11/t43": {
+          "full-vulnerability": 37.094489761,
+          "full-base": 36.9504260092
+        },
+        "sp11/t44": {
+          "full-base": 35.4835504873,
+          "full-vulnerability": 35.2005023031
+        }
+      }
+    },
+    "c922-vulnerability-full-repeat": {
+      "gain": -0.6015698742000026,
+      "wins": 6,
+      "ties": 1,
+      "losses": 10,
+      "valid": 34,
+      "max_cpu": 2.7701939999999983,
+      "pairs": {
+        "m9s/t01": {
+          "full-base": 48.7844485843,
+          "full-vulnerability": 48.7922549488
+        },
+        "m9s/t02": {
+          "full-vulnerability": 44.2703268623,
+          "full-base": 44.2688581723
+        },
+        "m9s/t03": {
+          "full-base": 35.7219202349,
+          "full-vulnerability": 35.7756208525
+        },
+        "m9s/t04": {
+          "full-vulnerability": 33.1604233953,
+          "full-base": 33.1176056054
+        },
+        "m9s/t11": {
+          "full-base": 47.8792578633,
+          "full-vulnerability": 47.8726767382
+        },
+        "m9s/t14": {
+          "full-vulnerability": 46.307210692,
+          "full-base": 46.3456901361
+        },
+        "m9s/t15": {
+          "full-base": 44.0607669855,
+          "full-vulnerability": 44.0123405589
+        },
+        "m9s/t16": {
+          "full-vulnerability": 36.58373808,
+          "full-base": 36.58373808
+        },
+        "m9s/t17": {
+          "full-base": 33.6158813384,
+          "full-vulnerability": 33.599772611
+        },
+        "sp11/t10": {
+          "full-vulnerability": 36.6099089682,
+          "full-base": 36.7576720159
+        },
+        "sp11/t23": {
+          "full-base": 35.4854074627,
+          "full-vulnerability": 35.4556585707
+        },
+        "sp11/t30": {
+          "full-vulnerability": 36.9554160694,
+          "full-base": 37.0684435058
+        },
+        "sp11/t31": {
+          "full-base": 35.7001032463,
+          "full-vulnerability": 35.4198762008
+        },
+        "sp11/t41": {
+          "full-vulnerability": 36.8503849164,
+          "full-base": 36.6913656903
+        },
+        "sp11/t42": {
+          "full-base": 35.6133750127,
+          "full-vulnerability": 35.5312460894
+        },
+        "sp11/t43": {
+          "full-vulnerability": 36.9977916199,
+          "full-base": 36.9749372668
+        },
+        "sp11/t44": {
+          "full-base": 35.3283716706,
+          "full-vulnerability": 35.2016258233
+        }
+      }
+    }
+  },
+  "sanitizer_cache_audits": {
+    "backup-fast-check-report": 36,
+    "backup-packed-check-report": 36,
+    "backup-native-check-report": 36,
+    "backup-in-check-report": 36,
+    "backup-check-report": 36
+  },
+  "sources": {
+    "build_model_full.py": "a1c983141702aa71b2b2a44e619033d25d9027acdfcdc19f376b0509e4cf5aaa",
+    "pilot.py": "65dd37c8088be4728b228ddf8d10d116385d2d5076a543c80f34c9eee892d07c",
+    "build_fast.py": "10fda28da4da2029f179744bddcee15ae1dff26a0d9b3622f391c2bd76176e9a",
+    "check_backup.py": "e7addd16d7e291eca46b612443cee9fe9eb24dd49876421bb9f7bdeb2804a70a",
+    "build_backup.py": "f3ab3b769b0ffce83dbd6d6cf56bbe3e1c36813a1194e6b5e4c6b957e5faaf82",
+    "build_full.py": "2c925ce7afeadf2bc1287dd1179d89285b606d16faf53439518ba04ccbd6c23d",
+    "full_compare.py": "c12799cee86cb3dd383fb2dc2081a44eeb33d892b44013f10f5923d4034a5d56",
+    "build_packed.py": "aed897e13a124b463392eb5788d0927ee2f8ba668a96d855750bd74f06660b03",
+    "build_vulnerability.py": "a43d80c7da3931913f4afe3f7996e3ec3737b65964aaac0335e9f80b45b5b69d",
+    "build_incoming.py": "5a05f03ed10609612b40c2ea98a9c334cdf8a31b5ca69648d63cd73bfbe4566a",
+    "build_combined.py": "a720d0bee42205a6e2b8464b8eb11665bfed2954200fc2f0513c2b9af1f3d7df",
+    "build_schedule.py": "1e8468bc86de8f390eb6cb791a82427e6441dc9ea881a307aa976b2c574ef80f",
+    "build_native.py": "d3f0165fb14a5e28b8537378d9945c6d623206d35aaa044ba65cbddf9045c217",
+    "build_portfolio.py": "94a82173eef3b1375e27be28a4ce52f453e2208342c37649f8de35774c6a3c2e"
+  }
+}

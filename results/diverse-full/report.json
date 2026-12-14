@@ -1,0 +1,306 @@
+[
+  {
+    "case": "120-low-gain",
+    "config": "v4",
+    "wall": 4.311000999999999,
+    "valid": true,
+    "official_score": 20.5624463579,
+    "score_difference": 2.4915181029427913e-11,
+    "bound": {
+      "n": 120,
+      "score": 20.5624463578751,
+      "upper_bound": 21.0139384279635,
+      "remaining_bound_gap": 0.451492070088452,
+      "cost": 529955297854,
+      "cost_lower_bound": 521443572030,
+      "cost_fraction": 0.44141840430433,
+      "gain": 70.188,
+      "risk": 8.027
+    }
+  },
+  {
+    "case": "120-low-gain",
+    "config": "submitted3",
+    "wall": 4.456465792,
+    "valid": true,
+    "official_score": 20.4790936096,
+    "score_difference": 4.4916959041074733e-11,
+    "bound": {
+      "n": 120,
+      "score": 20.4790936095551,
+      "upper_bound": 21.0139348985587,
+      "remaining_bound_gap": 0.534841289003634,
+      "cost": 532172064441,
+      "cost_lower_bound": 521443572030,
+      "cost_fraction": 0.443264827150768,
+      "gain": 70.453,
+      "risk": 9.158
+    }
+  },
+  {
+    "case": "120-risk-conflict",
+    "config": "submitted3",
+    "wall": 4.4337775,
+    "valid": true,
+    "official_score": 46.8507321456,
+    "score_difference": 1.5369039374490967e-11,
+    "bound": {
+      "n": 120,
+      "score": 46.8507321455846,
+      "upper_bound": 48.578231172752,
+      "remaining_bound_gap": 1.72749902716733,
+      "cost": 622841424419,
+      "cost_lower_bound": 607041979166,
+      "cost_fraction": 0.491315560626158,
+      "gain": 11111.921,
+      "risk": 111.12
+    }
+  },
+  {
+    "case": "120-risk-conflict",
+    "config": "v4",
+    "wall": 4.305887458000001,
+    "valid": true,
+    "official_score": 47.1420726816,
+    "score_difference": 7.773337529215496e-12,
+    "bound": {
+      "n": 120,
+      "score": 47.1420726815922,
+      "upper_bound": 48.5720989377777,
+      "remaining_bound_gap": 1.43002625618546,
+      "cost": 618035013593,
+      "cost_lower_bound": 607041979166,
+      "cost_fraction": 0.487524122971255,
+      "gain": 11175.412,
+      "risk": 111.752
+    }
+  },
+  {
+    "case": "160-clustered",
+    "config": "v4",
+    "wall": 4.306153207999998,
+    "valid": true,
+    "official_score": 50.2858604868,
+    "score_difference": 2.532374310248997e-11,
+    "bound": {
+      "n": 160,
+      "score": 50.2858604868253,
+      "upper_bound": 57.8851510038609,
+      "remaining_bound_gap": 7.59929051703559,
+      "cost": 1055252147995,
+      "cost_lower_bound": 935925883310,
+      "cost_fraction": 0.519539900048936,
+      "gain": 13271.083,
+      "risk": 27.488
+    }
+  },
+  {
+    "case": "160-clustered",
+    "config": "submitted3",
+    "wall": 4.426924,
+    "valid": true,
+    "official_score": 50.0168707222,
+    "score_difference": 9.755751761986176e-12,
+    "bound": {
+      "n": 160,
+      "score": 50.0168707222098,
+      "upper_bound": 57.8895573641132,
+      "remaining_bound_gap": 7.87268664190344,
+      "cost": 1050529238918,
+      "cost_lower_bound": 935925883310,
+      "cost_fraction": 0.517214636163459,
+      "gain": 13247.944,
+      "risk": 30.806
+    }
+  },
+  {
+    "case": "160-constrained-path",
+    "config": "submitted3",
+    "wall": 4.419195833,
+    "valid": true,
+    "official_score": 43.4598208507,
+    "score_difference": 7.823075520718703e-12,
+    "bound": {
+      "n": 160,
+      "score": 43.4598208507078,
+      "upper_bound": 61.7856075205058,
+      "remaining_bound_gap": 18.325786669798,
+      "cost": 1775492362675,
+      "cost_lower_bound": 1025878926094,
+      "cost_fraction": 0.833333333333333,
+      "gain": 15900,
+      "risk": 0
+    }
+  },
+  {
+    "case": "160-constrained-path",
+    "config": "v4",
+    "wall": 4.305874083999996,
+    "valid": true,
+    "official_score": 43.4598208507,
+    "score_difference": 7.823075520718703e-12,
+    "bound": {
+      "n": 160,
+      "score": 43.4598208507078,
+      "upper_bound": 61.7856075205058,
+      "remaining_bound_gap": 18.325786669798,
+      "cost": 1775492362675,
+      "cost_lower_bound": 1025878926094,
+      "cost_fraction": 0.833333333333333,
+      "gain": 15900,
+      "risk": 0
+    }
+  },
+  {
+    "case": "300-equal-cost",
+    "config": "v4",
+    "wall": 4.310043125,
+    "valid": true,
+    "official_score": 40.9321657059,
+    "score_difference": 3.505107315504574e-11,
+    "bound": {
+      "n": 300,
+      "score": 40.932165705935,
+      "upper_bound": 40.9501681154618,
+      "remaining_bound_gap": 0.0180024095267299,
+      "cost": 551226500,
+      "cost_lower_bound": 551226500,
+      "cost_fraction": 0.833333333333333,
+      "gain": 28636.351,
+      "risk": 15.792
+    }
+  },
+  {
+    "case": "300-equal-cost",
+    "config": "submitted3",
+    "wall": 4.519564500000001,
+    "valid": true,
+    "official_score": 40.0103544426,
+    "score_difference": 1.7784884676075308e-11,
+    "bound": {
+      "n": 300,
+      "score": 40.0103544425822,
+      "upper_bound": 40.9506910381035,
+      "remaining_bound_gap": 0.940336595521273,
+      "cost": 551226500,
+      "cost_lower_bound": 551226500,
+      "cost_fraction": 0.833333333333333,
+      "gain": 28402.118,
+      "risk": 24.51
+    }
+  },
+  {
+    "case": "300-zero-output",
+    "config": "submitted3",
+    "wall": 4.448776875,
+    "valid": true,
+    "official_score": 71.2286642228,
+    "score_difference": 1.9753088054130785e-11,
+    "bound": {
+      "n": 300,
+      "score": 71.2286642228198,
+      "upper_bound": 79.4045661432414,
+      "remaining_bound_gap": 8.17590192042161,
+      "cost": 442755004393,
+      "cost_lower_bound": 395933391226,
+      "cost_fraction": 0.19338886578737,
+      "gain": 26595.62,
+      "risk": 34.493
+    }
+  },
+  {
+    "case": "300-zero-output",
+    "config": "v4",
+    "wall": 4.309784708999999,
+    "valid": true,
+    "official_score": 72.813179329,
+    "score_difference": 4.9112713895738125e-11,
+    "bound": {
+      "n": 300,
+      "score": 72.8131793290491,
+      "upper_bound": 79.340445895309,
+      "remaining_bound_gap": 6.52726656625991,
+      "cost": 441240007360,
+      "cost_lower_bound": 395933391226,
+      "cost_fraction": 0.192727137393617,
+      "gain": 27419.921,
+      "risk": 33.695
+    }
+  },
+  {
+    "case": "500-narrow-gain",
+    "config": "v4",
+    "wall": 4.323707750000004,
+    "valid": true,
+    "official_score": 59.88008812,
+    "score_difference": 1.8545165403338615e-11,
+    "bound": {
+      "n": 500,
+      "score": 59.8800881199815,
+      "upper_bound": 62.9375855709217,
+      "remaining_bound_gap": 3.05749745094024,
+      "cost": 9749098939912,
+      "cost_lower_bound": 9055872493581,
+      "cost_fraction": 0.492413274457732,
+      "gain": 49661.188,
+      "risk": 8.61199999999998
+    }
+  },
+  {
+    "case": "500-narrow-gain",
+    "config": "submitted3",
+    "wall": 4.479049875000001,
+    "valid": true,
+    "official_score": 58.5231348116,
+    "score_difference": 1.1191048088221578e-11,
+    "bound": {
+      "n": 500,
+      "score": 58.5231348116112,
+      "upper_bound": 62.9375918092019,
+      "remaining_bound_gap": 4.41445699759068,
+      "cost": 9729612748928,
+      "cost_lower_bound": 9055872493581,
+      "cost_fraction": 0.491429054360236,
+      "gain": 49651.61,
+      "risk": 20.501
+    }
+  },
+  {
+    "case": "500-tight-path",
+    "config": "submitted3",
+    "wall": 4.444305249999999,
+    "valid": true,
+    "official_score": 37.1539903072,
+    "score_difference": 1.3059775483270641e-11,
+    "bound": {
+      "n": 500,
+      "score": 37.1539903071869,
+      "upper_bound": 50.4609014173901,
+      "remaining_bound_gap": 13.3069111102032,
+      "cost": 16444887550917,
+      "cost_lower_bound": 11360310738790,
+      "cost_fraction": 0.990099009901,
+      "gain": 49900,
+      "risk": 0
+    }
+  },
+  {
+    "case": "500-tight-path",
+    "config": "v4",
+    "wall": 4.308968125000007,
+    "valid": true,
+    "official_score": 37.1539903072,
+    "score_difference": 1.3059775483270641e-11,
+    "bound": {
+      "n": 500,
+      "score": 37.1539903071869,
+      "upper_bound": 50.4609014173901,
+      "remaining_bound_gap": 13.3069111102032,
+      "cost": 16444887550917,
+      "cost_lower_bound": 11360310738790,
+      "cost_fraction": 0.990099009901,
+      "gain": 49900,
+      "risk": 0
+    }
+  }
+]

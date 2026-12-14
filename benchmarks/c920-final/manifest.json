@@ -1,0 +1,122 @@
+[
+  {
+    "source": "benchmarks/mirror8/t01.in",
+    "output": "benchmarks/c920-final/t01.in",
+    "seed": 9207901,
+    "parameters": [
+      "1",
+      ".10",
+      ".50",
+      "10"
+    ],
+    "sha256": "2da3965e67dbe648f8e873f01b912e4fe75b648e3078083224d4f9031e4d148c"
+  },
+  {
+    "source": "benchmarks/mirror8/t03.in",
+    "output": "benchmarks/c920-final/t03.in",
+    "seed": 9207903,
+    "parameters": [
+      "1",
+      ".10",
+      ".50",
+      "10"
+    ],
+    "sha256": "9456128662fb86836146d5474834c3cda867e3174aca8c549a0a4636538aab3b"
+  },
+  {
+    "source": "benchmarks/mirror8/t05.in",
+    "output": "benchmarks/c920-final/t05.in",
+    "seed": 9207905,
+    "parameters": [
+      "1",
+      ".10",
+      ".50",
+      "10"
+    ],
+    "sha256": "2b5c67a4029fe1bb73ab5ab12d08d46354facc68f932adc9eb939e7c7b031c9e"
+  },
+  {
+    "source": "benchmarks/mirror7/t08.in",
+    "output": "benchmarks/c920-final/t08.in",
+    "seed": 9207908,
+    "parameters": [
+      ".25",
+      ".10",
+      ".50",
+      "10"
+    ],
+    "sha256": "7374f0fd923ee7bbedeaa9079939a0df98c722d2c34095e666904fb0ee27b138"
+  },
+  {
+    "source": "benchmarks/mirror8/t10.in",
+    "output": "benchmarks/c920-final/t10.in",
+    "seed": 9207910,
+    "parameters": [
+      "1",
+      ".02",
+      ".09",
+      ".5"
+    ],
+    "sha256": "6d0ce2d330eb97620b2ccfe2f2707e1cccd45d3e02a4a3400fe2168036c6b8bb"
+  },
+  {
+    "source": "benchmarks/mirror8/t12.in",
+    "output": "benchmarks/c920-final/t12.in",
+    "seed": 9207912,
+    "parameters": [
+      "1",
+      ".10",
+      ".50",
+      "10"
+    ],
+    "sha256": "efa6903f99925e38fd8e590d7f6494d203342bfff8b77cc69f3fce9836349b75"
+  },
+  {
+    "source": "benchmarks/mirror8/t15.in",
+    "output": "benchmarks/c920-final/t15.in",
+    "seed": 9207915,
+    "parameters": [
+      "1",
+      ".10",
+      ".50",
+      "10"
+    ],
+    "sha256": "51d11b21f56583dfd9006de1d0d0b1e1be2a09a8cff362831f5eeeae9344cc52"
+  },
+  {
+    "source": "benchmarks/mirror8/t18.in",
+    "output": "benchmarks/c920-final/t18.in",
+    "seed": 9207918,
+    "parameters": [
+      "1",
+      ".10",
+      ".50",
+      "10"
+    ],
+    "sha256": "8960412dea904995f36a6c3088030bc0958437d062d014f41a1e7798e873006f"
+  },
+  {
+    "source": "benchmarks/mirror8/t23.in",
+    "output": "benchmarks/c920-final/t23.in",
+    "seed": 9207923,
+    "parameters": [
+      "1",
+      ".02",
+      ".09",
+      ".5"
+    ],
+    "sha256": "99a9d034ab42277228285129218e499f871256602c061ca6faa94ad8787336b8"
+  },
+  {
+    "source": "benchmarks/mirror8/t25.in",
+    "output": "benchmarks/c920-final/t25.in",
+    "seed": 9207925,
+    "parameters": [
+      "1",
+      ".10",
+      ".50",
+      "10"
+    ],
+    "sha256": "57f896b3eb4711df9d4876fd8b3bcf2f0ece83e8f484f9350c54ffdfea130b13"
+  }
+]

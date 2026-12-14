@@ -1,0 +1,22 @@
+{
+  "tag": "packed-conservative",
+  "candidate": "full-packed-short",
+  "weight": ".5",
+  "clock": "1.71",
+  "seed": "913",
+  "candidate_clock": "2.1",
+  "cases": [
+    "lps12/s10d",
+    "lps12/s23d",
+    "lps12/s30d",
+    "lps12/s41d",
+    "lps12/s10c",
+    "lps12/s23c",
+    "lp16/s10b",
+    "lp16/s23b"
+  ],
+  "sources": {
+    "full-base": "77786388c40cab94995a28cbcfc2ab5719ed7e9a592d34e715653cf2cb1b493e",
+    "full-packed-short": "960ee5ac62e5331b4f38b5216606d9e9e6f1b02b5495eef1629f9e40b6f31a13"
+  }
+}

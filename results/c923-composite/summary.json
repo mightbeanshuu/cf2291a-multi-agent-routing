@@ -1,0 +1,77 @@
+{
+  "valid": 8,
+  "rows": [
+    {
+      "case": "nw9/d01",
+      "weight": "0",
+      "cpu": 0.541937,
+      "returncode": 0,
+      "valid": true,
+      "official_score": 48.1040915735,
+      "score_difference": 9.023892744153272e-13
+    },
+    {
+      "case": "nw9/d01",
+      "weight": ".25",
+      "cpu": 5.977525,
+      "returncode": 0,
+      "valid": true,
+      "official_score": 48.2912474812,
+      "score_difference": 1.936228954946273e-11
+    },
+    {
+      "case": "nw9/d01",
+      "weight": ".5",
+      "cpu": 5.468809,
+      "returncode": 0,
+      "valid": true,
+      "official_score": 48.2130635443,
+      "score_difference": 3.512212742862175e-11
+    },
+    {
+      "case": "nw9/d01",
+      "weight": "1",
+      "cpu": 5.907173000000003,
+      "returncode": 0,
+      "valid": true,
+      "official_score": 48.018835473,
+      "score_difference": 4.9396930990042165e-11
+    },
+    {
+      "case": "nw9/s10",
+      "weight": "0",
+      "cpu": 1.251274999999997,
+      "returncode": 0,
+      "valid": true,
+      "official_score": 34.906059392,
+      "score_difference": 4.391154106997419e-12
+    },
+    {
+      "case": "nw9/s10",
+      "weight": ".25",
+      "cpu": 19.843368,
+      "returncode": 0,
+      "valid": true,
+      "official_score": 34.52437196,
+      "score_difference": 5.002220859751105e-12
+    },
+    {
+      "case": "nw9/s10",
+      "weight": ".5",
+      "cpu": 18.090559,
+      "returncode": 0,
+      "valid": true,
+      "official_score": 34.6524763,
+      "score_difference": 4.3080206069134874e-11
+    },
+    {
+      "case": "nw9/s10",
+      "weight": "1",
+      "cpu": 18.4527,
+      "returncode": 0,
+      "valid": true,
+      "official_score": 34.7195004537,
+      "score_difference": 1.1297629498585593e-12
+    }
+  ]
+}

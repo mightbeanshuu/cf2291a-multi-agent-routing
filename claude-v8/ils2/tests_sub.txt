@@ -1,0 +1,4 @@
+benchmarks/lpd10/t01a.in
+benchmarks/lpd10/t03a.in
+benchmarks/lpd10/t15a.in
+benchmarks/lpd10/t17a.in

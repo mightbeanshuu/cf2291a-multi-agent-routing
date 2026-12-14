@@ -1,0 +1,23 @@
+{
+  "binary": "reach",
+  "tag": "reach-holdout",
+  "width": "1500",
+  "weights": [
+    "0",
+    "0.6",
+    "1.2"
+  ],
+  "cases": [
+    "c918-holdout/t01",
+    "c918-holdout/t03",
+    "c918-holdout/t04",
+    "c918-holdout/t05",
+    "c918-holdout/t15",
+    "c918-holdout/t17",
+    "c918-holdout/t18",
+    "c918-holdout/t22",
+    "c918-holdout/t10",
+    "c918-holdout/t23"
+  ],
+  "binary_sha256": "04d09882fbfdf4786527b12017f82294d7c9c559b03de10ac3fbec362ddecb98"
+}

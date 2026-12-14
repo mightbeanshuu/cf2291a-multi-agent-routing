@@ -1,0 +1,12 @@
+start pts 48.7908 valid 1
+  L=0 best-orig=-2.776e-17
+  L=24 best-orig=0.000e+00
+  L=48 best-orig=-2.776e-17
+  L=72 best-orig=2.776e-17
+  L=96 best-orig=1.388e-17
+  L=120 best-orig=1.388e-17
+  L=144 best-orig=-1.388e-17
+  L=168 best-orig=1.388e-17
+  L=192 best-orig=-5.551e-17
+  L=211 best-orig=2.814e-04
+sweep 0 pts 48.8045 accepted 1/10

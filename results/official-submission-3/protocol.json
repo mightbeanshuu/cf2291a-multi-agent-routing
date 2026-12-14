@@ -1,0 +1,213 @@
+{
+  "submission_id": 401357004,
+  "url": "https://codeforces.com/contest/2291/submission/401357004",
+  "displayed_score": 853.645,
+  "total": 853.6489787927,
+  "rounded_test_sum": 853.6450000000001,
+  "source_sha256": "5c81045e3292da8f49658af6d07c3bca04e6eafdcc5a6d4bb1f833e0ba903138",
+  "tests": [
+    {
+      "test": 1,
+      "milliseconds": 4203,
+      "memory_mb": 6,
+      "points": 45.0203709909,
+      "verdict": "OK",
+      "delta_from_previous": -0.19631448810000052
+    },
+    {
+      "test": 2,
+      "milliseconds": 4171,
+      "memory_mb": 6,
+      "points": 40.3223920427,
+      "verdict": "OK",
+      "delta_from_previous": -0.2007153090999978
+    },
+    {
+      "test": 3,
+      "milliseconds": 4156,
+      "memory_mb": 6,
+      "points": 31.5401925057,
+      "verdict": "OK",
+      "delta_from_previous": 0.21582485079999714
+    },
+    {
+      "test": 4,
+      "milliseconds": 4109,
+      "memory_mb": 6,
+      "points": 30.8698476973,
+      "verdict": "OK",
+      "delta_from_previous": -0.11441472299999944
+    },
+    {
+      "test": 5,
+      "milliseconds": 4390,
+      "memory_mb": 6,
+      "points": 28.7215353876,
+      "verdict": "OK",
+      "delta_from_previous": 0.28511752400000034
+    },
+    {
+      "test": 6,
+      "milliseconds": 4203,
+      "memory_mb": 6,
+      "points": 35.015412532,
+      "verdict": "OK",
+      "delta_from_previous": 0.03668915449999588
+    },
+    {
+      "test": 7,
+      "milliseconds": 4343,
+      "memory_mb": 6,
+      "points": 31.9424276396,
+      "verdict": "OK",
+      "delta_from_previous": -0.061985785599997456
+    },
+    {
+      "test": 8,
+      "milliseconds": 4265,
+      "memory_mb": 6,
+      "points": 38.7641039239,
+      "verdict": "OK",
+      "delta_from_previous": -0.20600637029999547
+    },
+    {
+      "test": 9,
+      "milliseconds": 4171,
+      "memory_mb": 6,
+      "points": 27.922072757,
+      "verdict": "OK",
+      "delta_from_previous": 0.035582425999997724
+    },
+    {
+      "test": 10,
+      "milliseconds": 4328,
+      "memory_mb": 6,
+      "points": 30.6074778363,
+      "verdict": "OK",
+      "delta_from_previous": 0.32894177589999885
+    },
+    {
+      "test": 11,
+      "milliseconds": 4250,
+      "memory_mb": 6,
+      "points": 44.6682181788,
+      "verdict": "OK",
+      "delta_from_previous": -0.13098508760000271
+    },
+    {
+      "test": 12,
+      "milliseconds": 4218,
+      "memory_mb": 6,
+      "points": 26.6444518718,
+      "verdict": "OK",
+      "delta_from_previous": -0.05974971589999711
+    },
+    {
+      "test": 13,
+      "milliseconds": 4250,
+      "memory_mb": 6,
+      "points": 24.9867960333,
+      "verdict": "OK",
+      "delta_from_previous": 0.02017479839999936
+    },
+    {
+      "test": 14,
+      "milliseconds": 4109,
+      "memory_mb": 6,
+      "points": 43.1537274697,
+      "verdict": "OK",
+      "delta_from_previous": -0.2379290452999996
+    },
+    {
+      "test": 15,
+      "milliseconds": 4093,
+      "memory_mb": 6,
+      "points": 40.181416459,
+      "verdict": "OK",
+      "delta_from_previous": 0.09786599179999911
+    },
+    {
+      "test": 16,
+      "milliseconds": 4421,
+      "memory_mb": 6,
+      "points": 35.0624858717,
+      "verdict": "OK",
+      "delta_from_previous": 0.11425502239999474
+    },
+    {
+      "test": 17,
+      "milliseconds": 4390,
+      "memory_mb": 6,
+      "points": 30.653785016,
+      "verdict": "OK",
+      "delta_from_previous": 0.033392898599998944
+    },
+    {
+      "test": 18,
+      "milliseconds": 4171,
+      "memory_mb": 6,
+      "points": 28.1183160917,
+      "verdict": "OK",
+      "delta_from_previous": -0.06595224100000152
+    },
+    {
+      "test": 19,
+      "milliseconds": 4265,
+      "memory_mb": 6,
+      "points": 38.3313482396,
+      "verdict": "OK",
+      "delta_from_previous": 0.09843620079999482
+    },
+    {
+      "test": 20,
+      "milliseconds": 4343,
+      "memory_mb": 6,
+      "points": 29.2611989521,
+      "verdict": "OK",
+      "delta_from_previous": 0.0
+    },
+    {
+      "test": 21,
+      "milliseconds": 4421,
+      "memory_mb": 6,
+      "points": 40.0872201753,
+      "verdict": "OK",
+      "delta_from_previous": 0.09899677259999606
+    },
+    {
+      "test": 22,
+      "milliseconds": 4093,
+      "memory_mb": 6,
+      "points": 28.1188752824,
+      "verdict": "OK",
+      "delta_from_previous": -0.14577853639999816
+    },
+    {
+      "test": 23,
+      "milliseconds": 4375,
+      "memory_mb": 6,
+      "points": 30.3233172406,
+      "verdict": "OK",
+      "delta_from_previous": 0.810249694000003
+    },
+    {
+      "test": 24,
+      "milliseconds": 4218,
+      "memory_mb": 6,
+      "points": 46.739966527,
+      "verdict": "OK",
+      "delta_from_previous": -0.13534376380000168
+    },
+    {
+      "test": 25,
+      "milliseconds": 4296,
+      "memory_mb": 6,
+      "points": 26.5920220707,
+      "verdict": "OK",
+      "delta_from_previous": -0.18617016139999976
+    }
+  ],
+  "improvement_full_precision": 0.4341818822999812,
+  "improved_tests": 12,
+  "regressed_tests": 12
+}

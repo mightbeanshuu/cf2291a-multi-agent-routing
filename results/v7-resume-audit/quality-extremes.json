@@ -1,0 +1,56 @@
+[
+  {
+    "case": "zero-quality",
+    "valid": true,
+    "official_score": 0.0,
+    "score_difference": 0.0,
+    "telemetry": {
+      "valid": true,
+      "score": 0,
+      "initial_score": 0,
+      "construction_score": 0,
+      "cost": 32,
+      "budget": 32,
+      "trials": 4011803,
+      "legal": 3955261,
+      "accepted": 166893,
+      "improvements": 0,
+      "beam_passes": 198,
+      "beam_trials": 3379112,
+      "beam_gains": 0,
+      "cost_optimal_start": false,
+      "exact": false,
+      "beam_width": 16,
+      "block_limit": 3,
+      "risk_dominated": true,
+      "seconds": 1.16677
+    }
+  },
+  {
+    "case": "tiny-quality",
+    "valid": true,
+    "official_score": 0.0017702462,
+    "score_difference": 1.1120670356801199e-12,
+    "telemetry": {
+      "valid": true,
+      "score": 0.00177025,
+      "initial_score": 0.00104177,
+      "construction_score": 0.00177011,
+      "cost": 32,
+      "budget": 32,
+      "trials": 5018634,
+      "legal": 4901479,
+      "accepted": 57462,
+      "improvements": 5,
+      "beam_passes": 166,
+      "beam_trials": 3665422,
+      "beam_gains": 1,
+      "cost_optimal_start": false,
+      "exact": false,
+      "beam_width": 16,
+      "block_limit": 4,
+      "risk_dominated": false,
+      "seconds": 1.17044
+    }
+  }
+]

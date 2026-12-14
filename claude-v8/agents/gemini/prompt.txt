@@ -1,0 +1,32 @@
+I need expert help on a heuristic optimisation contest problem. Please think hard and give specific, implementable algorithmic advice (not generic tips). Full context below.
+
+PROBLEM (Codeforces 2291A "Multi-Agent Collaboration Routing", ICPC 2026 Online Challenge 2 powered by Huawei; marathon-style, partial scoring, 25 tests, time limit 5 s, memory 256 MB, single thread, C++).
+Input: N (<=500), L0, B. For each agent i: Q[i] in [0,100] (capability), O[i] in [0,50000] (output tokens), pin[i] in [1,10000], pout[i] in [1,10000]. Two directed N x N matrices: S[i][j] in [0,100] (collaboration gain if j is placed immediately after i) and R[i][j] in [0,1] (risk if j immediately follows i). Then M (<=5000) precedence edges u->v (u must appear before v; the graph is a DAG), then for each agent a position interval [l_i, r_i].
+Output: a permutation pi of all N agents such that every precedence edge holds, each agent's position is inside its interval, and total cost <= B (hard constraint; a feasible order is guaranteed).
+Cost: the agent at position k receives T[k] = L0 + sum of O of all earlier agents; Cost = sum_k ( pin[pi_k]*T[k] + pout[pi_k]*O[pi_k] ). (So the order-dependent part is a weighted-completion-time term, minimised by sorting on O/pin ascending, i.e. Smith's rule.)
+Score per test: Points = 100 * ((Q+G)/U) * exp(-Cost/B) * exp(-0.002*E), where Q = sum of Q[i] (constant), G = sum of S over adjacent pairs, E = sum of R over adjacent pairs, U = Q + 100*(N-1). Equivalent objective: maximise log(Q+G) - Cost/B - 0.002*E. Total = sum over 25 tests.
+
+WHAT WE KNOW ABOUT THE 25 HIDDEN TESTS (measured through diagnostic submissions):
+- N is 25..450 (most 270-450). Most tests have dense S (mean ~40, about 39% of pairs have S>=50) and R ~ uniform(0,~0.95), S and R independent, no relation between S and the cost-optimal order. Agent numbering is random.
+- Budget slack B / (minimal possible cost) ranges from 1.02 (tight; 9 tests) to 1.15-1.70 (loose). (Cost of reversed Smith order - minimal cost)/B is about 1.0-1.7 on most tests, 0.31 on four "cost-flat" tests.
+- Windows: 14-71% of agents have a window, of width about 0.1N, centred on a noisy version of their position in the cost-optimal order. Precedence: M/N is 0, 2, 4 or 10.
+- Two sparse tests (N=450, 435; slack 1.6): about 8 strong links per row with S ~ 93, everything else ~ 0, Q ~ 0, risk on strong links uniform and independent, strong links NOT aligned with the cost order (random digraph). Our solutions there use ~89% strong links, mean risk 0.25 on chosen links, Cost/B ~ 0.65-0.70 (minimum possible 0.625).
+- Two clustered tests (S roughly symmetric with latent geometry, background S ~ 20, ~8 strong links per row).
+- One test where S and R are 0.92 correlated (high gain always comes with high risk).
+
+OUR SOLVER (896.86 points total; rank ~100; leaders have ~913; my target is 910):
+1) Construction: deadline-first / nearest-neighbour respecting windows, precedence, budget.
+2) Simulated annealing on the permutation with O(1) delta evaluation via prefix sums of O and pin: adjacent swap, pair swap, single insert, or-opt segment relocation (segment length 1-6) guided so that a node lands next to one of its top-5 partners by net edge value S/(Q+G) - 0.002*R, adjacent block exchange (rotate), on sparse tests also moves that relocate a whole run of strong links. Search objective uses cost weight 3 (i.e. log(Q+G) - 3*Cost/B - 0.002E), best-so-far tracked by the true objective; 0.8 s epochs restarting from the best with geometric cooling from T0=0.5/N to 1e-4 of that. Sparse tests: one long anneal from T0=3/N.
+3) Beam-search finisher (last ~3.2 s; rebuilds the order left to right with width ~128, restricted near the current order) with true cost weight for the last second.
+Per-test points now: 47.4 43.1 34.0 32.5 29.7 37.4 32.1 39.6 29.1 35.0 46.5 27.4 25.3 46.0 43.7 36.0 32.6 29.8 39.8 29.3 40.9 29.5 34.9 47.7 27.7.
+
+EVIDENCE ABOUT THE GAP:
+- From the public standings: participants reach ~902 with about 1 s of CPU and ~910 with 1.5 s, and the top ranks use only 3-6 MB of memory. So a plain single-solution local search, done right, beats our 4.75 s SA + beam pipeline by 1-2%.
+- On our local models of the tests, our output is an extremely deep local optimum: 60 s runs add only 0.1-0.5%; a complete adjacent-block-exchange descent finds nothing; 2-opt reversal moves do not help; Balas-Simonetti displacement-bounded DP (K=6..10) adds <0.1%; an exact optimal-merge DP (split the order into two random subsequences, re-interleave optimally, 80,000 trials) finds zero improvements; annealing with cost weight 1 instead of 3 gives better edges but worse cost and a 0.9% lower objective; a single long cold anneal was 1% worse officially; assignment/cycle-cover relaxations are loose (5-10% above us).
+- Halving our time limit loses ~22 points, almost all on the 2 sparse + 2 clustered tests.
+
+QUESTIONS:
+1. What is the most likely reason a simple ~1 s local search by the leaders beats us by 1-2% across the board? What would a top marathon competitor (AtCoder Heuristic Contest / Topcoder MM style) do differently for this exact objective: neighbourhood design, move-selection distribution, temperature schedule and scale for an objective in log units, handling of the hard budget and the cost/gain trade-off, restarts vs a single run?
+2. Is there a better decomposition of this problem (it is an asymmetric TSP path combined with a 1||sum w_j C_j scheduling cost and position windows)? For example Lagrangian treatment of the cost term, a position-indexed formulation, or exploiting that good orders stay near the Smith order?
+3. For the sparse tests (random digraph, ~8 equally strong out-links per node, must stay roughly near the cost order): what is the best practical algorithm to maximise the number of strong links used while keeping cost and risk low (rotation-extension, path cover by matching + patching, ejection chains, etc.)?
+4. Give me a ranked list of the 5 changes you would implement first, with enough detail to code each one (move definition, delta formula, acceptance rule, parameters), and what gain you would expect from each.

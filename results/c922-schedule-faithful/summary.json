@@ -1,0 +1,78 @@
+{
+  "gain": 0.03400358559999006,
+  "wins": 9,
+  "ties": 0,
+  "losses": 8,
+  "valid": 34,
+  "max_cpu": 2.762409999999998,
+  "pairs": {
+    "m9s/t01": {
+      "full-base": 48.7917933876,
+      "full-schedule": 48.7728931665
+    },
+    "m9s/t02": {
+      "full-schedule": 44.2158597313,
+      "full-base": 44.2519993938
+    },
+    "m9s/t03": {
+      "full-base": 35.7756208525,
+      "full-schedule": 35.7480213303
+    },
+    "m9s/t04": {
+      "full-schedule": 33.1958013379,
+      "full-base": 33.1807112245
+    },
+    "m9s/t11": {
+      "full-base": 47.9160652805,
+      "full-schedule": 47.8904080931
+    },
+    "m9s/t14": {
+      "full-schedule": 46.452714882,
+      "full-base": 46.3226406691
+    },
+    "m9s/t15": {
+      "full-base": 43.9816302596,
+      "full-schedule": 44.0500257687
+    },
+    "m9s/t16": {
+      "full-schedule": 36.5954716214,
+      "full-base": 36.58373808
+    },
+    "m9s/t17": {
+      "full-base": 33.5524241519,
+      "full-schedule": 33.6180703322
+    },
+    "sp11/t10": {
+      "full-schedule": 36.6717855159,
+      "full-base": 36.6004940194
+    },
+    "sp11/t23": {
+      "full-base": 35.5310470414,
+      "full-schedule": 35.4259643867
+    },
+    "sp11/t30": {
+      "full-schedule": 36.8868743304,
+      "full-base": 36.9480329619
+    },
+    "sp11/t31": {
+      "full-base": 35.551474269,
+      "full-schedule": 35.4447735928
+    },
+    "sp11/t41": {
+      "full-schedule": 36.8976533644,
+      "full-base": 36.8596937347
+    },
+    "sp11/t42": {
+      "full-base": 35.7355908116,
+      "full-schedule": 35.7440158087
+    },
+    "sp11/t43": {
+      "full-schedule": 36.9718990033,
+      "full-base": 37.0871963526
+    },
+    "sp11/t44": {
+      "full-base": 35.3541563369,
+      "full-schedule": 35.476080147
+    }
+  }
+}

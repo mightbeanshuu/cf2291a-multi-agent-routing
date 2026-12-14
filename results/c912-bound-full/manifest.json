@@ -1,0 +1,30 @@
+{
+  "seconds": 4.75,
+  "seeds": "137,241",
+  "cases": [
+    "benchmarks/mirror7/t01.in",
+    "benchmarks/mirror7/t03.in",
+    "benchmarks/mirror7/t05.in",
+    "benchmarks/mirror7/t10.in",
+    "benchmarks/mirror7/t12.in",
+    "benchmarks/mirror7/t15.in",
+    "benchmarks/mirror7/t19.in",
+    "benchmarks/mirror7/t23.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-c912-base",
+      "source": "solver-c912-base.cpp",
+      "source_sha256": "c8178c2b34bedc8765bc47e500b3854eff02607dd19bcdcd04a11622ce1b07ad",
+      "binary_sha256": "af9723fa4a48a457f012c9b691ddab189478c453bc7a334723b418e962cdeda6",
+      "env": {}
+    },
+    {
+      "name": "solver-c912-bound",
+      "source": "solver-c912-bound.cpp",
+      "source_sha256": "fdcb34c4b9c66750d1372fc0b21cc84b534831fc14c823684ad289dd1eb14e2d",
+      "binary_sha256": "4c7bb492647c726142871446d31cba52479cc5627c2cf353d5cabe301f4fb2ab",
+      "env": {}
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+asgn: kappa 1 APvalue 0.795147 cycles 7 top 276 114 26 18 12 3 time 0.038447
+thread: pieces 358 C/B 0.62651 winOK 1 score 7.59874
+{"valid":true,"score":36.9278,"initial_score":2.58958,"construction_score":30.944,"cost":7764398051748,"budget":11314383431256,"spread":1.04978,"flat":0,"ch_trials":15087940,"rv_trials":0,"rv_acc":0,"sa":36.6227,"or_trials":30176988,"or_acc":412548,"trials":65526168,"legal":25381080,"accepted":516080,"improvements":798,"beam_passes":5,"beam_trials":18618570,"beam_gains":18,"cost_optimal_start":false,"nnw":32,"cb":0,"cbScore":0,"exact":false,"seconds":4.72002}

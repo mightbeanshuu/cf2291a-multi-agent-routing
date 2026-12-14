@@ -1,0 +1,16 @@
+{
+  "passed": 154,
+  "oracle_instances": 24,
+  "oracle_n": 7,
+  "sanitizer_cases": 10,
+  "binaries": {
+    "VERIFY_EXE": {
+      "path": "bin/solver-blocks",
+      "sha256": "9ed50ff9e7f977e18be03d08f24e468b0addfcfdbb20cd8d2365ca2d6616cc84"
+    },
+    "VERIFY_CHECK_EXE": {
+      "path": "bin/blocks-check",
+      "sha256": "f4cac3246ef579f75a26466382e773a174eb6c6760a1d7654bb2d3267c767da1"
+    }
+  }
+}

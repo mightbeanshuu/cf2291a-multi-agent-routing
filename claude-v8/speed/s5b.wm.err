@@ -1,0 +1,2 @@
+FBW 0 12000 10780 3.539
+{"valid":true,"score":40.3199,"initial_score":20.0296,"construction_score":34.6449,"cost":2301930843986,"budget":3241661138663,"spread":1.39417,"flat":0,"ch_trials":0,"rv_trials":0,"rv_acc":0,"sa":39.9498,"or_trials":3027496,"or_acc":64153,"trials":20668885,"legal":16645557,"accepted":80507,"improvements":264,"beam_passes":8,"beam_trials":16026882,"beam_gains":2,"cost_optimal_start":false,"nnw":88,"cb":0,"cbScore":0,"exact":false,"seconds":4.71728}

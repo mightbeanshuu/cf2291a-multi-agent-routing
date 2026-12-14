@@ -1,0 +1,13 @@
+{
+  "totals": {
+    "solver-v7-bound4": 150.0771387693,
+    "solver-v7-horizon": 150.3639717742
+  },
+  "gain": 0.2868330048999965,
+  "wins": 2,
+  "ties": 0,
+  "losses": 2,
+  "valid": 8,
+  "runs": 8,
+  "max_wall": 4.90941075
+}

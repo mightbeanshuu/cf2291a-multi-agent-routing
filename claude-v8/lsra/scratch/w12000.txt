@@ -1,0 +1,1 @@
+cheap_ok       tail 150 W 12000 TB_COST=2 TB_CW=0.5 TB_LAM=0.9 LS_ORD=1 LS_EMAX=3 LS_HK=20 | mean gain +0.383 % (raw beam +0.383 %) | mean cpu 56.56 s | est/state 2.4 | t10 +0.50 t23 +0.26 t30 +0.22 t31 +0.25 t41 +0.62 t42 +0.32 t43 +0.08 t44 +0.63 s10 +0.58

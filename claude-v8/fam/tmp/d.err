@@ -1,0 +1,41 @@
+k 0 We 300 t 0.269133
+k 45 We 300 t 0.301466
+k 90 We 300 t 0.335401
+k 135 We 300 t 0.367577
+k 180 We 300 t 0.401592
+k 225 We 300 t 0.433198
+k 270 We 300 t 0.460537
+k 315 We 300 t 0.486846
+k 360 We 300 t 0.508763
+k 405 We 300 t 0.526322
+k 449 We 300 t 0.537575
+k 0 We 3537 t 0.547309
+k 45 We 3238 t 0.927672
+k 90 We 3454 t 1.29117
+k 135 We 3265 t 1.64936
+k 180 We 3217 t 2.01251
+k 225 We 3279 t 2.38753
+k 270 We 3505 t 2.74021
+k 315 We 3805 t 3.10539
+k 360 We 4923 t 3.45799
+k 405 We 6431 t 3.82005
+k 449 We 12000 t 4.16432
+{"valid":true,"score":38.3501}
+        4.74 real         4.68 user         0.03 sys
+           157106176  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                9860  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 697  involuntary context switches
+         31733780094  instructions retired
+          9360721211  cycles elapsed
+           156631496  peak memory footprint

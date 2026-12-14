@@ -1,0 +1,56 @@
+{
+  "target": "910+/912+ official",
+  "status": "verified, packaged, copied to clipboard",
+  "source_candidates": {
+    "latest_speed": {
+      "source": "solver-c912-speed.cpp",
+      "sha256": "f3c28a62d6658e3cb3b50cf91f37a1cdfb9e50de7fadbd6b0012a2d1ee84ea0f"
+    },
+    "compact_keys": {
+      "source": "solver-c912-float.cpp",
+      "sha256": "bc73929d55fbdfbc09e997193db4f0b94046086ba1d4f6f7494cdcd13bed5aa1"
+    },
+    "best_official": {
+      "source": "releases/v14s3/submission.cpp",
+      "sha256": "45320d1665a23121213ab5ce304abaec8db8f6932394031f5153bdbc420106ae"
+    }
+  },
+  "best_recorded_official": {
+    "score": 907.236,
+    "submission_id": 401793151,
+    "source": "releases/v14s3/submission.cpp"
+  },
+  "rejected_pilots": [
+    "dynamic pair cost",
+    "reference potentials",
+    "reference rollout at full width",
+    "compatible triples",
+    "two-ended beam",
+    "subset reinsertion",
+    "node noise"
+  ],
+  "inconclusive": [
+    "forced window/DAG cost bound",
+    "float ranking keys"
+  ],
+  "selected_source": "releases/v14s3/submission.cpp",
+  "reason": "No new candidate demonstrated a reproducible improvement. Select the exact source with the best recorded official result, 907.236 (repeat 906.914).",
+  "compact_key_fresh": {
+    "totals": {
+      "solver-c912-speed": 866.7243262421999,
+      "solver-c912-float": 866.6276228718001
+    },
+    "runs": 48,
+    "all_valid": true,
+    "max_internal": 4.71897,
+    "pairs": 24,
+    "gain": -0.09670337039998955,
+    "wins": 7,
+    "ties": 7,
+    "losses": 10
+  },
+  "release": "releases/v14s3-verified/submission.cpp",
+  "verification": "results/c912-verified-checks/verification.json",
+  "runtime": "results/solver-c912-verified-runtime/summary.json",
+  "target_achieved": false
+}

@@ -1,0 +1,58 @@
+{
+  "seed": 71321,
+  "seconds": 4.45,
+  "cases": [
+    "v5-holdout/180-windows.in",
+    "v5-holdout/300-dense.in",
+    "v5-holdout/350-windows-mixed-output.in",
+    "v5-holdout/400-clusters.in",
+    "scattered/500-random.in",
+    "scattered/500-windows.in",
+    "scattered/500-risk.in"
+  ],
+  "configs": [
+    {
+      "name": "v6",
+      "source": "solver-v6",
+      "sha256": "ba62407e0f99d704f00ae51196cec8868eaa6382d57668a532cf70a796f95358",
+      "binary_sha256": "8e84ab13b33468b8241e2a0be438377fc3b555b2731658c7ef8486bc11da8c9d",
+      "env": {}
+    },
+    {
+      "name": "wide512",
+      "source": "solver-v7-compact",
+      "sha256": "1be66fce2406fb87eddd343e028659cd26305673fd296b91e472d3598818095a",
+      "binary_sha256": "999125ff13739ff13a4a37911499c32b4d23923a12747a26a85bad90aa0fc1d9",
+      "env": {
+        "ROUTE_BEAM_WIDTH": "512",
+        "ROUTE_GLOBAL_K": "0"
+      }
+    },
+    {
+      "name": "wide1024",
+      "source": "solver-v7-compact",
+      "sha256": "1be66fce2406fb87eddd343e028659cd26305673fd296b91e472d3598818095a",
+      "binary_sha256": "999125ff13739ff13a4a37911499c32b4d23923a12747a26a85bad90aa0fc1d9",
+      "env": {
+        "ROUTE_BEAM_WIDTH": "1024",
+        "ROUTE_GLOBAL_K": "0"
+      }
+    },
+    {
+      "name": "guided512",
+      "source": "solver-v7-compact",
+      "sha256": "1be66fce2406fb87eddd343e028659cd26305673fd296b91e472d3598818095a",
+      "binary_sha256": "999125ff13739ff13a4a37911499c32b4d23923a12747a26a85bad90aa0fc1d9",
+      "env": {
+        "ROUTE_BEAM_WIDTH": "512"
+      }
+    },
+    {
+      "name": "guided256",
+      "source": "solver-v7-compact",
+      "sha256": "1be66fce2406fb87eddd343e028659cd26305673fd296b91e472d3598818095a",
+      "binary_sha256": "999125ff13739ff13a4a37911499c32b4d23923a12747a26a85bad90aa0fc1d9",
+      "env": {}
+    }
+  ]
+}

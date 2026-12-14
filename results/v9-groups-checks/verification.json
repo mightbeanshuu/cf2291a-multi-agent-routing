@@ -1,0 +1,16 @@
+{
+  "passed": 154,
+  "oracle_instances": 24,
+  "oracle_n": 7,
+  "sanitizer_cases": 10,
+  "binaries": {
+    "VERIFY_EXE": {
+      "path": "bin/solver-v9-groups",
+      "sha256": "c97e482cfcd7902c2eb270f316f02b33718d8dd603749794eb09a85d49572419"
+    },
+    "VERIFY_CHECK_EXE": {
+      "path": "bin/v9-groups-check",
+      "sha256": "fbdb961a9bd620960245a42f26bf15b63cd8cc7f874d56f72ef772cc865abc3e"
+    }
+  }
+}

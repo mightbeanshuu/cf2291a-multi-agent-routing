@@ -1,0 +1,23 @@
+{
+  "totals": {
+    "solver-v8-reference": 270.8298108446,
+    "solver-v9-legal": 271.22754586220003,
+    "solver-v9-frontier": 270.7826051351
+  },
+  "comparisons": {
+    "solver-v9-legal": {
+      "gain": 0.3977350176000023,
+      "wins": 4,
+      "ties": 2,
+      "losses": 2
+    },
+    "solver-v9-frontier": {
+      "gain": -0.0472057095000018,
+      "wins": 3,
+      "ties": 1,
+      "losses": 4
+    }
+  },
+  "valid": 24,
+  "max_wall": 4.5512464170000015
+}

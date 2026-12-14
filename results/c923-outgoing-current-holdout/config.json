@@ -1,0 +1,20 @@
+{
+  "tag": "outgoing-current-holdout",
+  "candidate": "full-outgoing",
+  "weight": "1",
+  "clock": "3.3",
+  "seed": "925",
+  "candidate_clock": null,
+  "cases": [
+    "lp16/s10b",
+    "lp16/s23b",
+    "lps12/s10c",
+    "lps12/s23c",
+    "lps12/s43c",
+    "lps12/s44c"
+  ],
+  "sources": {
+    "full-base": "77786388c40cab94995a28cbcfc2ab5719ed7e9a592d34e715653cf2cb1b493e",
+    "full-outgoing": "f9ef6811b7b7a349a8618c4cf60211d5e5f3c39a8a7c6c54672d2951d6cec9cd"
+  }
+}

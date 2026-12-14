@@ -1,0 +1,182 @@
+[
+  {
+    "case": "mirror7/t01",
+    "name": "baseline-scaled",
+    "cpu": 1.827015,
+    "wall": 1.862344666,
+    "valid": true,
+    "official_score": 48.8408400964,
+    "score_difference": 1.0700773600547109e-11
+  },
+  {
+    "case": "mirror7/t01",
+    "name": "reach-full-scaled",
+    "cpu": 1.8251539999999997,
+    "wall": 2.3565865410000004,
+    "valid": true,
+    "official_score": 48.7767744634,
+    "score_difference": 3.4717118069238495e-11
+  },
+  {
+    "case": "mirror7/t03",
+    "name": "reach-full-scaled",
+    "cpu": 1.826618,
+    "wall": 1.9385101670000005,
+    "valid": true,
+    "official_score": 35.6081275881,
+    "score_difference": 1.5134560271690134e-11
+  },
+  {
+    "case": "mirror7/t03",
+    "name": "baseline-scaled",
+    "cpu": 1.8244609999999992,
+    "wall": 1.8824847500000006,
+    "valid": true,
+    "official_score": 35.6081275881,
+    "score_difference": 1.5134560271690134e-11
+  },
+  {
+    "case": "mirror7/t04",
+    "name": "baseline-scaled",
+    "cpu": 1.8282749999999992,
+    "wall": 1.8611289169999985,
+    "valid": true,
+    "official_score": 33.3180162434,
+    "score_difference": 3.8113512346171774e-11
+  },
+  {
+    "case": "mirror7/t04",
+    "name": "reach-full-scaled",
+    "cpu": 1.8257700000000001,
+    "wall": 1.859670916999999,
+    "valid": true,
+    "official_score": 33.3271714772,
+    "score_difference": 1.382716163789155e-11
+  },
+  {
+    "case": "mirror7/t05",
+    "name": "reach-full-scaled",
+    "cpu": 1.8234699999999995,
+    "wall": 1.8729514169999995,
+    "valid": true,
+    "official_score": 30.2130943847,
+    "score_difference": 4.4224179873708636e-11
+  },
+  {
+    "case": "mirror7/t05",
+    "name": "baseline-scaled",
+    "cpu": 1.824847,
+    "wall": 1.8659916250000013,
+    "valid": true,
+    "official_score": 30.2089691501,
+    "score_difference": 1.9319656985317124e-11
+  },
+  {
+    "case": "mirror7/t15",
+    "name": "baseline-scaled",
+    "cpu": 1.8263080000000003,
+    "wall": 1.8746704590000007,
+    "valid": true,
+    "official_score": 44.1699017958,
+    "score_difference": 9.059419880941277e-12
+  },
+  {
+    "case": "mirror7/t15",
+    "name": "reach-full-scaled",
+    "cpu": 1.8243170000000006,
+    "wall": 1.861776208000002,
+    "valid": true,
+    "official_score": 44.202719048,
+    "score_difference": 2.176392399633187e-11
+  },
+  {
+    "case": "mirror7/t17",
+    "name": "reach-full-scaled",
+    "cpu": 1.8248960000000007,
+    "wall": 1.8606552090000008,
+    "valid": true,
+    "official_score": 33.6721912427,
+    "score_difference": 1.7415402453480056e-11
+  },
+  {
+    "case": "mirror7/t17",
+    "name": "baseline-scaled",
+    "cpu": 1.824294999999998,
+    "wall": 1.8452628749999995,
+    "valid": true,
+    "official_score": 33.4570301933,
+    "score_difference": 4.212097337585874e-11
+  },
+  {
+    "case": "mirror7/t18",
+    "name": "baseline-scaled",
+    "cpu": 1.8244069999999974,
+    "wall": 1.848266290999998,
+    "valid": true,
+    "official_score": 30.5490792777,
+    "score_difference": 1.4310330698208418e-11
+  },
+  {
+    "case": "mirror7/t18",
+    "name": "reach-full-scaled",
+    "cpu": 1.8243489999999982,
+    "wall": 1.8491789999999995,
+    "valid": true,
+    "official_score": 30.5490792777,
+    "score_difference": 1.4310330698208418e-11
+  },
+  {
+    "case": "mirror7/t22",
+    "name": "reach-full-scaled",
+    "cpu": 1.8242980000000015,
+    "wall": 1.848496292,
+    "valid": true,
+    "official_score": 30.1597687531,
+    "score_difference": 2.8837376930823666e-11
+  },
+  {
+    "case": "mirror7/t22",
+    "name": "baseline-scaled",
+    "cpu": 1.8254810000000021,
+    "wall": 1.8443785419999976,
+    "valid": true,
+    "official_score": 30.1983224961,
+    "score_difference": 3.681321913973079e-11
+  },
+  {
+    "case": "sparse5/t10",
+    "name": "baseline-scaled",
+    "cpu": 1.8256930000000007,
+    "wall": 1.8784997089999962,
+    "valid": true,
+    "official_score": 37.7261581569,
+    "score_difference": 2.6929569685307797e-11
+  },
+  {
+    "case": "sparse5/t10",
+    "name": "reach-full-scaled",
+    "cpu": 1.828040999999998,
+    "wall": 1.849283958000001,
+    "valid": true,
+    "official_score": 37.9995141881,
+    "score_difference": 2.1955770534987096e-12
+  },
+  {
+    "case": "sparse5/t23",
+    "name": "reach-full-scaled",
+    "cpu": 1.8267059999999997,
+    "wall": 1.8524543750000007,
+    "valid": true,
+    "official_score": 36.7371090954,
+    "score_difference": 2.1898927116126288e-11
+  },
+  {
+    "case": "sparse5/t23",
+    "name": "baseline-scaled",
+    "cpu": 1.8258279999999925,
+    "wall": 1.8620356660000041,
+    "valid": true,
+    "official_score": 36.5371931054,
+    "score_difference": 1.958255779754836e-11
+  }
+]

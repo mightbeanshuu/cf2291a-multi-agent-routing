@@ -1,0 +1,25 @@
+{
+  "tag": "full-both",
+  "candidate": "full-both",
+  "weight": "0.25",
+  "clock": "1.71",
+  "seed": "2291",
+  "cases": [
+    "mirror7/t01",
+    "mirror7/t03",
+    "mirror7/t04",
+    "mirror7/t05",
+    "mirror7/t08",
+    "mirror7/t12",
+    "mirror7/t15",
+    "mirror7/t16",
+    "mirror7/t17",
+    "mirror7/t18",
+    "sparse5/t10",
+    "sparse5/t23"
+  ],
+  "sources": {
+    "full-base": "4aff224c86931ca35524fff69d40c0c4aafb978cb79a328067f9cfba1d407254",
+    "full-both": "8cd7a2be926750d30f46e153b3bcbfa5c03705ead6a4cdb68835a557d66975ce"
+  }
+}

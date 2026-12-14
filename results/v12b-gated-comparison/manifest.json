@@ -1,0 +1,30 @@
+{
+  "seconds": 4.75,
+  "seeds": "60191,71843",
+  "cases": [
+    "benchmarks/mirror2/t10.in",
+    "benchmarks/mirror2/t23.in",
+    "benchmarks/v12b-audit/path-decoys-a.in",
+    "benchmarks/v12b-audit/path-decoys-b.in",
+    "benchmarks/v12b-audit/path-decoys-d.in",
+    "benchmarks/v12b-audit/sparse-random.in",
+    "benchmarks/v9-holdout/t02.in",
+    "benchmarks/v9-holdout/t24.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-v12a-audit",
+      "source": "solver-v12a-audit.cpp",
+      "source_sha256": "05e7f3b62138c168b4a7749d9e95e01e59fdfac94dbc6607dd4a04e719c4c46b",
+      "binary_sha256": "d21963b85afdc420f903dff7fd86406bf08da6743cbec0fff19b47759e1bba2f",
+      "env": {}
+    },
+    {
+      "name": "solver-v12b-gated-audit",
+      "source": "solver-v12b-gated-audit.cpp",
+      "source_sha256": "fdc2312d6a30a096748b6c08cc57632ced2892749b7bd4735a6a4d3f4d402195",
+      "binary_sha256": "cf84b610b5e12ec18a87594e66d22d03bcc5cb9d8cebbb12f9124862d1385c88",
+      "env": {}
+    }
+  ]
+}

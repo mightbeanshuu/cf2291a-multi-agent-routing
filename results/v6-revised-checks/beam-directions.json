@@ -1,0 +1,106 @@
+{
+  "binary": "bin/blockbeam-check",
+  "binary_sha256": "ac6e39ebf583d8aedae97904a1ba83904346b48b4c838fff16f3c9b57f63a52c",
+  "cases": [
+    {
+      "family": "random",
+      "block_length": 2,
+      "valid": true,
+      "official_score": 47.9106010372,
+      "score_difference": 4.403943876241101e-11,
+      "telemetry": {
+        "valid": true,
+        "score": 47.9106,
+        "initial_score": 35.1538,
+        "construction_score": 47.6314,
+        "cost": 76259624727,
+        "budget": 116713897605,
+        "trials": 2901471,
+        "legal": 2834268,
+        "accepted": 31824,
+        "improvements": 9,
+        "beam_passes": 165,
+        "beam_trials": 1948655,
+        "beam_gains": 0,
+        "cost_optimal_start": false,
+        "exact": false,
+        "seconds": 1.16857
+      }
+    },
+    {
+      "family": "random",
+      "block_length": 3,
+      "valid": true,
+      "official_score": 48.0928939609,
+      "score_difference": 1.2946088645549025e-11,
+      "telemetry": {
+        "valid": true,
+        "score": 48.0929,
+        "initial_score": 35.1538,
+        "construction_score": 47.6314,
+        "cost": 75399410228,
+        "budget": 116713897605,
+        "trials": 3392816,
+        "legal": 3325229,
+        "accepted": 31958,
+        "improvements": 13,
+        "beam_passes": 143,
+        "beam_trials": 2433342,
+        "beam_gains": 0,
+        "cost_optimal_start": false,
+        "exact": false,
+        "seconds": 1.16625
+      }
+    },
+    {
+      "family": "dense",
+      "block_length": 2,
+      "valid": true,
+      "official_score": 34.1563441373,
+      "score_difference": 1.1866063687193673e-12,
+      "telemetry": {
+        "valid": true,
+        "score": 34.1563,
+        "initial_score": 27.394,
+        "construction_score": 27.394,
+        "cost": 82790406469,
+        "budget": 99561203544,
+        "trials": 2577219,
+        "legal": 645542,
+        "accepted": 16195,
+        "improvements": 36,
+        "beam_passes": 396,
+        "beam_trials": 450125,
+        "beam_gains": 0,
+        "cost_optimal_start": false,
+        "exact": false,
+        "seconds": 1.16544
+      }
+    },
+    {
+      "family": "dense",
+      "block_length": 3,
+      "valid": true,
+      "official_score": 34.1563441373,
+      "score_difference": 1.1866063687193673e-12,
+      "telemetry": {
+        "valid": true,
+        "score": 34.1563,
+        "initial_score": 27.394,
+        "construction_score": 27.394,
+        "cost": 82790406469,
+        "budget": 99561203544,
+        "trials": 2612751,
+        "legal": 686582,
+        "accepted": 16613,
+        "improvements": 36,
+        "beam_passes": 378,
+        "beam_trials": 491273,
+        "beam_gains": 0,
+        "cost_optimal_start": false,
+        "exact": false,
+        "seconds": 1.16527
+      }
+    }
+  ]
+}

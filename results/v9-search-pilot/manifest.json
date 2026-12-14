@@ -1,0 +1,33 @@
+{
+  "seconds": 4.45,
+  "seeds": [
+    71231
+  ],
+  "cases": [
+    "benchmarks/mirror2/t01.in",
+    "benchmarks/mirror2/t03.in",
+    "benchmarks/mirror2/t05.in",
+    "benchmarks/mirror2/t06.in",
+    "benchmarks/mirror2/t10.in",
+    "benchmarks/mirror2/t13.in",
+    "benchmarks/mirror2/t18.in",
+    "benchmarks/mirror2/t23.in"
+  ],
+  "configs": [
+    {
+      "name": "solver-v8-reference",
+      "source_sha256": "f40d06178dfcbc4f3fa150e87c59a0f138248792bc2b0c04aca65b8204c2afad",
+      "binary_sha256": "89710b40defddef9912018a9abf090c3ec2436b0ca7ee7a4f40fafb97282a4d2"
+    },
+    {
+      "name": "solver-v9-legal",
+      "source_sha256": "4b2767560d8a19b32b408f7121768a73dc205bfef36c0294f24864a821d8342e",
+      "binary_sha256": "d8ae96434c8d2f54e935cebef8163211b4afc4d363eb753cb9278581529dafa5"
+    },
+    {
+      "name": "solver-v9-frontier",
+      "source_sha256": "19855e9c0906610559c7a557bcc2edc5ed0478b5aa40c5ed3816ba9418185788",
+      "binary_sha256": "5de53b97317c4e6d718c0ec9b204777a927178ee97ff0d131a36cdf5586dd333"
+    }
+  ]
+}

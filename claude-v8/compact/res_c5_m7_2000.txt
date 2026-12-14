@@ -1,0 +1,27 @@
+t01 FBT 0.899/0.894 x1.005  max-score 48.7484 48.7849 d=+0.0749%  rss 27/18 MB diff
+t02 FBT 1.287/1.294 x0.995  max-score 43.9457 43.9374 d=-0.0189%  rss 35/23 MB diff
+t03 FBT 1.491/1.555 x0.959  max-score 35.5310 35.6125 d=+0.2295%  rss 38/26 MB diff
+t04 FBT 0.997/0.998 x0.999  max-score 33.2744 33.2109 d=-0.1907%  rss 29/20 MB diff
+t05 FBT 1.121/1.184 x0.947  max-score 30.1574 30.1574 d=+0.0000%  rss 33/25 MB SAME
+t06 FBT 1.100/1.106 x0.995  max-score 40.5550 40.5025 d=-0.1294%  rss 41/28 MB diff
+t07 FBT 0.094/0.115 x0.821  max-score 32.7215 32.7215 d=+0.0000%  rss 10/6 MB SAME
+t08 FBT 0.688/0.719 x0.957  max-score 40.0043 40.0216 d=+0.0433%  rss 26/17 MB diff
+t09 FBT 1.028/1.087 x0.946  max-score 29.4485 29.4485 d=+0.0000%  rss 33/21 MB diff
+t10 FBT 1.656/1.637 x1.012  max-score 37.5775 37.7337 d=+0.4157%  rss 44/31 MB diff
+t11 FBT 0.731/0.731 x1.000  max-score 47.9380 47.9380 d=+0.0000%  rss 23/15 MB diff
+t12 FBT 1.026/1.089 x0.942  max-score 27.5243 27.5243 d=+0.0000%  rss 33/23 MB SAME
+t13 NOBEAM
+t14 FBT 1.154/1.166 x0.990  max-score 46.5059 46.4387 d=-0.1445%  rss 29/25 MB diff
+t15 FBT 1.783/1.795 x0.993  max-score 44.1977 44.3102 d=+0.2546%  rss 38/27 MB diff
+t16 FBT 0.381/0.392 x0.972  max-score 36.2848 36.2848 d=+0.0000%  rss 20/14 MB SAME
+t17 FBT 1.247/1.315 x0.948  max-score 33.5632 33.6014 d=+0.1137%  rss 34/24 MB diff
+t18 FBT 1.468/1.499 x0.980  max-score 30.4431 30.4463 d=+0.0104%  rss 40/26 MB diff
+t19 FBT 0.559/0.545 x1.026  max-score 40.1018 40.0910 d=-0.0269%  rss 26/18 MB diff
+t20 FBT 0.001/0.000 x1.500  max-score 28.5925 28.5925 d=+0.0000%  rss 5/3 MB SAME
+t21 FBT 0.826/0.855 x0.966  max-score 40.5444 40.5583 d=+0.0343%  rss 26/17 MB diff
+t22 FBT 1.318/1.329 x0.992  max-score 30.1979 30.1411 d=-0.1881%  rss 33/23 MB diff
+t23 FBT 1.381/1.369 x1.009  max-score 36.7956 36.7030 d=-0.2515%  rss 44/33 MB diff
+t24 FBT 0.139/0.151 x0.920  max-score 49.0133 49.0133 d=+0.0000%  rss 10/7 MB SAME
+t25 FBT 1.147/1.194 x0.960  max-score 27.0994 27.0994 d=+0.0000%  rss 38/26 MB SAME
+CALLS 68 mean d +0.0102% +- 0.0134 (SE)  mean|d| 0.0507%
+TOTAL n=24 identical 7  geomean beam speedup x0.988  mean d +0.0094%  mean|d| 0.0886%

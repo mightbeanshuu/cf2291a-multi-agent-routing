@@ -224,6 +224,7 @@ int main(){
         for(int u=0;u<n;u++){ vector<int> v; for(int x=0;x<n;x++) if(x!=u) v.push_back(x); int K2=min((int)v.size(),60); partial_sort(v.begin(),v.begin()+K2,v.end(),[&](int a,int b){return Wm[(size_t)u*n+a]>Wm[(size_t)u*n+b];}); v.resize(K2); cand[u]=v; }
         for(int r=0;r<min(n,20);r++) cand[n].push_back(byRank[r]);
         bool recomb = pop && rep==nrep-1 && pool.size()>=2; bp.C=baseC;
+        if(getenv("FGAMS")){ vector<double> gl; string gs=getenv("FGAMS"); size_t st2=0; while(st2<gs.size()){ size_t e=gs.find(',',st2); if(e==string::npos) e=gs.size(); gl.push_back(atof(gs.substr(st2,e-st2).c_str())); st2=e+1; } gamOverride=gl[min((size_t)rep,gl.size()-1)]; }
         if(getenv("FPARENTS") || recomb){ string ps=getenv("FPARENTS")?getenv("FPARENTS"):""; vector<vector<int>> par=pool; size_t st=0; while(st<ps.size()){ size_t e=ps.find(',',st); if(e==string::npos) e=ps.size(); string fn=ps.substr(st,e-st); st=e+1;
                 FILE* f=fopen(fn.c_str(),"r"); vector<int> o(n); for(int i=0;i<n;i++){ if(fscanf(f,"%d",&o[i])!=1) break; o[i]--; } fclose(f); par.push_back(o); }
             int X=getenv("FX")?atoi(getenv("FX")):2;

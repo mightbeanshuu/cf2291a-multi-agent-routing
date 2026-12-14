@@ -16,7 +16,7 @@ void prepRank(){
 
 #define KMAX 120
 struct BState { double val; double gpen; int last; int ns, nh; int par; uint64_t h; double sO, sP; uint16_t St[KMAX+2]; uint16_t Ah[KMAX+2]; };
-vector<int> forcedAt, winList; double beta=0; int maxAhead=100000, maxBehind=100000; vector<int> incPos; double rho=0; vector<double> piv;
+double gamOverride=-1; vector<int> forcedAt, winList; double beta=0; int maxAhead=100000, maxBehind=100000; vector<int> incPos; double rho=0; vector<double> piv;
 vector<int> beamSearch(const BeamParams& bp, const vector<double>& Wm, const vector<vector<int>>& cand, const vector<int>& tl_, const vector<int>& th_){
     int W=bp.W; int KM=min(bp.AMAX,KMAX);
     vector<uint64_t> zob(n); mt19937_64 zr(777); for(auto& z:zob) z=zr();
@@ -25,7 +25,7 @@ vector<int> beamSearch(const BeamParams& bp, const vector<double>& Wm, const vec
     BState s0; s0.val=0; s0.gpen=0; s0.last=-1; s0.ns=0; s0.nh=0; s0.par=-1; s0.h=0; s0.sO=0; s0.sP=0; cur.push_back(s0);
     vector<vector<pair<int,int>>> hist(n);
     struct Ch { double val; double key; double gpen; int par; int x; uint64_t h; };
-    double gam=getenv("FGAM")?atof(getenv("FGAM")):0.0; double Obar=POr[n]/n;
+    double gam= gamOverride>=0? gamOverride : (getenv("FGAM")?atof(getenv("FGAM")):0.0); double Obar=POr[n]/n;
     vector<Ch> ch; ch.reserve((size_t)W*(bp.C+bp.D+8));
     double invB=bp.mu/(double)Bud; double gk=gam*Obar*invB;
     vector<int> cx; cx.reserve(128);

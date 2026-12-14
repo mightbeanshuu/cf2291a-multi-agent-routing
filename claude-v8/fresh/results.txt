@@ -26,3 +26,84 @@
 ## v1 pipeline (fresh_v1.cpp: auto-width beam x3 reps with damped lam, then Or-opt LS + DP K=10), 1.85 s, all valid:
   mirror9 -1.549% (se .303) W/L 0/23 (2 ties: t07,t20); copies -1.527%; lpd10 -1.542%; ms7e -6.10%; ALL -1.956% total 1546.39 vs 1577.44
   closest: t08 -0.16, t24 -0.14, t16 -0.17, t21 -0.23, t13 -0.48, t25 -0.44, t11 -0.57. worst: sparse-S t10/t23 -4..-7%, t06 -4.8%.
+
+## Step 4: more beam variants (all small / noisy, +-0.2%)
+- full candidate lists (C=60), lookahead bonus, rank-band limits (ahead/behind), reverse-direction beam (instance reversal:
+  swap O<->pin, transpose S,R, mirror windows, flip precedence), windowed forced-context beam LNS (L=40..80): none closes the gap.
+- Population + recombination (fwd, rev, fwd, rev beams, then a wider beam restricted to the pool's edges + top-3): +0.19% vs v1
+  (29 W / 12 L paired vs v1).
+- t10 sparse-S family: base cost/B 0.671 vs mine 0.706 (inversion overpay); gam=30 better there, gam=6 better on t01: instance-dependent.
+## Black-box observations of the baseline (ROUTE_SECONDS sweeps, /usr/bin/time -l), t01:
+- 1 ms output = 0.15 s output = 48.119 (fast constructor already = my W=1000 beam in 0.3 s).
+- 0.15 s -> 0.3 s -> 1.85 s: each step changes ~half of the edges (129/274 common), mean displacement ~15, max ~100-127
+  => the improvement phase rebuilds whole solutions (global), it is not a local search. RSS grows 12 MB (0.3 s) -> 47 (0.6)
+  -> 70 (1.0) -> 82 (1.3) -> 90 MB (1.85 s), t13: 130 MB: consistent with a progressively wider / repeated global construction
+  with large per-depth storage. Results depend on wall time (not seed: ROUTE_SEED 1..6 identical).
+
+## FINAL (final.cpp, single file 62.6 KB, defaults built in; ROUTE_SECONDS sets time, default 4.5 for judge)
+pipeline: EDF/Smith construction -> 4 auto-width beams (fwd/rev alternating, damped lam update, straggler-debt gam=6)
+          -> recombination beam over pool edges + top-3 -> Or-opt LS (exact log delta) -> Balas-Simonetti DP K=10 descent
+          -> safety net (EDF + DP with rising cost weight). All 44 outputs valid (local_scorer). RSS <= 34 MB.
+Paired at 1.85 s each vs baseline (pf9/base), score per instance in s_final.txt / base_scores.txt:
+copies_a09_2       base 28.82119 new 28.45158  -1.282%
+copies_a09_3       base 29.08212 new 28.68212  -1.375%
+copies_a09_4       base 29.18990 new 28.74770  -1.515%
+copies_a09_6       base 29.23703 new 28.91949  -1.086%
+copies_a22_1       base 30.22729 new 29.67564  -1.825%
+copies_a22_2       base 29.47303 new 29.06539  -1.383%
+copies_a22_3       base 29.62532 new 29.20283  -1.426%
+copies_a22_4       base 29.78708 new 29.35419  -1.453%
+copies_a22_5       base 29.74380 new 29.23742  -1.702%
+copies_a22_6       base 29.53709 new 29.22961  -1.041%
+lpd10_t01a         base 48.54240 new 47.91906  -1.284%
+lpd10_t03a         base 35.55700 new 34.84560  -2.001%
+lpd10_t14a         base 46.15794 new 45.75845  -0.865%
+lpd10_t15a         base 43.85144 new 43.13178  -1.641%
+lpd10_t17a         base 33.48017 new 32.80907  -2.004%
+mirror9_t01        base 48.85038 new 48.26523  -1.198%
+mirror9_t02        base 44.23903 new 43.60699  -1.429%
+mirror9_t03        base 35.75200 new 35.10342  -1.814%
+mirror9_t04        base 33.14462 new 32.61787  -1.589%
+mirror9_t05        base 30.35108 new 30.11538  -0.777%
+mirror9_t06        base 40.74190 new 39.01634  -4.235%
+mirror9_t07        base 33.10761 new 33.10761  +0.000%
+mirror9_t08        base 40.73003 new 40.64605  -0.206%
+mirror9_t09        base 33.90058 new 33.52820  -1.098%
+mirror9_t10        base 37.71530 new 36.14793  -4.156%
+mirror9_t11        base 47.87096 new 47.62676  -0.510%
+mirror9_t12        base 27.86047 new 27.79165  -0.247%
+mirror9_t13        base 27.16163 new 27.08116  -0.296%
+mirror9_t14        base 46.42583 new 45.86342  -1.211%
+mirror9_t15        base 44.09537 new 43.22894  -1.965%
+mirror9_t16        base 36.59547 new 36.58717  -0.023%
+mirror9_t17        base 33.63199 new 32.89152  -2.202%
+mirror9_t18        base 30.56166 new 30.14217  -1.373%
+mirror9_t19        base 40.37129 new 39.05021  -3.272%
+mirror9_t20        base 26.98629 new 26.98629  +0.000%
+mirror9_t21        base 41.22905 new 41.08481  -0.350%
+mirror9_t22        base 34.97050 new 34.41801  -1.580%
+mirror9_t23        base 36.79493 new 35.03864  -4.773%
+mirror9_t24        base 48.76349 new 48.69316  -0.144%
+mirror9_t25        base 27.42440 new 27.37879  -0.166%
+ms7e_t10_e1        base 37.17997 new 35.37757  -4.848%
+ms7e_t10_e2        base 37.05800 new 35.10449  -5.271%
+ms7e_t23_e1        base 35.78270 new 33.67511  -5.890%
+ms7e_t23_e2        base 35.83119 new 33.55210  -6.361%
+mirror9 mean -1.385% se 0.280 n 25 W/L 0/23
+copies mean -1.409% se 0.077 n 10 W/L 0/10
+lpd10 mean -1.559% se 0.219 n 5 W/L 0/5
+ms7e mean -5.592% se 0.334 n 4 W/L 0/4
+ALL mean -1.793% se 0.245 n 44 W/L 0/42 total base 1577.441 new 1548.757
+SUMMARY
+- Does NOT beat the baseline: ALL -1.79% (se 0.25), 0 wins / 42 losses / 2 ties; mirror9 -1.39%, faith copies -1.41%, lpd10 -1.56%, ms7e -5.59%.
+- Closest (where the problem is most constrained): tight windows t07/t20 exact tie (both methods likely optimal), t16 -0.02%, t24 -0.14%
+  (with 6 s my solver reaches 36.5953/48.7625 = baseline values), budget-tight t25 -0.17%, t12 -0.25%, S-R-correlated t13 -0.30%, low-R t08 -0.21%, t21 -0.35%.
+- Worst: sparse/skewed S (t06, t10, t19, t23, ms7e) -3..-6%: there good paths jump median ~50 Smith ranks and my beam overpays inversion cost.
+- Structure learned: objective = ATSP adjacency weights (lam*S - 0.002R, lam=1/(Q+G); R=1 ~ 77 S-units on t01) + a rank-one
+  Linear Ordering cost (= 1||sum w_j C_j, Smith ratio O/pin) that is exactly "Smith cost + sum of pairwise inversion penalties".
+  Good answers sit at w~84/edge and pay only ~2.3 S-units/edge of inversions; they are deep local optima for every local operator
+  I tried (or-opt any distance, or-3opt any block lengths, 2-segment exchange, BS-DP K<=13, chain-level DP, R&R, ILS-DP, SA),
+  including the baseline's own 1 ms construction. So the remaining headroom (+0.5% leaders) is in the GLOBAL constructor
+  (better beam evaluation / guidance), not in local search. My beam's measurable defect vs baseline: same edge quality per decile,
+  but ~40% more inversion cost (extra inversions at rank distance 20-80+) and a weak last decile (end-game leftovers);
+  forcing the baseline's prefix into my beam shows it is pruned at depth 3-5 (57 S-units behind greedy best), i.e. myopia.

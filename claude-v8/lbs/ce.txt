@@ -1,0 +1,2 @@
+{"valid":true,"score":37.1461}
+CHKK n 1474026 mean|err| 0.00123 mean err -0.00122 max 0.00532 | mean key range of kept per level 0.00257 | sd err 0.000515 | within-level sd 0.000504

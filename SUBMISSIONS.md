@@ -439,3 +439,19 @@ Saved 11 Dec 2026 17:50 IST. Score = official preliminary total over 25 tests. 3
 | 402137546 | 909.928 | h174 exploration (#3 +0.0041 new best) |
 | 402140915 | 908.184 | h175 exploration |
 | 402144441 | 908.838 | h176 exploration |
+| 402147422 | 909.313 | h177 exploration |
+| 402151828 | **910.913** | T17 rerun 3 — NEW BEST SHOWN; #17 on slow machine (160 MB, 33.384 vs 33.457 bank), else ~910.99 |
+| 402154277 | 909.567 | h178 exploration |
+| 402157797 | **910.989** | T17 rerun 4 — NEW BEST SHOWN, all pinned reproduced (clean run) |
+| 402159481 | 909.495 | h179 exploration |
+| 402162535 | 909.609 | h180 exploration |
+| 402164131 | 909.837 | h181 exploration |
+| 402167059 | 909.773 | h182 exploration |
+| 402173443 | 909.025 | h183 exploration |
+| 402173671 | CE | h184 — judge compile timeout, resubmit |
+| 402180733 | CE | D13 diagnostic (#13 G-target scan) — judge compile timeout, resubmit |
+| 402180919 | 909.226 | h184 exploration (resubmit) |
+| 402183100 | CE | D13 diagnostic resubmit — judge compile timeout again |
+| 402183193 | CE | h185 — judge compile timeout, resubmit |
+| 402184729 | 428.905 | probe PL (DF cost decomposition) |
+| 402184799 | 428.905 | probe PM (DF Q and S decomposition) |

@@ -1,0 +1,127 @@
+== lpd10_t15a 1.85 B | scorer points: 43.7679229657
+RESULT start=43.767923 final=43.767923 pct=+0.0000 imps=0 rejExact=0 passes=3 t=30.1 lastImp=0.00 evalsA=0 evalsB=359172072 feas=1
+REPAIRNODES 219390
+WHY budget=0 window=6819 prec=91
+POSINFEAS 6910 maxClosedLinGain 92.981 (W units; kC=6.336e-09)
+DEPTHS
+TOPIMP
+== lpd10_t15a 4.7 B | scorer points: 43.8104852172
+RESULT start=43.810485 final=43.810485 pct=+0.0000 imps=0 rejExact=0 passes=4 t=30.0 lastImp=0.00 evalsA=0 evalsB=346764516 feas=1
+REPAIRNODES 194567
+WHY budget=0 window=3984 prec=71
+POSINFEAS 4055 maxClosedLinGain 60.304 (W units; kC=6.320e-09)
+DEPTHS
+TOPIMP
+== lpd10_t15a smith B | scorer points: 42.9597514573
+RESULT start=22.585737 final=42.959751 pct=+90.2074 imps=291 rejExact=0 passes=7 t=30.0 lastImp=27.28 evalsA=0 evalsB=354036604 feas=1
+REPAIRNODES 162925
+WHY budget=0 window=55684 prec=1162
+POSINFEAS 56846 maxClosedLinGain 1521.628 (W units; kC=6.282e-09)
+DEPTHS d1:90 d2:88 d3:61 d4:29 d5:13 d6:10
+TOPIMP [d6 span104 dF2.54e-02] [d5 span29 dF2.18e-02] [d4 span40 dF2.05e-02] [d4 span61 dF1.92e-02] [d3 span64 dF1.38e-02] [d3 span46 dF1.27e-02] [d4 span56 dF1.11e-02] [d2 span34 dF1.06e-02]
+== lpd10_t01a 1.85 B | scorer points: 48.5423989847
+RESULT start=48.542399 final=48.542399 pct=+0.0000 imps=0 rejExact=0 passes=4 t=30.2 lastImp=0.00 evalsA=0 evalsB=344202956 feas=1
+REPAIRNODES 262535
+WHY budget=0 window=18602 prec=0
+POSINFEAS 18602 maxClosedLinGain 99.689 (W units; kC=7.996e-09)
+DEPTHS
+TOPIMP
+== lpd10_t01a 4.7 B | scorer points: 48.5423989847
+RESULT start=48.542399 final=48.542399 pct=+0.0000 imps=0 rejExact=0 passes=4 t=30.1 lastImp=0.00 evalsA=0 evalsB=340601578 feas=1
+REPAIRNODES 259628
+WHY budget=0 window=18304 prec=0
+POSINFEAS 18304 maxClosedLinGain 99.689 (W units; kC=7.996e-09)
+DEPTHS
+TOPIMP
+== lpd10_t01a smith B | scorer points: 47.4394033043
+RESULT start=27.830173 final=47.439403 pct=+70.4603 imps=173 rejExact=0 passes=5 t=30.0 lastImp=29.84 evalsA=0 evalsB=324187303 feas=1
+REPAIRNODES 171530
+WHY budget=0 window=113498 prec=390
+POSINFEAS 113888 maxClosedLinGain 1228.107 (W units; kC=7.959e-09)
+DEPTHS d1:77 d2:39 d3:31 d4:16 d5:7 d6:2 d7:1
+TOPIMP [d4 span44 dF2.38e-02] [d4 span63 dF2.27e-02] [d4 span95 dF1.93e-02] [d5 span56 dF1.90e-02] [d6 span46 dF1.90e-02] [d3 span62 dF1.86e-02] [d4 span136 dF1.70e-02] [d4 span66 dF1.48e-02]
+== ms7e_t10_e1 1.85 B | scorer points: 36.8998944369
+RESULT start=36.899894 final=36.899894 pct=+0.0000 imps=0 rejExact=0 passes=3 t=30.1 lastImp=0.00 evalsA=0 evalsB=317312983 feas=1
+REPAIRNODES 207006
+WHY budget=0 window=85812 prec=0
+POSINFEAS 85812 maxClosedLinGain 358.648 (W units; kC=3.446e-09)
+DEPTHS
+TOPIMP
+== ms7e_t10_e1 4.7 B | scorer points: 37.4200462289
+RESULT start=37.420046 final=37.420046 pct=+0.0000 imps=0 rejExact=0 passes=3 t=30.2 lastImp=0.00 evalsA=0 evalsB=342110098 feas=1
+REPAIRNODES 249568
+WHY budget=0 window=117590 prec=0
+POSINFEAS 117590 maxClosedLinGain 292.073 (W units; kC=3.459e-09)
+DEPTHS
+TOPIMP
+== ms7e_t10_e1 smith B | scorer points: 33.4019155696
+RESULT start=2.107265 final=33.401916 pct=+1485.0838 imps=348 rejExact=0 passes=6 t=30.0 lastImp=27.30 evalsA=0 evalsB=356924094 feas=1
+REPAIRNODES 163751
+WHY budget=0 window=174901 prec=1188
+POSINFEAS 176089 maxClosedLinGain 1387.353 (W units; kC=3.262e-09)
+DEPTHS d1:217 d2:83 d3:36 d4:8 d5:3 d6:1
+TOPIMP [d4 span132 dF1.51e-01] [d3 span60 dF1.46e-01] [d2 span28 dF1.26e-01] [d3 span55 dF8.17e-02] [d3 span44 dF8.00e-02] [d1 span12 dF6.76e-02] [d1 span7 dF6.31e-02] [d2 span23 dF5.78e-02]
+== ms7e_t23_e1 1.85 B | scorer points: 35.9676907302
+RESULT start=35.967691 final=35.967691 pct=+0.0000 imps=0 rejExact=0 passes=3 t=30.1 lastImp=0.00 evalsA=0 evalsB=340369147 feas=1
+REPAIRNODES 242777
+WHY budget=0 window=97840 prec=0
+POSINFEAS 97840 maxClosedLinGain 262.939 (W units; kC=3.672e-09)
+DEPTHS
+TOPIMP
+== ms7e_t23_e1 4.7 B | scorer points: 35.9868288102
+RESULT start=35.986829 final=35.986829 pct=+0.0000 imps=0 rejExact=0 passes=3 t=30.1 lastImp=0.00 evalsA=0 evalsB=343102356 feas=1
+REPAIRNODES 228973
+WHY budget=0 window=86949 prec=0
+POSINFEAS 86949 maxClosedLinGain 238.855 (W units; kC=3.662e-09)
+DEPTHS
+TOPIMP
+== ms7e_t23_e1 smith B | scorer points: 32.0248030705
+RESULT start=2.726442 final=32.024803 pct=+1074.6007 imps=312 rejExact=0 passes=5 t=30.0 lastImp=29.79 evalsA=0 evalsB=295206533 feas=1
+REPAIRNODES 142333
+WHY budget=0 window=163536 prec=880
+POSINFEAS 164416 maxClosedLinGain 1348.806 (W units; kC=3.480e-09)
+DEPTHS d1:179 d2:85 d3:39 d4:4 d5:4 d6:1
+TOPIMP [d6 span51 dF1.98e-01] [d4 span63 dF1.81e-01] [d5 span75 dF9.99e-02] [d2 span69 dF7.85e-02] [d2 span50 dF5.47e-02] [d2 span24 dF5.33e-02] [d2 span45 dF4.96e-02] [d3 span73 dF4.54e-02]
+== nowin_a01 1.85 B | scorer points: 49.2291649043
+RESULT start=49.222187 final=49.229165 pct=+0.0142 imps=1 rejExact=0 passes=6 t=2.2 lastImp=0.14 evalsA=0 evalsB=26798461 feas=1
+REPAIRNODES 0
+WHY budget=0 window=0 prec=0
+POSINFEAS 0 maxClosedLinGain 5.449 (W units; kC=8.029e-09)
+DEPTHS d1:1
+TOPIMP [d1 span13 dF1.42e-04]
+== nowin_a01 4.7 B | scorer points: 49.2383933858
+RESULT start=49.209618 final=49.238393 pct=+0.0585 imps=2 rejExact=0 passes=6 t=1.3 lastImp=0.06 evalsA=0 evalsB=15295392 feas=1
+REPAIRNODES 0
+WHY budget=0 window=0 prec=0
+POSINFEAS 0 maxClosedLinGain 14.509 (W units; kC=8.069e-09)
+DEPTHS d4:1 d6:1
+TOPIMP [d4 span130 dF3.75e-04] [d6 span85 dF2.09e-04]
+== nowin_a01 smith B | scorer points: 48.9542503401
+RESULT start=24.454604 final=48.954250 pct=+100.1842 imps=135 rejExact=0 passes=9 t=8.5 lastImp=3.27 evalsA=0 evalsB=87463265 feas=1
+REPAIRNODES 0
+WHY budget=0 window=0 prec=0
+POSINFEAS 0 maxClosedLinGain 1405.976 (W units; kC=8.050e-09)
+DEPTHS d1:6 d2:4 d3:19 d4:19 d5:28 d6:57 d7:1 d8:1
+TOPIMP [d6 span63 dF5.62e-02] [d6 span108 dF4.79e-02] [d6 span57 dF4.78e-02] [d6 span89 dF4.44e-02] [d6 span76 dF4.00e-02] [d6 span159 dF3.90e-02] [d6 span123 dF3.54e-02] [d6 span123 dF3.16e-02]
+== nowin_a15 1.85 B | scorer points: 44.5826346886
+RESULT start=44.576600 final=44.582635 pct=+0.0135 imps=1 rejExact=0 passes=6 t=4.3 lastImp=0.09 evalsA=0 evalsB=48621207 feas=1
+REPAIRNODES 0
+WHY budget=0 window=0 prec=0
+POSINFEAS 0 maxClosedLinGain 8.010 (W units; kC=6.379e-09)
+DEPTHS d2:1
+TOPIMP [d2 span74 dF1.35e-04]
+== nowin_a15 4.7 B | scorer points: 44.5842746506
+RESULT start=44.581395 final=44.584275 pct=+0.0065 imps=2 rejExact=0 passes=6 t=6.1 lastImp=0.13 evalsA=0 evalsB=69313222 feas=1
+REPAIRNODES 0
+WHY budget=0 window=0 prec=0
+POSINFEAS 0 maxClosedLinGain 2.554 (W units; kC=6.376e-09)
+DEPTHS d2:1 d4:1
+TOPIMP [d4 span99 dF4.30e-05] [d2 span66 dF2.16e-05]
+== nowin_a15 smith B | scorer points: 44.2589929863
+RESULT start=20.226383 final=44.258993 pct=+118.8181 imps=205 rejExact=0 passes=11 t=15.6 lastImp=5.05 evalsA=0 evalsB=177301389 feas=1
+REPAIRNODES 0
+WHY budget=0 window=0 prec=0
+POSINFEAS 0 maxClosedLinGain 1550.714 (W units; kC=6.369e-09)
+DEPTHS d1:4 d2:15 d3:22 d4:33 d5:49 d6:81 d7:1
+TOPIMP [d6 span98 dF4.07e-02] [d6 span100 dF3.77e-02] [d6 span115 dF3.57e-02] [d6 span165 dF3.38e-02] [d6 span137 dF3.20e-02] [d6 span165 dF3.18e-02] [d6 span105 dF3.01e-02] [d6 span132 dF2.86e-02]
+DONE

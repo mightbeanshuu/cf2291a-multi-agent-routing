@@ -1,0 +1,11 @@
+slope start 61.0
+scan 15 -> score 27.7018 realisedG/link 81.2
+scan 25 -> score 29.3536 realisedG/link 71.6
+scan 35 -> score 30.1704 realisedG/link 64.2
+scan 45 -> score 30.5549 realisedG/link 58.6
+scan 55 -> score 30.6736 realisedG/link 53.3
+scan 65 -> score 30.5637 realisedG/link 49.0
+scan 75 -> score 30.3608 realisedG/link 45.8
+scan 85 -> score 30.2140 realisedG/link 43.7
+secant end 53.3
+{"valid":true,"score":30.7819}

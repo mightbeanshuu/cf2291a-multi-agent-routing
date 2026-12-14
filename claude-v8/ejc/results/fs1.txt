@@ -1,0 +1,2 @@
+lpd10_t15a FEASSTEP RESULT start=43.810485 final=43.810485 pct=+0.0000 imps=0 rejExact=0 passes=5 t=1.9 lastImp=0.00 evalsA=0 evalsB=24436465 feas=1
+ms7e_t10_e1 FEASSTEP RESULT start=37.420046 final=37.420046 pct=+0.0000 imps=0 rejExact=0 passes=5 t=1.0 lastImp=0.00 evalsA=0 evalsB=11011905 feas=1

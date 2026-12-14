@@ -1,0 +1,3 @@
+round 0 W 5060 score 43.70036 best 43.70036
+round 1 W 5437 score 43.72815 best 43.72815
+{"valid":true,"score":43.7281}

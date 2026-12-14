@@ -1,0 +1,2 @@
+{"valid":true,"score":35.5377}
+DEDUP dups 211140 flips 0

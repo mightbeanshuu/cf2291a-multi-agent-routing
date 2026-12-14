@@ -1,0 +1,47 @@
+{
+  "source": "releases/T16/submission.cpp",
+  "sha256": "129a9dd0868580eab4155af2ddb2034fda7e3b029e25052c3089381fac67c2b3",
+  "bytes": 65062,
+  "official_submission": {
+    "id": 402094755,
+    "contestId": 2291,
+    "creationTimeSeconds": 1797245715,
+    "relativeTimeSeconds": 518115,
+    "problem": {
+      "contestId": 2291,
+      "index": "A",
+      "name": "Multi-Agent Collaboration Routing",
+      "type": "PROGRAMMING",
+      "tags": []
+    },
+    "author": {
+      "contestId": 2291,
+      "participantId": 251747135,
+      "members": [
+        {
+          "handle": "freakycoder_151"
+        }
+      ],
+      "participantType": "CONTESTANT",
+      "ghost": false,
+      "startTimeSeconds": 1796727600
+    },
+    "programmingLanguage": "C++23 (GCC 14-64, msys2)",
+    "verdict": "PARTIAL",
+    "testset": "TESTS",
+    "passedTestCount": 25,
+    "timeConsumedMillis": 4734,
+    "memoryConsumedBytes": 100368384,
+    "points": 910.89
+  },
+  "source_attribution": "Local release header/spec, SUBMISSIONS.md and FINDINGS.md associate this source with 402094755. Its body matches releases/harvest/T16.cpp byte-for-byte; only header differs. Source was not obtained from the official page.",
+  "official_api_url": "https://codeforces.com/api/contest.status?contestId=2291&from=1&count=5000",
+  "score_scope": "Recorded preliminary 25-test result, not guaranteed on repeated runs or fresh final tests.",
+  "verified_copy": "releases/T16-verified/submission.cpp",
+  "verified_copy_sha256": "129a9dd0868580eab4155af2ddb2034fda7e3b029e25052c3089381fac67c2b3",
+  "local_checks": 5,
+  "all_local_checks_valid": true,
+  "max_local_cpu_seconds": 4.734192999999999,
+  "target_910_achieved": true,
+  "target_912_achieved": false
+}

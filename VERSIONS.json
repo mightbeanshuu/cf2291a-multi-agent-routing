@@ -232,5 +232,18 @@
     "displayed_score": 907.236,
     "repeat_displayed_score": 906.914,
     "manifest": "releases/v14s3-verified/manifest.json"
+  },
+  {
+    "name": "T16-verified",
+    "source": "releases/T16-verified/submission.cpp",
+    "sha256": "129a9dd0868580eab4155af2ddb2034fda7e3b029e25052c3089381fac67c2b3",
+    "status": "Official API score verified; exact local release preserved and smoke-tested",
+    "displayed_score": 910.89,
+    "submission_ids": [
+      402094755
+    ],
+    "max_official_ms": 4734,
+    "passed_tests": 25,
+    "manifest": "releases/T16-verified/manifest.json"
   }
 ]

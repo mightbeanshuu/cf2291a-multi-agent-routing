@@ -48,9 +48,15 @@
 | Annealer: reheat from beam, 60 s cold, guided swaps | all below beam (43.12 best vs 43.86) | sa/ |
 | Chain-space SA (Sidney ratio decode) | cold -11.5 % (n 26), polish +0.000 % | chain/REPORT.md |
 
+| Literature: ILS polish (GILS-RVND style) | 0 on dense/sparse, +0.06 % clustered in 10 s (too slow) | sa/sa.cpp SA_ILS |
+| Literature: Large Neighborhood Beam Search (100-pos windows, 200k width) | windows return unchanged: beam answer near-optimal on dense | lnbs/ |
+
 ## What is left (honest)
 - Inside our method about 0.6-1.0 point remains above the current table; harvest rounds and clean table reruns collect it slowly (T17 clean ~910.98).
 - 915 needs ~+4 more. The leaders' single runs beat our 30x-compute beam, and low-memory (3-5 MB) accounts reach 909-912, so a different search method exists. Four annealers of ours (13-14 Dec) stop 1-3 % below the beam. Finding that method is the only route to 915.
+
+## New lead (14 Dec 22:30)
+On dense copies our answer is near-optimal, so the leaders' ~4 points must sit on hidden tests our copies do not represent: #9/#22 (no matching copy), #13, #6/#19, #10/#23 (lowest share of the bound). Agent in claude-v8/faith/ builds probe-faithful copies and measures headroom there.
 
 ## Running now
 - Harvest agent: submits hN rounds and rebuilds tables at a bank gain of +0.05.

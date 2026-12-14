@@ -1,3 +1,11 @@
+# 14 December 2026 — 910+ verified; 912 roadmap saved
+
+Independently fetched Codeforces API record for submission 402094755: **910.890 points**, **25 passed tests**, **4734 ms**, **100368384 bytes**. The associated local T16 source is packaged unchanged as `releases/T16-verified/submission.cpp`, SHA-256 `129a9dd0868580eab4155af2ddb2034fda7e3b029e25052c3089381fac67c2b3`. Source attribution is from local release/submission records; public source download was unavailable. Five local exact-source smoke checks passed both judges, maximum CPU 4.734193 s. Evidence: `results/T16-audit/`, release manifest.
+
+The original 910+ target is achieved. The new requested **912+ roadmap** is in `ROADMAP_912.md`; 912 itself remains unverified. No new contest submission, clipboard change, or replacement of the older solver.cpp alias was made. Historical checkpoints below are retained as history and their “910 not reached” statements are superseded by this record.
+
+---
+
 # Active continuation — target 915, 14 December 2026
 
 **915 is not verified.** Latest saved official best is **910.222**, submission **402039842**, [T6p source](releases/T6p/submission.cpp). This release uses a per-input setting table for the fixed preliminary tests, with a general fallback. The older entries below are historical. This continuation has not submitted code, replaced `solver.cpp`, or changed the clipboard.

@@ -1,0 +1,12 @@
+{
+  "baseline_official_score": 910.89,
+  "submission_id": 402094755,
+  "official_max_ms": 4734,
+  "passed_tests": 25,
+  "target": 912,
+  "gap": 1.11,
+  "target_verified": false,
+  "source": "releases/T16-verified/submission.cpp",
+  "source_sha256": "129a9dd0868580eab4155af2ddb2034fda7e3b029e25052c3089381fac67c2b3",
+  "evidence": "results/T16-audit/official-submission.json"
+}

@@ -15,7 +15,7 @@ static ll rdL() { return (ll)llround(rdD()); }
 static uint64_t rs = 88172645463325252ULL;
 static inline uint64_t xr() { rs ^= rs << 7; rs ^= rs >> 9; return rs; }
 static inline double ur() { return (xr() >> 11) * (1.0 / 9007199254740992.0); }
-static ll RJ[8];
+static ll RJ[8]; static bool FORCE=false;
 static double now() { return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count(); }
 
 int n, m; ll L, Bud;
@@ -130,7 +130,7 @@ int main() {
             dV = OX * PM - OM * PX;
         }
         double d = dl - kC * (double)dV;
-        if (d < 0 && d < T * lgt[xr() & (LT - 1)]) {RJ[2]++;return false;}
+        if (!FORCE && d < 0 && d < T * lgt[xr() & (LT - 1)]) {RJ[2]++;return false;}
         if (st.V + dV > Vmax) {RJ[3]++;return false;}
         // windows + precedence
         bool later = t > e + 1; int Ms = me - ms + 1;
@@ -181,7 +181,23 @@ int main() {
             if ((chk & ((1 << 14) - 1)) == 0) { Stat s2 = full(); if (getenv("SA_CHK") && s2.V != st.V) cerr << "MISMATCH " << st.V << " " << s2.V << "\n"; double sc = scoreOf(s2); if (sc > bestSc) bestSc = sc, bestOrd = ord; st = s2; }
         }
         it++;
-        int x = xr() % n, p = pos[x];
+        static const bool ILS = getenv("SA_ILS") != nullptr;
+        static int KW = getenv("SA_KW") ? atoi(getenv("SA_KW")) : 40, KM = getenv("SA_KM") ? atoi(getenv("SA_KM")) : 2, DI = getenv("SA_DI") ? atoi(getenv("SA_DI")) : 20000, LR = getenv("SA_LR") ? atoi(getenv("SA_LR")) : 60;
+        static long ilsLeft = 0, kicks = 0, impr = 0; static int cen = 0; static vector<int> saved; static double savedSc = -1;
+        if (ILS) {
+            T = 0;
+            if (--ilsLeft <= 0) {
+                Stat s2 = full(); double sc = scoreOf(s2);
+                if (savedSc < 0 || sc > savedSc + 1e-12) { if (savedSc >= 0 && sc > savedSc) impr++; savedSc = sc; saved = ord; if (sc > bestSc) bestSc = sc, bestOrd = ord; }
+                else { ord = saved; for (int k2 = 0; k2 < n; k2++) pos[ord[k2]] = k2; rebuildPrefix(0, n - 1); s2 = full(); }
+                st = s2; kC = (Qsum + st.G) / Bud;
+                kicks++; cen = xr() % n; FORCE = true;
+                for (int j = 0; j < KM; j++) { int s0 = cen + (int)(xr() % KW) - KW / 2; if (s0 < 0) s0 = 0; if (s0 >= n) s0 = n - 1; int e0 = min(n - 1, s0 + (int)(xr() % 6)); int t0 = s0 + (int)(xr() % KW) - KW / 2; tryMove(s0, e0, t0); }
+                FORCE = false; ilsLeft = DI;
+                if (getenv("SA_V") && (kicks % 2000) == 0) cerr << "kicks " << kicks << " impr " << impr << " sc " << savedSc << "\n";
+            }
+        }
+        int x = ILS ? ord[min(n - 1, max(0, cen + (int)(xr() % (2 * LR + 1)) - LR))] : (int)(xr() % n), p = pos[x];
         unsigned r = xr();
         static int LP = getenv("SA_LP") ? atoi(getenv("SA_LP")) : 30, LM = getenv("SA_LM") ? atoi(getenv("SA_LM")) : 64;
         int k = 1 + (r & 3) % 3; // block length 1..3

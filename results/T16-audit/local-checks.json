@@ -1,0 +1,42 @@
+[
+  {
+    "case": "sample-1.in",
+    "cpu": 0.0031450000000000002,
+    "wall": 0.719933708,
+    "valid": true,
+    "official_score": 14.0714859355,
+    "score_difference": 2.008171406941983e-11
+  },
+  {
+    "case": "sample-2.in",
+    "cpu": 0.0017239999999999994,
+    "wall": 0.006597999999999993,
+    "valid": true,
+    "official_score": 0.1836316438,
+    "score_difference": 3.545219673384281e-13
+  },
+  {
+    "case": "benchmarks/mirror7/t01.in",
+    "cpu": 4.717654,
+    "wall": 4.830149166,
+    "valid": true,
+    "official_score": 48.848177331,
+    "score_difference": 2.9693580927414587e-11
+  },
+  {
+    "case": "benchmarks/ms7e/t10_e1.in",
+    "cpu": 4.7199550000000015,
+    "wall": 5.122313125,
+    "valid": true,
+    "official_score": 37.4112303858,
+    "score_difference": 3.4148683880630415e-11
+  },
+  {
+    "case": "benchmarks/clu1/t06.in",
+    "cpu": 4.734192999999999,
+    "wall": 4.980040292,
+    "valid": true,
+    "official_score": 37.1880058665,
+    "score_difference": 1.5234036254696548e-11
+  }
+]

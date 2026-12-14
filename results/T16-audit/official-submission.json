@@ -1,0 +1,34 @@
+[
+  {
+    "id": 402094755,
+    "contestId": 2291,
+    "creationTimeSeconds": 1797245715,
+    "relativeTimeSeconds": 518115,
+    "problem": {
+      "contestId": 2291,
+      "index": "A",
+      "name": "Multi-Agent Collaboration Routing",
+      "type": "PROGRAMMING",
+      "tags": []
+    },
+    "author": {
+      "contestId": 2291,
+      "participantId": 251747135,
+      "members": [
+        {
+          "handle": "freakycoder_151"
+        }
+      ],
+      "participantType": "CONTESTANT",
+      "ghost": false,
+      "startTimeSeconds": 1796727600
+    },
+    "programmingLanguage": "C++23 (GCC 14-64, msys2)",
+    "verdict": "PARTIAL",
+    "testset": "TESTS",
+    "passedTestCount": 25,
+    "timeConsumedMillis": 4734,
+    "memoryConsumedBytes": 100368384,
+    "points": 910.89
+  }
+]

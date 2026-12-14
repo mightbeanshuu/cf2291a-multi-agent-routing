@@ -1,8 +1,8 @@
 # Codeforces 2291A — Multi-Agent Collaboration Routing
 
-Current selected source: **`releases/v14s3-verified/submission.cpp`**, also in `solver.cpp`. This is the exact source of recorded official results **907.236** and **906.914**, independently revalidated. **910+/912+ has not been reached.**
+Latest verified official result: **910.890**, submission **402094755**, 25 tests passed, maximum **4734 ms**. Ready source: **`releases/T16-verified/submission.cpp`** (byte-identical to `releases/T16/submission.cpp`). Official API evidence and the local audit are in `results/T16-audit/`. `solver.cpp` remains the earlier v14s3 source; use the T16 release explicitly for the verified 910+ version.
 
-The latest continuation ran 236 trials across six new approaches and promoted none. The most promising pilot lost 0.297487 local points in full-budget paired comparisons. All sources, results, and decisions are saved in `experiments/codex-915/manifest.json`, `results/c915-*`, and `PROGRESS.md`. Earlier work remains in `experiments/codex-912/`.
+The requested plan for the next target is saved in **[ROADMAP_912.md](ROADMAP_912.md)**. **912+ is not yet verified.** The roadmap separates measured results, failed approaches, new hypotheses, and promotion gates. Earlier experiments are retained under `experiments/codex-912/`, `codex-915/`, and `codex-918/`.
 
 ## Run
 

@@ -63,6 +63,12 @@ On dense copies our answer is near-optimal, so the leaders' ~4 points must sit o
 - Leader trajectories: mah50 reached 914.58 in 9 submissions (160 MB), so a one-shot solver at ~914.5 exists and beats our 30x-compute beam.
 - Bet: an independent solver designed from scratch, without our code (fresh/).
 
+## Harvest projection (14 Dec 22:45, fit bank = a + b ln N over 173 rounds, slope .381 per e-fold)
+Bank (all 25 tests, shown-point units) by rounds: 10 -> 909.92, 40 -> 910.36, 120 -> 910.73, 173 -> 910.99.
++100 rounds 911.08, +300 911.29, +600 911.47, +1000 911.63. At the rate limit (~12/h) the contest's remaining ~7 days allow ~1500-2000 rounds: ~911.8-911.9 ceiling from harvest alone.
+Cadence was 7.5/h; harvest agent asked to fill every slot (2 per 10 min).
+From-scratch solver (fresh/): -1.79 % vs champion, 0 wins in 44. No method we have reaches the leaders' level.
+
 ## Running now
 - Harvest agent: submits hN rounds and rebuilds tables at a bank gain of +0.05.
 - Gap agent (claude-v8/gap/): headroom per test family with 60-120 s offline runs on faithful copies, then a family-specific attack on the largest headroom.

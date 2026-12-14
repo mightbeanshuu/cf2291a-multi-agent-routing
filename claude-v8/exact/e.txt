@@ -1,0 +1,5 @@
+alpha step 0 G0/link 30.0 states 8864 best 42.827219
+alpha step 1 G0/link 53.3 states 8864 best 42.885192
+alpha step 2 G0/link 76.7 states 8864 best 42.885192
+alpha step 3 G0/link 100.0 states 8864 best 42.885192
+BEST 42.885192

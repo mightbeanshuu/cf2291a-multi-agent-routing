@@ -1,0 +1,1 @@
+JUDGE SPEED DIAGNOSTIC (pair 1 of 2, submit back-to-back with lean_probe_nocopy, same load). Body = m7 W2500 speed probe (same as spd_m7 401992343). Compare: summed per-test judge ms over the beam tests vs lean_probe_nocopy. Scores are not the point.

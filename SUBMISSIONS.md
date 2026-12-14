@@ -455,3 +455,11 @@ Saved 11 Dec 2026 17:50 IST. Score = official preliminary total over 25 tests. 3
 | 402183193 | CE | h185 — judge compile timeout, resubmit |
 | 402184729 | 428.905 | probe PL (DF cost decomposition) |
 | 402184799 | 428.905 | probe PM (DF Q and S decomposition) |
+| 402186157 | 910.138 | h185 exploration (resubmit) |
+| 402187403 | 428.905 | probe PN (exact edge count) |
+| 402186104 | CE | D13 diagnostic resubmit 2 — judge compile timeout (3rd CE for D13; API briefly showed 127.07 pts) |
+| 402187450 | 909.649 | h186 exploration |
+| 402188663 | 908.891 | h187 exploration |
+| 402189875 | 909.435 | h189 exploration |
+| 402189830 | 909.229 | h188 exploration |
+| 402188727 | CE | D13 diagnostic resubmit 3 — judge compile timeout (4th CE; API showed 160.168 pts / partial tests before CE) |

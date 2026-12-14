@@ -1,0 +1,1 @@
+JUDGE SPEED DIAGNOSTIC (pair 2 of 2, submit right after lean_probe_base). Same probe with the per-child lookahead slot memcpy deleted (lookahead values wrong on purpose; same work otherwise). Time difference vs lean_probe_base = ceiling for a smaller-slot beam.

@@ -1,0 +1,13 @@
+{
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "width": 4,
+  "temperature": 10,
+  "weight": 0.25,
+  "cache_audit_every_layers": 37,
+  "valid": true,
+  "official_score": 34.0972173779,
+  "score_difference": 2.162892087653745e-11
+}

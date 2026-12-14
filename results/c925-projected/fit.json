@@ -1,0 +1,1046 @@
+[
+  {
+    "family": "all",
+    "band": "all",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube"
+    ],
+    "coefficients": [
+      2.6992744456269966,
+      0.031184421888254144,
+      -0.002021041267929237,
+      0.10399449399952879,
+      -0.11383397460204801,
+      0.2548631255084313,
+      0.0002487157733559762,
+      -4.000017355154822e-06
+    ],
+    "metrics": {
+      "train": {
+        "groups": 32,
+        "correlation_before": 0.07990757760009451,
+        "correlation_after": 0.22686253086193314,
+        "top_gain": 9.33246932159626e-05,
+        "keep_half_gain": 0.0002462219506494112
+      },
+      "hold": {
+        "groups": 32,
+        "correlation_before": 0.08124598043542161,
+        "correlation_after": -0.07863425137583692,
+        "top_gain": -0.0004841360483739121,
+        "keep_half_gain": -0.0004421189079822224
+      }
+    }
+  },
+  {
+    "family": "all",
+    "band": "all",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube",
+      "urgency"
+    ],
+    "coefficients": [
+      2.9473043850090064,
+      0.035201031236603474,
+      0.005538205272125907,
+      0.09241946476609597,
+      -0.11539609449408114,
+      0.2596074803351303,
+      0.0002508681918475734,
+      -3.974813686783545e-06,
+      -0.0009411040484703059
+    ],
+    "metrics": {
+      "train": {
+        "groups": 32,
+        "correlation_before": 0.07990757760009451,
+        "correlation_after": 0.24780072296728894,
+        "top_gain": 8.023857603299545e-05,
+        "keep_half_gain": 0.0003665780055758239
+      },
+      "hold": {
+        "groups": 32,
+        "correlation_before": 0.08124598043542161,
+        "correlation_after": -0.04349810617165859,
+        "top_gain": -0.0003134069170811632,
+        "keep_half_gain": -0.00041215375491432393
+      }
+    }
+  },
+  {
+    "family": "all",
+    "band": "all",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing"
+    ],
+    "coefficients": [
+      2.4268303600209027,
+      -0.031029820777417155,
+      -0.10713615929423183,
+      0.25204802935923626,
+      -0.050500930666391906
+    ],
+    "metrics": {
+      "train": {
+        "groups": 32,
+        "correlation_before": 0.07990757760009451,
+        "correlation_after": 0.16628632988720832,
+        "top_gain": 0.0006217543144893395,
+        "keep_half_gain": 6.38000583242232e-05
+      },
+      "hold": {
+        "groups": 32,
+        "correlation_before": 0.08124598043542161,
+        "correlation_after": -0.02306426474227939,
+        "top_gain": 0.00010510394897327024,
+        "keep_half_gain": -0.0003475757250046563
+      }
+    }
+  },
+  {
+    "family": "all",
+    "band": "early",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube"
+    ],
+    "coefficients": [
+      1.3637656704971133,
+      0.017401293007468083,
+      -0.0021630472453084675,
+      0.14591703925648358,
+      -0.15889967524272844,
+      0.5286868948100878,
+      0.0005023850431840376,
+      -6.184589692886882e-06
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.07039986509332635,
+        "correlation_after": 0.255304160519783,
+        "top_gain": 0.0007085531226886377,
+        "keep_half_gain": 0.0005153386165380747
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.10501350248701492,
+        "correlation_after": -0.11201789195344741,
+        "top_gain": -0.0012174397756231636,
+        "keep_half_gain": -0.00083911783748708
+      }
+    }
+  },
+  {
+    "family": "all",
+    "band": "early",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube",
+      "urgency"
+    ],
+    "coefficients": [
+      2.156960724924698,
+      0.02260976254719734,
+      0.022428031361316242,
+      0.13568404498692838,
+      -0.18174253225262452,
+      0.5302087117032058,
+      0.0005139976292208924,
+      -5.860223551610395e-06,
+      -0.0008592565535983428
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.07039986509332635,
+        "correlation_after": 0.27215306722676946,
+        "top_gain": 0.0007085531226886377,
+        "keep_half_gain": 0.0005121924745568607
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.10501350248701492,
+        "correlation_after": -0.08833779337705158,
+        "top_gain": -0.0008273410356296751,
+        "keep_half_gain": -0.0005690373382324643
+      }
+    }
+  },
+  {
+    "family": "all",
+    "band": "early",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing"
+    ],
+    "coefficients": [
+      1.6576177388711901,
+      -0.04140222978903409,
+      -0.419195488133749,
+      0.4293265689097192,
+      0.15979467754497464
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.07039986509332635,
+        "correlation_after": 0.21126273543704877,
+        "top_gain": 0.00042408259562737305,
+        "keep_half_gain": 0.00039664968366912023
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.10501350248701492,
+        "correlation_after": -0.05668010223015744,
+        "top_gain": -0.0012225834536224445,
+        "keep_half_gain": -0.0006233304762851832
+      }
+    }
+  },
+  {
+    "family": "all",
+    "band": "late",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube"
+    ],
+    "coefficients": [
+      2.432130041424489,
+      -0.01769105854151052,
+      0.19026991811121147,
+      0.08438181350173148,
+      -0.07360341879863985,
+      0.07391666302856063,
+      9.064572834589808e-06,
+      -2.191055776678123e-06
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.08941529010686267,
+        "correlation_after": 0.23099625126587806,
+        "top_gain": 0.0001620227512554584,
+        "keep_half_gain": 0.0001415866795765608
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.0574784583838283,
+        "correlation_after": 0.05423793003342806,
+        "top_gain": -6.046468962664364e-05,
+        "keep_half_gain": -0.00015287209772754662
+      }
+    }
+  },
+  {
+    "family": "all",
+    "band": "late",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube",
+      "urgency"
+    ],
+    "coefficients": [
+      2.2319839401080928,
+      -0.012388575722634005,
+      0.1875719112066472,
+      0.052076330356534646,
+      -0.06091271030762122,
+      0.08007382471242813,
+      8.894173883520446e-06,
+      -2.3085105243956513e-06,
+      -0.0020834333530477503
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.08941529010686267,
+        "correlation_after": 0.3103023390407865,
+        "top_gain": -9.932246247562615e-05,
+        "keep_half_gain": 0.00011077494760955431
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.0574784583838283,
+        "correlation_after": 0.1595643727173693,
+        "top_gain": 0.00036054767564391854,
+        "keep_half_gain": 0.00029659325057926345
+      }
+    }
+  },
+  {
+    "family": "all",
+    "band": "late",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing"
+    ],
+    "coefficients": [
+      2.3761822611193266,
+      -0.026671988352727043,
+      0.18437313961656931,
+      0.14320371793709255,
+      -0.09681498520051272
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.08941529010686267,
+        "correlation_after": 0.20474103572339747,
+        "top_gain": 0.0003452258915624118,
+        "keep_half_gain": 7.016113991245576e-05
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.0574784583838283,
+        "correlation_after": 0.019343253210918385,
+        "top_gain": -0.00017932327946448834,
+        "keep_half_gain": -0.00025382980931265564
+      }
+    }
+  },
+  {
+    "family": "sp11",
+    "band": "all",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube"
+    ],
+    "coefficients": [
+      3.219872511191549,
+      0.053080808152369284,
+      -0.1579193033698284,
+      0.21914575062483363,
+      -0.21009603251852232,
+      0.08713082382739194,
+      0.00036076516041834086,
+      -2.127381554287626e-06
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.12265813460709024,
+        "correlation_after": 0.20531168030934757,
+        "top_gain": 0.0010475375711734292,
+        "keep_half_gain": -0.0001254744237810801
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.08127718449937606,
+        "correlation_after": -0.04598445212978341,
+        "top_gain": 0.00040005920053293176,
+        "keep_half_gain": -0.00016349006122531873
+      }
+    }
+  },
+  {
+    "family": "sp11",
+    "band": "all",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube",
+      "urgency"
+    ],
+    "coefficients": [
+      3.7972161362126844,
+      0.06338196309235364,
+      -0.16571147398007827,
+      0.17591594230911053,
+      -0.1860677353020657,
+      0.0996308736481293,
+      0.00035077485389672973,
+      -2.1461494856784792e-06,
+      -0.0018722283314953328
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.12265813460709024,
+        "correlation_after": 0.32070081088564295,
+        "top_gain": 0.001368124047135072,
+        "keep_half_gain": 0.00019759856787981978
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.08127718449937606,
+        "correlation_after": 0.03124237968045939,
+        "top_gain": 0.0007202005631339603,
+        "keep_half_gain": -4.693698122895662e-05
+      }
+    }
+  },
+  {
+    "family": "sp11",
+    "band": "all",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing"
+    ],
+    "coefficients": [
+      3.1071213291116395,
+      0.03140263007245822,
+      -0.22980091899046212,
+      0.2643252245551393,
+      -0.17090870803643674
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.12265813460709024,
+        "correlation_after": 0.15080741465449737,
+        "top_gain": 0.00027547356242757504,
+        "keep_half_gain": 1.7589980786714143e-05
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.08127718449937606,
+        "correlation_after": 0.06898952834200021,
+        "top_gain": 0.00014133498907298314,
+        "keep_half_gain": -3.729514308592474e-05
+      }
+    }
+  },
+  {
+    "family": "sp11",
+    "band": "early",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube"
+    ],
+    "coefficients": [
+      3.9164434058721644,
+      0.11187134579282586,
+      -0.4082175666560198,
+      0.4928747084698723,
+      -0.3414486639555661,
+      0.21486233397259932,
+      0.00016198320868834063,
+      -3.3818419150984617e-06
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.10659007901262219,
+        "correlation_after": 0.2662055715108433,
+        "top_gain": 0.00046346041313460873,
+        "keep_half_gain": 0.00025084011040132914
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.12667542424179057,
+        "correlation_after": -0.10423027944240842,
+        "top_gain": -0.0009210141830409135,
+        "keep_half_gain": -0.0001751766141577793
+      }
+    }
+  },
+  {
+    "family": "sp11",
+    "band": "early",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube",
+      "urgency"
+    ],
+    "coefficients": [
+      5.116078623602219,
+      0.11719382255859873,
+      -0.4118358093685178,
+      0.46679967617053136,
+      -0.3130288602643243,
+      0.2102980521885983,
+      0.00015652526989710905,
+      -2.8674593131080862e-06,
+      -0.0012247534144886093
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.10659007901262219,
+        "correlation_after": 0.32064552121175793,
+        "top_gain": 0.0010235673810718993,
+        "keep_half_gain": 0.0001648068328415908
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.12667542424179057,
+        "correlation_after": -0.046456586012593906,
+        "top_gain": -9.153121730304248e-05,
+        "keep_half_gain": -0.00023322105803164073
+      }
+    }
+  },
+  {
+    "family": "sp11",
+    "band": "early",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing"
+    ],
+    "coefficients": [
+      4.2275247105130545,
+      0.10084558937521121,
+      -0.4939037271798796,
+      0.5551549378590837,
+      -0.22527970085416832
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.10659007901262219,
+        "correlation_after": 0.24440618702505879,
+        "top_gain": 0.0007188461374085242,
+        "keep_half_gain": 0.0003976150655680688
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.12667542424179057,
+        "correlation_after": 0.05227570897070301,
+        "top_gain": -0.000535949141943326,
+        "keep_half_gain": -0.0002741518258964626
+      }
+    }
+  },
+  {
+    "family": "sp11",
+    "band": "late",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube"
+    ],
+    "coefficients": [
+      3.301209102992494,
+      -0.0006822619398913646,
+      0.7772554151267327,
+      0.05521290653292945,
+      -0.12976827533753815,
+      0.12419880260473545,
+      0.00034539686943018506,
+      -4.06446087897436e-06
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.13872619020155832,
+        "correlation_after": 0.3240688265665698,
+        "top_gain": 0.00016430513104870315,
+        "keep_half_gain": 0.00023038305638412027
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.03587894475696152,
+        "correlation_after": -0.02521841985503953,
+        "top_gain": -0.0005442955013563178,
+        "keep_half_gain": -5.1244090512048146e-05
+      }
+    }
+  },
+  {
+    "family": "sp11",
+    "band": "late",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube",
+      "urgency"
+    ],
+    "coefficients": [
+      2.6812236583349036,
+      0.02977752530619241,
+      0.6683808056487794,
+      -0.04275491375472856,
+      -0.08677510545068313,
+      0.1210902192341209,
+      0.0003640978935597808,
+      -3.915353380135424e-06,
+      -0.005580473193426661
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.13872619020155832,
+        "correlation_after": 0.6053846399427333,
+        "top_gain": 0.0003929965749011055,
+        "keep_half_gain": 0.0006721845946702776
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.03587894475696152,
+        "correlation_after": 0.08547961236381765,
+        "top_gain": 0.00020643928818864232,
+        "keep_half_gain": -5.477257939645597e-06
+      }
+    }
+  },
+  {
+    "family": "sp11",
+    "band": "late",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing"
+    ],
+    "coefficients": [
+      2.9381182808875366,
+      -0.03487947587204164,
+      0.6914331180783702,
+      0.14162574472228762,
+      -0.13694185720331514
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.13872619020155832,
+        "correlation_after": 0.2557468447588922,
+        "top_gain": 0.0006922475690784857,
+        "keep_half_gain": 0.0001675417150530656
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.03587894475696152,
+        "correlation_after": -0.05286454746432212,
+        "top_gain": -0.0005442955013563178,
+        "keep_half_gain": 9.003494858117467e-05
+      }
+    }
+  },
+  {
+    "family": "lps12",
+    "band": "all",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube"
+    ],
+    "coefficients": [
+      2.1233544952344494,
+      0.0029850550039430953,
+      0.0821699115608844,
+      0.006368551473328993,
+      -0.03649811304158441,
+      0.3873199961700454,
+      0.0001642305309614146,
+      -5.805721402724347e-06
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.03715702059309877,
+        "correlation_after": 0.23663353787136815,
+        "top_gain": 0.0002225804992654068,
+        "keep_half_gain": 0.00030475706930765956
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.08121477637146716,
+        "correlation_after": -0.07337197605919431,
+        "top_gain": -0.0004987064829006238,
+        "keep_half_gain": -0.000807217927176529
+      }
+    }
+  },
+  {
+    "family": "lps12",
+    "band": "all",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube",
+      "urgency"
+    ],
+    "coefficients": [
+      2.080149873043667,
+      0.002362735335727228,
+      0.07924808498169171,
+      0.006652351460032564,
+      -0.034382297450738605,
+      0.3870515462527445,
+      0.0001628988355291974,
+      -5.824981355761402e-06,
+      0.0001783818902671907
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.03715702059309877,
+        "correlation_after": 0.23856977421763392,
+        "top_gain": 0.0002225804992654068,
+        "keep_half_gain": 0.0003047570693076873
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.08121477637146716,
+        "correlation_after": -0.07745289306582774,
+        "top_gain": -0.0004987064829006238,
+        "keep_half_gain": -0.000807217927176529
+      }
+    }
+  },
+  {
+    "family": "lps12",
+    "band": "all",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing"
+    ],
+    "coefficients": [
+      1.6951071042302621,
+      -0.0988924531413114,
+      -0.025054167440679037,
+      0.2862538003427295,
+      0.03388303751403162
+    ],
+    "metrics": {
+      "train": {
+        "groups": 16,
+        "correlation_before": 0.03715702059309877,
+        "correlation_after": 0.16622531176713798,
+        "top_gain": 0.00025633954227602396,
+        "keep_half_gain": 0.000279735682291421
+      },
+      "hold": {
+        "groups": 16,
+        "correlation_before": 0.08121477637146716,
+        "correlation_after": -0.08958073539847036,
+        "top_gain": -0.0014692044421960038,
+        "keep_half_gain": -0.0006628133230226763
+      }
+    }
+  },
+  {
+    "family": "lps12",
+    "band": "early",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube"
+    ],
+    "coefficients": [
+      -1.225217695994051,
+      -0.004325688893296354,
+      0.5428736648920505,
+      -0.30724897493881,
+      -0.10150072731937278,
+      0.7569252745830881,
+      0.0008710477009362219,
+      -6.612638110503697e-06
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.03420965117403053,
+        "correlation_after": 0.3929448959619048,
+        "top_gain": 0.0005643991412030425,
+        "keep_half_gain": 0.0006967323210606002
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.08335158073223929,
+        "correlation_after": 0.0984982357431658,
+        "top_gain": 0.0014833417279194183,
+        "keep_half_gain": -0.0005375300167489994
+      }
+    }
+  },
+  {
+    "family": "lps12",
+    "band": "early",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube",
+      "urgency"
+    ],
+    "coefficients": [
+      -0.923775949598496,
+      -0.0016858184897795981,
+      0.5700053691042278,
+      -0.30723040094305054,
+      -0.12012136123435106,
+      0.7593856584388468,
+      0.0008802083452311758,
+      -6.542044600288357e-06,
+      -0.00031511348499072906
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.03420965117403053,
+        "correlation_after": 0.38638210130319856,
+        "top_gain": 0.0005643991412030425,
+        "keep_half_gain": 0.0006967323210606002
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.08335158073223929,
+        "correlation_after": 0.10421641056447455,
+        "top_gain": 0.0014833417279194183,
+        "keep_half_gain": -0.0005375300167489994
+      }
+    }
+  },
+  {
+    "family": "lps12",
+    "band": "early",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing"
+    ],
+    "coefficients": [
+      -1.064623258633448,
+      -0.18466124775382195,
+      -0.3169533177057911,
+      0.3683066354751608,
+      0.31981180371203344
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.03420965117403053,
+        "correlation_after": 0.19865840348031408,
+        "top_gain": 0.0012011099989440721,
+        "keep_half_gain": 0.00046283261311824697
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.08335158073223929,
+        "correlation_after": -0.03936673020905762,
+        "top_gain": 0.000300221959714686,
+        "keep_half_gain": -0.0010070573157898721
+      }
+    }
+  },
+  {
+    "family": "lps12",
+    "band": "late",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube"
+    ],
+    "coefficients": [
+      1.908693911368312,
+      -0.07081754350968632,
+      0.04317443047090892,
+      0.18153588951741476,
+      0.005227223674711274,
+      -0.009343028585537445,
+      -0.00025619770652009373,
+      -1.0290210033637914e-06
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.040104390012167035,
+        "correlation_after": 0.17463851645278233,
+        "top_gain": -0.000351406286649536,
+        "keep_half_gain": -0.00013008220303095674
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.07907797201069508,
+        "correlation_after": 0.051676751907688265,
+        "top_gain": -0.0012422781070683397,
+        "keep_half_gain": -0.0002346926206406863
+      }
+    }
+  },
+  {
+    "family": "lps12",
+    "band": "late",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing",
+      "marginal_sum",
+      "marginal_square",
+      "marginal_cube",
+      "urgency"
+    ],
+    "coefficients": [
+      2.925094982751073,
+      -0.06530757361213042,
+      0.052281538647035136,
+      0.29161860886780633,
+      -0.0568656064686173,
+      -0.03371694000704506,
+      -0.00025565488378432433,
+      -3.7198501291087863e-07,
+      0.010292076349232241
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.040104390012167035,
+        "correlation_after": 0.3010267987124624,
+        "top_gain": -0.00018397369229650185,
+        "keep_half_gain": 0.00022611980649123176
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.07907797201069508,
+        "correlation_after": -0.19697119621749176,
+        "top_gain": -0.0015766496667160568,
+        "keep_half_gain": -0.0005952353740614758
+      }
+    }
+  },
+  {
+    "family": "lps12",
+    "band": "late",
+    "features": [
+      "pm",
+      "prefix_value",
+      "neg_cost",
+      "incoming",
+      "outgoing"
+    ],
+    "coefficients": [
+      2.258634556044157,
+      -0.023394900713538083,
+      0.049018268917720785,
+      0.2115483024198623,
+      -0.08171250859854345
+    ],
+    "metrics": {
+      "train": {
+        "groups": 8,
+        "correlation_before": 0.040104390012167035,
+        "correlation_after": 0.19837217269803703,
+        "top_gain": -0.0006857731941403156,
+        "keep_half_gain": 0.0002869546026852965
+      },
+      "hold": {
+        "groups": 8,
+        "correlation_before": 0.07907797201069508,
+        "correlation_after": -0.06608728179902076,
+        "top_gain": -0.0009372633994434443,
+        "keep_half_gain": -0.00033435794643971173
+      }
+    }
+  }
+]

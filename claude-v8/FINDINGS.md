@@ -963,3 +963,24 @@ Prompt and both answers: claude-v8/agents/consult5/. (My prompt wrongly called t
 - 15 Dec ~01:30 **EXACT OPTIMUM CHECK** (exact/ex.cpp, ex64.cpp: level DP over every reachable (set,last) with Pareto (cost,value) lists, linearised objective with 12-24 alpha values; sub-instances cropped from mirror9 t15 + genref n edges, sigma .06): champion 1.85 s answer == exact optimum on ALL 6: n25 42.885192 / 43.016585 / 41.043035, n32 42.126707 / 42.543424, n36 43.229865 / 43.153513 (up to 9.5 M states). Plus allf small tests (#20-type n 25: 50 states, equal). => no ranking blind spot up to n 36; n 40 needs > 8 GB (skipped).
 - 15 Dec ~02:00 PASTED IDEA (another assistant's log): beam-wide successor prices instead of the 4-state auction sample. auc/auc.cpp AUC_S = auction samples. Dense/#13 13 copies: S16 +0.087 % (se .079; dense all within +-0.08, sparse gs10a +0.98 / gs23a +0.28 on 2 runs). Sparse 12 copies x 3 runs: S8 +0.027 % (se .082), S16 +0.124 % (se .112), S32 +0.090 % (se .115), per-copy -0.6..+0.96 -> sparse run noise; below the bar. Their other steps (learned ranker from completed routes, backup links) match our dead RSEL / completion / hole results.
 - 15 Dec ~02:40 EXACT CHECK n 40 (exact/ex2.cpp: two rolling levels, score only, 7 alphas in +-15 % of the champion's G): c40_1 champion 43.413833 = exact 43.413834 (20.8 M states per alpha, peak level 2.4 M, 1.2 GB); c40_2 43.454979 = 43.454973 (740 MB). Champion is the exact optimum on all 8 dense-style instances n 25-40. n 44 would need ~5 GB peak (skipped while other jobs run).
+
+## 15 Dec — link-jump candidates + A/A calibration (sp11/k1t_jump.cpp)
+- Link-jump (add top-K out-links of the last agent beyond the D2 rank window as extra candidates, exact regret): first run +0.279 % (3 seeds, vs FBJUMP=0 build),
+  re-run vs champ0 with 4 seeds: j2p200 +.087, j3p200 +.008, j3p100 -.045, j4p300 +.003, j3p300 -.081 (se ~.11-.14). NEGATIVE.
+- A/A calibration: -DSPBEAMLAM0=... is not a real macro (the macro is SPBEAMLAM and it only touches the OR-opt beam), so sp_lam05/07/08/09 have the same code as champ0 (otool -tV identical).
+  Against one shared B0 run they scored +.198 (1.9 sigma), +.093, +.036, +.053. => ab.py's shared-baseline design makes all variants move together;
+  a single 1.5-2 sigma sparse signal is noise. Earlier "positives" DEBTK .3 (+.31 %) and jump3 (+.28 %) were this. Need >= 2 independent reruns before believing < .3 %.
+
+## 15 Dec — per-family headroom vs an assignment upper bound (claude-v8/bound15/)
+- Bound tools: ub.cpp (cycle-cover bound on S/A0-.002R, cost >= Smith, min over A0), ub2.cpp (+ drops links that windows/precedence forbid),
+  ub3.cpp (+ regret charge per link: 1/2 of its own inversion + 1/4 of min(inversion with i, inversion with j) for every Smith-between agent; valid, loose).
+- Champion 1.85 s / ub2 share on mirror9: dense and windowed .90-.93, low-risk #8/#21 .958, #13 .98, clustered t06/t19 .86, sparse t10/t23 .83.
+  ub3 share: dense t01 .960, t15 .956; clustered t06/t19 .905; sparse t10 .873, t23 .878; faithful #9/#22 copies (ub3) .91-.93.
+  Without the window/precedence exclusions t20/t12/t25 looked low (.71-.79); that was bound looseness, not headroom.
+- Sparse: 100-position windows of the t10 answer re-solved by the champion at 4.7 s come back unchanged (4/4); champion 8 s +1.2 %, 40 s same as 8 s.
+- t24 (n 70): w100k at clock 2.55 / .3 / .1 gives the same answer to every digit (48.7635).
+- Steering (asgnBuild) already uses this regret charge at full weight.
+- => the only family with unexplained bound share is sparse, and our search sees no improving move there at any scale. No new lever found.
+- 15 Dec (later): small tests are at their optimum: 30 s annealer (cold, 3 seeds) reproduces the beam's t07 33.1076 exactly; t24 cold anneal 48.73-48.75 < beam 48.7635; warm starts unchanged.
+- Harvest draw spread (202 rounds): sd per test .003-.09 on dense, .14-.21 on #6/#10/#23; bank - mean = 0.7-1.7 sd (well below the ~2.7 sd of iid normal draws) -> per-test outcomes have a hard ceiling; harvest cannot add +2.
+- 15 Dec lean/: per-child lookahead slot copy costs 0.3 % locally at W2500 (10 copies, 10.246 s vs 10.220 s without it). Judge pair lean_probe_base / lean_probe_nocopy queued to measure its judge cost.

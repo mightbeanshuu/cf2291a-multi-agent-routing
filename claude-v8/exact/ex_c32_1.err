@@ -1,0 +1,43 @@
+alpha step 0 G0/link 30.0 states 300466 best 42.126707
+alpha step 1 G0/link 33.0 states 300466 best 42.126707
+alpha step 2 G0/link 36.1 states 300466 best 42.126707
+alpha step 3 G0/link 39.1 states 300466 best 42.126707
+alpha step 4 G0/link 42.2 states 300466 best 42.126707
+alpha step 5 G0/link 45.2 states 300466 best 42.126707
+alpha step 6 G0/link 48.3 states 300466 best 42.126707
+alpha step 7 G0/link 51.3 states 300466 best 42.126707
+alpha step 8 G0/link 54.3 states 300466 best 42.126707
+alpha step 9 G0/link 57.4 states 300466 best 42.126707
+alpha step 10 G0/link 60.4 states 300466 best 42.126707
+alpha step 11 G0/link 63.5 states 300466 best 42.126707
+alpha step 12 G0/link 66.5 states 300466 best 42.126707
+alpha step 13 G0/link 69.6 states 300466 best 42.126707
+alpha step 14 G0/link 72.6 states 300466 best 42.126707
+alpha step 15 G0/link 75.7 states 300466 best 42.126707
+alpha step 16 G0/link 78.7 states 300466 best 42.126707
+alpha step 17 G0/link 81.7 states 300466 best 42.126707
+alpha step 18 G0/link 84.8 states 300466 best 42.126707
+alpha step 19 G0/link 87.8 states 300466 best 42.126707
+alpha step 20 G0/link 90.9 states 300466 best 42.126707
+alpha step 21 G0/link 93.9 states 300466 best 42.126707
+alpha step 22 G0/link 97.0 states 300466 best 42.126707
+alpha step 23 G0/link 100.0 states 300466 best 42.126707
+BEST 42.126707
+       26.72 real        25.72 user         0.17 sys
+           135659520  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                8516  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+               12284  involuntary context switches
+        176033956607  instructions retired
+         51210460204  cycles elapsed
+           135594392  peak memory footprint

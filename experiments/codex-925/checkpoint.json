@@ -1,0 +1,141 @@
+{
+  "baseline": "releases/T16/submission.cpp",
+  "official_baseline_score": 910.89,
+  "target": 912,
+  "target_verified": false,
+  "method": "Learned cutoff correction trained on residual assignment labels, with and without a residual ordering-cost surrogate. Current experiment: entropic backup-link evaluator.",
+  "data": {
+    "distill": {
+      "instances": 16,
+      "samples": 2048,
+      "all_final_outputs_valid": true,
+      "note": "All groups reuse the same 16 instances; counts across datasets are not independent samples."
+    },
+    "cheap": {
+      "instances": 16,
+      "samples": 2048,
+      "all_final_outputs_valid": true,
+      "note": "All groups reuse the same 16 instances; counts across datasets are not independent samples."
+    },
+    "cost": {
+      "instances": 16,
+      "samples": 2048,
+      "all_final_outputs_valid": true,
+      "note": "All groups reuse the same 16 instances; counts across datasets are not independent samples."
+    },
+    "cost2": {
+      "instances": 16,
+      "samples": 2048,
+      "all_final_outputs_valid": true,
+      "note": "All groups reuse the same 16 instances; counts across datasets are not independent samples."
+    }
+  },
+  "experiments": {
+    "rank-pilot": {
+      "0": {
+        "score": 142.9535535124,
+        "cpu": 3.7091250000000002
+      },
+      ".1": {
+        "score": 142.5032052173,
+        "cpu": 3.844092
+      },
+      ".3": {
+        "score": 142.9427938403,
+        "cpu": 3.875696000000003
+      },
+      ".6": {
+        "score": 142.2049234553,
+        "cpu": 3.915161
+      }
+    },
+    "rank-cost-pilot": {
+      "0": {
+        "score": 142.9535535124,
+        "cpu": 3.7885940000000016
+      },
+      ".3": {
+        "score": 142.2774852658,
+        "cpu": 3.919866999999999
+      },
+      ".6": {
+        "score": 142.5680074671,
+        "cpu": 3.8489999999999993
+      },
+      "1": {
+        "score": 142.997505961,
+        "cpu": 3.952345999999998
+      }
+    },
+    "rank-cost-hold": {
+      "0": {
+        "score": 287.1185296813,
+        "cpu": 10.738736
+      },
+      "1": {
+        "score": 287.12535486,
+        "cpu": 11.206604000000002
+      }
+    },
+    "soft10": {
+      "0": {
+        "score": 142.9535535124,
+        "cpu": 7.697451999999996
+      },
+      ".25": {
+        "score": 143.0393459322,
+        "cpu": 10.213992000000012
+      },
+      ".5": {
+        "score": 142.6836530445,
+        "cpu": 10.216679999999997
+      },
+      "1": {
+        "score": 142.86741570389998,
+        "cpu": 10.588571
+      }
+    },
+    "soft10-hold": {
+      "0": {
+        "score": 287.1185296813,
+        "cpu": 11.425036000000006
+      },
+      ".25": {
+        "score": 286.8467245488,
+        "cpu": 13.975538
+      }
+    }
+  },
+  "files": {
+    "fit_cheap.py": "7445463547d0ac09e03b2c7e37385b46814710515ac94d0e8d7e68edb80a552f",
+    "pilot.py": "8a67587e1b924bf69db9e5006b618891ba4590212ce5cbede92bdffe5183534a",
+    "capture.cpp": "df40d2a8cddfa67a472ce3b19616474516b301903e7cf5f4af6db6ba093eb9cf",
+    "collect.py": "f35d9683a2f206188b5c1cc4e512d164760e202cb7ccf8dde00f2ea07aa7f2dc",
+    "pilot_soft.py": "3492cfccbcc6e7151e6426ab9b2e351d34ec60155aeeb88b55b84e7b3c97e147",
+    "fit.py": "5e9f080172066df5dbed3342f8e750427e6cdab5b852d9959ace83b9fd81f488",
+    "fit_cost2.py": "8290ef93a97a8f96c35bafc7818b58c7d1646c8c2487e2368894fb41883719e2",
+    "rank-cost.cpp": "1ab08132d6bb9cbb191d44bf87e195efb7505bee1a0d319fc4ca856fa6711725",
+    "soft.cpp": "fa53913fd4055bbe74a1b3f69aec4f2fd388cd40da92658e4af554a405fdd147",
+    "build_cost2_capture.py": "16c328ce5544f597e6679e8f0dd529fc197ca06611730cfea03c98ac504f6dc9",
+    "complete_labels.py": "34ae3393815034c6009805582dc06b1e0fbd57cb74e261556a538ab29dcdc178",
+    "capture-cost.cpp": "0a781f5708f56b5ccfe93d535a6834a6bd026e9842d421b082a06d57d90dbe92",
+    "build_rank_cost.py": "5fc84462f8fae8f881ad3b94998f040a17c551811b3549cb41ae5020506937a7",
+    "build_soft.py": "2df9b12203cdcaca6750732a56b415718c251d9a81578759fdeb3ff13e86e0f9",
+    "base.cpp": "a6c499e76563359855924b16de59bc5c76e920c049c76894cb900b590f564caf",
+    "fit_cost.py": "9033be0af9a95deb9a3760bf0fc134bb22930594ffd997e944212579d5f2f155",
+    "rank.cpp": "29f7d53764cc85f16a82cbbf7c4426db7c3a95b2e179e644ed892b647d598033",
+    "build_complete.py": "b199760a9b3cb28373a0cca194a6b9cd4d49ca5028f624451d8f9144ca3a4eda",
+    "pilot_cost.py": "5abbc422b2ae9fef86d89ac74f78e5e7559565d276bb21f3086507d34b02a759",
+    "control.cpp": "39fad94af297788897e12828ee4eb9138f2a6d0b403d4e95f51bba0c5a31c7fe",
+    "fit_complete.py": "c84a6a6dd5b55539e991c115657837aaf6bee644bb2c1dfc9a8e965ff0b50a26",
+    "record.py": "6391ba20412e11da2aa1cc1a1deaf61628fd2447b927a544268ff4a504699a58",
+    "capture-cost2.cpp": "f62afbab9f4524ff12c4a73c56bced2ba61e32f6a0936d56bfeeff9f2b317711",
+    "complete.cpp": "6cf986bff55b321d8e822befb48e3b32d2d32d9994833680749df2c165c1cad4",
+    "collect_cheap.py": "4e17389249ecda043d2a8461df1d215f7689800bd1c81e838ef1656535873f48",
+    "build_rank.py": "19d0fbc50314c39d238950c41e4ee9c58f5b493b05365643066aa18b0463d7d2",
+    "build_cost_capture.py": "3ab595b6045f1231f0460d6fd16278b5a0b7cc1ca6ab9ed0b13007d8facc1289",
+    "collect_cost2.py": "26fd35730fbe78724d053c038afa5331691991cc6e6d332617ad6e9ea2b00f91",
+    "build_distill.py": "128bfa17609fa37383fecfcb55dc707fc34da9ea67fee86745334ced0ef972ad",
+    "collect_cost.py": "0db7dadcd75626a473b85108a86a7289c4c8a6553c8864950232b8efb6043934"
+  }
+}

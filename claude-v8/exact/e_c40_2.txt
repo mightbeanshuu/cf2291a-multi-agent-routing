@@ -1,0 +1,25 @@
+G0/link 75.1 states 17511802 peak 1610743 score 43.454973 best 43.454973
+G0/link 79.5 states 17511802 peak 1610743 score 43.454973 best 43.454973
+G0/link 83.9 states 17511802 peak 1610743 score 43.454973 best 43.454973
+G0/link 88.3 states 17511802 peak 1610743 score 43.454973 best 43.454973
+G0/link 92.7 states 17511802 peak 1610743 score 43.454973 best 43.454973
+G0/link 97.1 states 17511802 peak 1610743 score 43.454973 best 43.454973
+G0/link 101.5 states 17511802 peak 1610743 score 43.440816 best 43.454973
+      156.30 real       155.41 user         0.68 sys
+           776830976  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              169844  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+               10211  involuntary context switches
+        830462589119  instructions retired
+        464094193074  cycles elapsed
+           776700816  peak memory footprint

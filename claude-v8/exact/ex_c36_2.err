@@ -1,0 +1,31 @@
+alpha step 0 G0/link 30.0 states 9461506 best 43.153513
+alpha step 1 G0/link 36.4 states 9461506 best 43.153513
+alpha step 2 G0/link 42.7 states 9461506 best 43.153513
+alpha step 3 G0/link 49.1 states 9461506 best 43.153513
+alpha step 4 G0/link 55.5 states 9461506 best 43.153513
+alpha step 5 G0/link 61.8 states 9461506 best 43.153513
+alpha step 6 G0/link 68.2 states 9461506 best 43.153513
+alpha step 7 G0/link 74.5 states 9461506 best 43.153513
+alpha step 8 G0/link 80.9 states 9461506 best 43.153513
+alpha step 9 G0/link 87.3 states 9461506 best 43.153513
+alpha step 10 G0/link 93.6 states 9461506 best 43.153513
+alpha step 11 G0/link 100.0 states 9461506 best 43.153513
+BEST 43.153513
+      625.36 real       590.49 user        24.19 sys
+          3138879488  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             6300570  page reclaims
+                  42  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  82  voluntary context switches
+              258790  involuntary context switches
+       4725798262904  instructions retired
+       1384797627053  cycles elapsed
+          3727821920  peak memory footprint

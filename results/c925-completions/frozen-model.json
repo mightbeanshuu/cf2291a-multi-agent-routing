@@ -1,0 +1,34 @@
+{
+  "family": "all",
+  "band": "all",
+  "features": [
+    "pm",
+    "prefix_value",
+    "neg_cost",
+    "incoming",
+    "outgoing"
+  ],
+  "coefficients": [
+    2.4268303600209027,
+    -0.031029820777417155,
+    -0.10713615929423183,
+    0.25204802935923626,
+    -0.050500930666391906
+  ],
+  "metrics": {
+    "train": {
+      "groups": 32,
+      "correlation_before": 0.07990757760009451,
+      "correlation_after": 0.16628632988720832,
+      "top_gain": 0.0006217543144893395,
+      "keep_half_gain": 6.38000583242232e-05
+    },
+    "hold": {
+      "groups": 0,
+      "correlation_before": null,
+      "correlation_after": null,
+      "top_gain": null,
+      "keep_half_gain": null
+    }
+  }
+}

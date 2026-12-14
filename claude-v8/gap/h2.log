@@ -1,0 +1,36 @@
+h2,champW11000,lpd10/t01a,3,48.566234,4.7,BEAM rd=0/1 Wm=11000 sr=48.557126 t=2.054 wavg=11000 fam ord=1 sp=0
+h2,champW13000,lpd10/t01a,3,48.542399,4.7,BEAM rd=0/1 Wm=13000 sr=48.542399 t=2.465 wavg=13000 fam ord=1 sp=0
+h2,champW11000,lpd10/t14a,3,46.147792,4.7,BEAM rd=0/1 Wm=11000 sr=46.143847 t=2.684 wavg=11000 fam ord=1 sp=0
+h2,champW13000,lpd10/t14a,3,46.200978,4.7,BEAM rd=0/1 Wm=13000 sr=46.200978 t=3.245 wavg=13000 fam ord=1 sp=0
+h2,champW11000,lpd10/t15a,3,43.853388,4.7,BEAM rd=0/1 Wm=11000 sr=43.853388 t=3.791 wavg=10695 fam ord=1 sp=0
+h2,champW13000,lpd10/t15a,3,43.870497,4.7,BEAM rd=0/1 Wm=13000 sr=43.870497 t=3.977 wavg=11182 fam ord=1 sp=0
+h2,champW11000,mirror9/t08,3,40.728226,4.7,BEAM rd=0/1 Wm=11000 sr=40.723955 t=1.445 wavg=11000 fam ord=1 sp=0
+h2,champW13000,mirror9/t08,3,40.728226,4.7,BEAM rd=0/1 Wm=13000 sr=40.723955 t=1.753 wavg=13000 fam ord=1 sp=0
+h2,champW11000,mirror9/t21,3,41.229048,4.7,BEAM rd=0/1 Wm=11000 sr=41.217999 t=1.549 wavg=11000 fam ord=1 sp=0
+h2,champW13000,mirror9/t21,3,41.217463,4.7,BEAM rd=0/1 Wm=13000 sr=41.217077 t=1.868 wavg=13000 fam ord=1 sp=0
+h2,champW11000,lpd10/t03a,3,35.575983,4.7,BEAM rd=0/1 Wm=11000 sr=35.570378 t=3.192 wavg=11000 fam ord=1 sp=0
+h2,champW13000,lpd10/t03a,3,35.534619,4.7,BEAM rd=0/1 Wm=13000 sr=35.534619 t=3.824 wavg=12842 fam ord=1 sp=0
+h2,champW11000,lpd10/t17a,3,33.511360,4.7,BEAM rd=0/1 Wm=11000 sr=33.511360 t=2.845 wavg=11000 fam ord=1 sp=0
+h2,champW13000,lpd10/t17a,3,33.452394,4.7,BEAM rd=0/1 Wm=13000 sr=33.452394 t=3.433 wavg=13000 fam ord=1 sp=0
+h2,champW11000,mirror9/t05,3,30.351079,4.7,BEAM rd=0/1 Wm=11000 sr=30.351079 t=2.315 wavg=11000 fam ord=1 sp=0
+h2,champW13000,mirror9/t05,3,30.347482,4.7,BEAM rd=0/1 Wm=13000 sr=30.347482 t=2.773 wavg=13000 fam ord=1 sp=0
+h2,champW11000,mirror9/t18,3,30.619692,4.7,BEAM rd=0/1 Wm=11000 sr=30.619692 t=2.893 wavg=11000 fam ord=1 sp=0
+h2,champW13000,mirror9/t18,3,30.625294,4.7,BEAM rd=0/1 Wm=13000 sr=30.625294 t=3.445 wavg=12977 fam ord=1 sp=0
+h2,champW11000,mirror9/t12,3,27.860473,4.7,BEAM rd=0/1 Wm=11000 sr=27.860130 t=1.699 wavg=11000 fam ord=1 sp=0
+h2,champW13000,mirror9/t12,3,27.860473,4.7,BEAM rd=0/1 Wm=13000 sr=27.860130 t=1.931 wavg=13000 fam ord=1 sp=0
+h2,champW11000,ms7e/t10_e1,3,37.174236,4.7,BEAM rd=0/1 Wm=11000 sr=37.174236 t=3.754 wavg=8637 fam ord=0 sp=1
+h2,champW13000,ms7e/t10_e1,3,37.027694,4.7,BEAM rd=0/1 Wm=13000 sr=37.027694 t=3.827 wavg=8951 fam ord=0 sp=1
+h2,champW11000,ms7e/t23_e1,3,35.899382,4.7,BEAM rd=0/1 Wm=11000 sr=35.899382 t=3.736 wavg=8777 fam ord=0 sp=1
+h2,champW13000,ms7e/t23_e1,3,36.052028,4.7,BEAM rd=0/1 Wm=13000 sr=36.039672 t=3.835 wavg=9065 fam ord=0 sp=1
+h2,champW11000,plant9/c09_rand,3,30.037260,4.7,BEAM rd=0/1 Wm=11000 sr=30.037260 t=2.270 wavg=11000 fam ord=1 sp=0
+h2,champW13000,plant9/c09_rand,3,30.012544,4.7,BEAM rd=0/1 Wm=13000 sr=30.009563 t=2.657 wavg=13000 fam ord=1 sp=0
+h2,champW11000,plant9/c22_rand,3,30.692422,4.7,BEAM rd=0/1 Wm=11000 sr=30.692422 t=2.653 wavg=11000 fam ord=1 sp=0
+h2,champW13000,plant9/c22_rand,3,30.698024,4.7,BEAM rd=0/1 Wm=13000 sr=30.698024 t=3.135 wavg=13000 fam ord=1 sp=0
+h2,champW11000,lpc8/c06a,3,39.126294,4.7,
+h2,champW13000,lpc8/c06a,3,39.142828,4.7,
+h2,champW11000,lpc8/c19a,3,40.084706,4.7,
+h2,champW13000,lpc8/c19a,3,40.059404,4.7,
+h2,champW11000,m13/t13s1,3,29.086493,4.7,BEAM rd=0/2 Wm=11000 sr=29.059899 t=1.993 wavg=7794 fam ord=1 sp=0 BEAM rd=1/2 Wm=11000 sr=29.084867 t=2.126 wavg=7162 fam ord=1 sp=0
+h2,champW13000,m13/t13s1,3,29.110312,4.7,BEAM rd=0/2 Wm=13000 sr=29.061417 t=2.008 wavg=7703 fam ord=1 sp=0 BEAM rd=1/2 Wm=13000 sr=29.110312 t=2.121 wavg=7211 fam ord=1 sp=0
+h2,champW11000,m13/t13s2,3,28.991928,4.7,BEAM rd=0/2 Wm=11000 sr=28.949379 t=1.991 wavg=7571 fam ord=1 sp=0 BEAM rd=1/2 Wm=11000 sr=28.991928 t=2.122 wavg=7149 fam ord=1 sp=0
+h2,champW13000,m13/t13s2,3,28.986418,4.7,BEAM rd=0/2 Wm=13000 sr=28.957465 t=2.006 wavg=7623 fam ord=1 sp=0 BEAM rd=1/2 Wm=13000 sr=28.986418 t=2.121 wavg=7170 fam ord=1 sp=0

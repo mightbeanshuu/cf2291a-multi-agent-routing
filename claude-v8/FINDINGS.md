@@ -886,3 +886,7 @@ Prompt and both answers: claude-v8/agents/consult5/. (My prompt wrongly called t
 - 14 Dec 15:15 T15 (402087141) = 910.798 new best shown; all pinned tests reproduced. releases/T15.
 - 14 Dec 15:40 RANK2 AGENT (rank2/REPORT.md): no speedup, no ranking gain; 8 s premise false (beam capped 4.5 s). Beam chaotic (tie order ±1.4 %).
 - 14 Dec 16:30 T16 resubmit (402094755) = 910.890 new best shown. First T16 run (402094279) hit the ~155 MB judge machine on #4/#10/#14 and lost 1.0 — that machine type does not reproduce pins; just resubmit.
+- 14 Dec 18:45 LEADER HISTORIES (CF API, claude-v8/widen/st_*.json): mahiro_zcy 1000+ subs, median run 914.47, best 914.89; mah50 914.58 in 10 subs; ywwuyi median 913.84. Leaders' SINGLE runs are ~914.3-914.5 vs ours ~909.5 -> gap is solver quality (~0.55 %), harvest adds only ~+0.4 for them.
+- 14 Dec 18:45 WIDER PINNED BEAMS (claude-v8/widen/note.txt): 1.15-1.5x width = chaotic, mean ~0. Dead.
+- 14 Dec 18:45 NEW FAST ANNEALER (claude-v8/sa/sa.cpp; block exchange with O(1) cost delta from prefix sums, 170-196 M moves/4.6 s, verified exact): cold -2.4 % vs beam on lpd10 t15a (42.6-42.8 vs 43.86) across T0 10-150, random/guided/long-segment moves; warm from beam: zero improvements. Same as the 13 Dec "lean local search -2.9 %". Dead.
+- ROADMAP_915.md rewritten with these facts (13 Dec version kept as ROADMAP_915_13dec.md).

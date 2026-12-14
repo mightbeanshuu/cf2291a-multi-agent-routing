@@ -412,3 +412,13 @@ Saved 11 Dec 2026 17:50 IST. Score = official preliminary total over 25 tests. 3
 | 402097029 | 909.558 | h149 exploration |
 | 402097642 | 909.035 | h150 exploration |
 | 402098063 | 909.531 | h151 exploration |
+| 402098745 | 909.618 | h152 exploration |
+| 402099080 | 909.938 | h153 exploration |
+| 402099798 | 909.404 | h154 exploration |
+| 402100511 | 909.410 | h155 exploration |
+| 402100924 | 909.598 | h156 exploration |
+| 402101652 | 909.878 | h157 exploration (#21 41.241->41.241 new best) |
+| 402102072 | 909.658 | h158 exploration (#12 +0.0065 new best) |
+| 402102697 | 908.487 | h159 exploration |
+| 402103818 | 908.993 | h160 exploration |
+| 402104114 | 909.698 | h161 exploration (#19 +0.0846 new best) |

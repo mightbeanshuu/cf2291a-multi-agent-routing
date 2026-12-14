@@ -1,0 +1,32 @@
+sl1,c,ms7e/t10_e1,1,37.282486,4.7,
+sl1,sl,ms7e/t10_e1,1,37.337254,5.2,BEAM rd=0/1 Wm=12000 sr=37.333133 t=3.817 wavg=11325 fam ord=0 sp=1
+sl1,c,ms7e/t10_e1,2,37.171282,4.7,
+sl1,sl,ms7e/t10_e1,2,37.358162,4.7,BEAM rd=0/1 Wm=12000 sr=37.358162 t=3.755 wavg=11195 fam ord=0 sp=1
+sl1,c,ms7e/t10_e1,3,37.230934,4.7,
+sl1,sl,ms7e/t10_e1,3,37.100615,4.8,BEAM rd=0/1 Wm=12000 sr=37.100615 t=3.825 wavg=11013 fam ord=0 sp=1
+sl1,c,ms7e/t10_e1,4,37.219032,4.9,
+sl1,sl,ms7e/t10_e1,4,37.450921,4.8,BEAM rd=0/1 Wm=12000 sr=37.450921 t=3.740 wavg=10495 fam ord=0 sp=1
+sl1,c,ms7e/t10_e2,1,36.967476,4.7,
+sl1,sl,ms7e/t10_e2,1,37.129741,4.7,BEAM rd=0/1 Wm=12000 sr=37.129741 t=3.777 wavg=10982 fam ord=0 sp=1
+sl1,c,ms7e/t10_e2,2,37.537111,4.7,
+sl1,sl,ms7e/t10_e2,2,37.211427,4.7,BEAM rd=0/1 Wm=12000 sr=37.211427 t=3.793 wavg=11040 fam ord=0 sp=1
+sl1,c,ms7e/t10_e2,3,36.881591,4.7,
+sl1,sl,ms7e/t10_e2,3,37.108394,4.7,BEAM rd=0/1 Wm=12000 sr=37.108394 t=3.787 wavg=10827 fam ord=0 sp=1
+sl1,c,ms7e/t10_e2,4,37.055137,4.7,
+sl1,sl,ms7e/t10_e2,4,37.110061,4.7,BEAM rd=0/1 Wm=12000 sr=37.110061 t=3.822 wavg=11030 fam ord=0 sp=1
+sl1,c,ms7e/t23_e1,1,35.948103,4.7,
+sl1,sl,ms7e/t23_e1,1,36.025433,4.7,BEAM rd=0/1 Wm=12000 sr=36.023265 t=3.823 wavg=11217 fam ord=0 sp=1
+sl1,c,ms7e/t23_e1,2,35.860143,4.7,
+sl1,sl,ms7e/t23_e1,2,36.234854,4.7,BEAM rd=0/1 Wm=12000 sr=36.232830 t=3.835 wavg=11054 fam ord=0 sp=1
+sl1,c,ms7e/t23_e1,3,35.972565,4.7,
+sl1,sl,ms7e/t23_e1,3,36.024831,4.7,BEAM rd=0/1 Wm=12000 sr=36.014088 t=3.803 wavg=11012 fam ord=0 sp=1
+sl1,c,ms7e/t23_e1,4,35.994425,4.7,
+sl1,sl,ms7e/t23_e1,4,35.950840,4.7,BEAM rd=0/1 Wm=12000 sr=35.950840 t=3.820 wavg=11155 fam ord=0 sp=1
+sl1,c,ms7e/t23_e2,1,35.866534,4.7,
+sl1,sl,ms7e/t23_e2,1,36.060547,4.7,BEAM rd=0/1 Wm=12000 sr=36.060547 t=3.816 wavg=11110 fam ord=0 sp=1
+sl1,c,ms7e/t23_e2,2,35.730567,4.7,
+sl1,sl,ms7e/t23_e2,2,36.085673,4.7,BEAM rd=0/1 Wm=12000 sr=36.085673 t=3.833 wavg=11259 fam ord=0 sp=1
+sl1,c,ms7e/t23_e2,3,35.818390,4.7,
+sl1,sl,ms7e/t23_e2,3,35.893455,4.7,BEAM rd=0/1 Wm=12000 sr=35.893455 t=3.850 wavg=11100 fam ord=0 sp=1
+sl1,c,ms7e/t23_e2,4,35.902609,4.7,
+sl1,sl,ms7e/t23_e2,4,35.703597,4.7,BEAM rd=0/1 Wm=12000 sr=35.700781 t=3.818 wavg=11354 fam ord=0 sp=1

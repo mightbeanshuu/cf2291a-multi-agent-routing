@@ -1,0 +1,4 @@
+Width-up test 14 Dec 18:00 (h153 build locally, HV_W, Mac ~2x faster than judge):
+t15a x1.0/1.15/1.3/1.5: 43.775 43.779 43.836 43.838 | t03a: 35.546 35.568 35.555 35.513
+t10_e1: 37.209 36.864 37.156 37.100 | t23_e1: 35.926 35.792 35.651 35.834
+=> no systematic gain from wider pinned beams (chaotic, mean ~0). Only harvest-diversity value.

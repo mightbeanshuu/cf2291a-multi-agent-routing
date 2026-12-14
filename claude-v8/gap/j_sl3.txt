@@ -1,0 +1,16 @@
+c|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/wide|ROUTE_SECONDS=4.7,WMAX=40000,GDIAG=1|ms7e/t10_e1|1
+sl|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/sl|ROUTE_SECONDS=4.7,WMAX=40000,SL=1,GDIAG=1|ms7e/t10_e1|1
+c|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/wide|ROUTE_SECONDS=4.7,WMAX=40000,GDIAG=1|ms7e/t10_e1|2
+sl|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/sl|ROUTE_SECONDS=4.7,WMAX=40000,SL=1,GDIAG=1|ms7e/t10_e1|2
+c|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/wide|ROUTE_SECONDS=4.7,WMAX=40000,GDIAG=1|ms7e/t10_e2|1
+sl|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/sl|ROUTE_SECONDS=4.7,WMAX=40000,SL=1,GDIAG=1|ms7e/t10_e2|1
+c|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/wide|ROUTE_SECONDS=4.7,WMAX=40000,GDIAG=1|ms7e/t10_e2|2
+sl|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/sl|ROUTE_SECONDS=4.7,WMAX=40000,SL=1,GDIAG=1|ms7e/t10_e2|2
+c|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/wide|ROUTE_SECONDS=4.7,WMAX=40000,GDIAG=1|ms7e/t23_e1|1
+sl|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/sl|ROUTE_SECONDS=4.7,WMAX=40000,SL=1,GDIAG=1|ms7e/t23_e1|1
+c|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/wide|ROUTE_SECONDS=4.7,WMAX=40000,GDIAG=1|ms7e/t23_e1|2
+sl|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/sl|ROUTE_SECONDS=4.7,WMAX=40000,SL=1,GDIAG=1|ms7e/t23_e1|2
+c|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/wide|ROUTE_SECONDS=4.7,WMAX=40000,GDIAG=1|ms7e/t23_e2|1
+sl|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/sl|ROUTE_SECONDS=4.7,WMAX=40000,SL=1,GDIAG=1|ms7e/t23_e2|1
+c|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/wide|ROUTE_SECONDS=4.7,WMAX=40000,GDIAG=1|ms7e/t23_e2|2
+sl|/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/gap/sl|ROUTE_SECONDS=4.7,WMAX=40000,SL=1,GDIAG=1|ms7e/t23_e2|2

@@ -1,0 +1,2 @@
+BEAM rd=0/1 Wm=60000 sr=43.865985 t=24.042 wavg=60000 fam ord=1 sp=0
+{"valid":true,"score":43.8773}

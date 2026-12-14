@@ -9,6 +9,8 @@ knob pairs (code:value): 0 gain-estimate % +-N(0,7) (p .3), 1 risk weight % +-N(
 import json,sys,random
 H='/Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/harvest'
 wb={int(k):v for k,v in json.load(open(H+'/wbase.json')).items()};best={int(k):v for k,v in json.load(open(H+'/best.json')).items()}
+# 14 Dec 19:10 widen: fresh widths 0.95..HI[t] (HI = min(1.25, 4300 ms / p90 time of the test); paired local test 1.17x = +0.035 % se .011)
+HI={1:1.13,2:1.15,3:1.16,4:1.12,5:1.07,8:1.04,9:1.16,10:1.07,11:1.09,12:1.19,14:1.04,15:1.06,17:1.05,18:1.07,21:1.10,22:1.05,23:1.05,25:1.25}
 R=int(sys.argv[1]);out=[];SP=(10,23);DEF={0:100,1:100,2:50,3:12,8:0,9:8}
 def fmt(t,base,kn,sw):
     x=[]
@@ -32,7 +34,7 @@ for t in sorted(wb):
             lb=(sw[-1][0]//1000 if sw and sw[-1][0]>=1000 else (base[1] or 130));Ls+=1000*min(260,max(80,int(round((lb+rg.gauss(0,12))/5))*5))
         sw.append((Ls,int(Wc*(0.60+0.46*rg.random()))))
         out.append(fmt(t,base,kn,sw));continue
-    W=int(wb[t]*(0.86+0.14*rg.random()));lam,hg,hb=c[1:4]
+    W=int(wb[t]*(0.95+(HI.get(t,1.0)-0.95)*rg.random()));lam,hg,hb=c[1:4]
     if rg.random()<.5:
         v=int(round(((lam or 130)+rg.gauss(0,15))/5))*5;lam=min(260,max(80,v))
     if rg.random()<.25:

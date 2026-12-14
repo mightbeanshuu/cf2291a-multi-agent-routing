@@ -148,6 +148,27 @@ int main() {
         st.V += dV; curDW += dl; acc++;
         return true;
     };
+
+    auto trySwap = [&](int p, int q) -> bool { // swap items at positions p<q
+        if (p > q) swap(p, q); if (p == q || p < 0 || q >= n) return false;
+        if (q - p > D) return false;
+        int x = ord[p], y = ord[q];
+        if (q + 1 < lw[x] || q + 1 > rw[x] || p + 1 < lw[y] || p + 1 > rw[y]) return false;
+        int a = p > 0 ? ord[p - 1] : -1, b = q + 1 < n ? ord[q + 1] : -1;
+        double dl;
+        if (q == p + 1) dl = Wl(a, y) + Wl(y, x) + Wl(x, b) - Wl(a, x) - Wl(x, y) - Wl(y, b);
+        else { int c = ord[p + 1], d = ord[q - 1]; dl = Wl(a, y) + Wl(y, c) + Wl(d, x) + Wl(x, b) - Wl(a, x) - Wl(x, c) - Wl(d, y) - Wl(y, b); }
+        ll dO = o[y] - o[x];
+        ll dV = pin[y] * (po[p] - po[q]) + pin[x] * (po[q] - po[p] + dO) + dO * (pp[q] - pp[p + 1]);
+        double dd = dl - kC * (double)dV;
+        if (dd < 0 && dd < T * lgt[xr() & (LT - 1)]) return false;
+        if (st.V + dV > Vmax) return false;
+        for (int z : succ[x]) if (pos[z] <= q) return false;
+        for (int z : pred[y]) if (pos[z] >= p) return false;
+        for (int k = p + 1; k < q; k++) { int m2 = ord[k]; for (int z : pred[m2]) if (z == x) return false; for (int z : succ[m2]) if (z == y) return false; }
+        ord[p] = y; ord[q] = x; pos[y] = p; pos[x] = q; rebuildPrefix(p, q);
+        st.V += dV; acc++; return true;
+    };
     int chk = 0;
     while (true) {
         if ((++chk & 1023) == 0) {
@@ -165,6 +186,11 @@ int main() {
         static int LP = getenv("SA_LP") ? atoi(getenv("SA_LP")) : 30, LM = getenv("SA_LM") ? atoi(getenv("SA_LM")) : 64;
         int k = 1 + (r & 3) % 3; // block length 1..3
         if ((int)((xr() >> 7) % 100) < LP) k = 4 + (int)(xr() % (LM - 3));
+        static int PS = getenv("SA_PS") ? atoi(getenv("SA_PS")) : 30;
+        if ((int)((r >> 24) % 100) < PS) { // guided swap: bring a strong successor (or predecessor) next to x
+            if ((r >> 3) & 1) { int u = topS[x][(r >> 4) % K]; if (p + 1 < n && u != ord[p + 1]) trySwap(p + 1, pos[u]); }
+            else { int u = topP[x][(r >> 4) % K]; if (p > 0 && u != ord[p - 1]) trySwap(p - 1, pos[u]); }
+            continue; }
         static int PR = getenv("SA_PR") ? atoi(getenv("SA_PR")) : 30; static int DD = getenv("SA_DD") ? atoi(getenv("SA_DD")) : 30;
         if ((int)((r >> 20) % 100) < PR) { // random block move within +-DD
             int s = p, e = min(n - 1, p + k - 1); int off = 1 + (int)((r >> 9) % DD); int t = ((r >> 19) & 1) ? e + 1 + off : s - off; tryMove(s, e, t); continue; }

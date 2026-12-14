@@ -2139,7 +2139,7 @@ int main(){
     if(n>22&&(!corrFam||gStar>0)&&((!sparseGain&&!pathFam)||FBALL0)){
       const bool ordFam=!sparseGain&&!pathFam;
       const int FBR=(ordFam&&gStar>0?FBROUNDS0:1);
-      const double BCAP=getenv("BCAP")?atof(getenv("BCAP")):0;const double FBSEC=(ordFam&&FBR>1?min<double>(BCAP>0?BCAP:4.55,limit-elapsed()-.15):spIid||ordFam?min<double>(BCAP>0?BCAP:4.5,limit-elapsed()-.2):min<double>(BCAP>0?BCAP:FBSECSP0,limit-elapsed()-.4));
+      const double BCAP=getenv("BCAP")?atof(getenv("BCAP")):0;const double FBSEC=(spIid&&getenv("SPT"))?limit-elapsed()-atof(getenv("SPT")):(ordFam&&FBR>1?min<double>(BCAP>0?BCAP:4.55,limit-elapsed()-.15):spIid||ordFam?min<double>(BCAP>0?BCAP:4.5,limit-elapsed()-.2):min<double>(BCAP>0?BCAP:FBSECSP0,limit-elapsed()-.4));
       const int FBD=(spIid?FBDSP0:128),FBCAL=300;
       const int FBD1=(spIid?FBD1SP0:FBD),FBD2=(spIid?FBD2SP0:FBD),FBK=(spIid?FBKSP0:0);
       const int FBDUAL=0;
@@ -2167,7 +2167,7 @@ int main(){
       ;
       fbHT=FBHT0;
       fbHB=(spIid?FBHBSP0:FBHB0);
-      fbHK=12;
+      fbHK=(spIid&&getenv("HKS"))?atoi(getenv("HKS")):12;
       const double fb0=elapsed(),fbEnd=fb0+FBSEC;
       if(getenv("GDIAG"))fprintf(stderr,"FB0 %.3f FBSEC %.3f\n",fb0,FBSEC);
       long long lastC=0;
@@ -2329,6 +2329,7 @@ int main(){
         }
         if((rd>0||(ordFam&&gStar<0))&&!spIid){
           fbAuction=1.0;
+          if(getenv("AGO"))fbAG=atoi(getenv("AGO"));
           fbHG=FBHG10;
           fbHM=4;
           fbHB=FBHB10;
@@ -2337,7 +2338,7 @@ int main(){
           fbHT=getenv("HTS")?atof(getenv("HTS")):FBHT0;
           fbHB=FBHBSP0;
           fbAuction=1.0;
-          fbAG=8;
+          fbAG=getenv("AGS")?atoi(getenv("AGS")):8;
         }
         fbSL=(getenv("SL")&&spIid)||(getenv("SLALL")!=nullptr)||(getenv("SLORD")&&ordFam);
         if(getenv("GSC"))Gest*=atof(getenv("GSC"));

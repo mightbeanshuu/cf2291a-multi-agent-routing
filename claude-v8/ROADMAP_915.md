@@ -41,6 +41,16 @@
 | New fast annealer (block exchanges, O(1) cost delta via prefix sums, 170-196 M moves / 4.6 s) | cold 42.6-42.8 vs beam 43.86 (−2.4 %) on t15a; warm from beam: 0 improvements | claude-v8/sa/sa.cpp |
 | Harvest loop | 910.727 → 910.890 today (T15, T16) | claude-v8/harvest, SUBMISSIONS.md |
 
+| Wider fresh harvest draws (0.95..1.04-1.25x by p90 time) | +0.035 % (se .011) paired, adopted in rnd3.py 19:10 | widen/ab1.txt |
+| Gap agent headroom map (13-30x compute, 60 s) | sparse ~1 %, clustered .3 %, windowed .2 %, dense .16 %; ~0.6-1.0 pt left above the table | gap/REPORT.md |
+| Sparse speed bundle | +0.06 % (se .045) | gap/REPORT.md |
+| Dense rank window 128 -> 256 | 0 at 4.7 s and at 40 s / 60k width | band/ |
+| Annealer: reheat from beam, 60 s cold, guided swaps | all below beam (43.12 best vs 43.86) | sa/ |
+
+## What is left (honest)
+- Inside our method about 0.6-1.0 point remains above the current table; harvest rounds and clean table reruns collect it slowly (T17 clean ~910.98).
+- 915 needs ~+4 more. The leaders' single runs beat our 30x-compute beam, and low-memory (3-5 MB) accounts reach 909-912, so a different search method exists. Four annealers of ours (13-14 Dec) stop 1-3 % below the beam. Finding that method is the only route to 915.
+
 ## Running now
 - Harvest agent: submits hN rounds and rebuilds tables at a bank gain of +0.05.
 - Gap agent (claude-v8/gap/): headroom per test family with 60-120 s offline runs on faithful copies, then a family-specific attack on the largest headroom.

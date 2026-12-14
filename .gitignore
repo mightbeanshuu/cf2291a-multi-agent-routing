@@ -942,3 +942,7 @@ claude-v8/review/cx3
 claude-v8/review/cx3f
 claude-v8/review/cx4
 *.dSYM/
+
+# harvest round sources and per-round specs (kept locally)
+releases/harvest/h[0-9]*
+claude-v8/harvest/log/

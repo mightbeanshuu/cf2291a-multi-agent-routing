@@ -1,0 +1,56 @@
+# chain-space SA results (claude-v8/chain), points per copy; champion = pf9/base (champ_fmt), b185=ROUTE_SECONDS 1.85, b47=4.7
+## v1 chain.cpp (succ-function SA, ratio-sorted decode, singleton start), t15a seed 1
+cold 1.85 s: 39.01 ; 4.7 s: 39.32 ; temps T0/T1 1e-3/1e-5: 40.17 (4.7 s) ; 1e-2/1e-4 39.35 ; K=10 39.36 ; K=40 38.27
+30 s: 41.00 (1e-3/1e-5), 40.79 (3e-3/3e-6 K16) ; beam 4.7 s = 43.81
+start = beam 4.7 s answer (PAV chains), T0 1e-7..3e-4: reproduces 43.8146 exactly, never improves (beam is a chain-move local optimum)
+## v1 at 4.7 s vs b47, seed 1 (0 = infeasible: penalty too weak on windowed/sparse)
+lpc8/c06a -10.14 | lpc8/c19a -5.10 | lpd10/t01a -5.65 | t03a infeasible | t14a -6.51 | t15a -9.62 | t17a -7.51
+ms7e x4 infeasible | plant9/c09_rand -5.99 | c22_rand -7.43
+## v2 chain.cpp (+ adaptive penalty weight -> feasible; CH_DEC junction-aware adjacent-swap decode: no help, 40.0 -> 39.6 on t15a)
+## polish: start = champion 1.85 s answer, chain SA 1.5 s at T 2e-5 -> 1e-7 (2 seeds x 13 copies)
+  lpc8/c06a          +0.000%  (n=2)  39.051/39.051 38.854/38.854
+  lpc8/c19a          +0.006%  (n=2)  40.042/40.047 39.849/39.849
+  lpd10/t01a         +0.000%  (n=2)  48.532/48.532 48.542/48.542
+  lpd10/t03a         +0.000%  (n=2)  35.553/35.553 35.506/35.506
+  lpd10/t14a         +0.000%  (n=2)  46.241/46.241 46.130/46.130
+  lpd10/t15a         +0.000%  (n=2)  43.875/43.875 43.782/43.782
+  lpd10/t17a         +0.000%  (n=2)  33.517/33.517 33.467/33.467
+  ms7e/t10_e1        +0.000%  (n=2)  36.769/36.769 36.887/36.887
+  ms7e/t10_e2        +0.000%  (n=2)  37.058/37.058 36.858/36.858
+  ms7e/t23_e1        +0.000%  (n=2)  35.708/35.708 35.886/35.886
+  ms7e/t23_e2        +0.000%  (n=2)  35.683/35.683 35.915/35.915
+  plant9/c09_rand    +0.000%  (n=2)  30.033/30.033 30.018/30.018
+  plant9/c22_rand    +0.000%  (n=2)  30.658/30.658 30.687/30.687
+pol185 vs b185: +0.000% se 0.000 wins 1/26
+## reheat from beam, 4.7 s, T0 1e-4/1e-3: t10_e1 36.769 -> 36.769, t03a 35.553 -> 35.553 (best never beats start)
+## v2 cold, paired vs champion at same time, seeds 1-2 (per copy: champion/chain)
+  lpc8/c06a          -11.461%  (n=2)  39.051/34.271 38.854/34.704
+  lpc8/c19a          -5.011%  (n=2)  40.042/37.902 39.849/37.986
+  lpd10/t01a         -6.489%  (n=2)  48.532/45.497 48.542/45.279
+  lpd10/t03a         -13.886%  (n=2)  35.553/30.790 35.506/30.402
+  lpd10/t14a         -8.304%  (n=2)  46.241/42.603 46.130/42.098
+  lpd10/t15a         -9.799%  (n=2)  43.875/39.521 43.782/39.547
+  lpd10/t17a         -7.890%  (n=2)  33.517/30.851 33.467/30.848
+  ms7e/t10_e1        -24.180%  (n=2)  36.769/27.687 36.887/28.160
+  ms7e/t10_e2        -63.620%  (n=2)  37.058/26.964 36.858/0.000
+  ms7e/t23_e1        -30.255%  (n=2)  35.708/25.280 35.886/24.651
+  ms7e/t23_e2        -23.212%  (n=2)  35.683/28.756 35.915/26.213
+  plant9/c09_rand    -7.552%  (n=2)  30.033/27.249 30.018/28.268
+  plant9/c22_rand    -9.078%  (n=2)  30.658/27.494 30.687/28.282
+ch2_185 vs b185: -16.980% se 3.697 wins 0/26
+  lpc8/c06a          -10.671%  (n=2)  39.135/35.174 38.875/34.514
+  lpc8/c19a          -3.638%  (n=2)  39.963/38.437 39.873/38.495
+  lpd10/t01a         -5.498%  (n=2)  48.542/45.598 48.542/46.150
+  lpd10/t03a         -12.399%  (n=2)  35.572/31.743 35.578/30.585
+  lpd10/t14a         -6.425%  (n=2)  46.151/43.209 46.156/43.168
+  lpd10/t15a         -8.964%  (n=2)  43.815/39.552 43.887/40.288
+  lpd10/t17a         -7.483%  (n=2)  33.458/31.061 33.564/30.945
+  ms7e/t10_e1        -20.266%  (n=2)  37.348/29.583 37.093/29.770
+  ms7e/t10_e2        -18.032%  (n=2)  37.077/30.535 37.126/30.287
+  ms7e/t23_e1        -19.968%  (n=2)  36.013/28.998 35.658/28.363
+  ms7e/t23_e2        -21.795%  (n=2)  35.794/28.785 35.915/27.292
+  plant9/c09_rand    -7.177%  (n=2)  30.034/27.534 30.034/28.224
+  plant9/c22_rand    -6.634%  (n=2)  30.699/28.555 30.726/28.795
+ch2_47 vs b47: -11.458% se 1.238 wins 0/26
+## VERDICT: dead. cold -17.0 % (se 3.7, n 26) at 1.85 s, -11.5 % (se 1.2, n 26) at 4.7 s; polish from beam +0.000 % (se 0, n 26).
+## cause: junctions between ratio-sorted chains are uncontrolled (risk E 51 vs 30 on t15a); merging to fix them forces mixed-ratio blocks (C/B .74 vs .70). The beam answer is a strict chain-move local optimum.

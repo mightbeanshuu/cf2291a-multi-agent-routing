@@ -425,3 +425,4 @@ Saved 11 Dec 2026 17:50 IST. Score = official preliminary total over 25 tests. 3
 | 402104922 | 910.380 | T17 table (bank 740.203 after h161); anomalous machine on #6/#8/#10/#11/#13/#22 |
 | 402105200 | 910.827 | T17 resubmit; anomalous machine on #9/#19 (else ~910.98) |
 | 402106086 | 909.335 | h162 exploration |
+| 402106366 | 908.152 | h163 exploration |

@@ -46,6 +46,7 @@
 | Sparse speed bundle | +0.06 % (se .045) | gap/REPORT.md |
 | Dense rank window 128 -> 256 | 0 at 4.7 s and at 40 s / 60k width | band/ |
 | Annealer: reheat from beam, 60 s cold, guided swaps | all below beam (43.12 best vs 43.86) | sa/ |
+| Chain-space SA (Sidney ratio decode) | cold -11.5 % (n 26), polish +0.000 % | chain/REPORT.md |
 
 ## What is left (honest)
 - Inside our method about 0.6-1.0 point remains above the current table; harvest rounds and clean table reruns collect it slowly (T17 clean ~910.98).

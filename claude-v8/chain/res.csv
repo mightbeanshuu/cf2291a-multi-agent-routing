@@ -1,0 +1,169 @@
+base,b185,lpd10/t01a,1,48.532253,1.8,
+base,b47,lpd10/t01a,1,48.542399,4.7,
+base,b185,lpd10/t03a,1,35.553161,1.8,
+base,b47,lpd10/t03a,1,35.571880,4.7,
+base,b185,lpd10/t14a,1,46.240526,1.8,
+base,b47,lpd10/t14a,1,46.151327,4.7,
+base,b185,lpd10/t15a,1,43.875356,1.8,
+base,b47,lpd10/t15a,1,43.814619,4.7,
+base,b185,lpd10/t17a,1,33.516708,1.8,
+base,b47,lpd10/t17a,1,33.458053,4.8,
+base,b185,ms7e/t10_e1,1,36.769067,1.9,
+base,b47,ms7e/t10_e1,1,37.347613,4.7,
+base,b185,ms7e/t10_e2,1,37.058417,1.8,
+base,b47,ms7e/t10_e2,1,37.076861,4.7,
+base,b185,ms7e/t23_e1,1,35.707667,1.8,
+base,b47,ms7e/t23_e1,1,36.013104,4.7,
+base,b185,ms7e/t23_e2,1,35.682542,1.8,
+base,b47,ms7e/t23_e2,1,35.794276,4.7,
+base,b185,lpc8/c06a,1,39.050631,1.8,
+base,b47,lpc8/c06a,1,39.135015,4.7,
+base,b185,lpc8/c19a,1,40.042428,1.8,
+base,b47,lpc8/c19a,1,39.963164,4.7,
+base,b185,plant9/c09_rand,1,30.033028,1.8,
+base,b47,plant9/c09_rand,1,30.034278,4.7,
+base,b185,plant9/c22_rand,1,30.657746,1.8,
+base,b47,plant9/c22_rand,1,30.699285,4.7,
+base,b185,lpd10/t01a,2,48.542399,1.8,
+base,b47,lpd10/t01a,2,48.542399,4.7,
+base,b185,lpd10/t03a,2,35.506290,1.8,
+base,b47,lpd10/t03a,2,35.577536,4.8,
+base,b185,lpd10/t14a,2,46.130184,1.8,
+base,b47,lpd10/t14a,2,46.156457,5.0,
+base,b185,lpd10/t15a,2,43.782436,2.1,
+base,b47,lpd10/t15a,2,43.887020,5.5,
+base,b185,lpd10/t17a,2,33.467460,2.3,
+base,b47,lpd10/t17a,2,33.563896,5.3,
+base,b185,ms7e/t10_e1,2,36.886809,2.1,
+base,b47,ms7e/t10_e1,2,37.093183,5.0,
+base,b185,ms7e/t10_e2,2,36.858003,2.0,
+base,b47,ms7e/t10_e2,2,37.126035,5.4,
+base,b185,ms7e/t23_e1,2,35.886198,2.1,
+base,b47,ms7e/t23_e1,2,35.657872,5.4,
+base,b185,ms7e/t23_e2,2,35.915216,2.1,
+base,b47,ms7e/t23_e2,2,35.915293,5.2,
+base,b185,lpc8/c06a,2,38.854428,2.1,
+base,b47,lpc8/c06a,2,38.874992,5.3,
+base,b185,lpc8/c19a,2,39.848807,2.1,
+base,b47,lpc8/c19a,2,39.873122,5.4,
+base,b185,plant9/c09_rand,2,30.018491,2.2,
+base,b47,plant9/c09_rand,2,30.034278,5.3,
+base,b185,plant9/c22_rand,2,30.686873,2.2,
+base,b47,plant9/c22_rand,2,30.726221,5.7,
+base,b185,lpd10/t01a,3,48.542399,2.1,
+base,b47,lpd10/t01a,3,48.542399,6.0,
+base,b185,lpd10/t03a,3,35.476168,2.2,
+base,b47,lpd10/t03a,3,35.537718,5.9,
+base,b185,lpd10/t14a,3,46.175230,2.4,
+base,b47,lpd10/t14a,3,46.170098,5.2,
+base,b185,lpd10/t15a,3,43.819531,1.9,
+base,b47,lpd10/t15a,3,43.876333,4.9,
+base,b185,lpd10/t17a,3,33.452748,1.9,
+base,b47,lpd10/t17a,3,33.501511,5.0,
+base,b185,ms7e/t10_e1,3,37.033436,2.1,
+base,b47,ms7e/t10_e1,3,37.012249,6.0,
+base,b185,ms7e/t10_e2,3,37.043805,2.0,
+base,b47,ms7e/t10_e2,3,36.926314,6.5,
+base,b185,ms7e/t23_e1,3,35.815961,2.3,
+base,b47,ms7e/t23_e1,3,35.998658,5.5,
+base,b185,ms7e/t23_e2,3,35.591795,2.3,
+base,b47,ms7e/t23_e2,3,35.629740,5.1,
+base,b185,lpc8/c06a,3,38.913926,2.0,
+base,b47,lpc8/c06a,3,39.185885,5.1,
+base,b185,lpc8/c19a,3,39.953432,2.0,
+base,b47,lpc8/c19a,3,40.000410,4.8,
+base,b185,plant9/c09_rand,3,30.033028,1.9,
+base,b47,plant9/c09_rand,3,30.034278,5.1,
+base,b185,plant9/c22_rand,3,30.694091,1.9,
+base,b47,plant9/c22_rand,3,30.726221,5.5,
+c1,ch47,lpd10/t01a,1,45.799877,4.7,CH it=2551040 acc=39972 chains=62 feas=1 best=9.82988 curpen=0.0 bestpts=45.7999
+c1,ch47,lpd10/t03a,1,0.000000,4.7,CH it=1969280 acc=17709 chains=139 feas=0 best=-1000000000000000000.00000 curpen=9.0 bestpts=0.0000
+c1,ch47,lpd10/t14a,1,43.149267,4.7,CH it=2705920 acc=37656 chains=57 feas=1 best=9.92330 curpen=0.0 bestpts=43.1493
+c1,ch47,lpd10/t15a,1,39.598729,4.7,CH it=2363264 acc=24468 chains=72 feas=1 best=10.11512 curpen=0.0 bestpts=39.5987
+c1,ch47,lpd10/t17a,1,30.944448,4.7,CH it=2289664 acc=21341 chains=90 feas=1 best=9.75679 curpen=0.0 bestpts=30.9444
+c1,ch47,ms7e/t10_e1,1,0.000000,4.7,CH it=2248960 acc=25066 chains=72 feas=0 best=-1000000000000000000.00000 curpen=13.0 bestpts=0.0000
+c1,ch47,ms7e/t10_e2,1,0.000000,4.7,CH it=2163840 acc=24311 chains=63 feas=0 best=-1000000000000000000.00000 curpen=5.0 bestpts=0.0000
+c1,ch47,ms7e/t23_e1,1,0.000000,4.7,CH it=2194048 acc=23016 chains=66 feas=0 best=-1000000000000000000.00000 curpen=9.0 bestpts=0.0000
+c1,ch47,ms7e/t23_e2,1,0.000000,4.7,CH it=2369536 acc=22928 chains=60 feas=0 best=-1000000000000000000.00000 curpen=13.0 bestpts=0.0000
+c1,ch47,lpc8/c06a,1,35.166498,4.7,CH it=2320896 acc=25638 chains=91 feas=1 best=10.07451 curpen=0.0 bestpts=35.1665
+c1,ch47,lpc8/c19a,1,37.925695,4.7,CH it=2609920 acc=43227 chains=59 feas=1 best=9.65192 curpen=0.0 bestpts=37.9257
+c1,ch47,plant9/c09_rand,1,28.234525,4.7,CH it=2374016 acc=26592 chains=105 feas=1 best=9.58154 curpen=0.0 bestpts=28.2345
+c1,ch47,plant9/c22_rand,1,28.418962,4.7,CH it=2887296 acc=26950 chains=110 feas=1 best=9.70677 curpen=1.0 bestpts=28.4190
+p1,pol185,lpd10/t01a,1,48.532253,1.5,CH it=934784 acc=16621 chains=49 feas=1 best=9.88782 curpen=0.0 bestpts=48.5323
+p1,pol185,lpd10/t01a,2,48.542399,1.5,CH it=937984 acc=15721 chains=54 feas=1 best=9.88803 curpen=0.0 bestpts=48.5424
+p1,pol185,lpd10/t03a,1,35.553161,1.5,CH it=694144 acc=8058 chains=149 feas=1 best=10.06283 curpen=0.0 bestpts=35.5532
+p1,pol185,lpd10/t03a,2,35.506290,1.5,CH it=750208 acc=5884 chains=78 feas=1 best=10.06151 curpen=0.0 bestpts=35.5063
+p1,pol185,lpd10/t14a,1,46.240526,1.5,CH it=802176 acc=12889 chains=50 feas=1 best=9.99249 curpen=0.0 bestpts=46.2405
+p1,pol185,lpd10/t14a,2,46.130184,1.5,CH it=808320 acc=12933 chains=57 feas=1 best=9.99010 curpen=0.0 bestpts=46.1302
+p1,pol185,lpd10/t15a,1,43.875356,1.5,CH it=740352 acc=10336 chains=57 feas=1 best=10.21768 curpen=0.0 bestpts=43.8754
+p1,pol185,lpd10/t15a,2,43.782436,1.5,CH it=743424 acc=9090 chains=58 feas=1 best=10.21556 curpen=0.0 bestpts=43.7824
+p1,pol185,lpd10/t17a,1,33.516708,1.5,CH it=780416 acc=7088 chains=48 feas=1 best=9.83664 curpen=0.0 bestpts=33.5167
+p1,pol185,lpd10/t17a,2,33.467460,1.5,CH it=789248 acc=9585 chains=50 feas=1 best=9.83517 curpen=0.0 bestpts=33.4675
+p1,pol185,ms7e/t10_e1,1,36.769067,1.5,CH it=715264 acc=9263 chains=46 feas=1 best=9.71693 curpen=0.0 bestpts=36.7691
+p1,pol185,ms7e/t10_e1,2,36.886809,1.5,CH it=707840 acc=9511 chains=45 feas=1 best=9.72013 curpen=0.0 bestpts=36.8868
+p1,pol185,ms7e/t10_e2,1,37.058417,1.5,CH it=711040 acc=9674 chains=50 feas=1 best=9.72477 curpen=0.0 bestpts=37.0584
+p1,pol185,ms7e/t10_e2,2,36.858003,1.5,CH it=729088 acc=9553 chains=49 feas=1 best=9.71935 curpen=0.0 bestpts=36.8580
+p1,pol185,ms7e/t23_e1,1,35.707667,1.5,CH it=723584 acc=8996 chains=45 feas=1 best=9.68737 curpen=0.0 bestpts=35.7077
+p1,pol185,ms7e/t23_e1,2,35.886198,1.5,CH it=731648 acc=8460 chains=44 feas=1 best=9.69236 curpen=0.0 bestpts=35.8862
+p1,pol185,ms7e/t23_e2,1,35.682542,1.5,CH it=710272 acc=8789 chains=41 feas=1 best=9.68667 curpen=0.0 bestpts=35.6825
+p1,pol185,ms7e/t23_e2,2,35.915216,1.5,CH it=734592 acc=10536 chains=53 feas=1 best=9.69316 curpen=0.0 bestpts=35.9152
+p1,pol185,lpc8/c06a,1,39.050631,1.5,CH it=782592 acc=8584 chains=67 feas=1 best=10.17928 curpen=0.0 bestpts=39.0506
+p1,pol185,lpc8/c06a,2,38.854428,1.5,CH it=767744 acc=7115 chains=54 feas=1 best=10.17424 curpen=0.0 bestpts=38.8544
+p1,pol185,lpc8/c19a,1,40.047425,1.5,CH it=916352 acc=11033 chains=41 feas=1 best=9.70636 curpen=0.0 bestpts=40.0474
+p1,pol185,lpc8/c19a,2,39.848807,1.5,CH it=931584 acc=14368 chains=52 feas=1 best=9.70139 curpen=0.0 bestpts=39.8488
+p1,pol185,plant9/c09_rand,1,30.033028,1.5,CH it=884224 acc=10506 chains=71 feas=1 best=9.64330 curpen=0.0 bestpts=30.0330
+p1,pol185,plant9/c09_rand,2,30.018491,1.5,CH it=880128 acc=10248 chains=74 feas=1 best=9.64281 curpen=0.0 bestpts=30.0185
+p1,pol185,plant9/c22_rand,1,30.657746,1.5,CH it=848512 acc=8406 chains=70 feas=1 best=9.78260 curpen=0.0 bestpts=30.6577
+p1,pol185,plant9/c22_rand,2,30.686873,1.5,CH it=852864 acc=7448 chains=70 feas=1 best=9.78355 curpen=0.0 bestpts=30.6869
+c2,ch2_185,lpd10/t01a,1,45.496517,1.8,CH it=870784 acc=12586 chains=57 feas=1 best=9.82323 curpen=0.0 bestpts=45.4965
+c2,ch2_47,lpd10/t01a,1,45.597656,4.7,CH it=2502144 acc=36321 chains=57 feas=1 best=9.82545 curpen=0.0 bestpts=45.5977
+c2,ch2_185,lpd10/t03a,1,30.790196,1.8,CH it=731136 acc=8250 chains=162 feas=1 best=9.91900 curpen=0.0 bestpts=30.7902
+c2,ch2_47,lpd10/t03a,1,31.742517,4.7,CH it=2129920 acc=15557 chains=148 feas=1 best=9.94946 curpen=1.0 bestpts=31.7425
+c2,ch2_185,lpd10/t14a,1,42.602939,1.8,CH it=998656 acc=11982 chains=66 feas=1 best=9.91055 curpen=0.0 bestpts=42.6029
+c2,ch2_47,lpd10/t14a,1,43.208910,4.7,CH it=2634752 acc=30718 chains=67 feas=1 best=9.92468 curpen=0.0 bestpts=43.2089
+c2,ch2_185,lpd10/t15a,1,39.520731,1.8,CH it=871168 acc=9337 chains=94 feas=1 best=10.11315 curpen=0.0 bestpts=39.5207
+c2,ch2_47,lpd10/t15a,1,39.551843,4.7,CH it=2377984 acc=23280 chains=83 feas=1 best=10.11394 curpen=0.0 bestpts=39.5518
+c2,ch2_185,lpd10/t17a,1,30.850760,1.8,CH it=925312 acc=7817 chains=101 feas=1 best=9.75376 curpen=0.0 bestpts=30.8508
+c2,ch2_47,lpd10/t17a,1,31.060709,4.7,CH it=2426368 acc=22255 chains=100 feas=1 best=9.76054 curpen=0.0 bestpts=31.0607
+c2,ch2_185,ms7e/t10_e1,1,27.687180,1.8,CH it=882688 acc=12501 chains=71 feas=1 best=9.43325 curpen=0.0 bestpts=27.6872
+c2,ch2_47,ms7e/t10_e1,1,29.583220,4.7,CH it=2357376 acc=29817 chains=75 feas=1 best=9.49948 curpen=0.0 bestpts=29.5832
+c2,ch2_185,ms7e/t10_e2,1,26.963930,1.8,CH it=878464 acc=10019 chains=87 feas=1 best=9.40678 curpen=0.0 bestpts=26.9639
+c2,ch2_47,ms7e/t10_e2,1,30.534808,4.7,CH it=2111104 acc=24412 chains=77 feas=1 best=9.53114 curpen=3.0 bestpts=30.5348
+c2,ch2_185,ms7e/t23_e1,1,25.280321,1.8,CH it=712192 acc=12100 chains=80 feas=1 best=9.34203 curpen=0.0 bestpts=25.2803
+c2,ch2_47,ms7e/t23_e1,1,28.998358,4.7,CH it=2283008 acc=22713 chains=81 feas=1 best=9.47924 curpen=0.0 bestpts=28.9984
+c2,ch2_185,ms7e/t23_e2,1,28.756059,1.8,CH it=888448 acc=9093 chains=77 feas=1 best=9.47085 curpen=0.0 bestpts=28.7561
+c2,ch2_47,ms7e/t23_e2,1,28.785050,4.7,CH it=2328320 acc=24374 chains=65 feas=1 best=9.47186 curpen=0.0 bestpts=28.7851
+c2,ch2_185,lpc8/c06a,1,34.270601,1.8,CH it=848768 acc=9388 chains=105 feas=1 best=10.04871 curpen=0.0 bestpts=34.2706
+c2,ch2_47,lpc8/c06a,1,35.173663,4.7,CH it=2259584 acc=25934 chains=90 feas=1 best=10.07472 curpen=0.0 bestpts=35.1737
+c2,ch2_185,lpc8/c19a,1,37.901733,1.8,CH it=1050368 acc=16265 chains=61 feas=1 best=9.65129 curpen=0.0 bestpts=37.9017
+c2,ch2_47,lpc8/c19a,1,38.436984,4.7,CH it=2831488 acc=43681 chains=52 feas=1 best=9.66531 curpen=0.0 bestpts=38.4370
+c2,ch2_185,plant9/c09_rand,1,27.248618,1.8,CH it=974464 acc=8490 chains=126 feas=1 best=9.54600 curpen=0.0 bestpts=27.2486
+c2,ch2_47,plant9/c09_rand,1,27.533512,4.7,CH it=2541824 acc=24107 chains=120 feas=1 best=9.55640 curpen=0.0 bestpts=27.5335
+c2,ch2_185,plant9/c22_rand,1,27.494366,1.8,CH it=898304 acc=7196 chains=139 feas=1 best=9.67369 curpen=0.0 bestpts=27.4944
+c2,ch2_47,plant9/c22_rand,1,28.555399,4.7,CH it=2475392 acc=24342 chains=111 feas=1 best=9.71156 curpen=0.0 bestpts=28.5554
+c2,ch2_185,lpd10/t01a,2,45.278768,1.8,CH it=1073408 acc=14613 chains=54 feas=1 best=9.81843 curpen=0.0 bestpts=45.2788
+c2,ch2_47,lpd10/t01a,2,46.149709,4.7,CH it=2703616 acc=41616 chains=64 feas=1 best=9.83749 curpen=0.0 bestpts=46.1497
+c2,ch2_185,lpd10/t03a,2,30.402487,1.8,CH it=764160 acc=13131 chains=163 feas=1 best=9.90632 curpen=0.0 bestpts=30.4025
+c2,ch2_47,lpd10/t03a,2,30.585099,4.7,CH it=1962240 acc=46833 chains=172 feas=1 best=9.91231 curpen=0.0 bestpts=30.5851
+c2,ch2_185,lpd10/t14a,2,42.097555,1.8,CH it=994560 acc=11790 chains=73 feas=1 best=9.89862 curpen=0.0 bestpts=42.0976
+c2,ch2_47,lpd10/t14a,2,43.167983,4.7,CH it=2383360 acc=30609 chains=63 feas=1 best=9.92373 curpen=0.0 bestpts=43.1680
+c2,ch2_185,lpd10/t15a,2,39.547407,1.8,CH it=729472 acc=9081 chains=84 feas=1 best=10.11383 curpen=0.0 bestpts=39.5474
+c2,ch2_47,lpd10/t15a,2,40.288351,4.7,CH it=2294528 acc=26716 chains=74 feas=1 best=10.13239 curpen=0.0 bestpts=40.2884
+c2,ch2_185,lpd10/t17a,2,30.848494,1.8,CH it=879744 acc=8378 chains=104 feas=1 best=9.75368 curpen=1.0 bestpts=30.8485
+c2,ch2_47,lpd10/t17a,2,30.945328,4.7,CH it=2219648 acc=21109 chains=110 feas=1 best=9.75682 curpen=0.0 bestpts=30.9453
+c2,ch2_185,ms7e/t10_e1,2,28.159554,1.8,CH it=851200 acc=8846 chains=81 feas=1 best=9.45016 curpen=0.0 bestpts=28.1596
+c2,ch2_47,ms7e/t10_e1,2,29.769850,4.7,CH it=2154880 acc=23747 chains=65 feas=1 best=9.50577 curpen=0.0 bestpts=29.7698
+c2,ch2_185,ms7e/t10_e2,2,0.000000,1.8,CH it=793600 acc=63785 chains=166 feas=0 best=-1000000000000000000.00000 curpen=4.0 bestpts=0.0000
+c2,ch2_47,ms7e/t10_e2,2,30.287430,4.7,CH it=2248704 acc=23178 chains=68 feas=1 best=9.52301 curpen=0.0 bestpts=30.2874
+c2,ch2_185,ms7e/t23_e1,2,24.650796,1.8,CH it=857216 acc=10530 chains=89 feas=1 best=9.31681 curpen=0.0 bestpts=24.6508
+c2,ch2_47,ms7e/t23_e1,2,28.363276,4.7,CH it=2176896 acc=21116 chains=73 feas=1 best=9.45710 curpen=2.0 bestpts=28.3633
+c2,ch2_185,ms7e/t23_e2,2,26.213456,1.8,CH it=765440 acc=8526 chains=78 feas=1 best=9.37828 curpen=0.0 bestpts=26.2135
+c2,ch2_47,ms7e/t23_e2,2,27.292401,4.7,CH it=2245632 acc=25579 chains=77 feas=1 best=9.41861 curpen=0.0 bestpts=27.2924
+c2,ch2_185,lpc8/c06a,2,34.704449,1.8,CH it=848640 acc=9154 chains=86 feas=1 best=10.06129 curpen=0.0 bestpts=34.7044
+c2,ch2_47,lpc8/c06a,2,34.513586,4.7,CH it=2214144 acc=23194 chains=93 feas=1 best=10.05577 curpen=0.0 bestpts=34.5136
+c2,ch2_185,lpc8/c19a,2,37.985737,1.8,CH it=1039104 acc=15674 chains=51 feas=1 best=9.65350 curpen=0.0 bestpts=37.9857
+c2,ch2_47,lpc8/c19a,2,38.494636,4.7,CH it=2755072 acc=41229 chains=54 feas=1 best=9.66681 curpen=0.0 bestpts=38.4946
+c2,ch2_185,plant9/c09_rand,2,28.267782,1.8,CH it=968448 acc=9767 chains=108 feas=1 best=9.58272 curpen=0.0 bestpts=28.2678
+c2,ch2_47,plant9/c09_rand,2,28.223658,4.7,CH it=2469248 acc=23808 chains=109 feas=1 best=9.58116 curpen=0.0 bestpts=28.2237
+c2,ch2_185,plant9/c22_rand,2,28.281526,1.8,CH it=892416 acc=8083 chains=118 feas=1 best=9.70192 curpen=0.0 bestpts=28.2815
+c2,ch2_47,plant9/c22_rand,2,28.795315,4.7,CH it=2687360 acc=22601 chains=117 feas=1 best=9.71992 curpen=0.0 bestpts=28.7953

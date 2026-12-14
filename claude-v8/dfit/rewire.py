@@ -7,7 +7,7 @@ ag=np.array(t[3:3+4*n],float).reshape(n,4);o=ag[:,1];pin=ag[:,2]
 sm=np.argsort(o/pin,kind='stable');rk=np.empty(n,int);rk[sm]=np.arange(n)
 l=np.array(win[0::2],int)-1;r=np.array(win[1::2],int)-1
 W=np.where((l>0)|(r<n-1))[0]
-E=set();M=n//4;g=0
+E=set();M=int(float(sys.argv[5]) * n) if len(sys.argv)>5 else n//4;g=0
 while len(E)<M and g<100000:
     g+=1
     v=int(rng.choice(W)) if mode=='win' else int(rng.integers(n))

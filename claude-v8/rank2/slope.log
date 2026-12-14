@@ -1,0 +1,10 @@
+=== slope secs=4.7 seeds=[31, 32, 33] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,ROUTE_SECONDS=8
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,ROUTE_SECONDS=8,WMAX=24000
+  ms7e/t10_e1    37.3317 37.2955 37.1879
+  ms7e/t10_e2    37.2715 37.1457 37.0644
+  ms7e/t23_e1    36.0551 35.9686 35.8982
+  ms7e/t23_e2    35.8902 35.7963 35.8004
+  rk5,ROUTE_SECONDS=8 vs B0: ms7e -0.233% se 0.115 w 4/12
+  rk5,ROUTE_SECONDS=8,WMAX=24000 vs B0: ms7e -0.406% se 0.129 w 2/12

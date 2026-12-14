@@ -1,0 +1,16 @@
+=== auc1 secs=4.7 seeds=[71, 72, 73, 74, 75, 76] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,AUC=2
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,AUC=0.5
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,AUCIT=8
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,HK=8
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,HK=16
+  ms7e/t10_e1    37.2301 37.2696 37.2518 37.1471 37.2135 37.2306
+  ms7e/t10_e2    37.1843 37.0962 37.1823 37.1728 37.1882 37.1561
+  ms7e/t23_e1    35.8772 35.9615 36.0086 35.9606 35.9559 35.9489
+  ms7e/t23_e2    35.8309 35.8125 35.7180 35.8711 35.8594 35.7817
+  rk8,AUC=2 vs B0: ms7e +0.014% se 0.080 w 13/24
+  rk8,AUC=0.5 vs B0: ms7e +0.026% se 0.076 w 16/24
+  rk8,AUCIT=8 vs B0: ms7e +0.023% se 0.064 w 15/24
+  rk8,HK=8 vs B0: ms7e +0.066% se 0.072 w 15/24
+  rk8,HK=16 vs B0: ms7e -0.003% se 0.074 w 12/24

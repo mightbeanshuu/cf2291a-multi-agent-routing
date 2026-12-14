@@ -1,0 +1,12 @@
+=== d2scan secs=4.7 seeds=[101, 102, 103, 104, 105, 106, 107, 108] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=150
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=120
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=100
+  ms7e/t10_e1    37.2402 37.2665 37.0415 36.9279
+  ms7e/t10_e2    37.1550 37.1737 37.1619 37.0338
+  ms7e/t23_e1    36.0163 36.0374 35.8555 35.6311
+  ms7e/t23_e2    35.8377 35.7660 35.7381 35.6065
+  rk8,D2=150 vs B0: ms7e -0.004% se 0.069 w 15/32
+  rk8,D2=120 vs B0: ms7e -0.309% se 0.096 w 9/32
+  rk8,D2=100 vs B0: ms7e -0.719% se 0.088 w 3/32

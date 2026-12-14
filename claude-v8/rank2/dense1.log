@@ -1,0 +1,17 @@
+=== dense1 secs=4.7 seeds=[51, 52, 53, 54] insts=['lpd10/t01a', 'lpd10/t03a', 'lpd10/t14a', 'lpd10/t15a', 'lpd10/t17a']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,WMAX=20000
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,WMAX=24000
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,DR=2
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,CAPF=0.01
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,HTL=0.5,HTA=0.5,HTB=0.9
+  lpd10/t01a     48.5424 48.5858 48.5771 48.5649 48.5956 48.5568
+  lpd10/t03a     35.5651 35.5626 35.5648 35.5544 35.5636 35.5622
+  lpd10/t14a     46.1880 46.2551 46.2192 46.1804 46.2145 46.2249
+  lpd10/t15a     43.8639 43.8292 43.8500 43.8633 43.8323 43.8321
+  lpd10/t17a     33.5015 33.5054 33.5362 33.5128 33.5022 33.5595
+  rk7,WMAX=20000 vs B0: lpd10 +0.032% se 0.023 w 12/20
+  rk7,WMAX=24000 vs B0: lpd10 +0.042% se 0.018 w 17/20
+  rk7,DR=2 vs B0: lpd10 +0.006% se 0.013 w 12/20
+  rk7,CAPF=0.01 vs B0: lpd10 +0.019% se 0.019 w 12/20
+  rk7,HTL=0.5,HTA=0.5,HTB=0.9 vs B0: lpd10 +0.040% se 0.022 w 15/20

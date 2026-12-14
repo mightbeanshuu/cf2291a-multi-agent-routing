@@ -1,0 +1,14 @@
+=== spr1 secs=4.7 seeds=[41, 42, 43, 44, 45, 46] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6,SPR=2
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6,SPR=3
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6,SPR=2,RHT=1:0.8
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6,SPR=4
+  ms7e/t10_e1    37.2417 37.1508 37.0677 37.1306 37.1036
+  ms7e/t10_e2    37.1488 37.1284 37.0719 37.1424 37.0891
+  ms7e/t23_e1    36.0183 35.9103 35.8604 35.9008 35.8504
+  ms7e/t23_e2    35.8533 35.8033 35.7198 35.8372 35.7595
+  rk6,SPR=2 vs B0: ms7e -0.184% se 0.085 w 10/24
+  rk6,SPR=3 vs B0: ms7e -0.370% se 0.077 w 4/24
+  rk6,SPR=2,RHT=1:0.8 vs B0: ms7e -0.171% se 0.073 w 10/24
+  rk6,SPR=4 vs B0: ms7e -0.314% se 0.067 w 4/24

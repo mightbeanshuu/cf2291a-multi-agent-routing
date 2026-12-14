@@ -1,0 +1,18 @@
+=== rank2 secs=4.7 seeds=[11, 12, 13, 14, 15, 16] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,HTL=-0.3
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,HTL=-0.4,HTA=0.5
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,RESF=0.1,RESX=1
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,RESF=0.2,RESX=2
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,D2=150
+  B6 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,AG=16
+  ms7e/t10_e1    37.1892 37.1954 37.1260 37.1768 37.1431 37.2193 37.2503
+  ms7e/t10_e2    37.2094 37.2187 37.1935 37.1426 37.0884 37.1540 37.1966
+  ms7e/t23_e1    35.9484 35.9396 35.9359 36.0156 35.9005 36.0687 35.9312
+  ms7e/t23_e2    35.8341 35.8735 35.8426 35.7364 35.7624 35.8462 35.8724
+  rk3,HTL=-0.3 vs B0: ms7e +0.032% se 0.068 w 12/24
+  rk3,HTL=-0.4,HTA=0.5 vs B0: ms7e -0.055% se 0.074 w 9/24
+  rk3,RESF=0.1,RESX=1 vs B0: ms7e -0.074% se 0.079 w 12/24
+  rk3,RESF=0.2,RESX=2 vs B0: ms7e -0.195% se 0.083 w 8/24
+  rk3,D2=150 vs B0: ms7e +0.076% se 0.073 w 17/24
+  rk3,AG=16 vs B0: ms7e +0.048% se 0.078 w 14/24

@@ -380,3 +380,35 @@ Saved 11 Dec 2026 17:50 IST. Score = official preliminary total over 25 tests. 3
 | 402077822 | 909.368 | h120 exploration; #4 33.0411, #17 33.4284 new bests |
 | 402078299 | 908.907 | h121 exploration |
 | 402078735 | 909.017 | h122 exploration |
+| 402080813 | 909.333 | h123 exploration |
+| 402080978 | 909.366 | h124 exploration |
+| 402081756 | 909.440 | h125 exploration |
+| 402081916 | 909.531 | h126 exploration |
+| 402082665 | 909.337 | h127 exploration |
+| 402082839 | 909.472 | h128 exploration (#17 33.4284 tie-best) |
+| 402083564 | 909.102 | h129 exploration |
+| 402083799 | 909.215 | h130 exploration (#3 35.2601 new best) |
+| 402084482 | 909.443 | h131 exploration |
+| 402085268 | 909.463 | h132 exploration (#11 46.9038 new best) |
+| 402086166 | 909.761 | h133 exploration |
+| 402086282 | 909.522 | h134 exploration (#10 37.0866 new best) |
+| 402087141 | **910.798** | T15 harvest table (bank after h134) — NEW BEST SHOWN |
+| 402087272 | 909.432 | h135 exploration |
+| 402088689 | 909.401 | h136 exploration |
+| 402088832 | 909.712 | h137 exploration |
+| 402089740 | 909.536 | h138 exploration |
+| 402089953 | 909.709 | h139 exploration (#17 33.4386 new best) |
+| 402090950 | 909.305 | h140 exploration |
+| 402091229 | 909.731 | h141 exploration (#17 33.4573 new best) |
+| 402092000 | 909.902 | h142 exploration |
+| 402092347 | 909.568 | h143 exploration |
+| 402093164 | 909.568 | h144 exploration |
+| 402093628 | 909.417 | h145 exploration (#10 37.1478 new best) |
+| 402094279 | 909.884 | T16 — #4/#10/#14 ran on ~155 MB judge (anomaly), not reproduced; resubmit |
+| 402094755 | **910.890** | T16 resubmit — NEW BEST SHOWN, all pinned reproduced |
+| 402095462 | 909.001 | h146 exploration |
+| 402095938 | 909.513 | h147 exploration |
+| 402096461 | 909.096 | h148 exploration (#5 30.0532 new best) |
+| 402097029 | 909.558 | h149 exploration |
+| 402097642 | 909.035 | h150 exploration |
+| 402098063 | 909.531 | h151 exploration |

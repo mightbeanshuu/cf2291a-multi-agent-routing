@@ -1,0 +1,14 @@
+=== wmax1 secs=4.7 seeds=[21, 22, 23, 24, 25, 26] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,WMAX=16000
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,WMAX=20000
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,WMAX=20000,D2=150,AG=16
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,WMAX=16000,D2=150
+  ms7e/t10_e1    37.2534 37.2313 37.2181 37.2507 37.2588
+  ms7e/t10_e2    37.1914 37.1681 37.1468 37.1360 37.1085
+  ms7e/t23_e1    36.0048 36.0423 36.0315 36.0742 36.0800
+  ms7e/t23_e2    35.8308 35.8307 35.8421 35.7532 35.8034
+  rk5,WMAX=16000 vs B0: ms7e -0.004% se 0.077 w 13/24
+  rk5,WMAX=20000 vs B0: ms7e -0.026% se 0.084 w 12/24
+  rk5,WMAX=20000,D2=150,AG=16 vs B0: ms7e -0.044% se 0.070 w 11/24
+  rk5,WMAX=16000,D2=150 vs B0: ms7e -0.018% se 0.097 w 11/24

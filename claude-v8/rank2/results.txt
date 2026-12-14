@@ -1,0 +1,198 @@
+=== ag secs=4.7 seeds=[1, 2, 3] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/basea
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/basea,AG=16
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/basea,AG=12
+  ms7e/t10_e1    37.1761 37.3119 37.2632
+  ms7e/t10_e2    37.2530 37.2292 37.1001
+  ms7e/t23_e1    36.0125 35.8982 36.0120
+  ms7e/t23_e2    35.7863 35.8126 35.9014
+  basea,AG=16 vs B0: mean +0.015%  se 0.104  wins 7/12
+  basea,AG=12 vs B0: mean +0.036%  se 0.098  wins 7/12
+=== rank1 secs=4.7 seeds=[1, 2, 3] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2', 'lpd10/t01a', 'lpd10/t03a', 'lpd10/t14a', 'lpd10/t15a', 'lpd10/t17a']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk,CAPF=0.01
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk,CAPF=0.03
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk,HTL=0.5,HTA=0.5,HTB=0.9
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk,HTL=1.0,HTA=0.6,HTB=0.95
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk,HTL=0.4
+  ms7e/t10_e1    37.0526 37.1262 37.0820 37.0987 37.0059 37.0459
+  ms7e/t10_e2    37.1945 37.0169 37.0645 37.2159 36.8601 36.7834
+  ms7e/t23_e1    35.7809 35.9080 35.9474 35.8541 35.7558 35.7917
+  ms7e/t23_e2    35.8371 35.7278 35.7256 35.6739 35.6095 35.8287
+  lpd10/t01a     48.5424 48.5956 48.5510 48.5568 48.5771 48.5275
+  lpd10/t03a     35.5634 35.5457 35.5672 35.5500 35.5559 35.5990
+  lpd10/t14a     46.1880 46.2145 46.2309 46.2249 46.1781 46.1757
+  lpd10/t15a     43.8759 43.8258 43.8764 43.8511 43.8487 43.8317
+  lpd10/t17a     33.5015 33.5392 33.4684 33.5346 33.4970 33.5159
+  rk,CAPF=0.01 vs B0: mean -0.012%  se 0.066  wins 14/27
+  rk,CAPF=0.03 vs B0: mean -0.010%  se 0.051  wins 17/27
+  rk,HTL=0.5,HTA=0.5,HTB=0.9 vs B0: mean +0.005%  se 0.059  wins 15/27
+  rk,HTL=1.0,HTA=0.6,HTB=0.95 vs B0: mean -0.197%  se 0.078  wins 9/27
+  rk,HTL=0.4 vs B0: mean -0.126%  se 0.083  wins 9/27
+=== rank2 secs=4.7 seeds=[11, 12, 13, 14, 15, 16] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,HTL=-0.3
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,HTL=-0.4,HTA=0.5
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,RESF=0.1,RESX=1
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,RESF=0.2,RESX=2
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,D2=150
+  B6 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk3,AG=16
+  ms7e/t10_e1    37.1892 37.1954 37.1260 37.1768 37.1431 37.2193 37.2503
+  ms7e/t10_e2    37.2094 37.2187 37.1935 37.1426 37.0884 37.1540 37.1966
+  ms7e/t23_e1    35.9484 35.9396 35.9359 36.0156 35.9005 36.0687 35.9312
+  ms7e/t23_e2    35.8341 35.8735 35.8426 35.7364 35.7624 35.8462 35.8724
+  rk3,HTL=-0.3 vs B0: ms7e +0.032% se 0.068 w 12/24
+  rk3,HTL=-0.4,HTA=0.5 vs B0: ms7e -0.055% se 0.074 w 9/24
+  rk3,RESF=0.1,RESX=1 vs B0: ms7e -0.074% se 0.079 w 12/24
+  rk3,RESF=0.2,RESX=2 vs B0: ms7e -0.195% se 0.083 w 8/24
+  rk3,D2=150 vs B0: ms7e +0.076% se 0.073 w 17/24
+  rk3,AG=16 vs B0: ms7e +0.048% se 0.078 w 14/24
+=== wmax1 secs=4.7 seeds=[21, 22, 23, 24, 25, 26] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,WMAX=16000
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,WMAX=20000
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,WMAX=20000,D2=150,AG=16
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,WMAX=16000,D2=150
+  ms7e/t10_e1    37.2534 37.2313 37.2181 37.2507 37.2588
+  ms7e/t10_e2    37.1914 37.1681 37.1468 37.1360 37.1085
+  ms7e/t23_e1    36.0048 36.0423 36.0315 36.0742 36.0800
+  ms7e/t23_e2    35.8308 35.8307 35.8421 35.7532 35.8034
+  rk5,WMAX=16000 vs B0: ms7e -0.004% se 0.077 w 13/24
+  rk5,WMAX=20000 vs B0: ms7e -0.026% se 0.084 w 12/24
+  rk5,WMAX=20000,D2=150,AG=16 vs B0: ms7e -0.044% se 0.070 w 11/24
+  rk5,WMAX=16000,D2=150 vs B0: ms7e -0.018% se 0.097 w 11/24
+=== slope secs=4.7 seeds=[31, 32, 33] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,ROUTE_SECONDS=8
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk5,ROUTE_SECONDS=8,WMAX=24000
+  ms7e/t10_e1    37.3317 37.2955 37.1879
+  ms7e/t10_e2    37.2715 37.1457 37.0644
+  ms7e/t23_e1    36.0551 35.9686 35.8982
+  ms7e/t23_e2    35.8902 35.7963 35.8004
+  rk5,ROUTE_SECONDS=8 vs B0: ms7e -0.233% se 0.115 w 4/12
+  rk5,ROUTE_SECONDS=8,WMAX=24000 vs B0: ms7e -0.406% se 0.129 w 2/12
+=== spr1 secs=4.7 seeds=[41, 42, 43, 44, 45, 46] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6,SPR=2
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6,SPR=3
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6,SPR=2,RHT=1:0.8
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk6,SPR=4
+  ms7e/t10_e1    37.2417 37.1508 37.0677 37.1306 37.1036
+  ms7e/t10_e2    37.1488 37.1284 37.0719 37.1424 37.0891
+  ms7e/t23_e1    36.0183 35.9103 35.8604 35.9008 35.8504
+  ms7e/t23_e2    35.8533 35.8033 35.7198 35.8372 35.7595
+  rk6,SPR=2 vs B0: ms7e -0.184% se 0.085 w 10/24
+  rk6,SPR=3 vs B0: ms7e -0.370% se 0.077 w 4/24
+  rk6,SPR=2,RHT=1:0.8 vs B0: ms7e -0.171% se 0.073 w 10/24
+  rk6,SPR=4 vs B0: ms7e -0.314% se 0.067 w 4/24
+=== dense1 secs=4.7 seeds=[51, 52, 53, 54] insts=['lpd10/t01a', 'lpd10/t03a', 'lpd10/t14a', 'lpd10/t15a', 'lpd10/t17a']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,WMAX=20000
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,WMAX=24000
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,DR=2
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,CAPF=0.01
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,HTL=0.5,HTA=0.5,HTB=0.9
+  lpd10/t01a     48.5424 48.5858 48.5771 48.5649 48.5956 48.5568
+  lpd10/t03a     35.5651 35.5626 35.5648 35.5544 35.5636 35.5622
+  lpd10/t14a     46.1880 46.2551 46.2192 46.1804 46.2145 46.2249
+  lpd10/t15a     43.8639 43.8292 43.8500 43.8633 43.8323 43.8321
+  lpd10/t17a     33.5015 33.5054 33.5362 33.5128 33.5022 33.5595
+  rk7,WMAX=20000 vs B0: lpd10 +0.032% se 0.023 w 12/20
+  rk7,WMAX=24000 vs B0: lpd10 +0.042% se 0.018 w 17/20
+  rk7,DR=2 vs B0: lpd10 +0.006% se 0.013 w 12/20
+  rk7,CAPF=0.01 vs B0: lpd10 +0.019% se 0.019 w 12/20
+  rk7,HTL=0.5,HTA=0.5,HTB=0.9 vs B0: lpd10 +0.040% se 0.022 w 15/20
+=== dense2 secs=4.7 seeds=[61, 62, 63] insts=['lpd10/t01a', 'lpd10/t01b', 'lpd10/t03a', 'lpd10/t03b', 'lpd10/t14a', 'lpd10/t14b', 'lpd10/t15a', 'lpd10/t15b', 'lpd10/t17a', 'lpd10/t17b']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,WMAX=24000
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,HTL=0.5,HTA=0.5,HTB=0.9
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,WMAX=24000,HTL=0.5,HTA=0.5,HTB=0.9
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk7,HTL=0.3,HTA=0.4,HTB=0.95
+  lpd10/t01a     48.5424 48.5740 48.5568 48.5713 48.5845
+  lpd10/t01b     48.4740 48.5003 48.4902 48.4833 48.4889
+  lpd10/t03a     35.5886 35.5837 35.5686 35.5467 35.5511
+  lpd10/t03b     35.5371 35.5646 35.4800 35.5235 35.5303
+  lpd10/t14a     46.1880 46.2267 46.2249 46.2215 46.2242
+  lpd10/t14b     46.1926 46.2134 46.1785 46.1749 46.2002
+  lpd10/t15a     43.8305 43.8567 43.8692 43.8438 43.8180
+  lpd10/t15b     43.9082 43.8957 43.8795 43.8747 43.8827
+  lpd10/t17a     33.5015 33.5129 33.5595 33.5175 33.5405
+  lpd10/t17b     33.4042 33.3422 33.3534 33.3440 33.3179
+  rk7,WMAX=24000 vs B0: lpd10 +0.019% se 0.020 w 21/30
+  rk7,HTL=0.5,HTA=0.5,HTB=0.9 vs B0: lpd10 -0.006% se 0.021 w 15/30
+  rk7,WMAX=24000,HTL=0.5,HTA=0.5,HTB=0.9 vs B0: lpd10 -0.022% se 0.018 w 14/30
+  rk7,HTL=0.3,HTA=0.4,HTB=0.95 vs B0: lpd10 -0.014% se 0.021 w 17/30
+=== auc1 secs=4.7 seeds=[71, 72, 73, 74, 75, 76] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,AUC=2
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,AUC=0.5
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,AUCIT=8
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,HK=8
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,HK=16
+  ms7e/t10_e1    37.2301 37.2696 37.2518 37.1471 37.2135 37.2306
+  ms7e/t10_e2    37.1843 37.0962 37.1823 37.1728 37.1882 37.1561
+  ms7e/t23_e1    35.8772 35.9615 36.0086 35.9606 35.9559 35.9489
+  ms7e/t23_e2    35.8309 35.8125 35.7180 35.8711 35.8594 35.7817
+  rk8,AUC=2 vs B0: ms7e +0.014% se 0.080 w 13/24
+  rk8,AUC=0.5 vs B0: ms7e +0.026% se 0.076 w 16/24
+  rk8,AUCIT=8 vs B0: ms7e +0.023% se 0.064 w 15/24
+  rk8,HK=8 vs B0: ms7e +0.066% se 0.072 w 15/24
+  rk8,HK=16 vs B0: ms7e -0.003% se 0.074 w 12/24
+=== conf1 secs=4.7 seeds=[81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=150
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=150,AG=16,HK=8
+  ms7e/t10_e1    37.2059 37.2137 37.2492
+  ms7e/t10_e2    37.1399 37.1987 37.1072
+  ms7e/t23_e1    35.9829 36.0822 36.0159
+  ms7e/t23_e2    35.8485 35.8015 35.7782
+  rk8,D2=150 vs B0: ms7e +0.082% se 0.059 w 27/48
+  rk8,D2=150,AG=16,HK=8 vs B0: ms7e -0.018% se 0.063 w 20/48
+=== d2scan secs=4.7 seeds=[101, 102, 103, 104, 105, 106, 107, 108] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=150
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=120
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=100
+  ms7e/t10_e1    37.2402 37.2665 37.0415 36.9279
+  ms7e/t10_e2    37.1550 37.1737 37.1619 37.0338
+  ms7e/t23_e1    36.0163 36.0374 35.8555 35.6311
+  ms7e/t23_e2    35.8377 35.7660 35.7381 35.6065
+  rk8,D2=150 vs B0: ms7e -0.004% se 0.069 w 15/32
+  rk8,D2=120 vs B0: ms7e -0.309% se 0.096 w 9/32
+  rk8,D2=100 vs B0: ms7e -0.719% se 0.088 w 3/32
+=== d2up secs=4.7 seeds=[111, 112, 113, 114, 115, 116, 117, 118] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=250
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,D2=320
+  ms7e/t10_e1    37.2728 37.1897 37.1181
+  ms7e/t10_e2    37.1246 37.1222 37.1328
+  ms7e/t23_e1    35.9581 36.0520 35.9448
+  ms7e/t23_e2    35.8552 35.8794 35.8775
+  rk8,D2=250 vs B0: ms7e +0.026% se 0.083 w 19/32
+  rk8,D2=320 vs B0: ms7e -0.091% se 0.074 w 11/32
+=== far1 secs=4.7 seeds=[121, 122, 123, 124, 125, 126, 127, 128] insts=['ms7e/t10_e1', 'ms7e/t10_e2', 'ms7e/t23_e1', 'ms7e/t23_e2']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk9
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk9,SK=16,D3=400
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk9,SK=8,D3=320
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk9,D2=150,SK=16,D3=300
+  ms7e/t10_e1    37.1696 37.0805 37.1761 37.1640
+  ms7e/t10_e2    37.2008 37.0947 37.2095 37.1111
+  ms7e/t23_e1    36.0174 35.9786 35.9836 35.9720
+  ms7e/t23_e2    35.8022 35.7442 35.8007 35.7846
+  rk9,SK=16,D3=400 vs B0: ms7e -0.198% se 0.063 w 10/32
+  rk9,SK=8,D3=320 vs B0: ms7e -0.014% se 0.066 w 17/32
+  rk9,D2=150,SK=16,D3=300 vs B0: ms7e -0.107% se 0.085 w 15/32
+=== dense3 secs=4.7 seeds=[131, 132, 133] insts=['lpd10/t01a', 'lpd10/t01b', 'lpd10/t03a', 'lpd10/t03b', 'lpd10/t14a', 'lpd10/t14b', 'lpd10/t15a', 'lpd10/t15b', 'lpd10/t17a', 'lpd10/t17b']
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/rank2/rk8,WMAX=20000
+  lpd10/t01a     48.5424 48.5891
+  lpd10/t01b     48.4740 48.5101
+  lpd10/t03a     35.5592 35.5617
+  lpd10/t03b     35.5330 35.5189
+  lpd10/t14a     46.1880 46.2250
+  lpd10/t14b     46.2003 46.2054
+  lpd10/t15a     43.8490 43.8587
+  lpd10/t15b     43.9104 43.9004
+  lpd10/t17a     33.5015 33.4848
+  lpd10/t17b     33.4042 33.3436
+  rk8,WMAX=20000 vs B0: lpd10 -0.000% se 0.018 w 17/30

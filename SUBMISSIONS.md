@@ -435,3 +435,7 @@ Saved 11 Dec 2026 17:50 IST. Score = official preliminary total over 25 tests. 3
 | 402119074 | 909.116 | h170 exploration |
 | 402125265 | 909.527 | h171 exploration |
 | 402130201 | 909.361 | h172 exploration |
+| 402133858 | 909.000 | h173 exploration |
+| 402137546 | 909.928 | h174 exploration (#3 +0.0041 new best) |
+| 402140915 | 908.184 | h175 exploration |
+| 402144441 | 908.838 | h176 exploration |

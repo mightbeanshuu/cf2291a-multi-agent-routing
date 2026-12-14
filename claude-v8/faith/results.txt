@@ -1,0 +1,32 @@
+# Faithful copies (agent, 14 Dec ~23:00; stopped by a full disk). Summary written by main session.
+FINDING 1: mirror window structure is wrong on every test.
+- Official deadline-first (PA probe) points are 5-50 % below the mirror9 copies: #1 21.04 vs 28.27, #15 16.25 vs 22.42, #9 17.33 vs 18.68, #22 16.28 vs 18.74, #13 15.89 vs 23.30, #6 12.30 vs 16.50, #19 15.52 vs 20.03.
+- mirror7 windows are centred on Smith + N(0,.02n) (centre-rank corr .995). Probe 13 says .885-.96 on all 25 tests (centre noise ~.085-.15 n).
+- mirror7 t09/t22 have no precedence edges; probe 31 says every official test has edges (0<m<n/4 on #9/#22).
+- So the windowed copies are too loose. That may be behind the low share on #12/#25 too (untested).
+FINDING 2: first #9 copy family a09 (gen_wt.py: noise .09, wf .71, m .1n, rand chains 78, EG .4, ECL .06, source mirror7 t09).
+- Champion at 1.85 s, seeds 1-4: 29.444/28.814/29.109/29.196, mean 29.14 (-0.85 % vs official 29.39).
+- Deadline-first points: 17.37/17.87/17.71 vs official 17.33; seed 1 is over budget (discard copies like that).
+- Every probe statistic matches closely (assignment S 85 vs 86, R .07 vs .074, S80 chains 78, centre corr .945-.963). Longest chain is a bit short (.061n vs .075-.125n).
+- Score is very sensitive to window noise: no edges, .02 -> 30.38/30.13, .08 -> 29.82/29.39, .12 -> 29.14/28.56, .14 -> 28.77/28.05.
+NOT DONE: #22 (planned: ./fam.sh a22 ../../benchmarks/mirror7/t22.in 1.125 .71 .09 .1 93 .4 .06; targets 29.89 at 1.85 s, DF 16.28); headroom runs (band/bd WMAX=100000 BCAP=40 ROUTE_SECONDS=45); #13 and #6/#19 refit with noisier window centres.
+Tools: stats.cpp/stats (all probe stats), gen_wt.py, fam.sh, run.sh, off_df.txt.
+(1) #22 family a22 (agent, resumed 14 Dec): ./fam.sh a22 ../../benchmarks/mirror7/t22.in 1.125 .71 .09 .1 93 .4 .06, seeds 1-6.
+- Champion at 1.85 s: 30.219/29.498/29.665/29.806/29.739/29.576, mean 29.75 (-0.47 % vs official 29.89).
+- Deadline-first points: 17.34/16.66/17.43/17.18/17.12/16.85 vs official 16.28; every seed is in budget (CB .96-.99), so all are kept. The deadline-first points are about 5 % high, so the copies are still a little loose.
+(2) Headroom on faithful copies (#9: a09 s2,s3,s4,s6; s1 and s5 are over budget and discarded. #22: a22 s1-4). Champion pf9/base at 1.85 s, then the gain at 4.7 s and the gain for band/bd WMAX=100000 BCAP=40 ROUTE_SECONDS=45:
+  a09_2 28.816 / +0.166 % / +0.287 %   a09_3 29.097 / +0.120 % / +0.187 %   a09_4 29.169 / +0.095 % / +0.265 %   a09_6 29.238 / +0.099 % / +0.213 %
+  a22_1 30.214 / +0.064 % / +0.238 %   a22_2 29.415 / +0.305 % / +0.474 %   a22_3 29.603 / +0.210 % / +0.470 %   a22_4 29.806 / -0.027 % / +0.203 %
+  Mean gain at 4.7 s: #9 +0.12 %, #22 +0.14 %. Mean gain for bd at 45 s: #9 +0.24 %, #22 +0.35 %. The max on any copy is +0.47 %.
+  Running the champion twice at 1.85 s on the same copy differs by up to 0.28 % (a22_2 29.498 vs 29.415), which is the same size as the headroom.
+(3) SKIPPED: headroom is below 1 % on every copy. On faithful #9/#22 copies the champion is within about 0.25-0.35 % of a 45 s bd search, so the shortfall against official is not search time.
+(4) #13 and #6/#19 with noisier window centres. New tool faith/gen_rw.py: it keeps the agents, S/R and edges of a source copy, re-centres every window on ref = topo order by Smith rank + N(0, noise n) (shift = ref pos - Smith rank, widths kept), keeps B, and adds Smith-agreeing edges if the source has none.
+  usage: gen_rw.py SRC OUT seed noise [slack(0=keep)] [mn EG ECL]
+  Centre noise hardly moves DF on these tests (only about 20 % of agents are windowed and the budget is loose, 1.46-1.6 x Smith). rhoCen .99 -> .94 at noise .12:
+   #6 (lp16 c06a): DF 15.94 -> 15.44 (official 12.30). #13 (m13e t13s1a): DF 20.23 -> 20.05 (official 15.89). #19 (mirror7 t19 + .25n edges): 15.87 -> 15.54 (official 15.52; mirror7 without edges gives 20.03).
+  Champion pf9/base at 1.85 s, seeds 1-4, mean (noise .02 -> .12):
+   #6 r06: 39.161 -> 38.710 (-1.15 %); source c06a 39.018; official draws ~38.3 (banked 38.43). So noise .12 brings #6 to within ~1 % of official, but DF is still 25 % high, which means the S/R of c06a is off as well.
+   #13 r13: 28.990 -> 28.784 (-0.7 %); source 28.983; official 25.456. Centre noise does not explain the 13 % gap. The m13e S/R model is the problem (assignment S 41.5 vs probe 18.5).
+   #19 r19 (.25n edges): 39.995 -> 39.311; m .18n: 40.026 -> 39.584; m .1n: 40.077 -> 39.513; source mirror7 t19 (no edges, Smith-centred) 40.446; official ~40.35-40.5.
+   On #19 every copy with edges or noisy centres scores 1-2.7 % BELOW official, while the unfaithful mirror7 t19 matches official. Smith-agreeing random edges cut the good S chains more than the official edges do. The clustered edge and window model is still wrong (it predicts too tight), so #19 copies are not usable for tuning yet.
+Faithful copies kept in claude-v8/faith/copies/: a09_2,3,4,6 (#9) and a22_1-6 (#22). Seeds 1 and 5 of a09 are over budget and deleted.

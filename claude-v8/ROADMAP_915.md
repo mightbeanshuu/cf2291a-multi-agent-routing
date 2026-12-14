@@ -58,6 +58,11 @@
 ## New lead (14 Dec 22:30)
 On dense copies our answer is near-optimal, so the leaders' ~4 points must sit on hidden tests our copies do not represent: #9/#22 (no matching copy), #13, #6/#19, #10/#23 (lowest share of the bound). Agent in claude-v8/faith/ builds probe-faithful copies and measures headroom there.
 
+## 14 Dec 20:45 update
+- Faithful #9/#22 copies (faith/): our headroom at 45 s is only +0.24/+0.35 %. No modelled test has room for 4 points from search time.
+- Leader trajectories: mah50 reached 914.58 in 9 submissions (160 MB), so a one-shot solver at ~914.5 exists and beats our 30x-compute beam.
+- Bet: an independent solver designed from scratch, without our code (fresh/).
+
 ## Running now
 - Harvest agent: submits hN rounds and rebuilds tables at a bank gain of +0.05.
 - Gap agent (claude-v8/gap/): headroom per test family with 60-120 s offline runs on faithful copies, then a family-specific attack on the largest headroom.

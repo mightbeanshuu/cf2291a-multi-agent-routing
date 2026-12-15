@@ -1,0 +1,6 @@
+base gs10a 60 1
+base gs23a 60 1
+base e10 60 1
+base e23 60 1
+base a09_2 80 1
+base a22_2 80 1

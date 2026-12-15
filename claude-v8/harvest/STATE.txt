@@ -37,3 +37,4 @@ f3 402247494, f4 402247518 (13:46; 5 redrawn tests each)
 f3 910.122, f4 910.315: banked tests now reproduce exactly (incl. #3 #6); all redraws below bank
 f5 402249106, f6 402249123 (14:03)
 f5 402249106 / f6 402249123: CE compile timeout (judge overloaded); identical resubmit refused by CF. f7 402252993, f8 402253029 (14:45)
+f7 402252993 / f8 402253029: CE compile timeout again (4 in a row since 14:03; judge overloaded). Local clang -O2 compile 10 s. Pausing ~10 min before f9/f10.

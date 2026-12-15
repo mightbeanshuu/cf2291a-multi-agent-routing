@@ -28,3 +28,5 @@ h214 402209515 910.237; h215 402209630 909.811. Harvest stopped. Bank 740.220 fi
 queue: speed2_base 402212173 908.723, speed2_v8 402212251 908.405 (-0.318; 14 tests >=105MB) (15 Dec 04:30). Foreign submissions on account: 402211701, 402211916 (probe C).
 
 15 Dec ~04:35 IST -- HALTED (coordinator relaying user): no Codeforces submissions at all, not even queue items; queue polling stopped; Chrome not driven.
+
+15 Dec ~13:25 IST -- HARVEST RESUMED (user: 'start per test tuning do it until 914 is reached'). h216 402245039, h217 402245068.

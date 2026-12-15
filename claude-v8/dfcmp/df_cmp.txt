@@ -1,0 +1,25 @@
+ 1 hidden DF  21.045 copy DF  28.271  ratio -25.6%
+ 2 hidden DF  17.626 copy DF  24.216  ratio -27.2%
+ 3 hidden DF  15.606 copy DF  17.036  ratio -8.4%
+ 4 hidden DF  17.050 copy DF  19.487  ratio -12.5%
+ 5 hidden DF  15.860 copy DF  16.999  ratio -6.7%
+ 6 hidden DF  12.295 copy DF  16.500  ratio -25.5%
+ 7 hidden DF  21.330 copy DF  27.211  ratio -21.6%
+ 8 hidden DF  25.613 copy DF  26.688  ratio -4.0%
+ 9 hidden DF  17.333 copy DF  18.680  ratio -7.2%
+10 hidden DF   2.249 copy DF   2.590  ratio -13.1%
+11 hidden DF  20.409 copy DF  30.427  ratio -32.9%
+12 hidden DF  16.219 copy DF  17.061  ratio -4.9%
+13 hidden DF  15.886 copy DF  23.301  ratio -31.8%
+14 hidden DF  19.223 copy DF  25.321  ratio -24.1%
+15 hidden DF  16.250 copy DF  22.417  ratio -27.5%
+16 hidden DF  21.772 copy DF  23.939  ratio -9.1%
+17 hidden DF  16.459 copy DF  17.926  ratio -8.2%
+18 hidden DF  15.579 copy DF  16.050  ratio -2.9%
+19 hidden DF  15.521 copy DF  20.030  ratio -22.5%
+20 hidden DF  22.941 copy DF  26.419  ratio -13.2%
+21 hidden DF  25.748 copy DF  27.517  ratio -6.4%
+22 hidden DF  16.280 copy DF  18.740  ratio -13.1%
+23 hidden DF   2.366 copy DF   2.908  ratio -18.6%
+24 hidden DF  23.224 copy DF  35.150  ratio -33.9%
+25 hidden DF  15.021 copy DF  16.673  ratio -9.9%

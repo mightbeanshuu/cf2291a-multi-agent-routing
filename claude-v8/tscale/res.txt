@@ -1,0 +1,16 @@
+{"valid":true,"score":44.0841}
+t15 1.85 points: 44.0840715073
+{"valid":true,"score":44.0799}
+t15 7.4 points: 44.0799272617
+{"valid":true,"score":44.1235}
+t15 30 points: 44.1235439953
+{"valid":true,"score":44.0967}
+t15 120 points: 44.0967138675
+{"valid":true,"score":48.8481}
+t01 1.85 points: 48.8481418160
+{"valid":true,"score":48.8504}
+t01 7.4 points: 48.8503817855
+{"valid":true,"score":48.8504}
+t01 30 points: 48.8503817855
+{"valid":true,"score":48.8504}
+t01 120 points: 48.8503817855

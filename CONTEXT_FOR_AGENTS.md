@@ -62,7 +62,7 @@ so a single 1.5–2 σ signal is noise — rerun before believing anything under
 ## Latest (15 Dec ~18:15 IST)
 - Read STATE_15DEC.md last section first: full status, all reports, verdict (914 needs a better search than our converged beam).
 - Judge-equivalent for release binaries = ROUTE_SECONDS=1.85 (release ignores ROUTE_CLOCK; see speed/REPORT.md b3).
-- Harvest fine-tune rounds now build on claude-v8/v15 (nxt5_v15.sh / mk15.py).
+- v15 base REGRESSES on the judge (pinned tests hit the ~160 MB late state; f29/f30) -> harvest stays on harvest/nxt5.sh (old m7 base). Do not submit v15 builds.
 
 ## Running now (15 Dec, older)
 - Harvest agent: fills every submit slot, rebuilds tables at +0.05 bank.

@@ -55,3 +55,4 @@ f25 402287978, f26 402288023 (17:45)
 f23 910.327, f24 910.544 no new best
 f26 402288023 CE (compile timeout); f29 402289987, f30 402290034 (18:01) = first v15-based rounds
 f25 910.677 no new best
+f29 909.734, f30 910.327 (v15): late on pinned #9/#18/... -> v15 reverted; f31 402291432 / f32 402291490 (v15, 18:11) testing

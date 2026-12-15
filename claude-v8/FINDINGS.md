@@ -1040,3 +1040,4 @@ Prompt and both answers: claude-v8/agents/consult5/. (My prompt wrongly called t
   * Release T17 @1.85: 39.62/39.37-39.49/39.58-39.65 (share .91 vs hidden .89).
   * D619 (beam path) vs T17: +.05/+.16/+.13 % (s1-s3) -- small, and the official D619 was worse; not a jump.
   * Time headroom T17: 7.4 s -0.06/+0.47 %, 30 s +0.54/+0.64 % -> clustered has ~0.5 % at 16x compute, i.e. ~0.2 pt per test. Not a route to 914.
+- 15 Dec ~13:10 IST PT2 402242966 decoded (column-mean spread of S, claude-v8/probes/pt/pt2_decoded.txt): same picture as rows. Dense matches copies; #6 .75 (copy 5.33), #19 1.0 (2.96), #9 .75, #22 .70, #20 3.1, #24 2.8. Faithful equal-cluster #6 copies give .64 -> consistent.

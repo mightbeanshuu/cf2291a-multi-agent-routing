@@ -56,3 +56,4 @@ f23 910.327, f24 910.544 no new best
 f26 402288023 CE (compile timeout); f29 402289987, f30 402290034 (18:01) = first v15-based rounds
 f25 910.677 no new best
 f29 909.734, f30 910.327 (v15): late on pinned #9/#18/... -> v15 reverted; f31 402291432 / f32 402291490 (v15, 18:11) testing
+f31 909.592 (late incl #3 #9 #14), f32 910.487 (#9 52 MB ok) — v15 late is intermittent but far more frequent than old base; revert stands

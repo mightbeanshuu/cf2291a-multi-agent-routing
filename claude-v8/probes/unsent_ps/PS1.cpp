@@ -1,4 +1,4 @@
-// probe PS1 (NOT approved yet): release solver + route statistic via memory
+// probe PS1 (user-approved 15 Dec): release solver + route statistic via memory
 static double gStar=-1,gLast=-1,gK=.76;
 #define FBWMAX0 12000
 #define FBALL0 1

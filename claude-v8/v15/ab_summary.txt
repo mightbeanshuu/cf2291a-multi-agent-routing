@@ -1,0 +1,29 @@
+== r1 seeds=1,2,3,4,5,6 A=curt B=v15t ROUTE_SECONDS=1.85
+dense_H    n= 42 mean -0.029 % se 0.022 | per copy f05:-0.016 f12:+0.032 f18:-0.034 mt15:-0.029 f25:-0.009 mt03:-0.019 f02:-0.131 | peak RSS A 99 B 89 MB
+sparse     n= 24 mean +0.014 % se 0.118 | per copy gs10a:-0.199 gs23a:-0.038 s10a:+0.252 e23:+0.039 | peak RSS A 92 B 88 MB
+clustered  n= 12 mean -0.053 % se 0.043 | per copy f19_1:-0.057 f6_1:-0.048 | peak RSS A 9 B 9 MB
+planted    n= 12 mean +0.005 % se 0.035 | per copy a09_2:+0.001 a22_2:+0.009 | peak RSS A 82 B 74 MB
+corr13     n=  6 mean +0.015 % se 0.018 | per copy h13a:+0.015 | peak RSS A 103 B 101 MB
+small      n= 12 mean +0.000 % se 0.000 | per copy f07:+0.000 f20:+0.000 | peak RSS A 25 B 23 MB
+dense_D    n= 42 mean -0.028 % se 0.015 | per copy af21:-0.003 af01:-0.016 af04:+0.010 af11:-0.001 af14:-0.176 af16:+0.000 af08:-0.009 | peak RSS A 71 B 64 MB
+ALL       n=150 mean -0.017 % se 0.020
+== r2 seeds=7,8,9,10,11,12,13,14,15,16 A=curt B=v15t ROUTE_SECONDS=1.85
+dense_H    n= 70 mean +0.008 % se 0.017 | per copy f12:+0.025 mt15:-0.004 f05:-0.040 f02:-0.018 mt03:-0.008 f25:+0.151 f18:-0.048 | peak RSS A 96 B 84 MB
+sparse     n= 40 mean -0.010 % se 0.074 | per copy e23:-0.228 gs23a:+0.075 gs10a:-0.145 s10a:+0.259 | peak RSS A 93 B 88 MB
+clustered  n= 20 mean +0.045 % se 0.050 | per copy f6_1:-0.004 f19_1:+0.095 | peak RSS A 9 B 9 MB
+planted    n= 20 mean -0.046 % se 0.025 | per copy a22_2:-0.040 a09_2:-0.051 | peak RSS A 82 B 74 MB
+corr13     n= 10 mean +0.004 % se 0.013 | per copy h13a:+0.004 | peak RSS A 89 B 90 MB
+dense_D    n= 70 mean -0.008 % se 0.010 | per copy af01:-0.036 af16:+0.000 af04:+0.023 af14:-0.043 af11:+0.012 af08:-0.001 af21:-0.009 | peak RSS A 71 B 64 MB
+ALL       n=230 mean -0.001 % se 0.015
+== dec_ag seeds=1,2,3,4,5,6,7,8,9,10 A=v15ag8t B=v15t ROUTE_SECONDS=1.85
+dense_H    n= 70 mean -0.001 % se 0.014 | per copy f12:-0.019 mt15:-0.006 f02:+0.010 f05:-0.054 f25:+0.005 f18:+0.016 mt03:+0.042 | peak RSS A 85 B 83 MB
+dense_D    n= 70 mean -0.003 % se 0.007 | per copy af08:+0.000 af16:+0.000 af01:-0.026 af04:-0.031 af11:+0.012 af14:+0.027 af21:-0.003 | peak RSS A 66 B 63 MB
+planted    n= 20 mean -0.001 % se 0.023 | per copy a09_2:-0.002 a22_2:+0.001 | peak RSS A 74 B 74 MB
+corr13     n= 10 mean +0.010 % se 0.009 | per copy h13a:+0.010 | peak RSS A 87 B 87 MB
+ALL       n=170 mean -0.001 % se 0.007
+== dec_sp seeds=1,2,3,4,5,6,7,8,9,10 A=curt B=v15ag8t ROUTE_SECONDS=1.85
+dense_H    n= 70 mean +0.027 % se 0.021 | per copy f12:+0.028 mt15:+0.005 f02:-0.017 f05:-0.035 f25:+0.300 f18:-0.015 mt03:-0.079 | peak RSS A 90 B 84 MB
+dense_D    n= 70 mean -0.009 % se 0.010 | per copy af08:-0.002 af16:+0.000 af01:-0.010 af04:-0.008 af11:+0.013 af14:-0.046 af21:-0.008 | peak RSS A 69 B 61 MB
+planted    n= 20 mean +0.032 % se 0.020 | per copy a09_2:+0.054 a22_2:+0.010 | peak RSS A 81 B 73 MB
+corr13     n= 10 mean +0.011 % se 0.009 | per copy h13a:+0.011 | peak RSS A 71 B 72 MB
+ALL       n=170 mean +0.012 % se 0.010

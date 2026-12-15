@@ -35,3 +35,5 @@ h216 402245039 910.006; h217 402245068 909.476 -- no new per-test bests; bank 74
 f1 402246186 910.593; f2 402246222 910.749 -- #3/#6/#19 did not reproduce the h207 bank values (35.19/38.34-38.37/40.42 vs 35.26/38.43/40.51). Bank entries for 3/6/19 replaced by T17's reproducible settings (best_before_T17fix.json kept). Reproducible table level ~910.9-911.0.
 f3 402247494, f4 402247518 (13:46; 5 redrawn tests each)
 f3 910.122, f4 910.315: banked tests now reproduce exactly (incl. #3 #6); all redraws below bank
+f5 402249106, f6 402249123 (14:03)
+f5 402249106 / f6 402249123: CE compile timeout (judge overloaded); identical resubmit refused by CF. f7 402252993, f8 402253029 (14:45)

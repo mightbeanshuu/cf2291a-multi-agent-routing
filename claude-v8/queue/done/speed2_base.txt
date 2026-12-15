@@ -1,0 +1,1 @@
+Clean release baseline (no harvest table) built with the same pipeline as speed2_v8. Submit right before speed2_v8 so both run under the same load. Reference: clean release v14M7 909.178.

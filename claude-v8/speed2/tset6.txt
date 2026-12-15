@@ -1,0 +1,6 @@
+../../benchmarks/mirror9/t01.in
+../../benchmarks/mirror9/t10.in
+../../benchmarks/mirror9/t13.in
+../../benchmarks/mirror9/t15.in
+../../benchmarks/mirror9/t22.in
+../../benchmarks/mirror9/t23.in

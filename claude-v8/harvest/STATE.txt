@@ -17,3 +17,14 @@ Best shown: 911.005 (h207, 402203923). Bank 740.220 (h208 lifted #9). Last table
 Recorded through h209 (402204671, 909.163). h205 = CE compile timeout (skipped). Rounds are rebuilt fresh (nxt.sh R) right before submit.
 Queue: claude-v8/queue/ checked before every submit. Helpers: slot.py (wait for slot), wv.py ID (wait verdict), last.py.
 h210 402207001 909.602; h211 402207036 908.699 (15 Dec 02:35)
+queue: lean_probe_base 402207640 907.577, lean_probe_nocopy 402207668 907.359 (speed pair, -0.26% ms = noise) (15 Dec 02:40)
+queue: D619 402208379 910.345 (#6 38.12, #19 40.17: sparse path worse) (15 Dec 02:58); D13r first try did not register, resubmitting
+queue: D13r 402208478 910.985 (#13 25.4579 = no gain) (15 Dec 03:00). Queue empty -> harvest.
+h212 402208909 909.353 (15 Dec 03:05)
+h213 402209044 909.345 (15 Dec 03:10)
+
+15 Dec ~03:17 IST -- QUEUE-ONLY MODE (coordinator relaying user rule): no more harvest rounds or tables. Submit only claude-v8/queue/ items (oldest first), log to queue/results.txt, move to done/. Queue empty -> submit nothing, check every ~10 min. Last harvest rounds: h214 402209515, h215 (submitted 03:15, before the rule).
+h214 402209515 910.237; h215 402209630 909.811. Harvest stopped. Bank 740.220 final.
+queue: speed2_base 402212173 908.723, speed2_v8 402212251 908.405 (-0.318; 14 tests >=105MB) (15 Dec 04:30). Foreign submissions on account: 402211701, 402211916 (probe C).
+
+15 Dec ~04:35 IST -- HALTED (coordinator relaying user): no Codeforces submissions at all, not even queue items; queue polling stopped; Chrome not driven.

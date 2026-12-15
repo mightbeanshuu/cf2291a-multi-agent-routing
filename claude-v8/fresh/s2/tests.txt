@@ -1,0 +1,6 @@
+t10 ../../../benchmarks/mirror9/t10.in
+t23 ../../../benchmarks/mirror9/t23.in
+e10 ../../../benchmarks/ms7e/t10_e1.in
+e23 ../../../benchmarks/ms7e/t23_e1.in
+t06 ../../../benchmarks/mirror9/t06.in
+t19 ../../../benchmarks/mirror9/t19.in

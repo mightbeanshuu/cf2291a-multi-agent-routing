@@ -1,0 +1,6 @@
+t10 a points: 38.0357707760 real 4.72
+t23 a points: 36.8826376451 real 4.72
+e10 a points: 37.3563096351 real 4.72
+e23 a points: 35.9365154070 real 4.72
+t06 a points: 40.7459408300 real 4.73
+t19 a points: 40.4517831220 real 4.73

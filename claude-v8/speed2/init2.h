@@ -1,0 +1,1 @@
+{static std::vector<double> oDv,pDv;oDv.assign(n+8,0);pDv.assign(n+8,0);double so=0,sp=0,mo=0,mp=0;for(int t=0;t<n;t++){oDv[t]=(double)oR[t];pDv[t]=(double)pR[t];so+=oDv[t];sp+=pDv[t];mo=max(mo,oDv[t]);mp=max(mp,pDv[t]);}gOD=oDv.data();gPD=pDv.data();gVX=mo*sp<4e15&&mp*so<4e15&&(double)I.B<4e15;}

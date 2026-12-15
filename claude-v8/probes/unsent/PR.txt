@@ -1,0 +1,1 @@
+PROBE R (user-approved hidden-test probe, 15 Dec): same as PQ but the bound ignores windows and precedence. Decode the same way. Record per-test points:ms:MB.

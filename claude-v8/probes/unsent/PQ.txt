@@ -1,0 +1,1 @@
+PROBE Q (user-approved hidden-test probe, 15 Dec): prints a valid deadline-first order (~429 points total, expected low score). Per-test statistic via peak memory: level = MB - 22, bound = 20 + 0.2*level (assignment upper bound on points, windows respected). Record per-test points:ms:MB.

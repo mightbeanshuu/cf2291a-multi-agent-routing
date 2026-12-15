@@ -1,46 +1,53 @@
-# p1: per-state lo[] replaced by G[x]=hV[x][qi[x]]+lo[x]+auc[x]; kernel reads one float; fbFull skips A when kp
+#!/usr/bin/env python3
+# p1.py IN OUT : fused generation + threshold side list (exact).
+# fbGen writes every candidate score to pa[] (needed for the strided sample) but writes (score, parent|t, reg)
+# only when score >= guess g (branch-free side list). After the sample threshold thr is known, if thr >= g the side
+# list holds every candidate with pm >= thr in the original order, so selection runs on it unchanged; otherwise the
+# level is regenerated with g = -inf (side list == full arrays, original behaviour).
 import sys
-s=open(sys.argv[1]).read()
-def rep(a,b,c=1):
+s = open(sys.argv[1]).read()
+def rep(a, b, cnt=1):
     global s
-    assert s.count(a)==c,(a[:80],s.count(a));s=s.replace(a,b)
-# kernel signature: drop hV,H1,aPI,auc; aLO -> aG
-rep('const float*__restrict wrow,const float*__restrict hV,const int H1,const uint8_t*__restrict aPI,const float*__restrict aLO,const float*__restrict auc,const double base','const float*__restrict wrow,const float*__restrict aG,const double base')
-rep('((F&1)?Hb-ht*(double)(hV[(size_t)t*H1+aPI[t]]+(aLO[t]+auc[t])):0.0)','((F&1)?Hb-ht*(double)aG[t]:0.0)')
-rep('const long long*,const int*,const uint8_t*,const uint64_t*,const float*,const float*,int,const uint8_t*,const float*,const float*,double,','const long long*,const int*,const uint8_t*,const uint64_t*,const float*,const float*,double,')
-rep('pM.data(),wrow,hV.data(),H1,aPI,aLO,auction.data(),base,','pM.data(),wrow,aLO,base,')
-rep('double Hb=0;const uint8_t*aPI=nullptr;const float*aLO=nullptr;','double Hb=0;const float*aLO=nullptr;')
-rep('aPI=xB.data()+z*AB;aLO=xF.data()+z*n;','aLO=xF.data()+z*n;')
-# generation prefetch: only G
-rep('__builtin_prefetch(xB.data()+z*AB+f.minRank);__builtin_prefetch(xB.data()+z*AB+f.minRank+64);__builtin_prefetch(xF.data()+z*n+f.minRank);','__builtin_prefetch(xF.data()+z*n+f.minRank);')
-# fbFull
-old_full=s[s.index('static void fbFull('):s.index('static void fbUpd(')]
-new_full='''static void fbFull(const FBX&X,const uint64_t*__restrict pl,const int minRank,uint8_t*__restrict b,float*__restrict G,double*__restrict d,const bool kp){
-const int HK=X.HK,H1=X.H1,WD=X.WD;const short*__restrict hIC=X.hIC,*__restrict hOC=X.hOC;const float*__restrict hV=X.hV,*__restrict hOV=X.hOV,*__restrict hOF=X.hOF,*__restrict auc=X.auc,*__restrict d01=X.d01,*__restrict s0=X.s0;const short*__restrict c0=X.c0,*__restrict c1=X.c1;
-double A=0,HO=0,H2=0;uint8_t*__restrict qi=b,*__restrict q1=b+X.n;
-for(int ww=minRank>>6;ww<WD;ww++){uint64_t bb=~pl[ww];while(bb){const int x=(ww<<6)+__builtin_ctzll(bb);bb&=bb-1;
-int i;if(kp)i=qi[x];else{i=fbNx(pl,hIC+(size_t)x*HK,0,HK);qi[x]=(uint8_t)i;A+=hV[(size_t)x*H1+i];}G[x]=hV[(size_t)x*H1+i]+auc[x];}}
-for(int ww=minRank>>6;ww<WD;ww++){uint64_t bb=~pl[ww];while(bb){const int x=(ww<<6)+__builtin_ctzll(bb);bb&=bb-1;
-const int a0=c0[x],a1=c1[x];
-if(a0<0){q1[x]=(uint8_t)HK;HO+=s0[x];}
-else if(!((pl[a0>>6]>>(a0&63))&1)&&(a1<0||!((pl[a1>>6]>>(a1&63))&1))){q1[x]=0;G[a0]+=d01[x];H2+=s0[x];}
-else{const short*oc=hOC+(size_t)x*HK;const float*ov=hOV+(size_t)x*HK;const int j=fbNx(pl,oc,0,HK);q1[x]=(uint8_t)j;
-if(j<HK){const int j2=fbNx(pl,oc,j+1,HK);G[oc[j]]+=ov[j]-(j2<HK?ov[j2]:hOF[x]);HO+=ov[j]+auc[x];}else HO+=hOF[x]+auc[x];}}}
-if(!kp)d[0]=A;d[1]=HO+H2;}
-'''
-s=s.replace(old_full,new_full)
-old_upd=s[s.index('static void fbUpd('):s.index('template<class TU> static std::vector<int> fastBeam')]
-new_upd='''static void fbUpd(const FBX&X,const uint64_t*__restrict pl,const int t,uint8_t*__restrict b,float*__restrict G,double*__restrict d,const bool o){
-const int n=X.n,HK=X.HK,H1=X.H1;const short*__restrict hIC=X.hIC,*__restrict hOC=X.hOC,*__restrict rIx=X.rIx,*__restrict rOx=X.rOx;const float*__restrict hV=X.hV,*__restrict hOV=X.hOV,*__restrict hOF=X.hOF,*__restrict auc=X.auc;
-const int*__restrict rIs=X.rIs,*__restrict rOs=X.rOs;const uint8_t*__restrict rIi=X.rIi,*__restrict rOi=X.rOi;uint8_t*__restrict qi=b,*__restrict q1=b+n;double d0=d[0],d1=d[1];
-{d0-=hV[(size_t)t*H1+qi[t]];if(o){const short*oc=hOC+(size_t)t*HK;const float*ov=hOV+(size_t)t*HK;const int j=q1[t];
-if(j<HK){const int j2=fbNx(pl,oc,j+1,HK);G[oc[j]]-=ov[j]-(j2<HK?ov[j2]:hOF[t]);d1-=ov[j]+auc[t];}else d1-=hOF[t]+auc[t];}}
-for(int e=rIs[t],ee=rIs[t+1];e<ee;e++){const int x=rIx[e],idx=rIi[e];if((pl[x>>6]>>(x&63))&1)continue;if(qi[x]!=idx)continue;
-const int ni=fbNx(pl,hIC+(size_t)x*HK,idx+1,HK);const float dv=hV[(size_t)x*H1+ni]-hV[(size_t)x*H1+idx];d0+=dv;if(o)G[x]+=dv;qi[x]=(uint8_t)ni;}
-if(o)for(int e=rOs[t],ee=rOs[t+1];e<ee;e++){const int x=rOx[e],idx=rOi[e];if((pl[x>>6]>>(x&63))&1)continue;const int j=q1[x];const short*oc=hOC+(size_t)x*HK;const float*ov=hOV+(size_t)x*HK;
-if(idx==j){const int j2=fbNx(pl,oc,j+1,HK);if(j2<HK){const int j3=fbNx(pl,oc,j2+1,HK);G[oc[j2]]+=ov[j2]-(j3<HK?ov[j3]:hOF[x]);d1+=ov[j2]-ov[j];}else d1+=hOF[x]-ov[j];q1[x]=(uint8_t)j2;}
-else if(idx>j){const int j2=fbNx(pl,oc,j+1,HK);if(j2>idx)G[oc[j]]+=ov[idx]-(j2<HK?ov[j2]:hOF[x]);}}
-d[0]=d0;d[1]=d1;}
-'''
-s=s.replace(old_upd,new_upd)
-open(sys.argv[2],'w').write(s)
+    assert s.count(a) == cnt, (a[:80], s.count(a)); s = s.replace(a, b)
+
+rep('float*__restrict PM,uint32_t*__restrict PP,long long*__restrict PR,size_t np,long long*cf){\nlong long aO=0,aP=0;',
+    'float*__restrict PM,uint32_t*__restrict PP,long long*__restrict PR,size_t np,long long*cf,float*__restrict PA,const float g,size_t*nsp){size_t ns=*nsp;\nlong long aO=0,aP=0;')
+rep('if(reg<=room){PM[np]=base+(double)wrow[t]-invB*(double)reg+((F&1)?Hb-ht*(double)aG[t]:0.0);PR[np]=reg;PP[np++]=(uint32_t)pi<<9|t;}',
+    'if(reg<=room){const float sc=(float)(base+(double)wrow[t]-invB*(double)reg+((F&1)?Hb-ht*(double)aG[t]:0.0));PA[np++]=sc;PM[ns]=sc;PR[ns]=reg;PP[ns]=(uint32_t)pi<<9|t;ns+=sc>=g;}')
+rep('done:cf[0]+=cnt;cf[1]+=found;return np;}', 'done:cf[0]+=cnt;cf[1]+=found;*nsp=ns;return np;}')
+rep('vector<int>sel,uniq,sB;vector<double>samp;', 'vector<int>sel,uniq,sB;vector<double>samp;float gss=-INFINITY;double thL=NAN,thP=0,thS=0,thE=0,thD=0;')
+rep('pm.resize(props.size());pr.reserve(props.size());', 'pm.resize(props.size());vector<float>pa(props.size());pr.reserve(props.size());')
+rep('size_t np=0;const bool useF=fbSF<.45*fbSC;fbSC=fbSF=0;for(int pi=0;pi<(int)cur.size();pi++){',
+    'size_t np=0,ns=0;const bool useF=fbSF<.45*fbSC;if(thL==thL)gss=(float)(thP-pOff-thS-thE);else gss=-INFINITY;auto gen=[&](float g){np=0;ns=0;fbSC=fbSF=0;for(int pi=0;pi<(int)cur.size();pi++){')
+rep('if(pr.size()>pm.size()){props.resize(pr.size());pm.resize(pr.size());}}',
+    'if(pr.size()>pm.size()){props.resize(pr.size());pm.resize(pr.size());}if(pr.size()>pa.size())pa.resize(pr.size());}')
+rep('pi,pm.data(),props.data(),pr.data(),np,cf);', 'pi,pm.data(),props.data(),pr.data(),np,cf,pa.data(),g,&ns);')
+old_sel_start = '}\n}const size_t P=np;totalProps+=P;if(!P)return{};sel.clear();'
+i = s.index(old_sel_start); j = s.index('sel.resize(W2e);}\n}', i) + len('sel.resize(W2e);}\n}')
+new_sel = r'''}
+}};gen(gss);const size_t P=np;totalProps+=P;if(!P)return{};sel.clear();bool all=(int)P<=W2e;float thr=0;double spr=0;
+if(!all){const size_t SN=4096;size_t stride=max<size_t>(1,P/SN);samp.clear();for(size_t i=stride/2;i<P;i+=stride)samp.push_back(pa[i]);size_t want=(size_t)min<double>(samp.size()-1,(double)samp.size()*(1.2*W2e/(double)P)+8);
+nth_element(samp.begin(),samp.begin()+want,samp.end(),[](double a,double b){return a>b;});thr=samp[want];
+{const size_t w4=min(samp.size()-1,4*want+8);if(w4>want){nth_element(samp.begin()+want+1,samp.begin()+w4,samp.end(),[](double a,double b){return a>b;});spr=thr-samp[w4];}}}
+#ifdef STATS
+gS.lv++;gS.P+=P;gS.ns+=ns;
+#endif
+if((all||thr<gss)&&ns<P){gen(-INFINITY);
+#ifdef STATS
+gS.rg++;
+#endif
+}
+if(all){sel.resize(P);iota(sel.begin(),sel.end(),0);thL=NAN;}
+else{if(sB.size()<ns)sB.resize(ns);int*q=sB.data();const float*pp=pm.data();size_t m=0;for(size_t i=0;i<ns;i++){q[m]=(int)i;m+=pp[i]>=thr;}sel.assign(q,q+m);
+if((int)sel.size()<W2e){if(ns<P){gen(-INFINITY);
+#ifdef STATS
+gS.rg2++;
+#endif
+}sel.resize(P);iota(sel.begin(),sel.end(),0);}
+if((int)sel.size()>W2e){nth_element(sel.begin(),sel.begin()+W2e,sel.end(),[&](int a,int b){return pm[a]>pm[b];});sel.resize(W2e);}
+const double ta=(double)thr+pOff;if(thL==thL){thE=max(thP-ta,.5*thE);thD=.7*thD+.3*(ta-thL);}thP=ta+thD;thL=ta;thS=spr;}'''
+s = s[:i] + new_sel + s[j:]
+# stats struct
+rep('struct FBR{', '#ifdef STATS\nstruct GS{long long lv=0,P=0,ns=0,rg=0,rg2=0;~GS(){fprintf(stderr,"STATS lv %lld P %.0f ns/P %.4f regen %lld %lld\\n",lv,(double)P/max(1LL,lv),(double)ns/max(1LL,P),rg,rg2);}}gS;\n#endif\nstruct FBR{')
+open(sys.argv[2], 'w').write(s)
+print('ok', len(s))

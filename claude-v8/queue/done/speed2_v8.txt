@@ -1,0 +1,1 @@
+Clean release + exact beam speedups p5/p7/p8 (1.09x locally, output bit-identical at fixed width; +26-30 MB). Compare per-test vs speed2_base submitted just before it.

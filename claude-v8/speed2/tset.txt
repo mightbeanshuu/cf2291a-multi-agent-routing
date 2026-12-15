@@ -1,0 +1,12 @@
+../../benchmarks/mirror9/t01.in
+../../benchmarks/mirror9/t10.in
+../../benchmarks/mirror9/t13.in
+../../benchmarks/mirror9/t15.in
+../../benchmarks/mirror9/t22.in
+../../benchmarks/mirror9/t23.in
+../../benchmarks/mirror9/t05.in
+../../benchmarks/mirror9/t12.in
+../../benchmarks/lp16/t15a.in
+../../benchmarks/lp16/s10a.in
+../../benchmarks/ms7e/t10_e1.in
+../faith/copies/a09_2.in

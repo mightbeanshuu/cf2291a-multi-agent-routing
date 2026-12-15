@@ -1,0 +1,8 @@
+static void fbUpdV(const FBX&X,const uint64_t*__restrict pl,const int t,short*__restrict G,double*__restrict d){const int*__restrict qV=X.qV,*__restrict qO=X.qO,*__restrict qF=X.qF;
+const int HK=X.HK,H1=X.H1;const short*__restrict hIC=X.hIC,*__restrict hOC=X.hOC,*__restrict rIx=X.rIx,*__restrict rOx=X.rOx;const float*__restrict hV=X.hV,*__restrict hOV=X.hOV,*__restrict hOF=X.hOF,*__restrict auc=X.auc;const int*__restrict rIs=X.rIs,*__restrict rOs=X.rOs;const uint8_t*__restrict rIi=X.rIi,*__restrict rOi=X.rOi;double d0=d[0],d1=d[1];
+{d0-=hV[(size_t)t*H1+fbNx(pl,hIC+(size_t)t*HK,0,HK)];{const short*oc=hOC+(size_t)t*HK;const float*ov=hOV+(size_t)t*HK;const int j=fbNx(pl,oc,0,HK);
+if(j<HK){const int j2=fbNx(pl,oc,j+1,HK);G[oc[j]]-=qO[t*HK+j]-(j2<HK?qO[t*HK+j2]:qF[t]);d1-=ov[j]+auc[t];}else d1-=hOF[t]+auc[t];}}
+for(int e=rIs[t],ee=rIs[t+1];e<ee;e++){const short*r=rIx+3*e;const int x=r[0],idx=rIi[e];if(FBPL(x)|!(FBPL(r[1])|FBPL(r[2])))continue;const int ni=fbNx(pl,hIC+(size_t)x*HK,0,HK);if(ni<idx)continue;
+ d0+=hV[(size_t) x*H1+ni]-hV[(size_t) x*H1+idx];G[x]+=qV[x*H1+ni]-qV[x*H1+idx];}
+for(int e=rOs[t],ee=rOs[t+1];e<ee;e++){const short*r=rOx+3*e;const int x=r[0],idx=rOi[e];if(FBPL(x)|!(FBPL(r[1])|FBPL(r[2])))continue;const short*oc=hOC+(size_t)x*HK;const float*ov=hOV+(size_t)x*HK;const int jn=fbNx(pl,oc,0,HK);
+if(jn>idx){if(jn<HK){const int j3=fbNx(pl,oc,jn+1,HK);G[oc[jn]]+=qO[x*HK+jn]-(j3<HK?qO[x*HK+j3]:qF[x]);d1+=ov[jn]-ov[idx];}else d1+=hOF[x]-ov[idx];}else{const int j2=fbNx(pl,oc,jn+1,HK);if(j2>idx)G[oc[jn]]+=qO[x*HK+idx]-(j2<HK?qO[x*HK+j2]:qF[x]);}}d[0]=d0;d[1]=d1;}

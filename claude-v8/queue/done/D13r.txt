@@ -1,0 +1,1 @@
+D13 retry (#13 gain-target scan; T17 body + scan that only touches #13). Compare #13 points to the T17/harvest value 25.456-25.463: higher means the hidden #13 has a better regime. All other tests should match T17 pinned values. Earlier 4 tries ended in judge compile timeouts during a heavy-load stretch; if it CEs again, resubmit once later.

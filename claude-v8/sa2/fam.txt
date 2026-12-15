@@ -1,0 +1,12 @@
+f02 dense
+f18 dense
+f25 dense
+mt03 dense
+mt15 dense
+n_s10a sparse
+n_t10_e1 sparse
+n_c06a clustered
+n_t19 clustered
+n_t13 corr13
+n_a09_2 planted9_22
+n_a22_2 planted9_22

@@ -1,37 +1,21 @@
-# run.py TAG "CMD" SEEDS FILES... : runs CMD < file (env ROUTE_SEED, ROUTE_SECONDS/LS_SEC from env) with 2 workers
-# appends "TAG SEED set inst score cpu" to lsx/res.txt ; deletes outputs after scoring
-import sys, os, subprocess, concurrent.futures as cf, time, resource
-R = '/Users/mac/Desktop/codeforces-2291A-multi-agent-routing'
-D = R + '/claude-v8/sa2'
-jobs = []
-# usage: run.py SPEC... where SPEC = TAG=CMD ; then -s seeds -f files ; -j workers
-args = sys.argv[1:]
-specs = []; seeds = []; files = []; mode = None; J = 2
-for a in args:
-    if a in ('-s', '-f', '-j'): mode = a; continue
-    if mode is None: t, c = a.split('=', 1); specs.append((t, c))
-    elif mode == '-s': seeds.append(int(a))
-    elif mode == '-j': J = int(a)
-    else: files.append(a)
-for f in files:
-    for s in seeds:
-        for t, c in specs:
-            jobs.append((t, c, s, f))
+#!/usr/bin/env python3
+# run.py RESFILE PAR < jobs ; job line: TAG BIN INST SEED ENV(k=v,k=v or -)
+import sys,subprocess,os,concurrent.futures as cf
+D=os.path.dirname(os.path.abspath(__file__)); I=os.path.join(D,'../speed/b3/inst'); SC=os.path.join(D,'../../bin/local_scorer')
+res=sys.argv[1]; par=int(sys.argv[2])
+jobs=[l.split() for l in sys.stdin if l.strip()]
 def run(j):
-    t, c, s, f = j
-    st = os.path.basename(os.path.dirname(f)); nm = os.path.basename(f)[:-3]
-    o = '%s/out/%s_%d_%s_%s.out' % (D, t, s, st, nm)
-    env = dict(os.environ); env['ROUTE_SEED'] = str(s)
-    t0 = time.time()
-    p = subprocess.run('/usr/bin/time -p ' + c + ' < ' + f + ' > ' + o, shell=True, env=env, stderr=subprocess.PIPE, text=True)
-    cpu = '?'
-    for l in p.stderr.split('\n'):
-        if l.startswith('user'): cpu = l.split()[1]
-    sc = subprocess.run([R + '/bin/local_scorer', f, o], capture_output=True, text=True).stdout.strip().split('\n')[-1]
-    v = sc.split()[-1] if 'points' in sc else '0'
-    os.remove(o)
-    line = '%s %d %s %s %s %s' % (t, s, st, nm, v, cpu)
-    with open(D + '/res.txt', 'a') as fh: fh.write(line + '\n')
+    tag,b,inst,seed,envs=j
+    env=dict(os.environ); env['SA_SEED']=seed; env['ROUTE_SEED']=seed
+    if envs!='-':
+        for kv in envs.split(','): k,v=kv.split('='); env[k]=v
+    o=os.path.join(D,'out',f'{tag}_{inst}_{seed}.out')
+    with open(os.path.join(I,inst+'.in')) as fi, open(o,'w') as fo:
+        p=subprocess.run([os.path.join(D,b) if not b.startswith('/') else b],stdin=fi,stdout=fo,stderr=subprocess.PIPE,env=env,text=True)
+    s=subprocess.run([SC,os.path.join(I,inst+'.in'),o],capture_output=True,text=True).stdout
+    pts=[l.split()[1] for l in s.splitlines() if l.startswith('points')]
+    line=f"{tag} {inst} {seed} {pts[0] if pts else 'ERR'}"
+    with open(os.path.join(D,res),'a') as f: f.write(line+'\n')
     return line
-with cf.ThreadPoolExecutor(J) as ex:
-    for r in ex.map(run, jobs): print(r, flush=True)
+with cf.ThreadPoolExecutor(par) as ex:
+    for l in ex.map(run,jobs): print(l,flush=True)

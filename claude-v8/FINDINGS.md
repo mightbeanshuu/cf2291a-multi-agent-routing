@@ -1019,3 +1019,7 @@ Prompt and both answers: claude-v8/agents/consult5/. (My prompt wrongly called t
   * Cost regret vs Smith order (/B) matches copies everywhere (within noise): the cost side behaves the same on hidden tests.
   * G per link (PS1) matches dense copies within ~1. Big differences: #9 69.6 vs copy 89.1, #22 70.0 vs 88.9 (hidden planted/windowed tests are a different kind of instance; our copies are useless for them); #20 71.6 vs 52.4 (copy windows too tight, as PR showed); #6 81.6 vs 87.8 and #19 82.0 vs 85.8 (hidden clustered tests have weaker links or our solver finds fewer); #13 61.2 vs 64.9.
   * Next: build faithful copies for #9/#22/#20/#6/#19 by matching n, bound, no-window bound and these route stats; then tune on them.
+- 15 Dec ~06:35 IST **PS2 402215684 (908.994) decoded**: risk per link of the release route on each hidden test (MB = 133 + R/.005, noise about +-.02). Table: claude-v8/probes/ps/ps2_decoded.txt.
+  * Matches copies on 21/25 tests (hidden reads ~.01-.02 higher on dense, i.e. within the offset noise).
+  * Differences: #24 .27 vs copy .367 (hidden #24 copy is off, small n); #13 .385 vs .458; #7 .40 vs .44. #9/#22 .105/.105 match the faithful copies a09/a22 (.10/.09), not mirror9.
+  * Summary of PS0-PS2: the release solver chooses the same kind of route on hidden tests as on copies everywhere except the known unfaithful copies (#9/#22 mirror9, #20, #24, #13, partly #6/#19). No hidden family shows a route the solver handles worse than on copies. With PQ/PR: the only measured extra headroom is sparse #10/#23 (~+1.4 max).

@@ -1036,3 +1036,7 @@ Prompt and both answers: claude-v8/agents/consult5/. (My prompt wrongly called t
   * Row-mean spread of S: dense tests match iid copies (1.1-1.85 vs 1.0-1.97). So hidden dense S has NO row/symmetry structure the copies lack. The dense share offset (-1.5 %) is still unexplained by S.
   * Copies unfaithful: #6 .80 vs copy 5.31, #19 1.05 vs 2.99 (hidden clustered tests have no per-agent strength spread; our clustered copies do); #9 .75 / #22 .70 vs copies 1.66/1.37 (below iid level: hidden S entries have smaller spread); #20 3.8 vs 6.2; #24 2.35 vs 3.6.
   * Next: faithful clustered copies for #6/#19 (sym .62, row sd ~.9) and re-check the clustered path (annealer vs beam) on them.
+- 15 Dec ~13:20 IST **FAITHFUL #6 COPIES** (claude-v8/faith/gen_cl.py: equal-size clusters; args 9 55 .4 50 .6 on mirror7 t06; files faith/cl/f6_1..3.in). Stats vs hidden #6: full 84.5 (84.25), sym .64 (.62), row sd .68 (.80), f90 .027 (.025), f50 .11 (.1), aS 90.4 (92.0); assignment bound 43.3-43.5 (hidden 43.0); release route G/link 81.1-81.5 (hidden 81.6). First copy that matches #6 on everything probed.
+  * Release T17 @1.85: 39.62/39.37-39.49/39.58-39.65 (share .91 vs hidden .89).
+  * D619 (beam path) vs T17: +.05/+.16/+.13 % (s1-s3) -- small, and the official D619 was worse; not a jump.
+  * Time headroom T17: 7.4 s -0.06/+0.47 %, 30 s +0.54/+0.64 % -> clustered has ~0.5 % at 16x compute, i.e. ~0.2 pt per test. Not a route to 914.

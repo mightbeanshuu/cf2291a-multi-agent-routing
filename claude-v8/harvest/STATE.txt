@@ -39,3 +39,4 @@ f5 402249106, f6 402249123 (14:03)
 f5 402249106 / f6 402249123: CE compile timeout (judge overloaded); identical resubmit refused by CF. f7 402252993, f8 402253029 (14:45)
 f7 402252993 / f8 402253029: CE compile timeout again (4 in a row since 14:03; judge overloaded). Local clang -O2 compile 10 s. Pausing ~10 min before f9/f10.
 f9 402257317, f10 402257355 (15:21); f9 compiled OK (TESTING)
+f9 910.353, f10 910.114: no new bests (redraws all <= bank)

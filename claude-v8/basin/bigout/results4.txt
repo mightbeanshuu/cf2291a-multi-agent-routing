@@ -1,0 +1,4 @@
+mt03 beam_s=180 real/maxrss= points: 35.8597158071
+f02 beam_s=180 real/maxrss= points: 43.4566865402
+f12 beam_s=60 real/maxrss= points: 31.5821735860
+f05 beam_s=60 real/maxrss= points: 31.0650111044

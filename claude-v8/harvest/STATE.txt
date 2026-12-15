@@ -30,3 +30,4 @@ queue: speed2_base 402212173 908.723, speed2_v8 402212251 908.405 (-0.318; 14 te
 15 Dec ~04:35 IST -- HALTED (coordinator relaying user): no Codeforces submissions at all, not even queue items; queue polling stopped; Chrome not driven.
 
 15 Dec ~13:25 IST -- HARVEST RESUMED (user: 'start per test tuning do it until 914 is reached'). h216 402245039, h217 402245068.
+h216 402245039 910.006; h217 402245068 909.476 -- no new per-test bests; bank 740.220 (15 Dec 13:32)

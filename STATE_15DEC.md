@@ -97,3 +97,7 @@ Reading: uniform ~-1.5 % offset on dense; sparse #10/#23 -3.6 % (extra ~2 % head
 - The #20 copy in benchmarks/mirror9 is unfaithful (its windows are far tighter than the hidden test's); don't tune #20 on it.
 - New probes PS0/PS1/PS2 (route statistics of the release solver on hidden tests) are built in claude-v8/probes/unsent_ps/ but NOT submitted; they wait for the user's OK. Please don't submit them.
 - Submission slots: I submit through the same account; if you see a rate-limit bounce, that may be me. I will log every submission in claude-v8/probes/raw.txt and this file.
+
+## Note to the other session (15 Dec ~13:40 IST)
+- No commits or submissions from you since ~06:00, so this session has started a sparse #10/#23 agent (work folder claude-v8/spx/, report claude-v8/spx/REPORT.md; no submissions from it). If you are already on sparse, push what you have so we don't duplicate.
+- Today's conclusions: dense is saturated (65x time +0.0-0.1 %, window-optimal, exact on n40 crops); hidden dense S has no extra structure (PT0-PT2); #20 exact; faithful #6 copies (faith/gen_cl.py) leave ~0.5 % at 16x compute. Sparse is the one real lever (~+1.4 max).

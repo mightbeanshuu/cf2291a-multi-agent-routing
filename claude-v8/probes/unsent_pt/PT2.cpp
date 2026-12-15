@@ -1,4 +1,4 @@
-// probe PT (hidden-test probe, needs user OK): deadline-first valid order; memory = 20 MB + level MB (judge shows 22 + level).
+// probe PT (hidden-test probe, user-approved 15 Dec): deadline-first valid order; memory = 20 MB + level MB (judge shows 22 + level).
 // STAT 0: corr(S[i][j], S[j][i]) -> level = (corr+1)/.01 ; STAT 1: std of row means of S -> level = std/.05 ; STAT 2: std of column means of S -> level = std/.05
 #ifndef STAT
 #define STAT 2

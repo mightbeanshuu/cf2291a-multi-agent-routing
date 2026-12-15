@@ -1,0 +1,6 @@
+pass 0 accepted 66 F 9.751562 (+0.404118)
+pass 1 accepted 42 F 9.788622 (+0.441178)
+pass 2 accepted 25 F 9.807339 (+0.459896)
+pass 3 accepted 5 F 9.810742 (+0.463299)
+pass 4 accepted 2 F 9.812036 (+0.464593)
+pass 5 accepted 2 F 9.812809 (+0.465365)

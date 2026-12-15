@@ -1,0 +1,4 @@
+pass 0 accepted 0 F 10.065820 (+0.000000)
+real 0.28
+user 0.27
+sys 0.00

@@ -1031,3 +1031,8 @@ Prompt and both answers: claude-v8/agents/consult5/. (My prompt wrongly called t
   The official per-doubling gains (other session: dense +0.19 %) match the Mac 1-1.85 s regime, so the judge is not time-starved on dense.
   => More speed or time cannot give dense points. With wdp (window-optimal) and exact n40 checks, the beam is at its own optimum on dense copies.
   OPEN: hidden dense share is uniformly 1.0-1.9 % below the copies' share (PQ). PS1 G/link on hidden dense reads 0.3-1.3 below the copies (inside the decode offset noise). If real, hidden dense S has structure the copies lack (paths fall further below the assignment bound) -- that is the only place left big enough for 914 (17 tests x ~0.5 pt). Next probe idea (needs user OK): instance-only stats of hidden S (row/column mean spread, symmetry corr S[i][j] vs S[j][i], 2-cycle share of the assignment).
+- 15 Dec ~12:55 IST **PT0 402241890 / PT1 402241925 decoded** (user-approved, 428.905 each; MB = 22 + level). Table: claude-v8/probes/pt/pt01_decoded.txt.
+  * Symmetry corr(S_ij, S_ji): dense 0.00 on all dense tests (= copies); #6/#19 .62/.61 (copies .67/.64).
+  * Row-mean spread of S: dense tests match iid copies (1.1-1.85 vs 1.0-1.97). So hidden dense S has NO row/symmetry structure the copies lack. The dense share offset (-1.5 %) is still unexplained by S.
+  * Copies unfaithful: #6 .80 vs copy 5.31, #19 1.05 vs 2.99 (hidden clustered tests have no per-agent strength spread; our clustered copies do); #9 .75 / #22 .70 vs copies 1.66/1.37 (below iid level: hidden S entries have smaller spread); #20 3.8 vs 6.2; #24 2.35 vs 3.6.
+  * Next: faithful clustered copies for #6/#19 (sym .62, row sd ~.9) and re-check the clustered path (annealer vs beam) on them.

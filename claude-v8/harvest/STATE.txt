@@ -58,3 +58,4 @@ f25 910.677 no new best
 f29 909.734, f30 910.327 (v15): late on pinned #9/#18/... -> v15 reverted; f31 402291432 / f32 402291490 (v15, 18:11) testing
 f31 909.592 (late incl #3 #9 #14), f32 910.487 (#9 52 MB ok) — v15 late is intermittent but far more frequent than old base; revert stands
 f33 402293439, f34 402293495 (18:27, old base)
+f33 910.66 (old base, #9 late 167 MB!), f34 910.426 (#25 late): judge noisier since ~18:00; v15 late counts 6/7/6/3 vs old 1/1 -> revert still right but part of v15's damage was judge load

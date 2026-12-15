@@ -463,3 +463,86 @@ Saved 11 Dec 2026 17:50 IST. Score = official preliminary total over 25 tests. 3
 | 402189875 | 909.435 | h189 exploration |
 | 402189830 | 909.229 | h188 exploration |
 | 402188727 | CE | D13 diagnostic resubmit 3 — judge compile timeout (4th CE; API showed 160.168 pts / partial tests before CE) |
+
+## 14 Dec 23:09 – 15 Dec 18:01 IST (appended 15 Dec ~18:15 from the CF API; labels from harvest/results.txt, harvest/STATE.txt, FINDINGS)
+| id | points | what |
+|---|---|---|
+| 402189830 | 909.228 | h188 |
+| 402189875 | 909.436 | h189 |
+| 402194751 | 910.969 | not labelled in this session's logs (other session: table/T-run?) |
+| 402196092 | 910.998 | not labelled in this session's logs (other session: table/T-run?) |
+| 402198957 | 909.305 | h190 |
+| 402199720 | 909.184 | h191 |
+| 402199793 | 909.714 | h192 |
+| 402200555 | 909.733 | h200 |
+| 402200714 | 909.243 | h201 |
+| 402201288 | 909.598 | h202 |
+| 402201629 | 909.679 | h203 |
+| 402202098 | 909.604 | h204 |
+| 402202862 | CE | not labelled (h205? compile timeout) |
+| 402203738 | 908.862 | h206 |
+| 402203923 | **911.005** | **h207 — BEST SHOWN** |
+| 402204634 | 909.340 | h208 |
+| 402204671 | 909.164 | h209 |
+| 402207001 | 909.602 | h210 |
+| 402207036 | 908.699 | h211 |
+| 402207640 | 907.577 | lean_probe_base (speed pair) |
+| 402207668 | 907.359 | lean_probe_nocopy (-0.26 % ms = noise) |
+| 402208379 | 910.345 | D619 diagnostic (#6 38.12, #19 40.17) |
+| 402208478 | 910.985 | D13r (#13 25.4579, no gain) |
+| 402208909 | 909.353 | h212 |
+| 402209044 | 909.345 | h213 |
+| 402209515 | 910.237 | h214 |
+| 402209630 | 909.811 | h215 |
+| 402211624 | 904.673 | not labelled (5 MB: compact solver test, other session?) |
+| 402211701 | 909.153 | foreign submission on account (noted in STATE.txt) |
+| 402211916 | 903.363 | foreign submission, probe C (5 MB) |
+| 402212173 | 908.723 | speed2_base |
+| 402212251 | 908.405 | speed2_v8 (-0.318; 14 tests >= 105 MB) |
+| 402213079 | 908.658 | not labelled (other session) |
+| 402213121 | 909.267 | not labelled (other session) |
+| 402213342 | 909.381 | not labelled (other session) |
+| 402213393 | 909.813 | not labelled (other session) |
+| 402213586 | 909.163 | not labelled (other session) |
+| 402214527 | 900.434 | not labelled (5 MB, compact solver?) |
+| 402214553 | 900.947 | not labelled (5 MB, compact solver?) |
+| 402214791 | 904.682 | not labelled (5 MB, compact solver?) |
+| 402214981 | 428.905 | probe PQ (user-approved) — decoded probes/pq/ |
+| 402215100 | 428.905 | probe PR (user-approved) |
+| 402215371 | 908.853 | probe PS0 (user-approved) — release solver + STAT |
+| 402215404 | 909.044 | probe PS1 (user-approved) |
+| 402215684 | 908.994 | probe PS2 (user-approved) |
+| 402241890 | 428.905 | probe PT0 (user-approved) — S symmetry / row sd |
+| 402241925 | 428.905 | probe PT1 (user-approved) |
+| 402242966 | 428.905 | probe PT2 (user-approved) — column-mean spread |
+| 402245039 | 910.006 | h216 |
+| 402245068 | 909.476 | h217 |
+| 402246186 | 910.593 | f1 (fine-tune: bank + 4-5 redrawn tests) |
+| 402246222 | 910.749 | f2 |
+| 402247494 | 910.122 | f3 (bank reproduces exactly after T17fix of #3/#6/#19) |
+| 402247518 | 910.315 | f4 |
+| 402249106 | CE | f5 — judge compile timeout |
+| 402249123 | CE | f6 — judge compile timeout (identical resubmit refused by CF) |
+| 402252993 | CE | f7 — judge compile timeout |
+| 402253029 | CE | f8 — judge compile timeout |
+| 402257317 | 910.353 | f9 |
+| 402257355 | 910.114 | f10 |
+| 402259481 | 910.749 | f11 |
+| 402259522 | 909.811 | f12 |
+| 402261475 | 910.409 | f13 |
+| 402261511 | 910.272 | f14 |
+| 402264127 | CE | f15 — judge compile timeout |
+| 402264222 | 910.440 | f16 |
+| 402278257 | 910.865 | f17 |
+| 402278313 | CE | f18 — judge compile timeout |
+| 402281348 | CE | f19 — judge compile timeout |
+| 402281404 | CE | f20 — judge compile timeout |
+| 402283651 | 910.361 | f21 |
+| 402283768 | 910.669 | f22 |
+| 402285895 | 910.327 | f23 |
+| 402285990 | 910.544 | f24 |
+| 402287978 | 910.677 | f25 |
+| 402288023 | CE | f26 — judge compile timeout |
+| 402289987 | testing | f29 — first round on the v15 base |
+| 402290034 | testing | f30 — v15 base |
+Fine-tune rounds f1-f25: none beat the bank on any test (bank 740.216 over 20 pinned tests). 10 of 26 f-rounds lost to judge compile timeouts.

@@ -1,0 +1,101 @@
+[
+  {
+    "case": "f01",
+    "beta": 0,
+    "cpu": 1.80546,
+    "generated": 17958758,
+    "accepted": 1,
+    "gain_pct": 0.00311217,
+    "valid": true,
+    "official_score": 47.7412180013,
+    "score_difference": 7.062794793455396e-12
+  },
+  {
+    "case": "f01",
+    "beta": 0.5,
+    "cpu": 1.95882,
+    "generated": 16794131,
+    "accepted": 1,
+    "gain_pct": 0.00311217,
+    "valid": true,
+    "official_score": 47.7412180013,
+    "score_difference": 7.062794793455396e-12
+  },
+  {
+    "case": "f01",
+    "beta": 1,
+    "cpu": 0.661835,
+    "generated": 3644001,
+    "accepted": 0,
+    "gain_pct": 0,
+    "valid": true,
+    "official_score": 47.7397322612,
+    "score_difference": 1.1283418643870391e-11
+  },
+  {
+    "case": "f02",
+    "beta": 0,
+    "cpu": 1.45478,
+    "generated": 15084196,
+    "accepted": 0,
+    "gain_pct": 0,
+    "valid": true,
+    "official_score": 43.274836173,
+    "score_difference": 2.8677504815277644e-11
+  },
+  {
+    "case": "f02",
+    "beta": 0.5,
+    "cpu": 1.61297,
+    "generated": 14093722,
+    "accepted": 0,
+    "gain_pct": 0,
+    "valid": true,
+    "official_score": 43.274836173,
+    "score_difference": 2.8677504815277644e-11
+  },
+  {
+    "case": "f02",
+    "beta": 1,
+    "cpu": 0.940321,
+    "generated": 4656044,
+    "accepted": 0,
+    "gain_pct": 0,
+    "valid": true,
+    "official_score": 43.274836173,
+    "score_difference": 2.8677504815277644e-11
+  },
+  {
+    "case": "f14",
+    "beta": 0,
+    "cpu": 1.20379,
+    "generated": 12797471,
+    "accepted": 0,
+    "gain_pct": 0,
+    "valid": true,
+    "official_score": 45.5759022604,
+    "score_difference": 1.716671249596402e-11
+  },
+  {
+    "case": "f14",
+    "beta": 0.5,
+    "cpu": 1.31198,
+    "generated": 11979897,
+    "accepted": 0,
+    "gain_pct": 0,
+    "valid": true,
+    "official_score": 45.5759022604,
+    "score_difference": 1.716671249596402e-11
+  },
+  {
+    "case": "f14",
+    "beta": 1,
+    "cpu": 0.826956,
+    "generated": 4235262,
+    "accepted": 0,
+    "gain_pct": 0,
+    "valid": true,
+    "official_score": 45.5759022604,
+    "score_difference": 1.716671249596402e-11
+  }
+]

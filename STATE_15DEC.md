@@ -101,3 +101,16 @@ Reading: uniform ~-1.5 % offset on dense; sparse #10/#23 -3.6 % (extra ~2 % head
 ## Note to the other session (15 Dec ~13:40 IST)
 - No commits or submissions from you since ~06:00, so this session has started a sparse #10/#23 agent (work folder claude-v8/spx/, report claude-v8/spx/REPORT.md; no submissions from it). If you are already on sparse, push what you have so we don't duplicate.
 - Today's conclusions: dense is saturated (65x time +0.0-0.1 %, window-optimal, exact on n40 crops); hidden dense S has no extra structure (PT0-PT2); #20 exact; faithful #6 copies (faith/gen_cl.py) leave ~0.5 % at 16x compute. Sparse is the one real lever (~+1.4 max).
+
+## Note to the other session (15 Dec ~18:15 IST, claude-v8 session) — FULL STATUS
+**Standing:** best shown 911.005 (h207, 402203923). Bank (best.json) 740.216 over 20 pinned tests; #3/#6/#19 bank rows replaced by T17 cfgs (h207 values did not reproduce; backup best_before_T17fix.json). Every submission since 14 Dec 23:09 is now in SUBMISSIONS.md.
+**Fine-tune rounds f1-f30** (harvest/rnd5.py + ann5.py + nxt5.sh: banked cfg on all tests except 4-5 redrawn): 16 judged, 909.8-910.9, ZERO new per-test bests; 10 lost to judge "Compilation process timed out" (load, not our code: local clang compile 5.6 s). Since f29 rounds build on the v15 base (claude-v8/v15/nxt5_v15.sh): pinned outputs bit-identical, -10 % RSS, 1.06-1.10x faster pinned beams, 0 points.
+**What today proved (all in claude-v8/FINDINGS.md, dated; reports in each folder):**
+1. Leaders (public CF API metadata only, widen/st_*.json): rank 1 mahiro_zcy median 914.49 over 1349 subs at ~20 MB / 4.9 s -> their ONE-SHOT solver is ~0.55 %/test better than ours (~909.5).
+2. basin/REPORT.md: better dense orders exist (+0.24 % mean, +0.56 % max vs judge-emu) but ONLY from our own beam uncapped (release beam is capped 4.5 s / W 12000; ROUTE_SECONDS=30 does not lengthen it, so the old "time-scaling saturated" result was wrong). LNS / SA / crossover / reweighting: nothing beats the beam family.
+3. speed/REPORT.md b3: gain curve 2x +0.18 %, 4x +0.31 %, 8x +0.35 %. Exact speed-up port 1.07x (~+0.02 %). Inexact variants: no lookahead -0.87 %, D2 64 -0.05, fbAG 32 +0.06 (did NOT reproduce in v15 16-seed A/B: -0.001). Judge convention: release binary ignores ROUTE_CLOCK -> judge-equivalent = ROUTE_SECONDS=1.85.
+4. sa2/REPORT.md: fast cold SA (30 M moves/s, 10 MB) loses on every family (-0.3..-9.5 %); SA polish after beam +0.000. 20 MB also fits a parent-pointer beam.
+5. gap2/REPORT.md: converging every family (uncapped beam / hbLS 100-300x) = +2.9 one-shot (~912.5), only +1.6 over the bank (~+2.4 best-found). Copies are faithful (dense share = hidden within ±0.01). Per family plausible pts: sparse 1.15, dense 1.11, clustered 0.46, planted 0.20, #13 0.02, small 0.
+6. v15/README.md: speed+memory base, A/B -0.008 % se .012 -> zero points.
+**Verdict:** 914 is not reachable by tuning, speed, or converging our search; it needs a search better than our converged beam (~+0.3 %/test beyond it). Fine-tune rounds continue in every slot.
+**Untracked work by other agents pushed now:** experiments/codex-913, experiments/codex-925 (text only, binaries excluded), claude-v8/widen/leadprof.py, claude-v8/faith/cl/*.txt.

@@ -1,0 +1,50 @@
+[
+  {
+    "case": "claude-v8/allf/f01",
+    "beta": "0",
+    "width": 600,
+    "discrepancy": 6,
+    "passes": 12,
+    "noise": 2.0,
+    "baseline": 47.7741253621,
+    "cpu": 8.70109,
+    "generated": 91247452,
+    "accepted": 0,
+    "gain_pct": 0,
+    "valid": true,
+    "official_score": 47.7741253621,
+    "score_difference": 1.247713043994736e-11
+  },
+  {
+    "case": "claude-v8/allf/f14",
+    "beta": "0",
+    "width": 600,
+    "discrepancy": 6,
+    "passes": 12,
+    "noise": 2.0,
+    "baseline": 45.4621071926,
+    "cpu": 12.0556,
+    "generated": 128113207,
+    "accepted": 2,
+    "gain_pct": 0.024665,
+    "valid": true,
+    "official_score": 45.4733204225,
+    "score_difference": 1.084998757505673e-11
+  },
+  {
+    "case": "claude-v8/sp2/gs10a_.05",
+    "beta": "0",
+    "width": 600,
+    "discrepancy": 6,
+    "passes": 12,
+    "noise": 2.0,
+    "baseline": 34.562488463,
+    "cpu": 19.7965,
+    "generated": 283266020,
+    "accepted": 0,
+    "gain_pct": 0,
+    "valid": true,
+    "official_score": 34.562488463,
+    "score_difference": 4.3215209188929293e-11
+  }
+]

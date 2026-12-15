@@ -59,7 +59,12 @@ next to them. A/B harness: `claude-v8/asa/ab.py` (paired seeds; it compares ever
 so a single 1.5–2 σ signal is noise — rerun before believing anything under ~0.3 %). Emulate the judge with
 `ROUTE_SECONDS=4.75 ROUTE_CLOCK=2.55`, not `ROUTE_SECONDS=1.85`.
 
-## Running now (15 Dec)
+## Latest (15 Dec ~18:15 IST)
+- Read STATE_15DEC.md last section first: full status, all reports, verdict (914 needs a better search than our converged beam).
+- Judge-equivalent for release binaries = ROUTE_SECONDS=1.85 (release ignores ROUTE_CLOCK; see speed/REPORT.md b3).
+- Harvest fine-tune rounds now build on claude-v8/v15 (nxt5_v15.sh / mk15.py).
+
+## Running now (15 Dec, older)
 - Harvest agent: fills every submit slot, rebuilds tables at +0.05 bank.
 - Lean-beam agent (`claude-v8/lean/`): memory-light beam for judge speed; sends judge builds through `claude-v8/queue/`.
 

@@ -1,0 +1,98 @@
+[
+  {
+    "name": "f01-913101",
+    "template": "claude-v8/basin/inst/f01.in",
+    "seed": 913101,
+    "valid": true,
+    "official_score": 47.6701733097,
+    "score_difference": 1.0551559626037488e-11
+  },
+  {
+    "name": "f01-913102",
+    "template": "claude-v8/basin/inst/f01.in",
+    "seed": 913102,
+    "valid": true,
+    "official_score": 47.5478733052,
+    "score_difference": 3.913669388566632e-11
+  },
+  {
+    "name": "f01-913103",
+    "template": "claude-v8/basin/inst/f01.in",
+    "seed": 913103,
+    "valid": true,
+    "official_score": 47.3940146729,
+    "score_difference": 3.412026217120001e-11
+  },
+  {
+    "name": "f01-913104",
+    "template": "claude-v8/basin/inst/f01.in",
+    "seed": 913104,
+    "valid": true,
+    "official_score": 47.5875919753,
+    "score_difference": 4.689582056016661e-11
+  },
+  {
+    "name": "f02-913101",
+    "template": "claude-v8/basin/inst/f02.in",
+    "seed": 913101,
+    "valid": true,
+    "official_score": 43.3776646361,
+    "score_difference": 4.021671884402167e-11
+  },
+  {
+    "name": "f02-913102",
+    "template": "claude-v8/basin/inst/f02.in",
+    "seed": 913102,
+    "valid": true,
+    "official_score": 43.4477540794,
+    "score_difference": 4.973088607584941e-11
+  },
+  {
+    "name": "f02-913103",
+    "template": "claude-v8/basin/inst/f02.in",
+    "seed": 913103,
+    "valid": true,
+    "official_score": 43.4025581918,
+    "score_difference": 4.175149115326349e-11
+  },
+  {
+    "name": "f02-913104",
+    "template": "claude-v8/basin/inst/f02.in",
+    "seed": 913104,
+    "valid": true,
+    "official_score": 43.551723758,
+    "score_difference": 2.000888343900442e-11
+  },
+  {
+    "name": "f14-913101",
+    "template": "claude-v8/basin/inst/f14.in",
+    "seed": 913101,
+    "valid": true,
+    "official_score": 46.0386326195,
+    "score_difference": 4.310152235120768e-11
+  },
+  {
+    "name": "f14-913102",
+    "template": "claude-v8/basin/inst/f14.in",
+    "seed": 913102,
+    "valid": true,
+    "official_score": 45.6951034155,
+    "score_difference": 4.247624474373879e-11
+  },
+  {
+    "name": "f14-913103",
+    "template": "claude-v8/basin/inst/f14.in",
+    "seed": 913103,
+    "valid": true,
+    "official_score": 45.7748974572,
+    "score_difference": 1.1333156635373598e-11
+  },
+  {
+    "name": "f14-913104",
+    "template": "claude-v8/basin/inst/f14.in",
+    "seed": 913104,
+    "valid": true,
+    "official_score": 45.94553279,
+    "score_difference": 3.7985614653734956e-11
+  }
+]

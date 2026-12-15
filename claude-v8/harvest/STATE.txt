@@ -48,3 +48,4 @@ f13 910.409, f14 910.272 no new best; f15 402264127 CE (compile timeout), f16 40
 f17 402278257, f18 402278313 (16:31)
 f16 910.44 no new best; f18 402278313 CE (compile timeout)
 f17 910.865 no new best; f19 402281348, f20 402281404 (16:56)
+f19/f20 CE compile timeout (8 of last 16 CE, judge load); f21 402283651, f22 402283768 (17:13)

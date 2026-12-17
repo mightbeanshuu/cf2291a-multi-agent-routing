@@ -1114,3 +1114,4 @@ Detailed reproducible evidence: [experiments/codex-913/README.md](../experiments
 - 18 Dec ~03:45 speed3: exact x1.095 quiet (p7+p5) but x0.92 under memory load; equal-time dense +0.058 % (.008); releases s3p5/s3 -> predictor next.
 - 18 Dec 04:15 PREDICTOR sp3 (6 seeds): s3p5 +0.038 (paired se .133), s3 -0.184 (se .133). Neither passes the +0.10 gate. Predictor paired se with 6 seeds is ~0.13 (driven by sparse #10/#23 seed noise) -> needs ~12+ seeds or more sparse copies to resolve +0.1.
 - 18 Dec ~05:00 approx agent: best approximate stack ~1.13x; r1 predictor +0.106 (se .134, 6 seeds) borderline; extending to 12+ seeds.
+- 18 Dec 04:20 PREDICTOR pooled (paired, judge-scaled): r1/ap1 +0.019 (se .062, n=18); s3p5 -0.008 (se .082, n=18). Neither is a gain. All levers of 18 Dec night closed: hbLS temps, lowmem, construct, band, speed3 exact (1.095x), approx (1.13x), dfin, sparse mask. hr1 stays clean base.

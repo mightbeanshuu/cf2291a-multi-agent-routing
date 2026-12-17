@@ -1,0 +1,87 @@
+deep4 NOTES (17 Dec). Base = deep1/src/dfin.cpp copied to deep4/src/dfin.cpp; patches in deep4/patches.py; mk.py/bld.sh.
+
+== Setup ==
+VM ~/deep4 (g++-14 -O2 -std=c++20), Mac deep4/. vmfx.sh NAME PATCHES builds NAME and NAME_fx (FIXW=6000) on VM; fxt.sh "BINS" "INSTS" REPS = interleaved fixed-width
+main-round time (min over reps) + beam hash equality vs first bin.
+Profile (VM perf, dfin FIXW 6000 f18): fbGenW2 27 %, fastBeam body 22 %, fbUpd 19 %, fbFull 5.6 %, nth_element ~6 %, libc memcpy ~4.5 %.
+ hot lines: PM emission 6.3 %, pred check loop 5 %, hash probe 5 %, dO/dP placed walk ~4 %, k-th-bit select loops ~2.3 %.
+Counters (Mac, FIXW 6000): per level ~5900 parents, proposals/parent 9 (f18,f12) 19 (mt15) 99 (n_s10a sparse, dOff), sel 2We, uniq 0.955 sel,
+ own (child reuses parent lookahead buffer) 56-61 %, fbUpd reverse edges/child 16-17 (24 sparse).
+Judge-equiv run (1.85): main round = 1.43 of 1.82 s (f18 avg width 3862).
+Sparse profile (n_s10a): fbGen 41 % (PM emission line alone 21 %: ~100 emits/parent), body 19 %, fbFull 13.6 %, fbUpd 11 %.
+
+== Exact speed variants, FIXW 6000 VM, time ratio vs dfin (all beam hashes identical) ==
+KHK (lookahead list len) 8->6 / 4: f18 1.06/1.10x, f12 0.99/1.03, mt15 1.00/1.03 (inexact, not a lever)
+PF1 deeper gen prefetch: 0.98 1.00 1.02 0.96 (f18 f12 mt15 f25) -> dead
+PF2 prefetch whole parent lookahead state in child loop: 1.044 1.018 1.033 1.013
+PF1+PF2: 1.026 1.023 1.039 1.004
+TGT scoped avx2/bmi pragma: 1.007 1.004 0.966 1.013 (none)
+DD1 precomputed keys + hash-slot prefetch: 0.987 1.041 0.994 1.016
+GB branchless emission/pred check: 0.944 1.004 0.951 0.977 -> dead
+TGT+PF2+DD1: 1.035 1.094 1.055 1.063 (~1.06x)
+HT2 (hash table 2x not 4x), MIL (interleaved MI/MJ1/MJ2 bytes) + PF2I: VM timing run was disturbed by deep1's compile loop (dfin itself 1.93-3.38 s);
+ Mac FIXW 3000 c1 (=MIL PF2I DD1 HT2) identical hashes but 0.96x on clang. => exact micro-opts are within ~±5 %, no reliable exact lever.
+SM (min selection multiplier 2 -> 1.5 / 1.25, inexact): VM f18 1.05/1.07x, f12 1.04/1.06x, mt15 1.03/1.04x, f25 0.97/1.01x.
+TH (emission threshold from a strided 1/8 parent sample): Mac f18 0.97x, sparse 0.97x -> dead (store traffic is not the cost).
+
+== Sparse: dfin mask on the sparse-iid route (patch SPM, env SPK0/SPHM) + sparse auction period (SPAG) ==
+Survivor histogram n_s10a (judge-equiv): 63 % of survivors have Smith offset >= 16; of those ~92 % are in the parent's top-16 link row,
+ ~95+ % in top-32. (offset<8 survivors often have link rank >=128.)
+FIXW 4000 Mac speed n_s10a / n_t10_e1: K0 16 HM 16 1.30/1.28x, 16/32 1.23/1.22x, 32/32 1.15/1.15x, 24/48 1.13/1.13x;
+ SPAG 16 1.13x, 32 1.13x; 16/32 + AG32 1.54x.
+
+== MACHINE CALIBRATION (important) ==
+At ROUTE_SECONDS=1.85 the VM (3 jobs running) reaches only about half the Mac's beam width: f18 2908 vs 5871, gs10a 996 vs 2458.
+VM RS=3.7: f18 5410 gs10a 2415 mt15 4847; RS=4.3: 5863/2864/6187 (Mac 1.85: 5871/2458/5579). => VM judge-equivalent ~ RS=3.8.
+(deep1's VM evals at 1.85 were at about half judge compute; its Mac numbers are the faithful ones.)
+
+== Sparse A/B round 1 (ev_s1.txt, VM RS=1.85 = HALF judge compute, 12 seeds, % vs A=dfin, se) ==
+B SPK0 16 SPHM 32: S +0.249 (.067); C SPAG 16: +0.019 (.059); D 16/32 + SPAG 32: +0.282 (.053), 8/8 copies positive.
+== Sparse Mac (judge-equiv, clang, ev_ms1.txt seeds 101-108) ==
+B -0.025 (.065); D +0.040 (.056). Width D/A 1.56x (gs10a 3703 vs 2377). -> gain shrinks at judge compute (concave curve).
+Dense VM RS 1.85 partial (129 lines): E (c1 exact combo) H +0.012 (.038); F (c1 + SMIN 1.25) H +0.042 (.047). Restarted at RS 3.8.
+== Sparse round 2 (judge-equivalent) ==
+Mac clang, seeds 101-124 (24), % vs A=dfin: D (SPK0 16 SPHM 32 SPAG 32) S +0.123 (se .033); G (SPAG 32 only) -0.008 (.046, 16 seeds); B (mask only) -0.025 (.065, 8 seeds)
+VM g++-14 RS 3.8, seeds 1-12: D +0.144 (.052); B +0.132 (.056)
+ D per copy (Mac): gs10a +.17 gs23a +.15 e10 +.29 e23 +.10 n_s10a +.16 n_s23a -.02 n_t10_e1 +.03 n_t23_e1 +.10
+=> sparse mask + AG32 = real gain ~+0.13 % on sparse (width 1.56x). Next: tune around D (ev_ms3.txt: SPHK 8, HM 24/48, AG 64).
+== Dense round (VM RS 3.8 judge-equiv, seeds 1-12, ev_vm2.txt; % vs A=dfin) ==
+E = c1 (MIL PF2I DD1 HT2, exact): H +0.015 (.016) X +0.003 (.012) C +0.066 (.044) O +0.001 (.019)
+F = c1 + SMIN 1.25 (inexact selection): H +0.012 (.016) X +0.007 (.013) C -0.026 (.045) O +0.003 (.015)
+=> no dense lever; exact micro-opts ~1.0-1.06x are worth nothing measurable.
+== Sparse tuning (Mac judge-equiv, seeds 201-212, ev_ms3.txt, sp3 binary; % vs A) ==
+D (16/32/AG32) +0.202 (.048); D8 (+SPHK 8) +0.169 (.051); D24 (HM 24) +0.197 (.050); D48 (HM 48) +0.147 (.050); DA64 (AG 64) +0.113 (.047)
+avg width A 2606, D 3610, D24 3683, D8 3701, DA64 3768, D48 3418.
+Confirmation run ev_ms4.txt: A, D, D24 seeds 301-324.
+== n<340 (D family, 17 af copies) dfin mask enabled (KN=0), VM RS 3.8, 12 seeds, ev_vm3.txt ==
+K -0.001 (.006); widths hit the BIGW 12000 cap on several (af01 avg 8910 vs 5822) -> converged family, DEAD (keep gate).
+Mac sparse pooled D vs A (ms1+ms3+partial ms4, ~47 seeds per copy): gs10a +0.126 (.103) gs23a +0.172 (.079) e10 +0.320 (.070) e23 +0.097 (.065)
+ n_s10a +0.143 (.065) n_s23a +0.102 (.059) n_t10_e1 +0.129 (.065) n_t23_e1 +0.270 (.077) -> every copy positive.
+== Dense first-K (HK0) on dfin, VM RS 3.8 (ev_vm4.txt, stopped after ~2 seeds): K8 H -0.120 (.033) X -0.130; K12 H -0.072 (.037) X -0.066 -> dead, K0 16 stays.
+== Mac sparse confirmation (seeds 301-324, ev_ms4.txt, % vs A): D +0.236 (.041), D24 +0.258 (.038). Widths A 2619, D 3618, D24 3719.
+HPM (static has-preds mask in fbGenW2): identical hashes, Mac FIXW 4000 0.98x -> dropped.
+Peak RSS Mac (judge-equiv, seed 1): gs10a dfin 70.5 MB -> dsp 83.0; gs23a 71.7 -> 82.5; e10 78.9 -> 79.5; n_t10_e1 78.4 -> 79.9.
+Final candidate src/dsp.cpp = dfin + SPM + SPAG + SPFIN (sparse-iid route: first-K 16 + top-32 link mask, auction/fbFull period 32).
+== FINAL BINARY check (Mac, seeds 401-424, ev_ms5.txt): Z = bin/dsp (src/dsp.cpp) vs A = bin/dfin: S +0.157 (.038)
+ per copy: gs10a +.270 gs23a +.070 e10 +.299 e23 +.096 n_s10a +.203 n_s23a -.038 n_t10_e1 +.327 n_t23_e1 +.029
+ Non-sparse beams identical to dfin (FIXW 1500 hashes: f18 mt05 n_c06a n_t13 af01 cl_f6_1 n_a09_2).
+Pooled Mac, same config, 84 seeds x 8 copies (ms1 ms3 ms4 ms5): ~+0.176 % on sparse.
+== VM g++-14 RS 3.8 sparse (ev_vm5.txt, seeds 21-36): D (HM 32) +0.221 (.043); D16 (HM 16) +0.024 (.053); D24 +0.151 (.047) -> HM 32.
+ (VM ev_vm2.txt sparse part seeds 1-12: D +0.144 (.052).)
+== Dense VM RS 3.8 seeds 1-12 (ev_vm6.txt): AG64 (KAG=64) H +0.033 (.011) X +0.003 (.010); HM24 H -0.026 (.016) X +0.023 (.010).
+ -> confirmation ev_vm7.txt: A, AG64, AG128, seeds 13-28, H X C O.
+== Mac sparse first-K (seeds 501-516, ev_ms6.txt, sp3): D (K0 16) +0.114 (.043); K12 +0.165 (.040); K24 +0.093 (.044) -> keep 16.
+== Mac dense AG64 confirmation launched: ev_ms7.txt (H, seeds 601-624).
+Mac dense AG64 (seeds 601-624, ev_ms7.txt): H +0.021 (.007); per copy f02 +.066 f05 -.027 f12 +.001 f18 +.028 f25 +.014 mt03 +.024 mt15 +.044
+== Dense AG confirmation ==
+VM RS 3.8 seeds 13-28 (ev_vm7.txt): AG64 H +0.025 (.013) X +0.016 (.009) C +0.044 (.037) O -0.014 (.012); AG128 H +0.045 (.012) X +0.017 C +0.049 O -0.062 (.012, n_a22_2 -0.118).
+Mac seeds 601-624 (ev_ms7.txt): AG64 H +0.021 (.007); AG128 H +0.024 (.007).
+=> KAG 64 is a small consistent dense plus (~+0.02-0.03 % H), below the +0.05 bar; AG128 hurts O. Not part of the final variant.
+
+== VERDICT ==
+Dense: no further >=1.3x on top of dfin. Exact micro-opts (prefetch, pipelined dedupe, smaller hash, interleaved lookahead bytes,
+target pragma, branchless emission, has-preds mask) each 0.94-1.06x, combined E: H +0.014 (.015). Inexact knobs: SMIN, HK0 8/12, KHK, HM 24,
+n<340 mask: none >= +0.05; AG64 +0.02-0.03.
+Sparse (dfin gated it off): WIN. src/dsp.cpp = dfin + sparse-iid route uses the dfin candidate mask with first-K 16 and a top-32 link row
+(HM 16 as on dense is ~0: VM +0.024) plus sparse auction/fbFull period 32 (was 8). Width 1.4-1.56x. Pooled Mac (100 seeds x 8 copies)
+~+0.17 %, VM g++-14 +0.14/+0.22 %; all other families bit-identical to dfin.

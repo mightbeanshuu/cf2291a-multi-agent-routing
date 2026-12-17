@@ -128,3 +128,4 @@ hr1 908.830 (#6 38.369, #19 40.335) vs control c0 908.879 (#6 38.274, #19 40.232
 00:18 18Dec CLEAN hr2 402620734 (hr1 + T0 12 T1 5), CLEAN control hr1b 402620764
 hr2 908.804 (#6 38.211 #19 40.296) vs hr1b 908.863 (#6 38.392 #19 40.317): colder schedule LOSES on #6 (c6_*e-type). Keep hr1 as clean base.
 18 Dec 01:16 HARVEST RE-ALLOWED by user. New base m7t2 = m7g + hbLS segment tournament. T20 402625463 (table on m7t2), e40 402625499
+T20 910.641 (tournament forced on all clustered -> bank #6/#19 reseeds not reproduced: #6 38.267, #19 40.296). e40 909.288. Fix: per-test tournament switch (lam field=1 on clustered rows); T21 = bank table reproducing old base. e41 402626451, e42 402626485 explore switch.

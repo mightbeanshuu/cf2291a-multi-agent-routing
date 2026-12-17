@@ -1,0 +1,9 @@
+NOBEAM benchmarks/lp16/c06a.in [] []
+NOBEAM benchmarks/lp16/c06b.in [] []
+NOBEAM benchmarks/mirror9/t06.in [] []
+NOBEAM benchmarks/mirror9/t19.in [] []
+NOBEAM claude-v8/sp2/gc06a_.05.in [] []
+NOBEAM claude-v8/sp2/gc06a_.08.in [] []
+NOBEAM claude-v8/sp2/gc19a_.05.in [] []
+NOBEAM claude-v8/sp2/gc19a_.08.in [] []
+instances 75 identical 75 beams compared 170  beam time A 61.19 B 63.83 (parallel runs, indicative only)

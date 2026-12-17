@@ -1,0 +1,15 @@
+t01     base_f 11.09G x1.000 v_p7_f 10.50G x1.056 c1_fx 10.49G x1.057 c2_fx 10.04G x1.105 v6_fx 10.09G x1.099 v7_fx 10.09G x1.099
+t03     base_f 17.06G x1.000 v_p7_f 16.93G x1.008 c1_fx 16.90G x1.009 c2_fx 16.63G x1.026 v6_fx 16.74G x1.019 v7_fx 15.95G x1.070
+t11     base_f 7.31G x1.000 v_p7_f 6.92G x1.055 c1_fx 6.92G x1.056 c2_fx 6.61G x1.106 v6_fx 6.64G x1.100 v7_fx 6.64G x1.100
+t15     base_f 20.15G x1.000 v_p7_f 19.11G x1.054 c1_fx 19.09G x1.055 c2_fx 18.23G x1.105 v6_fx 18.33G x1.099 v7_fx 18.33G x1.099
+t17     base_f 14.14G x1.000 v_p7_f 13.39G x1.056 c1_fx 13.37G x1.057 c2_fx 13.02G x1.086 v6_fx 13.13G x1.076 v7_fx 13.13G x1.077
+t21     base_f 7.91G x1.000 v_p7_f 7.91G x1.000 c1_fx 7.90G x1.002 c2_fx 7.87G x1.005 v6_fx 7.93G x0.998 v7_fx 7.65G x1.034
+s10a    base_f 28.50G x1.000 v_p7_f 28.02G x1.017 c1_fx 27.98G x1.018 c2_fx 26.93G x1.058 v6_fx 27.12G x1.051 v7_fx 27.12G x1.051
+t10_e1  base_f 28.42G x1.000 v_p7_f 27.88G x1.019 c1_fx 27.84G x1.021 c2_fx 26.84G x1.059 v6_fx 27.04G x1.051 v7_fx 27.05G x1.051
+all hashes identical: True  beams per copy: 2
+base_fx    instr geo x1.000
+v_p7_fx    instr geo x1.033
+c1_fx      instr geo x1.034
+c2_fx      instr geo x1.068
+v6_fx      instr geo x1.061
+v7_fx      instr geo x1.072

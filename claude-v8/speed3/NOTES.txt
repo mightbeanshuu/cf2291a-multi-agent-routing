@@ -1,0 +1,70 @@
+speed3/ — exact beam speed-ups on hr1 (task 18 Dec). Base = conv_cd/m7g_hr.cpp copied to base.cpp (short.py(base.cpp) == releases/clean/hr1.cpp body).
+Mac M2, Low Power Mode ON, Apple clang 17 -O2 -std=c++20; other agents running (load ~2). Timing = FIXW=6000 harness (lowmem harness.py + prof.py),
+interleaved A/B per rep, median of 3 (tim.py). Identity = idcheck.py (FIXW=1500 hash of every beam result, 75 copies) + FIXW 6000 spot hashes.
+Tools: mk.sh NAME (NAME.cpp -> bin/NAME_fx FIXW6000+PROF, bin/NAME_f15 FIXW1500, bin/NAME_rel), tim.py, port.py (patch groups).
+
+STEP 1 port speed2 p5/p7/p8 (port.py groups p7, p5 [p5+p8, packed J1|J2<<4 rows as v15]):
+  v_p7.cpp = p7 only, v_p5.cpp = p5+p8 only, v1.cpp = both. t15 FIXW6000 spot: hashes identical, FBT 2.443 -> 2.285.
+  idcheck v1 vs base (FIXW 1500, 75 copies): 75/75 identical, 170 beam hashes.
+  Wall timing (tim_v1.txt, min/median of 3, machine load 2-13 from other agents' band/pred jobs) is useless: t15 x0.67 .. t17 x1.74 for the same binary pair.
+  -> switched metric to beam-phase CPU cycles + instructions from proc_pid_rusage (ri_cycles/ri_instructions, harness prints "FBC cyc ins").
+STEP 2 more exact edits (port.py groups): m1 untouched big arrays (Rq<T> raw new[] buffers for hp/ha/xF/xM instead of zero-filled vectors),
+  pf prefetch parent M rows in the child loop, sf chunked selection filter (8-float any-test before the scalar compaction),
+  dd dedup with compact parent-hash array hh[] filled in the gen loop + precomputed keys + slot prefetch 16 ahead,
+  ub fbUpd: reverse lists stride 1 (p5 no longer needs r[1],r[2]) + gather hits then update.
+  Selection sub-phase profile (t15, loaded): samp .086 filter .196 nth(sel) .170 dedup .293 uniq-nth/pc .162 (of select .907, beam 4.48 s).
+  Child sub-phase (cntvct): copy+upd .49 computeD .045 slot+memcpy .715 fbUpd 1.108 (of child 2.48, beam 5.17 s, heavy load).
+CYCLES under heavy load (load avg ~13; tim_v4_cyc.txt, min of 3, -j2): base 1.000 | v1 (p7+p5) x0.967 | v3 (v1+m1+pf) x0.964 | v4 (v3+sf+dd) x0.984
+  => under memory contention p5 LOSES (child phase +9 %: the extra 2n B per slot row doubles the slot arena); p7 gen -8 %, sf+dd select -18 %.
+  This matches the official speed2 v8 pair (-0.32) and the judge being memory-bound. Next: variants without p5.
+  Instruction counts (deterministic, beam phase, t15): base 20.13G, v1 (p7+p5) 18.90, v4 (v1+m1+pf+sf+dd) 18.23, v6 (p7+m1+sf+dd, no p5) 18.34.
+  Per-phase instr t15 base: full 3.7G gen 11.1G select 2.2G child 2.9G. Gen variants: t15/t01 F=3 (window) 110 iterations / 94 found per parent;
+  s10a F=7 157/108; t03 mostly restricted F=9 (96 cnt / 35 eligible, ~87 instr per eligible), t21 restricted F=13.
+  Restricted gaps: placed bits between eligible items 0.9/eligible (t03) vs unplaced 1.7 -> the placed-subtraction loop is already the cheap side.
+STEP 3 rr: same-word fast path for the restricted-gen gap (one masked word instead of the generic word loop): gen instr t03 8.37->7.57G (-9.5 %), t21 3.27->3.00 (-8 %). v7 = p7,m1,sf,dd,rr.
+  Child sub-phase without p5 (v7, cntvct, load ~5): fbUpd is 70-80 % of the child phase (t21 .448/.622, t03 .773/.990, t15 .822/1.019 s) -> fbUpd ~20 % of beam time.
+STEP 4 p6 = p5-lite: ONE byte per x per slot (low nibble first unplaced in-cand, high nibble first unplaced out-cand; the second out-cand is found by a
+  short scan only when t is not the first), rev lists stride 1. Slot memory 3n B instead of p5's 4n (base 2n). v8 = p7,p6,m1,sf,dd,rr: hashes identical on t03/t21/t15/s10a;
+  instr: child -0.4..-0.5G, full +0.3..+0.47G (branch-free in-part reads/writes M).
+  rel.sh: port -> ren.py -> short.py, checks preprocessed output == renamed source (whitespace-free) and size. v7 groups release = 64,265 B.
+TIMING NOTE: cycles (ri_cycles) are NOT load-robust either (E/P-core placement, shared caches): one 3-rep cycle run gave t03 base 4.5G vs 7.6-8.9G for others.
+  Final method = tim2.py: interleaved, MIN over 5 reps of wall FBT, beam cycles and instructions (all three reported).
+TIMING tim2_a.txt (min of 5, load 8-13, FIXW 6000; base / v7 / v8 / v1):
+  t01   v7 wall x1.175 cyc x1.202 ins x1.099 | v8 x1.094/x1.128/x1.119 | v1 x1.035/x1.038/x1.085
+  t03   v7 x1.044/x1.022/x1.070 | v8 x0.992/x0.942/x1.078 | v1 x0.921/x0.862/x1.022
+  t15   v7 x1.052/x1.058/x1.099 | v8 x1.012/x0.998/x1.104 | v1 x1.001/x1.017/x1.065
+  s10a  v7 x1.083/x1.055/x1.051 | v8 x1.056/x1.070/x1.061 | v1 x0.742/x0.526/x1.025
+  geo all: v7 wall x1.087 cyc x1.082 | v8 x1.038 / x1.032 | v1 x0.917 / x0.832
+  => under contention the memory-adding index rows (p5 2n B/slot, p6 n B/slot) lose what they save in instructions; v7 (no extra memory) is the pick.
+STEP 5 FINAL = v7 groups p7,m1,sf,dd,rr (no p5/p6).
+  IDENTITY: idcheck FIXW 1500, 75 copies (mirror9 t01-25, ms7e, lp16, faith copies, sp2): 75/75 identical, 170 beam hashes (id_v7.txt).
+    Same with every Rq buffer filled with 0xA5 garbage (v7g, rules out reads of never-written memory): 75/75 identical (id_v7g.txt).
+    FIXW 6000 on t01 t03 t11 t15 t17 t21 s10a t10_e1: all beam hashes identical for base, p7, +m1, +sf, +dd, +rr (ins_chain.txt).
+  PER-CHANGE instructions (deterministic, FIXW 6000, geo over 8 copies, cumulative): p7 x1.033 | +m1 x1.034 | +sf x1.068 | +dd x1.061 | +rr x1.072
+    (rr only acts on restricted gen: t03 x1.019->x1.070, t21 x0.998->x1.034). dd adds 0.6 % instructions but saves latency: c2->v6 min-of-5 wall x1.034, cycles x1.023 (tim2_dd.txt).
+  EQUAL WIDTH v7 vs base (min of 5, interleaved): tim2_a (t01 t03 t15 s10a, load 8-13) wall x1.087 cycles x1.082;
+    tim2_b (t11 t17 t21 t10_e1) wall x0.968 cycles x1.001 (instructions x1.05-1.10 everywhere). Final 8-copy run: tim2_final.txt.
+  Peak RSS normal mode 1.85 s (m1, untouched buffers): t15 66.0 -> 55.5 MB, s10a 43.2 -> 41.2 MB.
+  EQUAL-TIME A/B (ab.py copy, release binaries hr1 vs s3_release, SECS=1.85, NJ=3, load 12-15; ab_log.txt):
+    dense 4 copies x 6 reps: seeds 1-6 +0.016 % se .023 (2/4); seeds 101-106 +0.022 % se .027 (2/4)
+    sparse 12 copies x 3 reps: seeds 1-3 +0.066 % se .115 (7/12); seeds 101-103 -0.141 % se .083 (4/12)  -> all noise, as expected for a ~1.05x speed-up.
+  RELEASE: s3_release.cpp 64,265 B (port.py -> ../lowmem/ren.py (50 renames, -2,182 B) -> ../m7/short.py); preprocessed output == s3_release_unshort.cpp
+    (whitespace-free compare); no #pragma (same form as hr1). Compiles with Apple clang; GCC not available locally.
+  Tried and NOT kept: p5 (speed2, 2n B/slot index rows) and p6 (my 1-byte/slot variant): instructions -1..-2 % more and quiet-machine wall +5 %, but under
+    contention they lose (v1 x0.917, v8 x1.038 vs v7 x1.087 in the same run) -> consistent with the official speed2 v8 pair (-0.32) on the memory-bound judge.
+    ub (gather-then-update fbUpd) +0.5 % instructions, pf (prefetch M rows) no gain.
+  Not pursued (reasoned dead): candidate pruning against a running threshold (thr is a quantile of samples at global positions of the FULL proposal array, and
+    the nth_element input order must stay identical, so every pm must be computed; per-parent bound prunes <=1.3 % per speed2 pr1); AVX2 vectorisation
+    (cannot be timed on this ARM Mac; fbFull/fbUpd are branchy gathers with ordered double sums that must not be reassociated).
+STEP 6 QUIET MACHINE (load 1.5-3, 03:18-03:22) — this overturns the loaded-machine ranking:
+  tim2_final.txt (8 copies, min of 5): v7 vs base wall x0.995, cycles x0.996, instructions x1.080 dense / x1.051 sparse  -> instruction cuts buy NOTHING on the M2.
+  tim2_quiet.txt (min of 3, t01 t03 t15 s10a): v7 x0.992 | v1 (p7+p5) x1.094 (dense x1.100, sparse x1.075) | v8 (p6) x1.051
+  tim2_quiet2.txt: v1 x1.095 | v9 (p7,p5,m1,sf,dd,rr) x1.062 -> my extra edits even cost ~3 % on top of p5 when quiet.
+  So the ONLY real exact speed-up is speed2's p5 (+p7), 1.09-1.10x quiet; under heavy contention (load 8-13) it was x0.92 and v7 x1.09 (single runs, noisy).
+  v9 idcheck 75/75 identical (id_v9.txt). v1 idcheck 75/75 (id_v1.txt).
+  Quick A/B at lower load (ab_log2.txt, seeds 201-206 dense, 201-202 sparse; B1 = p7+p5 release, B2 = v7 release):
+    dense  B1 +0.058 % se .008 4/4 | B2 +0.037 % se .018 4/4      sparse B1 -0.042 % se .120 5/12 | B2 +0.022 % se .067 6/12
+RELEASES (both identical decisions, no pragma, same pipeline):
+  s3p5_release.cpp 64,320 B = hr1 + p7 + p5/p8 (speed2 port, packed rows)  <- the one that is actually faster on a quiet Mac (x1.095)
+  s3_release.cpp   64,265 B = hr1 + p7,m1,sf,dd,rr (no extra memory, -7 % instructions, -16 % RSS on t15) <- neutral speed quiet, better only under contention
+VERDICT: 1.2x exact is not reachable with these edits; best exact = 1.095x quiet (p5+p7), worth ~+0.02 % by the 2x=+0.18 % curve. Judge risk for p5 = memory (+2n B/slot).

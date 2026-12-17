@@ -1,0 +1,5 @@
+t01     | c2_fx wall 2.453 x1.000 cyc 5.02G x1.000 ins x1.000 | v6_fx wall 2.368 x1.036 cyc 4.96G x1.011 ins x0.994
+t15     | c2_fx wall 4.747 x1.000 cyc 9.85G x1.000 ins x1.000 | v6_fx wall 4.553 x1.043 cyc 9.37G x1.052 ins x0.995
+s10a    | c2_fx wall 6.381 x1.000 cyc 13.01G x1.000 ins x1.000 | v6_fx wall 6.234 x1.024 cyc 12.91G x1.008 ins x0.993
+c2_fx      wall: dense x1.000 sparse x1.000 all x1.000 | cyc: dense x1.000 sparse x1.000 all x1.000 | ins: dense x1.000 sparse x1.000
+v6_fx      wall: dense x1.039 sparse x1.024 all x1.034 | cyc: dense x1.031 sparse x1.008 all x1.023 | ins: dense x0.994 sparse x0.993

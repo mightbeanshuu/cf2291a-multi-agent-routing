@@ -1,0 +1,1 @@
+instances 75 identical 75 beams compared 170  beam time A 97.50 B 83.04 (parallel runs, indicative only)

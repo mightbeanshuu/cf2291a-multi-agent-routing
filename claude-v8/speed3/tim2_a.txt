@@ -1,0 +1,8 @@
+t01     | base_fx wall 2.597 x1.000 cyc 5.47G x1.000 ins x1.000 | v7_fx wall 2.210 x1.175 cyc 4.55G x1.202 ins x1.099 | v8_fx wall 2.374 x1.094 cyc 4.85G x1.128 ins x1.119 | v1_fx wall 2.509 x1.035 cyc 5.27G x1.038 ins x1.085
+t03     | base_fx wall 4.205 x1.000 cyc 8.38G x1.000 ins x1.000 | v7_fx wall 4.029 x1.044 cyc 8.20G x1.022 ins x1.070 | v8_fx wall 4.238 x0.992 cyc 8.89G x0.942 ins x1.078 | v1_fx wall 4.567 x0.921 cyc 9.71G x0.862 ins x1.022
+t15     | base_fx wall 4.758 x1.000 cyc 9.90G x1.000 ins x1.000 | v7_fx wall 4.521 x1.052 cyc 9.36G x1.058 ins x1.099 | v8_fx wall 4.701 x1.012 cyc 9.92G x0.998 ins x1.104 | v1_fx wall 4.753 x1.001 cyc 9.74G x1.017 ins x1.065
+s10a    | base_fx wall 4.913 x1.000 cyc 7.24G x1.000 ins x1.000 | v7_fx wall 4.536 x1.083 cyc 6.86G x1.055 ins x1.051 | v8_fx wall 4.651 x1.056 cyc 6.76G x1.070 ins x1.061 | v1_fx wall 6.625 x0.742 cyc 13.76G x0.526 ins x1.025
+base_fx    wall: dense x1.000 sparse x1.000 all x1.000 | cyc: dense x1.000 sparse x1.000 all x1.000 | ins: dense x1.000 sparse x1.000
+v7_fx      wall: dense x1.089 sparse x1.083 all x1.087 | cyc: dense x1.091 sparse x1.055 all x1.082 | ins: dense x1.089 sparse x1.051
+v8_fx      wall: dense x1.032 sparse x1.056 all x1.038 | cyc: dense x1.020 sparse x1.070 all x1.032 | ins: dense x1.100 sparse x1.061
+v1_fx      wall: dense x0.984 sparse x0.742 all x0.917 | cyc: dense x0.969 sparse x0.526 all x0.832 | ins: dense x1.057 sparse x1.025

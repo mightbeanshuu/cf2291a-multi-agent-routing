@@ -89,3 +89,4 @@ dW1a 402581712 CE (3rd dfin CE). 18:40 dW2a 402583055 (dW2 body renamed)
 18:41 dW1c 402583134 (dW1 body renamed)
 dW2a 402583055 / dW1c 402583134 CE (dfin 0/5). Custom invocation = HTTP 403 (disabled). mingw-w64 GCC13 on VM: T17 31.7/33.1 s, dW1 32.0/32.1 -> no difference. 18:57 control pair: dW1d 402584799 + e15 (T17-family) 402584845.
 19:13 dE1 402586676 / dE2 402586729 = dfin W1/W2 on m7e base (compile fix: 1 fastBeam instantiation instead of 4 + no windows.h; mingw compile 33->18 s). Control pair at 18:57 (dW1d + e15 T17-family) BOTH CE -> judge times out on all 65 KB builds; fix applies to all. m7f_unshort.cpp = T17 base + same fix.
+dE1 909.583, dE2 907.677 (both compiled after fix). vs T17 402151828: dfin worse on nearly all gated tests; tests 4/14/21 identical in dE1&dE2 but != T17 fixed values -> dfin gate or cfix changed them. 19:24 fT17 402587926 = T17 table + cfix only (identity check).

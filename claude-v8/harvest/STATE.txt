@@ -73,3 +73,5 @@ e2 402571707 (16:54)
 BUG: e1/e2 built with crashed rnd5 (K=18 > population) -> base widths + release knobs on all pinned tests (pure base exploration). nxt6.sh fixed to rnd4 draws around banked bests (set -e, empty check); e3-e6 rebuilt correctly.
 e1 908.696 (base-width run, bug), no new best
 e2 402571707 16:54; e3 402572764 17:03 CE; e4 402572848 17:04
+e2 908.812 (base-width run), no new best
+e5 402574138 17:17, e6 402574184 17:17

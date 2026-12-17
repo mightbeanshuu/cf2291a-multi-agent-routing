@@ -12,6 +12,7 @@ insts=[];[insts.append(k[1]) for k in d if k[1] not in insts]
 H=('f02','f05','f12','f18','f25','mt03','mt15')
 def fam(i):
     if i in H: return 'H'
+    if i in ('mt02','mt05','mt12','mt17','mt18','mt25'): return 'X'
     if i.startswith('af'): return 'D'
     if i in('n_t10_e1','n_t23_e1','n_s10a','n_s23a') or i.startswith('sp'): return 'S'
     if i in('n_c06a','n_c06b','n_t06','n_t19') or i.startswith('cl'): return 'C'
@@ -27,7 +28,7 @@ for i in insts:
         row.append(f'{m:+7.3f}({math.sqrt(v/len(ds)):.3f})n{len(ds)}'[:16].rjust(16))
         for F in (fam(i),'all'): agg.setdefault((t,F),[]).append((m,v/len(ds)))
     print(f'{i:9s}',' '.join(row))
-for F in ('H','D','S','C','O','all'):
+for F in ('H','X','D','S','C','O','all'):
     out=[]
     for t in tags:
         a=agg.get((t,F))

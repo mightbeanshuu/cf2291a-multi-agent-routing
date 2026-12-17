@@ -101,3 +101,23 @@ HW2=[(a,b.replace('static const uint64_t*gTMrow=nullptr;','static const uint64_t
 
 # NOSP: hybrid off on the sparse-iid family (#10/#23 route)
 NOSP=[('const bool spIid=sparseGain&&!pathFam;','const bool spIid=sparseGain&&!pathFam;if(spIid)gK0=0;')]
+
+# HKE2: KHK (lookahead list length) for non-sparse only
+HKE2=[('fbHK=12;','fbHK=spIid?12:getenv("KHK")?atoi(getenv("KHK")):12;')]
+
+# NOSP2: hybrid and fbAG override both off on sparse-iid
+NOSP2=[('const bool spIid=sparseGain&&!pathFam;','const bool spIid=sparseGain&&!pathFam;if(spIid)gK0=0,fbAG=8;')]
+
+# WMUL: soft-controller width cap multiplier from env KWM (default 3); allocations scale with this cap
+WMUL=[('Wm=(int)min<double>(FBWMAX,max(200.0,Wp*3));','Wm=(int)min<double>(FBWMAX,max(200.0,Wp*(getenv("KWM")?atof(getenv("KWM")):3)));')]
+
+# FIN: bake the chosen defaults (HK0 16, HM 16, KAG 32, KHK 8, KWM 2) — env still overrides
+FIN=[('gK0=getenv("HK0")?atoi(getenv("HK0")):0','gK0=getenv("HK0")?atoi(getenv("HK0")):16'),('gHM=getenv("HM")?atoi(getenv("HM")):0','gHM=getenv("HM")?atoi(getenv("HM")):16'),
+('KAG=getenv("KAG")?atoi(getenv("KAG")):8','KAG=getenv("KAG")?atoi(getenv("KAG")):32'),('getenv("KHK")?atoi(getenv("KHK")):12;','getenv("KHK")?atoi(getenv("KHK")):8;'),('atof(getenv("KWM")):3','atof(getenv("KWM")):2')]
+
+# GATE: all deep1 changes only when n >= KN (env, default 340); smaller tests run the base beam exactly
+GATE=[('const bool spIid=sparseGain&&!pathFam;','const bool spIid=sparseGain&&!pathFam;const bool dOff=spIid||n<(getenv("KN")?atoi(getenv("KN")):340);if(dOff)gK0=0,fbAG=8;'),
+('fbHK=12;','fbHK=dOff?12:getenv("KHK")?atoi(getenv("KHK")):8;'),
+('Wm=(int)min<double>(FBWMAX,max(200.0,Wp*3));','Wm=(int)min<double>(FBWMAX,max(200.0,Wp*(dOff?3:getenv("KWM")?atof(getenv("KWM")):2)));')]
+GFIN=[('gK0=getenv("HK0")?atoi(getenv("HK0")):0','gK0=getenv("HK0")?atoi(getenv("HK0")):16'),('gHM=getenv("HM")?atoi(getenv("HM")):0','gHM=getenv("HM")?atoi(getenv("HM")):16'),
+('KAG=getenv("KAG")?atoi(getenv("KAG")):8','KAG=getenv("KAG")?atoi(getenv("KAG")):32')]

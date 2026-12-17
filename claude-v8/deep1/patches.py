@@ -98,3 +98,6 @@ assert GENW2.count('done:')==1 and 'stop' not in GENW2
 HW2=[(a,b) for a,b in HW if a!='struct FBR{']
 HW2=[('struct FBR{',GENW2)]+[(a,b.replace('fbGenW','fbGenW2').replace('if(hy&&cf[1]<FBKMIN){','if(hy&&!cf[1]){')) for a,b in HW2]
 HW2=[(a,b.replace('static const uint64_t*gTMrow=nullptr;','static const uint64_t*gTMrow=nullptr;static int gHKM=getenv("HKM")?atoi(getenv("HKM")):8;')) for a,b in HW2]
+
+# NOSP: hybrid off on the sparse-iid family (#10/#23 route)
+NOSP=[('const bool spIid=sparseGain&&!pathFam;','const bool spIid=sparseGain&&!pathFam;if(spIid)gK0=0;')]

@@ -109,3 +109,6 @@ e26 909.917, e27 910.043; no new best
 21:21 e28 402600462, e29 402600514
 e28 909.681, e29 909.571; no new best
 21:32 e30 402601769, e31 402601811
+e30 909.713, e31 909.575; no new best (e30 first 17 tests <= bank)
+e31 NEW BEST #3 35.2639 (bank 740.221)
+21:43 T19 402603085, 21:44 T19b 402603142 (same table, two shots at a clean run; clean est ~911.007)

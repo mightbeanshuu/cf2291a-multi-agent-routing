@@ -83,3 +83,5 @@ e13 402577767 17:52 (one slot kept for dfin)
 e9 909.807, e10 909.656 no new best; e13 CE
 e14 402578932 18:03 (one slot kept for dfin). Exploration e1-e10: 0 new bests in 8 judged rounds -> harvest exhausted; dfin is the lever.
 18:17 dW1 402580509 (dfin = m7d base, T17 table, gated widths x0.92*ratio cap1.6), dW2 402580569 (x1.0*ratio cap 1.8). releases/dfin/submission.cpp = dfin + unchanged T17 table (identical body to mk.py HV_BASE=m7d dT17).
+dW1 402580509 / dW2 402580569 CE compile timeout; e14 909.815
+18:28 dW1a 402581712 (dW1 body, renamed comment; retry after CE)

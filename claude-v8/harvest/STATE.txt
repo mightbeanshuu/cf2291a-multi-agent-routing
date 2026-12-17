@@ -93,3 +93,4 @@ dE1 909.583, dE2 907.677 (both compiled after fix). vs T17 402151828: dfin worse
 fT17 910.816 = T17 identical except late #4 -> cfix safe. dfin dead. mk.py default base -> m7f (compile fix).
 e16 402589409 / e17 402589445 CE (m7f base; judge surge: 400 subs/23 min, 147 queued, 53 CE). 19:49 sS1 402590588, 19:50 sS2 402590620 (sparse-only mask on m7s).
 sS1 402590588 910.353 (#10 36.920 vs T17 37.148), sS2 402590620 910.255 (#10 36.908, #23 35.743 vs 36.192); all non-sparse tests == T17. Sparse mask DEAD on judge.
+20:01 e18 402591889, e19 402591929 (m7g base: cfix+cfix2)

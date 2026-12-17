@@ -1,0 +1,31 @@
+# conv_cd: clustered hbLS at equal time — 17 Dec 2026 (agent run, saved by main session)
+
+## Best change: rewritten hbLS = vectorised HB scan + edge-stop bounds + 2-way tournament on segment start
+1. 4-wide float vectors (GCC/clang vector_size, no intrinsics), padded position arrays + float prefix sums; chosen move's dC recomputed in double.
+2. Edge-stop bounds: per position min successor pos / max predecessor pos (no edge-list walk per move).
+3. Tournament: short-segment start = better of 2 random draws by weaker boundary links (lk[i-1]+lk[i+len-1]).
+Bit-identical to the scalar reference at fixed iterations except the tournament.
+
+Equal-time A/B, SECS=1.85, NJ=3, 10 clustered copies (c6_1e c6_2e c19_1e c19_2e with m=n edges; f6_1-3 f19_1-3 m=0):
+- relcl (exact release file) SEEDOFF=400, 16 reps: **+0.129 % se .029, 10/10** (per copy +0.03..+0.33)
+- fin1 dev form hv7s2r SEEDOFF=200, 16 reps: +0.129 % se .021, 10/10
+- scalar + tournament only (v0s2): +0.076 % se .033, 6/10
+Gain mostly c6-type (+0.07..+0.33), smaller on c19. Peak MB 8.7 vs 8.6. Size 65426 B after ../m7/short.py
+(renamed backward/positions/found/minRank -> Kq1-Kq4 and uint32_t -> U4 typedef to fit; nothing else outside hbLS changed).
+Single call site behind unchanged gate (n>40, symmetric-S corr>.3): other families run identical code.
+ARM speed, 12M iterations: c6_1 1.31/1.08 (8-wide)/0.99 (4-wide) s; c6_1e 1.80/1.44/1.39; c19_1e 1.59/1.38/1.35 -> 1.18-1.32x.
+Speed alone worth +0.02 % (se .035); the tournament carries most of the gain.
+
+## Files
+Release candidate m7g_hr_short.cpp (md5 511afa01...), unshortened m7g_hr.cpp. Readable hbr.h (dev harness devr.cpp -DHR_DEV; knobs HR_SELR, VB=4/8, HR_PG/HR_PM).
+port2.py (resolve knobs, minify, splice into m7g), port3.py (renames), then ../m7/short.py.
+Cheapest fallback: scalar tournament only (~+0.08 %), ~150 B: replace `else i=ri(n-len+1);` with the 2-draw pick.
+
+## Not verified by the agent
+GCC compile (no GCC on the Mac; VM start was denied by the permission check, VM untouched); x86 timing; planted #9/#22 and dense not attempted.
+
+## Other verdicts
+Two-pass scalar scan slower (228 vs 200 ns/move). GQ/CF/LP exact or neutral on ARM; P2 slower. CSR edge lists: no gain.
+Vector scan + edge-stop alone +0.019 (.035); fixed 10M iterations +0.006 (.019). 3-way tournament -0.001 (.013) / SELR +0.015 (.018).
+Tournament on 50 % of picks +0.059 (.034). SELR scoring = same as boundary links (+0.086 vs +0.085). Tournament on link-move source -0.024 (.016).
+On top of tournament: link prob 0.2 +0.022 (.028), 0.4 +0.006 (.021); macro prob 0.2 +0.052 (.024, 8/10, single 2-sigma -> rerun), 0.4 +0.002 (.026).

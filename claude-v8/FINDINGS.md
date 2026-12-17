@@ -1096,3 +1096,5 @@ Detailed reproducible evidence: [experiments/codex-913/README.md](../experiments
 - 17 Dec 20:01 IST sparse-only mask (deep4, +0.17 % local) LOSES on judge: #10 37.148 -> 36.920/36.908, #23 36.192 -> 35.743 (sS1 910.353, sS2 910.255). Non-sparse tests identical to T17 (gating correct). Pattern confirmed twice (dfin dense, sparse mask): generator changes that win on local copies at equal time lose on the per-test-tuned hidden tests. Only the compile fixes (cfix/cfix2) are kept.
 
 - 17 Dec ~23:00 conv_sp agent (sparse convergence): NOTHING wins at equal time (8 idea families, all noise/negative). Key facts: t10 8x gain is mostly risk E; 1x and 8x answers are separate optima (45% shared links). Report claude-v8/conv_sp/REPORT.md.
+
+- 17 Dec ~23:05 conv_cd agent: rewritten clustered hbLS (vector scan + edge-stop bounds + 2-way segment-start tournament) +0.129% se .029 10/10 on clustered copies at equal time (2x16 reps, independent seeds); report claude-v8/conv_cd/REPORT.md. Submitted CLEAN (no table) hr1 402612800 vs clean m7g control c0 402612857 (GCC compile check + paired judge run).

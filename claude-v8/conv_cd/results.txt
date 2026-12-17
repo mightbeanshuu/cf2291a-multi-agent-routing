@@ -1,0 +1,128 @@
+=== cl1 reps=12 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv4_ab
+  c6_1e        39.5108 39.4951
+  c6_2e        39.4442 39.5411
+  c19_1e       40.0196 40.0281
+  c19_2e       40.1198 40.1096
+  f6_1         39.5806 39.5986
+  f6_2         39.4805 39.5244
+  f6_3         39.6296 39.5573
+  f19_1        40.0626 40.0629
+  f19_2        40.1621 40.1509
+  f19_3        40.0193 40.0359
+  B1 vs B0: mean +0.019 % se(copy) 0.035  min -0.18 max +0.25  wins 6/10
+=== fix1 reps=10 set=sparse secs=100 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/v0_ab,HBIT=10000000
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv4_ab,HBIT=10000000
+  c6_1e        39.4994 39.4905
+  c6_2e        39.4802 39.5099
+  c19_1e       40.0332 40.0433
+  c19_2e       40.1216 40.1227
+  f6_1         39.6466 39.5946
+  f6_2         39.5091 39.5349
+  f6_3         39.5745 39.6000
+  f19_1        40.0331 40.0311
+  f19_2        40.1606 40.1622
+  f19_3        40.0270 40.0168
+  B1 vs B0: mean +0.006 % se(copy) 0.019  min -0.13 max +0.08  wins 6/10
+=== sel reps=10 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv5
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hvsel2
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hvsel3
+  c6_1e        39.4981 39.5433 39.5181
+  c6_2e        39.5171 39.5720 39.4997
+  c19_1e       40.0172 40.0582 40.0186
+  c19_2e       40.1249 40.1318 40.1022
+  f6_1         39.6314 39.6598 39.6426
+  f6_2         39.5148 39.5842 39.5136
+  f6_3         39.6102 39.6636 39.6032
+  f19_1        40.0400 40.0942 40.0581
+  f19_2        40.1292 40.1693 40.1439
+  f19_3        40.0548 40.0449 40.0309
+  B1 vs B0: mean +0.097 % se(copy) 0.019  min -0.02 max +0.18  wins 9/10
+  B2 vs B0: mean -0.001 % se(copy) 0.013  min -0.06 max +0.05  wins 5/10
+=== sel2 reps=10 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv7
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv7s2
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv7s2p5
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv7s2r
+  c6_1e        39.5295 39.5475 39.5676 39.5261
+  c6_2e        39.4611 39.5971 39.5665 39.5366
+  c19_1e       40.0280 40.0491 40.0564 40.0697
+  c19_2e       40.1203 40.1119 40.1413 40.1210
+  f6_1         39.6651 39.6623 39.6066 39.6675
+  f6_2         39.5112 39.5236 39.5004 39.5440
+  f6_3         39.6009 39.6494 39.6508 39.6881
+  f19_1        40.0505 40.0692 40.0493 40.0682
+  f19_2        40.1392 40.2049 40.1771 40.1971
+  f19_3        40.0349 40.0628 40.0591 40.0641
+  B1 vs B0: mean +0.085 % se(copy) 0.034  min -0.02 max +0.34  wins 8/10
+  B2 vs B0: mean +0.059 % se(copy) 0.034  min -0.15 max +0.27  wins 7/10
+  B3 vs B0: mean +0.086 % se(copy) 0.025  min -0.01 max +0.22  wins 9/10
+=== fin1 reps=16 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/v0s2
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv7s2r
+  c6_1e        39.4848 39.5713 39.5718
+  c6_2e        39.4905 39.5948 39.5710
+  c19_1e       40.0515 40.0438 40.0835
+  c19_2e       40.1308 40.1292 40.1855
+  f6_1         39.6342 39.6884 39.7080
+  f6_2         39.5288 39.5781 39.5775
+  f6_3         39.6419 39.6677 39.7102
+  f19_1        40.0906 40.0858 40.0960
+  f19_2        40.1845 40.1896 40.2182
+  f19_3        40.0583 40.0471 40.0866
+  B1 vs B0: mean +0.076 % se(copy) 0.033  min -0.03 max +0.26  wins 6/10
+  B2 vs B0: mean +0.129 % se(copy) 0.021  min +0.01 max +0.22  wins 10/10
+=== var3 reps=12 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv7s2r
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv7s2rl
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hv7s3r
+  c6_1e        39.5737 39.5890 39.5492
+  c6_2e        39.5779 39.5482 39.5795
+  c19_1e       40.0662 40.0700 40.0808
+  c19_2e       40.1489 40.1411 40.1509
+  f6_1         39.7045 39.6920 39.6988
+  f6_2         39.5864 39.5901 39.6359
+  f6_3         39.6732 39.6222 39.7032
+  f19_1        40.0944 40.0974 40.0965
+  f19_2        40.2161 40.1918 40.1909
+  f19_3        40.0849 40.0885 40.0985
+  B1 vs B0: mean -0.024 % se(copy) 0.016  min -0.13 max +0.04  wins 5/10
+  B2 vs B0: mean +0.015 % se(copy) 0.018  min -0.06 max +0.13  wins 7/10
+=== relcl reps=16 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/rel_hrs
+  c6_1e        39.4818 39.5524
+  c6_2e        39.4404 39.5693
+  c19_1e       40.0367 40.0649
+  c19_2e       40.1070 40.1191
+  f6_1         39.6303 39.6961
+  f6_2         39.5094 39.5630
+  f6_3         39.5806 39.6631
+  f19_1        40.0426 40.0604
+  f19_2        40.1618 40.1882
+  f19_3        40.0351 40.0616
+  B1 vs B0: mean +0.129 % se(copy) 0.029  min +0.03 max +0.33  wins 10/10
+=== knob reps=10 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hr_ref
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hr_pg0.2
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hr_pg0.4
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hr_pm0.2
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hr_pm0.4
+  c6_1e        39.5754 39.5532 39.5736 39.5447 39.5175
+  c6_2e        39.4736 39.5478 39.5404 39.5558 39.5212
+  c19_1e       40.0640 40.0473 40.0438 40.0589 40.0299
+  c19_2e       40.1082 40.1105 40.0879 40.1155 40.1047
+  f6_1         39.6872 39.6444 39.6672 39.7068 39.6598
+  f6_2         39.5387 39.5414 39.5315 39.5876 39.5735
+  f6_3         39.6241 39.6495 39.6467 39.6508 39.6423
+  f19_1        40.0709 40.0643 40.0661 40.0828 40.0774
+  f19_2        40.1659 40.2187 40.1644 40.1850 40.1757
+  f19_3        40.0377 40.0548 40.0473 40.0630 40.0493
+  B1 vs B0: mean +0.022 % se(copy) 0.028  min -0.11 max +0.19  wins 6/10
+  B2 vs B0: mean +0.006 % se(copy) 0.021  min -0.05 max +0.17  wins 3/10
+  B3 vs B0: mean +0.052 % se(copy) 0.024  min -0.08 max +0.21  wins 8/10
+  B4 vs B0: mean +0.002 % se(copy) 0.026  min -0.15 max +0.12  wins 6/10

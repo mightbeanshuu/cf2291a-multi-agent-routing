@@ -118,3 +118,5 @@ T19c 402604415 = 911.008 NEW BEST SHOWN; T19d 911.007
 22:06 e32 402605727, e33 402605771
 e32 910.017, e33 909.983 no new best
 22:17 e34 402607084, e35 402607136
+e34 909.257, e35 909.388 (#3 35.26417 +0.0002)
+22:29 Cloudflare interactive check on submit page (not clicked); e36 not submitted

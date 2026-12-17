@@ -122,3 +122,4 @@ e34 909.257, e35 909.388 (#3 35.26417 +0.0002)
 22:29 Cloudflare interactive check on submit page (not clicked); e36 not submitted
 22:37 e36 402609316, e37 402609570
 23:05 USER RULE: no harvest tuning; slots only for clean solver gains. e38/e39 built but NOT submitted. Agents: conv_cd (clustered/dense), indep (from-scratch design).
+e36 909.177, e37 910.183 (#3 35.2728). Harvest stopped; no further rounds.

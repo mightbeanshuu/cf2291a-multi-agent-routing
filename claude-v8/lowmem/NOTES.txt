@@ -1,0 +1,27 @@
+lowmem/ — memory-light fastBeam (task 18 Dec). Base = claude-v8/conv_cd/m7g_hr.cpp (hr1 clean base), copied to base.cpp.
+Tools: harness.py (FIXW / FBW test build for m7g family), prof.py (per-phase timers), fx.sh (FIXW runner: MB, beam time, PROF, hashes), run1.sh (normal 1.85 s runs).
+Build: g++ -O2 -std=c++20 -w.
+
+STEP 1 BASELINE (Mac, ROUTE_SECONDS=1.85, normal base_h):
+  copy        peakMB  W alloc/avg-width
+  mirror9/t01  87.9   12000/10694
+  mirror9/t03  91.8   12000/7143
+  mirror9/t11  72.3   12000/12000 (cap)
+  mirror9/t15  96.0   12000/6630
+  mirror9/t17  85.5   12000/8597
+  mirror9/t21  64.3   12000/11956 (cap)
+  lp16/s10a    96.0   11209/4620
+  ms7e/t10_e1  97.0   11296/4549
+  Note: W passed to fastBeam = 3x planned width (controller headroom) and every big array is sized and zero-filled by W.
+FIXW=6000 base (pinned width, beam phase only), phase seconds [full+auction, gen, select, child], states, proposals:
+  t01 44.7MB 0.780s [0.117 0.280 0.142 0.215] 1.71M st 125M props (73/state)
+  t03 54.3MB 1.306s [0.243 0.481 0.183 0.374] 2.75M st 97M
+  t11 41.2MB 0.523s [0.066 0.180 0.111 0.159] 1.24M st 84M
+  t15 57.3MB 1.389s [0.263 0.498 0.229 0.364] 2.66M st 232M (87/state)
+  t17 51.4MB 1.074s [0.211 0.354 0.168 0.318] 2.31M st 108M
+  t21 35.3MB 0.683s [0.094 0.230 0.108 0.243] 1.78M st 22M
+  s10a 65.8MB 2.051s [0.370 0.960 0.264 0.415] 2.81M st 279M (99/state)
+  t10_e1 69.2MB 2.087s [0.385 0.977 0.260 0.423] 2.81M st 267M
+Per-state bytes (base): St 168 B (x2 buffers cur/nxt) + lookahead row 2n B (~870 B at n=436) + 16 B sums + path 6 B/level (hp int + ha short, n*W preallocated).
+Per-proposal bytes (base): pm float 4 + props U4 4 + pr int64 8 = 16 B written, + 4 B read and 4 B sB index written in selection = 24 B traffic.
+  t15: 232M proposals x 24 B = 5.6 GB of proposal traffic in 1.39 s; proposals are ~10x the state bytes per level.

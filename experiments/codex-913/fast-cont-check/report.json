@@ -1,0 +1,338 @@
+[
+  {
+    "seed": 0,
+    "pool": 0,
+    "valid": true,
+    "official_score": 83.9049666802,
+    "score_difference": 4.3996806198265404e-11
+  },
+  {
+    "seed": 0,
+    "pool": 1,
+    "valid": true,
+    "official_score": 83.9049666802,
+    "score_difference": 4.3996806198265404e-11
+  },
+  {
+    "seed": 0,
+    "pool": 2,
+    "valid": true,
+    "official_score": 83.9049666802,
+    "score_difference": 4.3996806198265404e-11
+  },
+  {
+    "seed": 0,
+    "pool": 4,
+    "valid": true,
+    "official_score": 83.9049666802,
+    "score_difference": 4.3996806198265404e-11
+  },
+  {
+    "seed": 1,
+    "pool": 0,
+    "valid": true,
+    "official_score": 75.2984564907,
+    "score_difference": 4.1382008930668235e-11
+  },
+  {
+    "seed": 1,
+    "pool": 1,
+    "valid": true,
+    "official_score": 75.2984564907,
+    "score_difference": 4.1382008930668235e-11
+  },
+  {
+    "seed": 1,
+    "pool": 2,
+    "valid": true,
+    "official_score": 75.2984564907,
+    "score_difference": 4.1382008930668235e-11
+  },
+  {
+    "seed": 1,
+    "pool": 4,
+    "valid": true,
+    "official_score": 75.2984564907,
+    "score_difference": 4.1382008930668235e-11
+  },
+  {
+    "seed": 2,
+    "pool": 0,
+    "valid": true,
+    "official_score": 81.6155939545,
+    "score_difference": 2.8478552849264815e-11
+  },
+  {
+    "seed": 2,
+    "pool": 1,
+    "valid": true,
+    "official_score": 81.6155939545,
+    "score_difference": 2.8478552849264815e-11
+  },
+  {
+    "seed": 2,
+    "pool": 2,
+    "valid": true,
+    "official_score": 81.6155939545,
+    "score_difference": 2.8478552849264815e-11
+  },
+  {
+    "seed": 2,
+    "pool": 4,
+    "valid": true,
+    "official_score": 81.6155939545,
+    "score_difference": 2.8478552849264815e-11
+  },
+  {
+    "seed": 3,
+    "pool": 0,
+    "valid": true,
+    "official_score": 55.642786658,
+    "score_difference": 1.801225835151854e-11
+  },
+  {
+    "seed": 3,
+    "pool": 1,
+    "valid": true,
+    "official_score": 55.642786658,
+    "score_difference": 1.801225835151854e-11
+  },
+  {
+    "seed": 3,
+    "pool": 2,
+    "valid": true,
+    "official_score": 55.642786658,
+    "score_difference": 1.801225835151854e-11
+  },
+  {
+    "seed": 3,
+    "pool": 4,
+    "valid": true,
+    "official_score": 55.642786658,
+    "score_difference": 1.801225835151854e-11
+  },
+  {
+    "seed": 4,
+    "pool": 0,
+    "valid": true,
+    "official_score": 85.1137965481,
+    "score_difference": 2.6915358830592595e-11
+  },
+  {
+    "seed": 4,
+    "pool": 1,
+    "valid": true,
+    "official_score": 85.1137965481,
+    "score_difference": 2.6915358830592595e-11
+  },
+  {
+    "seed": 4,
+    "pool": 2,
+    "valid": true,
+    "official_score": 85.1137965481,
+    "score_difference": 2.6915358830592595e-11
+  },
+  {
+    "seed": 4,
+    "pool": 4,
+    "valid": true,
+    "official_score": 85.1137965481,
+    "score_difference": 2.6915358830592595e-11
+  },
+  {
+    "seed": 5,
+    "pool": 0,
+    "valid": true,
+    "official_score": 72.3276315005,
+    "score_difference": 1.4225065569917206e-11
+  },
+  {
+    "seed": 5,
+    "pool": 1,
+    "valid": true,
+    "official_score": 72.3276315005,
+    "score_difference": 1.4225065569917206e-11
+  },
+  {
+    "seed": 5,
+    "pool": 2,
+    "valid": true,
+    "official_score": 72.3276315005,
+    "score_difference": 1.4225065569917206e-11
+  },
+  {
+    "seed": 5,
+    "pool": 4,
+    "valid": true,
+    "official_score": 72.3276315005,
+    "score_difference": 1.4225065569917206e-11
+  },
+  {
+    "seed": 6,
+    "pool": 0,
+    "valid": true,
+    "official_score": 91.4508707913,
+    "score_difference": 4.9823256631498225e-11
+  },
+  {
+    "seed": 6,
+    "pool": 1,
+    "valid": true,
+    "official_score": 91.4508707913,
+    "score_difference": 4.9823256631498225e-11
+  },
+  {
+    "seed": 6,
+    "pool": 2,
+    "valid": true,
+    "official_score": 91.4508707913,
+    "score_difference": 4.9823256631498225e-11
+  },
+  {
+    "seed": 6,
+    "pool": 4,
+    "valid": true,
+    "official_score": 91.4508707913,
+    "score_difference": 4.9823256631498225e-11
+  },
+  {
+    "seed": 7,
+    "pool": 0,
+    "valid": true,
+    "official_score": 74.3041441339,
+    "score_difference": 3.305444806755986e-11
+  },
+  {
+    "seed": 7,
+    "pool": 1,
+    "valid": true,
+    "official_score": 74.3041441339,
+    "score_difference": 3.305444806755986e-11
+  },
+  {
+    "seed": 7,
+    "pool": 2,
+    "valid": true,
+    "official_score": 74.3041441339,
+    "score_difference": 3.305444806755986e-11
+  },
+  {
+    "seed": 7,
+    "pool": 4,
+    "valid": true,
+    "official_score": 74.3041441339,
+    "score_difference": 3.305444806755986e-11
+  },
+  {
+    "seed": 8,
+    "pool": 0,
+    "valid": true,
+    "official_score": 65.9992635696,
+    "score_difference": 2.4158453015843406e-12
+  },
+  {
+    "seed": 8,
+    "pool": 1,
+    "valid": true,
+    "official_score": 65.9992635696,
+    "score_difference": 2.4158453015843406e-12
+  },
+  {
+    "seed": 8,
+    "pool": 2,
+    "valid": true,
+    "official_score": 65.9992635696,
+    "score_difference": 2.4158453015843406e-12
+  },
+  {
+    "seed": 8,
+    "pool": 4,
+    "valid": true,
+    "official_score": 65.9992635696,
+    "score_difference": 2.4158453015843406e-12
+  },
+  {
+    "seed": 9,
+    "pool": 0,
+    "valid": true,
+    "official_score": 59.0153699093,
+    "score_difference": 1.9049650745728286e-11
+  },
+  {
+    "seed": 9,
+    "pool": 1,
+    "valid": true,
+    "official_score": 59.0153699093,
+    "score_difference": 1.9049650745728286e-11
+  },
+  {
+    "seed": 9,
+    "pool": 2,
+    "valid": true,
+    "official_score": 59.0153699093,
+    "score_difference": 1.9049650745728286e-11
+  },
+  {
+    "seed": 9,
+    "pool": 4,
+    "valid": true,
+    "official_score": 59.0153699093,
+    "score_difference": 1.9049650745728286e-11
+  },
+  {
+    "seed": 10,
+    "pool": 0,
+    "valid": true,
+    "official_score": 59.2660334057,
+    "score_difference": 1.5766943306516623e-11
+  },
+  {
+    "seed": 10,
+    "pool": 1,
+    "valid": true,
+    "official_score": 59.2660334057,
+    "score_difference": 1.5766943306516623e-11
+  },
+  {
+    "seed": 10,
+    "pool": 2,
+    "valid": true,
+    "official_score": 59.2660334057,
+    "score_difference": 1.5766943306516623e-11
+  },
+  {
+    "seed": 10,
+    "pool": 4,
+    "valid": true,
+    "official_score": 59.2660334057,
+    "score_difference": 1.5766943306516623e-11
+  },
+  {
+    "seed": 11,
+    "pool": 0,
+    "valid": true,
+    "official_score": 82.7562954955,
+    "score_difference": 2.9899638320785016e-11
+  },
+  {
+    "seed": 11,
+    "pool": 1,
+    "valid": true,
+    "official_score": 82.7562954955,
+    "score_difference": 2.9899638320785016e-11
+  },
+  {
+    "seed": 11,
+    "pool": 2,
+    "valid": true,
+    "official_score": 82.7562954955,
+    "score_difference": 2.9899638320785016e-11
+  },
+  {
+    "seed": 11,
+    "pool": 4,
+    "valid": true,
+    "official_score": 82.7562954955,
+    "score_difference": 2.9899638320785016e-11
+  }
+]

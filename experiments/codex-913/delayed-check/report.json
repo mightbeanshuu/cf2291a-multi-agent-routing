@@ -1,0 +1,17 @@
+{
+  "control_identical": true,
+  "sanitizer_runs": [
+    {
+      "phase": 0,
+      "valid": true,
+      "official_score": 47.403156624,
+      "score_difference": 4.455102953215828e-12
+    },
+    {
+      "phase": 1,
+      "valid": true,
+      "official_score": 47.5453741802,
+      "score_difference": 1.1297629498585593e-11
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+=== eqA_dense reps=6 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax,AXSL=1.3,AXSC=1.3,AXAG=16
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax,AXSL=1.3,AXSC=1.3,AXAG=32
+  t01          48.7079 48.7150 48.7771 48.7517
+  t03          35.6563 35.6783 35.6725 35.6793
+  t11          47.8569 47.8656 47.8628 47.8679
+  t15          44.0161 44.0359 44.0011 44.0110
+  f05          30.9532 30.9316 30.9672 30.9565
+  f12          31.3827 31.3845 31.3647 31.4094
+  f18          31.2480 31.2619 31.2403 31.2678
+  f02          43.2453 43.2923 43.2742 43.2945
+  B1 vs B0: mean +0.029 % se(copy) 0.018  min -0.07 max +0.11  wins 7/8
+  B2 vs B0: mean +0.024 % se(copy) 0.023  min -0.06 max +0.14  wins 5/8
+  B3 vs B0: mean +0.055 % se(copy) 0.015  min -0.01 max +0.11  wins 7/8
+=== eqA_sparse reps=3 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax,AXSL=1.3,AXSC=1.3,AXAG=16
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax,AXSL=1.3,AXSC=1.3,AXAG=32
+  t10          37.6937 37.7375 37.7045 37.6350
+  t23          36.6932 36.5961 36.6754 36.6981
+  t10_e1       36.9086 36.9085 36.9054 36.8654
+  t10_e2       36.9544 36.7391 36.8567 36.9867
+  t23_e1       35.8080 35.6821 35.6161 35.7247
+  t23_e2       35.5223 35.5711 35.5255 35.5603
+  s10a         36.1538 36.1148 36.1482 36.1735
+  s10b         35.8516 35.8851 35.7548 35.8941
+  s23a         34.8555 34.7661 34.7835 34.9511
+  s23b         34.2849 34.5050 34.4383 34.4633
+  gs10a_.05    34.6017 34.7586 34.4368 34.4801
+  gs23a_.05    33.5872 33.5043 33.6558 33.6477
+  B1 vs B0: mean -0.029 % se(copy) 0.100  min -0.58 max +0.64  wins 6/12
+  B2 vs B0: mean -0.093 % se(copy) 0.080  min -0.53 max +0.45  wins 4/12
+  B3 vs B0: mean +0.043 % se(copy) 0.068  min -0.35 max +0.52  wins 8/12
+=== eqB_dense reps=6 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax,AXSL=1.3,AXSC=1.3,AXAG=16
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax,AXSL=1.3,AXSC=1.3,AXAG=32
+  t01          48.7123 48.7440 48.7811 48.7773
+  t03          35.7001 35.6880 35.6879 35.6767
+  t11          47.8691 47.8452 47.8756 47.8581
+  t15          44.0272 43.9956 44.0425 44.0454
+  f05          30.9317 30.9484 30.9445 30.9413
+  f12          31.3410 31.3543 31.3779 31.3729
+  f18          31.2608 31.2552 31.2664 31.2559
+  f02          43.2488 43.2940 43.2874 43.2794
+  B1 vs B0: mean +0.012 % se(copy) 0.022  min -0.07 max +0.10  wins 4/8
+  B2 vs B0: mean +0.053 % se(copy) 0.021  min -0.03 max +0.14  wins 7/8
+  B3 vs B0: mean +0.034 % se(copy) 0.024  min -0.07 max +0.13  wins 5/8
+=== eqB_sparse reps=3 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/r1
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/approx/bin/ax,AXSL=1.3,AXSC=1.3,AXAG=32
+  t10          37.7361 37.7871 37.7234
+  t23          36.6681 36.6572 36.5430
+  t10_e1       36.9319 36.9614 36.9687
+  t10_e2       36.6778 36.7227 36.7409
+  t23_e1       35.5481 35.5349 35.6894
+  t23_e2       35.5253 35.5746 35.5053
+  s10a         36.1725 36.1582 36.1711
+  s10b         35.9268 35.8007 35.8574
+  s23a         34.9629 34.7293 34.7108
+  s23b         34.3715 34.3778 34.3313
+  gs10a_.05    34.4336 34.3622 34.6091
+  gs23a_.05    33.4426 33.7408 33.6001
+  B1 vs B0: mean +0.006 % se(copy) 0.105  min -0.67 max +0.89  wins 6/12
+  B2 vs B0: mean +0.017 % se(copy) 0.102  min -0.72 max +0.52  wins 5/12

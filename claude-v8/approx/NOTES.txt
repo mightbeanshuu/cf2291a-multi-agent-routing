@@ -1,0 +1,46 @@
+approx/ -- APPROXIMATE beam speedups on hr1 (task 18 Dec ~03:20). Base = conv_cd/m7g_hr.cpp copied to base.cpp.
+Tools: ap.py IN OUT [diag] (env-gated patches, defaults = hr1), bin/ax (release path + patches), bin/axd (+construct diag/knobs: CW pinned width,
+ raw beam output), one.py (single pinned run + stats), fw.py (equal-width quality + pinned-width beam CPU, paired vs axd no-env).
+Knobs: AXPF/AXPD parent-rank window, AXLZ lazy fbUpd, AXSL/AXSC/AXSN one-pass selection, AXAG auction period, AXD2 window scale, AXS stats.
+
+STEP 0 identity: axd (no env) == band/dk output on t01 (48.7886) pinned W 3661.
+STEP 1 survival stats (AXS, pinned W1): parents ranked by key offset base+Hb into deciles; survivors per decile and by emission index.
+ t01 (W 3661, 73 props/parent): surv share by decile 0..9 = 27.5 15.0 11.1 9.1 7.7 6.7 6.1 5.9 5.6 4.8 %; parents with >=1 survivor 87 % (top) .. 44 % (bottom).
+   survivors at emission idx >=32: decile0 21 %, decile5 2.2 %, decile9 2.1 %; >=16: d0 52 %, d5 34 %, d9 14 %.
+ s10a (W 1333, 99 props/parent): share 27.9 .. 4.3 %; idx>=32: d0 51 %, d5 34 %, d9 19 %.
+ => no parent can be skipped outright (bottom decile still has 44 % parents with survivors, 5 % of survivors);
+    low-ranked parents' survivors sit at small emission index -> a rank-dependent window (AXPF/AXPD) is the natural cut.
+
+STEP 2 equal-width (fw.py, d8 = t01 t03 t11 t15 f05 f12 f18 f25, mults .85/1/1.15, paired vs axd no-env; speed = beam CPU ratio at pinned width):
+ null                     dQ +0.000          speed x1.000 (timing noise +-2 %)
+ width x1.25 (WMV)        dQ -0.027 (.037)   x0.797   |  width x0.8: dQ -0.085 (.033) x1.247   -> per-copy single-seed noise ~.03-.05 %
+ AXPF .5 AXPD 32          dQ -0.057 (.020)   x1.082   (f-copies only x1.02-1.05)
+ AXAG 32                  dQ -0.078 (.046)   x1.139
+ AXLZ .5 (skip fbUpd)     dQ -4.6 %  (stale lookahead inflates keys of stale states -> beam fills with them) DEAD
+ AXSL 1.15 (first version) slower x0.68: hr1's own "sel<W2e -> take all P" fallback fired every level; fixed (fallback only < .9 We).
+STEP 3 profile (AXP phase timers, wall; GEN counters), pinned W1:
+ f18: auc/full .19 gen .47 sel .19 child .32 s; 91 % of parents on the masked R path, scanned 109 unplaced/parent but only 18.7 eligible (window mask);
+ f12 similar (21 eligible); t15 (mirror9): 87 eligible/parent, R path 7 %; s10a 99 eligible.
+ => on the faithful dense copies gen cost is per-parent (placed-bit walk + row fetches), not per-candidate: cutting candidates saves little.
+ Early-termination potential (regret bound with exact cut + row max link + max lookahead extra, stop at first hopeless candidate):
+   proposals after stop: f18 5.8 %, f12 2.2 %, f25 2.3 %, f05 6.6 %, t03 17.7 %, t15 31.7 %, t01 49 %, t11 58 %, s10a 21.8 %; with margin .002: ~0 except t01 17 % / t11 38 %.
+   -> large only on mirror9 copies, small on the faithful allf copies. Not built.
+ AXSL 1.3 AXSC 1.3 (fixed): sel phase f18 .189 -> .124 s, t15 .186 -> .162 s (~5 % of beam).
+ AXSL 1.3/1.3 dense17: dQ -0.010 (.019) 9/17 speed x1.061 | AXAG 16: dQ +0.001 (.019) 7/17 x1.070
+ STACK AXSL 1.3/1.3 + AXAG 16 dense17 equal width: dQ +0.026 (.021) 12/17, speed x1.125.
+STEP 4 equal TIME (ab.py copy, release-path binaries, SECS=1.85 NJ=3; B0 = bin/base (hr1 build), B1 = bin/ax no env (null), B2 = SL+AG16, B3 = SL+AG32)
+ dense8 (mirror9 t01 t03 t11 t15 + allf f05 f12 f18 f02) x6 seeds 1-6: B1 +0.029 (.018) 7/8 | B2 +0.024 (.023) 5/8 | B3 +0.055 (.015) 7/8
+ sparse12 x3 seeds 1-3: B1 -0.029 (.100) | B2 -0.093 (.080) | B3 +0.043 (.068)
+ dense8 x6 seeds 101-106: B1 +0.012 (.022) 4/8 | B2 +0.053 (.021) 7/8 | B3 +0.034 (.024) 5/8  -> pooled vs null: B2 ~+0.02, B3 ~+0.025 (below noise)
+ sparse12 x3 seeds 101-103: r1 (release SL1.3+AG32) +0.006 (.105) | B3 env +0.017 (.102) -> sparse noise
+STEP 5 release candidate: rel.py base.cpp r1_unshort.cpp 32 1.3 -> ../m7/short.py -> r1.cpp 65,493 B (limit 65,535), no #pragma.
+ Changes vs hr1: fbAG 8 -> 32 (static default + spIid route); selection: threshold sample targets 1.3*We (was 1.2*W2e+8), fallback to all
+ proposals only if < .9*We (was < W2e, which made the second nth mandatory), uniq kept up to min(W,1.3*We) without the final nth.
+ Predictor run 'ap1' (pred/run.py ap1 6 hr1 approx/bin/ap1, default judge-emu SECS 4.75 CLK 2.55, NJ 3) started.
+ PREDICTOR ap1 (6 seeds, judge-emu default): predicted 908.955 vs hr1 908.849 = +0.106 (gate +0.10). Top tests #10 +0.080 #11 -0.056 #23 +0.039 #9 +0.027.
+   Per-seed total deltas (local pts): +0.08 -0.38 +0.20 +0.00 +0.63 +0.06 -> mean +0.099 se 0.134. Passes the gate on the mean only; driven by the two
+   noisiest sparse tests (#10 sd .18, #23 sd .11). Not a confirmed gain.
+VERDICT: approximate per-state savings buy ~1.06-1.14x at pinned width with ~0 equal-width loss (SL, AG16/32); everything that touches which
+ candidates are generated or lookahead freshness loses more quality than its speed buys (rank window, fbUpd skipping). On faithful dense copies gen
+ cost is per-parent memory, not per-candidate, so candidate caps/early termination cannot reach 1.3x+. Release r1.cpp = hr1 + SL 1.3 + fbAG 32:
+ equal-time dense ~+0.02-0.03 % over the null, sparse noise, predictor +0.106 (se ~.13). Ship only alongside other changes or with more seeds.

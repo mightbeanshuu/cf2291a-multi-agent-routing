@@ -1,0 +1,121 @@
+band/ -- two-stage selection: expensive tie-break only on the boundary band of the beam cut (18 Dec 2026)
+Base = conv_cd/m7g_hr.cpp (hr1 clean champion) copied to base.cpp. Beam code identical to m7t2 (construct base).
+
+STEP 0 (tooling)
+- patch.py = construct/patch.py patches (diag, knobs, fdump) adapted to hr1 (gTN anchor, minRank->Kq4) + bandp.py patches:
+  band: replaces the final We-selection. Band = key ranks [BLO*We, BHI*We) (default .85-1.5). Top BLO*We kept by key;
+  the last We-BLO*We slots go to the best band states by a secondary score. Env: BM mode, BE weight, BK steps, BW width.
+   BM=1 risk tie-break: pm - BE*accumulated .002*R (St gets float rs, fits in padding; size unchanged)
+   BM=2/3 diversity at cut: pm - BE*1e-4*count(same last agent / same parent)/mean count (running count in key order)
+   BM=4 greedy rollout BK steps with the beam's own generator/key/lookahead (fbUpd per step; BK=1 = exact 2-step key);
+        score = pm + BE*(rolloutKey - pm)
+   BM=5 tiny-beam rollout width BW, BK steps (best key at depth BK)
+  fh: ghost log FORCEH k when the forced H path was NOT selected by the beam's own rule.
+- bd = base+diag+knobs+band+fh. BM=0 output byte-identical to construct/ref w1 answers (t01, f12 checked) and to dk.
+- gh.py TAG ENV..: ghost test on 18 copies (H = w16 answer forced, L = w1 tracked): counts levels H had to be forced.
+- fw.py: construct/fw.py copy (17 dense copies, pinned width x .85/1/1.15, baseline dk cached = bd BM=0).
+NOTE zsh does not word-split "$cfg": always pass env through the python harnesses.
+
+STEP 1 ghost baseline (BM=0): forcedH 498 levels total over 18 copies (same as construct: t01 3, t21 13, f18 44, sparse 33-70);
+ out==H 16/18 (t10_e1, t15 return a slightly better answer than H, as in construct).
+
+STEP 2 ghost H-survival (gh.py, 18 copies, W1 pinned, band .85-1.5; forcedH = #levels H not selected by the beam's own rule)
+ calibration BM=0: W x1 498 | null W x1.001 510 | W x1.25 619 (!) | W x2 393   -> metric is noisy (per copy swings 2x, sparse dominates)
+ BM=4 BK=1 (exact 2-step key) 480 | BM=4 BK=4 (greedy 4-step rollout) 382 | BM=1 risk BE .03 494 | BM=2 last-agent diversity 464 | BM=3 parent diversity 396
+ -> BK=4 and parent-diversity reach about the 2x-width level of H survival; 2-step key and risk tie-break ~ null. Needs score tests.
+
+STEP 3 equal WIDTH (fw.py, 17 dense, null calibration +0.027 se .017; width x2 +0.098) + CPU ratio at pinned W1 (tm.py, 8 copies)
+ BM=4 BK=1 (2-step key)       +0.024 (.016) 11/17   CPU x1.53
+ BM=4 BK=4 (greedy 4 steps)   +0.066 (.020) 13/17   CPU x2.79   <- best signal, but x2.79 CPU; width x2 alone gives +0.098
+ BM=3 parent diversity BE 1   +0.012 (.016) 11/17   CPU x1.04
+ BM=2 last-agent div. BE 1    +0.019 (.014)  9/17   CPU ~x1.04
+ BM=1 risk tie-break BE .03   -0.002 (.011)  7/17   CPU x1.02
+ -> nothing beats the null at ~1x cost; the rollout is ~3x less efficient per CPU than plain width.
+
+STEP 4 equal WIDTH, cheap tie-breaks (fw.py 17 dense; all ~x1.0-1.05 CPU)
+ BM=8 noise control (uniform 1e-4 in band) +0.009 (.013) 11/17
+ BM=3 parent div BE 3 +0.029 (.014) 11/17 | BM=3 BE 1 band .7-2.0 +0.003 (.022)
+ BM=2 last-agent div BE 3 +0.008 (.018)
+ BM=1 risk BE .1 +0.006 (.016)
+ BM=6 in-band lookahead x1.3 -0.017 (.021); x0.7 +0.021 (.018)
+ BM=7 in-band cost-so-far +.05 -0.030 (.023); -.05 +0.019 (.016)
+ -> every cheap band tie-break is at the null level (+-0.03). Same picture as construct's global reweights.
+
+STEP 5 rollout variants vs plain width (fw.py 17 dense; CPU from tm.py)
+ BM=4 BK=4 band .85-1.5        +0.066 (.020) 13/17  CPU x2.79 (deterministic rerun identical; mults .9/1.05/1.2: +0.070 (.019) 12/17)
+ BM=4 BK=4 BE .5 (half mix)    +0.064 (.021) 15/17  CPU x2.79
+ BM=4 BK=8 band .95-1.2        +0.035 (.016) 11/17  CPU x2.55
+ BM=5 tiny beam BW3 BK3        +0.075 (.024) 15/17  CPU x4.07
+ plain width x1.5 (BM=0)       +0.062 (.017) 14/17  CPU x1.5    (construct: x2 +0.098)
+ -> the boundary rollout does carry signal (+0.04 above null) but costs 2.5-4x CPU; plain width buys the same at 1.5x.
+    Rollout re-scoring is ~2-3x LESS efficient per CPU than width. Expect a loss at equal time.
+
+STEP 6 EQUAL TIME (ab.py copy, release-path binary rb = base + band gated to the main-round beam call, env knobs; SECS=1.85, NJ=3, paired seeds)
+ dense10 (t01 t03 t11 t15 t17 f02 f05 f12 f18 f25), batch 1 seeds 1-3, all arms vs one shared B0 (rb BM=0):
+  BM=4 BK=1   -0.038 (.025) 3/10
+  BM=4 BK=4   -0.103 (.026) 0/10   <- rollout loses at equal time, as the CPU ratio predicted
+  BM=3 BE=3   -0.013 (.029) 5/10
+  BM=2 BE=1   -0.011 (.030) 5/10
+  BM=1 BE=.03 +0.043 (.016) 7/10   (equal width was -0.002 -> needs a rerun)
+ dense10 batch 2 seeds 101-103: BM=1 BE=.03 -0.033 (.022) 2/10 | BM=3 BE=3 -0.014 (.038) 7/10 | BM=2 BE=1 -0.040 (.029) 4/10 | BM=1 BE=.1 -0.016 (.016) 4/10
+  -> risk +0.043 of batch 1 was baseline noise; no dense arm positive in both batches.
+ sparse12 (spx SPARSE list) batch 1 seeds 1-2: BM=4 BK=1 -0.285 (.118) 4/12 | BM=4 BK=4 -0.524 (.195) 3/12 | BM=3 BE=3 -0.176 (.089) 3/12
+  | BM=2 BE=1 -0.171 (.150) 4/12 | BM=1 BE=.03 -0.129 (.108) 5/12   (all arms negative -> shared B0 probably lucky; rerun)
+ sparse12 batch 2 seeds 101-102: BM=4 BK=1 +0.158 (.159) 9/12 | BM=4 BK=4 -0.300 (.178) 4/12 | BM=3 BE=3 +0.046 (.112) 6/12
+  | BM=2 BE=1 +0.172 (.146) 8/12 | BM=1 BE=.03 +0.167 (.092) 8/12
+  pooled 2 batches: BK1 -0.06, BK4 -0.41, BM3 -0.07, BM2 +0.00, risk +0.02 -> sign flips between batches (sparse noise se .1-.2); BK4 negative twice.
+
+STEP 7 equal WIDTH sparse (fw.py sparse 4 copies; construct calibration null +0.098 (.052), width x2 +0.418 (.068))
+ BM=4 BK=4 +0.426 (.169) 4/4 (CPU x2.6 on sparse) | width x1.5 +0.144 (.068) 3/4 | BM=1 BE=.03 +0.135 (.136) 2/4
+ BM=2 last-agent diversity BE 1 +0.202 (.099) 4/4 at ~x1.0 CPU  <- only lead; check on 12 sparse copies with more pseudo-seeds
+ (band/params.txt adds 8 sparse copies with W1 = release rd0 Wavg, lam 1.3; fw.py SET sp12)
+
+STEP 8 equal WIDTH sparse12 (12 sparse copies x mults .85/1/1.15, CPU ~x1.0 for BM 2/3/8)
+ null (width x1.002)        +0.032 (.062) 8/12
+ BM=8 noise control         +0.103 (.050) 8/12
+ BM=2 last-agent div BE 1   +0.160 (.041) 11/12
+ BM=2 last-agent div BE 3   +0.249 (.075) 10/12   <- lead (dense equal width was null: +0.019 / +0.008)
+ BM=3 parent div BE 3       +0.142 (.086) 9/12
+ follow-ups: BE 10 +0.073 (.090) 7/12 | BE 3 band .7-2.0 +0.098 (.068) 9/12
+ replication mults .9/1.05/1.2: BE 3 +0.057 (.076) 9/12 vs noise control BM=8 -0.086 (.095) 4/12
+ pooled 6 pseudo-seeds: BE3 +0.153, noise control +0.009, null +0.032 -> sparse-only lead of ~+0.1 (about 2 se). Go to equal time.
+
+STEP 9 EQUAL TIME sparse, sparse-gated build rbs (band only when spIid, main-round beam), SECS 1.85, NJ 3, 12 sparse copies x 4 reps per batch
+ seeds 201-204: BE1 -0.108 (.062) 2/12 | BE3 +0.077 (.077) 6/12
+ seeds 301-304: BE1 -0.001 (.065) 6/12 | BE3 +0.039 (.096) 6/12
+ seeds 401-404: BE1 +0.080 (.095) 7/12 | BE3 +0.124 (.101) 8/12
+ -> BE3 positive in 3/3 batches, mean +0.080 (~1.6 se pooled); BE1 ~0. Below the +0.1 bar so far; more batches + BE 5.
+ seeds 501-504 / 601-604 / 701-704 (B0, BE3, BE5): BE3 +0.109 (.069) 9/12, +0.103 (.072) 8/12, +0.135 (.058) 10/12 | BE5 -0.050, -0.023, +0.005
+ POOLED per copy (ab batches): BE3 6 batches +0.097 se(copy) .048 9/12 (t23_e1 +.40, gs23a +.42 carry it; mirror7 t10 +.03 t23 -.07)
+   BE1 3 batches -0.011 (.048) 7/12 | BE5 3 batches -0.024 (.044) 5/12
+ -> dose response is NOT smooth (BE1 0, BE3 +0.10, BE5 0): BE3 may be the max of 3 noisy arms. Confirmation needed with BE2/BE4 and the release form.
+STEP 10 release form (bandp.py p_rel: constants, gate gD=spIid at the main-round call; ~600 B): rel_unshort.cpp, binary rel.
+ Gate check: dense t01 pinned-width output == base (byte-identical). On sparse it differs from bd BM=2 BE=3 only by exact-tie order
+ (pair/id tie-break vs index nth_element), i.e. same rule, different tie resolution.
+ CONFIRMATION (B0 = base = hr1 code, B1 = rel = release form BE3, B2/B3 = rbs BE2/BE4), seeds 801-804 / 901-904 / 1001-1004:
+  rel BE3 +0.005 (.083) 7/12 | +0.024 (.081) 6/12 | +0.106 (.090) 9/12
+  BE2     +0.026 (.086) 6/12 | +0.053 (.105) 6/12 | +0.004 (.080) 6/12
+  BE4     +0.066 (.082) 6/12 | +0.039 (.069) 7/12 | +0.135 (.077) 8/12
+  -> all 9 positive but small; BE 1..5 pooled means: -0.01 / +0.03 / +0.08 (9 batches) / +0.08 / -0.02.
+ ghost H-survival BM=2 BE=3: forcedH 462 (base 498, null 510, W x2 393) -> no real change in H survival
+ 5 more batches rel vs base (seeds 1101.. 1501): -0.029 (.066) 6/12 | -0.052 (.052) 5/12 | +0.207 (.048) 11/12 | -0.006 (.065) 7/12 | +0.084 (.097) 7/12
+ POOLED rel (release form BE3) vs hr1, 8 batches x 4 reps x 12 sparse copies: +0.041 % se(copy) .026, wins 7/12
+   per copy: t10 -0.02 t23 -0.02 t10_e1 +.16 t10_e2 .00 t23_e1 -.12 t23_e2 +.14 s10a -.06 s10b +.06 s23a +.14 s23b +.11 gs10a +.06 gs23a +.05
+   per-copy effects do not replicate between the rbs pool and the rel pool (t23_e1 +.40 vs -.12, gs23a +.42 vs +.05) -> mostly noise.
+ BE2 3 batches +0.027 (.049); BE4 3 batches +0.079 (.051).
+
+VERDICT (18 Dec ~03:30)
+- H survival: the boundary rollout does keep H more often (greedy 4-step rollout: forced-H levels 498 -> 382, same as 2x width 393),
+  and at equal width it gains +0.066/+0.070 % dense (null +0.027), +0.43 % sparse (4 copies). But it costs 2.5-4x CPU, while plain
+  width x1.5 gives the same +0.062 dense. Rollout re-scoring is 2-3x less efficient per CPU than width; at equal time it LOSES
+  (BK4 dense -0.103 0/10; sparse -0.52 / -0.30). 2-step exact key (BK1, 1.5x CPU) = null at equal width, -0.04 at equal time.
+- Cheap tie-breaks (risk, in-band lookahead/cost reweight, parent diversity, noise) = null on dense at equal width and time,
+  same as construct's global reweights. The near-tie order at the cut carries no usable information at ~1x cost.
+- Only lead: last-agent diversity in the band on SPARSE (gated spIid): equal width +0.15 vs controls ~+0.03; equal time
+  release form vs hr1 +0.041 % se .026 (8 batches, 7/12 copies), dose response BE1/2/3/4/5 = -0.01/+0.03/+0.04..0.10/+0.08/-0.02.
+  Below the +0.1 bar, sign flips across batches (3 of the last 5 negative), mirror7 t10/t23 -0.02 each, and earlier sparse local wins
+  (deep4 mask) lost on the judge. NOT SHIPPED.
+- Release candidate kept only for reference (not recommended): rel_short.cpp (63,832 B, ren.py + short.py, sparse-only gate;
+  dense/clustered byte-identical to hr1 at pinned width). hr1 stays the clean base.
+Files: patch.py + bandp.py (patches), bd (diag binary), rb/rbs (env release-path, all families / sparse only), rel (release form),
+ gh.py/gh_results.txt (ghost), fw.py/fw_results.txt + fw_batch*.log (equal width), tm.py/tm_results.txt (CPU), ab.py/results.txt (equal time).

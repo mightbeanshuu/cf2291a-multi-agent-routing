@@ -1,0 +1,338 @@
+=== band_d1 reps=3 set=dense secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=4,BK=1
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=4,BK=4
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=3,BE=3
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=2,BE=1
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=1,BE=0.03
+  t01          48.7386 48.6777 48.6584 48.8033 48.7947 48.7506
+  t03          35.6714 35.6648 35.6300 35.6746 35.6728 35.6668
+  t11          47.8679 47.8544 47.8573 47.8596 47.8568 47.8675
+  t15          44.0225 44.0229 44.0116 44.0330 44.0378 44.0465
+  t17          33.4963 33.5427 33.4492 33.4885 33.5070 33.5179
+  f02          43.2697 43.2494 43.2438 43.2828 43.2482 43.3022
+  f05          30.9493 30.9281 30.9200 30.9370 30.9255 30.9357
+  f12          31.3729 31.3390 31.3335 31.3950 31.4044 31.4105
+  f18          31.2597 31.2602 31.1739 31.2182 31.2524 31.2920
+  f25          31.1147 31.0760 31.1121 31.0561 31.0453 31.1275
+  B1 vs B0: mean -0.038 % se(copy) 0.025  min -0.12 max +0.14  wins 3/10
+  B2 vs B0: mean -0.103 % se(copy) 0.026  min -0.27 max -0.01  wins 0/10
+  B3 vs B0: mean -0.013 % se(copy) 0.029  min -0.19 max +0.13  wins 5/10
+  B4 vs B0: mean -0.011 % se(copy) 0.030  min -0.22 max +0.12  wins 5/10
+  B5 vs B0: mean +0.043 % se(copy) 0.016  min -0.04 max +0.12  wins 7/10
+=== band_d2 reps=3 set=dense secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=1,BE=0.03
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=3,BE=3
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=2,BE=1
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=1,BE=0.1
+  t01          48.7583 48.8068 48.7697 48.7856 48.7441
+  t03          35.7123 35.6565 35.6692 35.6543 35.7216
+  t11          47.8717 47.8731 47.8705 47.8450 47.8621
+  t15          44.0149 43.9992 44.0270 44.0702 44.0399
+  t17          33.5228 33.5171 33.5433 33.4907 33.4905
+  f02          43.2613 43.2569 43.2886 43.2232 43.2455
+  f05          30.9516 30.9328 30.9728 30.9543 30.9699
+  f12          31.3809 31.3730 31.3880 31.3844 31.3635
+  f18          31.2655 31.2616 31.2768 31.2496 31.2670
+  f25          31.1622 31.1246 31.0638 31.1147 31.1412
+  B1 vs B0: mean -0.033 % se(copy) 0.022  min -0.16 max +0.10  wins 2/10
+  B2 vs B0: mean -0.014 % se(copy) 0.038  min -0.31 max +0.07  wins 7/10
+  B3 vs B0: mean -0.040 % se(copy) 0.029  min -0.16 max +0.13  wins 4/10
+  B4 vs B0: mean -0.016 % se(copy) 0.016  min -0.10 max +0.06  wins 4/10
+=== band_s1 reps=2 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=4,BK=1
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=4,BK=4
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=3,BE=3
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=2,BE=1
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=1,BE=0.03
+  t10          37.7612 37.7386 37.5324 37.8644 37.8527 37.7745
+  t23          36.5633 36.7011 36.5517 36.5949 36.5947 36.6692
+  t10_e1       36.9837 36.7985 36.8448 36.8885 36.9068 36.7384
+  t10_e2       37.0734 36.7518 36.5858 36.8575 36.5922 36.8771
+  t23_e1       35.6252 35.6506 35.6823 35.7637 35.7921 35.7704
+  t23_e2       35.5345 35.2911 35.5723 35.4980 35.7616 35.4360
+  s10a         36.2416 36.2696 36.2659 36.1274 36.1704 36.3142
+  s10b         35.9445 35.9444 35.8516 35.8735 35.8516 35.9401
+  s23a         34.8607 34.7793 34.8447 34.7907 34.7196 34.8664
+  s23b         34.6468 34.3904 34.3623 34.4566 34.5412 34.6360
+  gs10a_.05    34.8158 34.5537 34.1333 34.6381 34.5656 34.7443
+  gs23a_.05    33.9018 33.8636 33.4902 33.8486 33.8643 33.6352
+  B1 vs B0: mean -0.285 % se(copy) 0.118  min -0.87 max +0.38  wins 4/12
+  B2 vs B0: mean -0.524 % se(copy) 0.195  min -1.96 max +0.16  wins 3/12
+  B3 vs B0: mean -0.176 % se(copy) 0.089  min -0.58 max +0.39  wins 3/12
+  B4 vs B0: mean -0.171 % se(copy) 0.150  min -1.30 max +0.64  wins 4/12
+  B5 vs B0: mean -0.129 % se(copy) 0.108  min -0.79 max +0.41  wins 5/12
+=== band_s2 reps=2 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=4,BK=1
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=4,BK=4
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=3,BE=3
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=2,BE=1
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rb,BM=1,BE=0.03
+  t10          37.7965 37.6296 37.6871 37.7209 37.9133 37.7724
+  t23          36.8080 36.6735 36.5567 36.6817 36.6524 36.6672
+  t10_e1       36.8191 36.9315 36.7893 36.9021 36.9606 36.9554
+  t10_e2       36.7317 36.8241 36.5499 36.6469 36.9364 36.6328
+  t23_e1       35.6363 35.7443 35.4600 35.6665 35.7569 35.8172
+  t23_e2       35.5104 35.6854 35.1597 35.4956 35.3799 35.5190
+  s10a         36.0648 36.2508 36.0987 35.9769 36.2872 36.0865
+  s10b         35.8757 35.8973 35.9082 35.8860 35.8516 35.8715
+  s23a         34.6072 34.8647 34.7132 34.6715 34.8157 34.8220
+  s23b         34.3839 34.5564 34.3279 34.5972 34.6677 34.5356
+  gs10a_.05    34.6719 34.2788 34.1151 34.5292 34.3718 34.7629
+  gs23a_.05    33.5055 33.7281 33.7423 33.7983 33.5574 33.6512
+  B1 vs B0: mean +0.158 % se(copy) 0.159  min -1.13 max +0.74  wins 9/12
+  B2 vs B0: mean -0.300 % se(copy) 0.178  min -1.61 max +0.71  wins 4/12
+  B3 vs B0: mean +0.046 % se(copy) 0.112  min -0.41 max +0.87  wins 6/12
+  B4 vs B0: mean +0.172 % se(copy) 0.146  min -0.87 max +0.83  wins 8/12
+  B5 vs B0: mean +0.167 % se(copy) 0.092  min -0.38 max +0.62  wins 8/12
+=== band_sd200 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=1
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=3
+  t10          37.6797 37.6472 37.6641
+  t23          36.5444 36.6920 36.5821
+  t10_e1       36.8749 36.8245 36.8371
+  t10_e2       36.7621 36.7399 36.7511
+  t23_e1       35.6576 35.5847 35.8696
+  t23_e2       35.4965 35.4549 35.5388
+  s10a         36.0770 36.0863 36.2248
+  s10b         35.9044 35.8937 35.8826
+  s23a         34.8113 34.7835 34.7901
+  s23b         34.5450 34.4497 34.4008
+  gs10a_.05    34.6490 34.4695 34.6789
+  gs23a_.05    33.6841 33.6077 33.7902
+  B1 vs B0: mean -0.108 % se(copy) 0.062  min -0.52 max +0.41  wins 2/12
+  B2 vs B0: mean +0.077 % se(copy) 0.077  min -0.42 max +0.60  wins 6/12
+=== band_sd300 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=1
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=3
+  t10          37.6712 37.6239 37.7094
+  t23          36.6907 36.5931 36.5821
+  t10_e1       36.8730 36.9066 36.9070
+  t10_e2       36.8265 36.6849 36.7855
+  t23_e1       35.7006 35.7359 35.6951
+  t23_e2       35.5279 35.5377 35.5930
+  s10a         36.1758 36.1700 36.1456
+  s10b         35.8690 35.8786 35.8778
+  s23a         34.8018 34.8355 34.8098
+  s23b         34.4596 34.4494 34.4030
+  gs10a_.05    34.4736 34.4454 34.3775
+  gs23a_.05    33.5296 33.7102 33.8572
+  B1 vs B0: mean -0.001 % se(copy) 0.065  min -0.38 max +0.54  wins 6/12
+  B2 vs B0: mean +0.039 % se(copy) 0.096  min -0.30 max +0.98  wins 6/12
+=== band_sd400 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=1
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=3
+  t10          37.7433 37.6935 37.7735
+  t23          36.5858 36.6531 36.5560
+  t10_e1       36.9290 36.8255 36.7578
+  t10_e2       36.8551 36.7096 36.8525
+  t23_e1       35.5169 35.6914 35.7898
+  t23_e2       35.3260 35.5610 35.6089
+  s10a         36.1301 36.3088 36.1443
+  s10b         35.8953 35.9022 35.8566
+  s23a         34.8135 34.8223 34.8468
+  s23b         34.5230 34.4965 34.5519
+  gs10a_.05    34.4591 34.3943 34.5078
+  gs23a_.05    33.6535 33.7000 33.6956
+  B1 vs B0: mean +0.080 % se(copy) 0.095  min -0.39 max +0.67  wins 7/12
+  B2 vs B0: mean +0.124 % se(copy) 0.101  min -0.46 max +0.80  wins 8/12
+=== band_se500 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=3
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=5
+  t10          37.7077 37.6572 37.6681
+  t23          36.7360 36.6446 36.6680
+  t10_e1       36.7135 36.9061 36.9592
+  t10_e2       36.7817 36.7812 36.6600
+  t23_e1       35.6486 35.7322 35.7178
+  t23_e2       35.5263 35.6260 35.4042
+  s10a         36.1094 36.2355 36.0435
+  s10b         35.8630 35.9282 35.8516
+  s23a         34.8604 34.7709 34.7786
+  s23b         34.5287 34.5790 34.5685
+  gs10a_.05    34.5193 34.5354 34.4886
+  gs23a_.05    33.6650 33.7227 33.6326
+  B1 vs B0: mean +0.109 % se(copy) 0.069  min -0.26 max +0.52  wins 9/12
+  B2 vs B0: mean -0.050 % se(copy) 0.080  min -0.34 max +0.67  wins 3/12
+=== band_se600 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=3
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=5
+  t10          37.5794 37.6237 37.5791
+  t23          36.6398 36.6530 36.5188
+  t10_e1       36.7463 36.8325 36.5473
+  t10_e2       36.6097 36.6583 36.5830
+  t23_e1       35.3256 35.5464 35.5352
+  t23_e2       35.3746 35.3540 35.3351
+  s10a         36.1372 36.1152 36.1152
+  s10b         35.8516 35.9242 35.8622
+  s23a         34.6985 34.7364 34.7023
+  s23b         34.4297 34.3339 34.3538
+  gs10a_.05    34.5149 34.4345 34.4799
+  gs23a_.05    33.4782 33.6083 33.6503
+  B1 vs B0: mean +0.103 % se(copy) 0.072  min -0.28 max +0.63  wins 8/12
+  B2 vs B0: mean -0.023 % se(copy) 0.091  min -0.54 max +0.59  wins 5/12
+=== band_se700 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=0
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=3
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=5
+  t10          37.6721 37.6871 37.6475
+  t23          36.6060 36.6289 36.5978
+  t10_e1       36.8746 36.7905 36.7212
+  t10_e2       36.8112 36.8881 36.7670
+  t23_e1       35.6411 35.7179 35.6948
+  t23_e2       35.4764 35.4760 35.4682
+  s10a         36.1556 36.1630 36.0596
+  s10b         35.8520 35.9006 35.9310
+  s23a         34.7458 34.8686 34.8335
+  s23b         34.3192 34.4169 34.5134
+  gs10a_.05    34.3743 34.3653 34.3908
+  gs23a_.05    33.5964 33.7772 33.5008
+  B1 vs B0: mean +0.135 % se(copy) 0.058  min -0.23 max +0.54  wins 10/12
+  B2 vs B0: mean +0.005 % se(copy) 0.078  min -0.42 max +0.57  wins 5/12
+=== band_sc800 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rel
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=2
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=4
+  t10          37.7018 37.7054 37.6884 37.6678
+  t23          36.6335 36.7001 36.6581 36.6041
+  t10_e1       36.8233 36.8069 36.8430 36.7841
+  t10_e2       36.8240 36.6986 36.7368 36.7487
+  t23_e1       35.7003 35.5151 35.5156 35.6785
+  t23_e2       35.4112 35.5833 35.4053 35.5073
+  s10a         36.2656 36.1347 36.1951 36.1043
+  s10b         35.9068 35.9218 35.8589 36.0380
+  s23a         34.7938 34.7837 34.8224 34.8324
+  s23b         34.4844 34.5542 34.5527 34.5683
+  gs10a_.05    34.3797 34.4556 34.5946 34.5850
+  gs23a_.05    33.5846 33.6514 33.7223 33.6452
+  B1 vs B0: mean +0.005 % se(copy) 0.083  min -0.52 max +0.49  wins 7/12
+  B2 vs B0: mean +0.026 % se(copy) 0.086  min -0.52 max +0.63  wins 6/12
+  B3 vs B0: mean +0.066 % se(copy) 0.082  min -0.44 max +0.60  wins 6/12
+=== band_sc900 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rel
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=2
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=4
+  t10          37.6369 37.6844 37.5918 37.7044
+  t23          36.6846 36.6635 36.4975 36.5817
+  t10_e1       36.8340 36.8674 36.9115 36.8663
+  t10_e2       36.8108 36.7496 36.8211 36.6948
+  t23_e1       35.7977 35.5933 35.6567 35.6938
+  t23_e2       35.3091 35.4500 35.5514 35.3510
+  s10a         36.0178 36.0547 36.1358 36.1207
+  s10b         35.8516 35.8516 35.8912 35.9748
+  s23a         34.7841 34.8095 34.7687 34.7770
+  s23b         34.3817 34.3174 34.3308 34.4621
+  gs10a_.05    34.3278 34.5053 34.5393 34.4081
+  gs23a_.05    33.7028 33.6845 33.6567 33.6636
+  B1 vs B0: mean +0.024 % se(copy) 0.081  min -0.57 max +0.52  wins 6/12
+  B2 vs B0: mean +0.053 % se(copy) 0.105  min -0.51 max +0.69  wins 6/12
+  B3 vs B0: mean +0.039 % se(copy) 0.069  min -0.31 max +0.34  wins 7/12
+=== band_sc1000 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rel
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=2
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rbs,BM=2,BE=4
+  t10          37.7518 37.6121 37.5876 37.6087
+  t23          36.5959 36.4768 36.5643 36.5682
+  t10_e1       36.6679 36.8645 36.8004 36.8538
+  t10_e2       36.6933 36.7087 36.7739 36.6903
+  t23_e1       35.6364 35.7053 35.6658 35.6756
+  t23_e2       35.4025 35.4751 35.3102 35.4925
+  s10a         36.0700 36.1846 36.1138 36.0782
+  s10b         35.8599 35.9053 35.8563 35.8717
+  s23a         34.6201 34.7195 34.7315 34.7974
+  s23b         34.3748 34.5478 34.4782 34.5269
+  gs10a_.05    34.4849 34.5154 34.3585 34.4734
+  gs23a_.05    33.6564 33.5407 33.5844 33.7304
+  B1 vs B0: mean +0.106 % se(copy) 0.090  min -0.37 max +0.54  wins 9/12
+  B2 vs B0: mean +0.004 % se(copy) 0.080  min -0.43 max +0.36  wins 6/12
+  B3 vs B0: mean +0.135 % se(copy) 0.077  min -0.38 max +0.51  wins 8/12
+=== band_sx1100 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rel
+  t10          37.6669 37.7529
+  t23          36.6888 36.6940
+  t10_e1       37.0078 37.0088
+  t10_e2       36.7950 36.8754
+  t23_e1       35.6735 35.5939
+  t23_e2       35.5306 35.5287
+  s10a         36.2990 36.1540
+  s10b         35.9085 35.8956
+  s23a         34.8061 34.8461
+  s23b         34.4948 34.4639
+  gs10a_.05    34.7183 34.5661
+  gs23a_.05    33.5882 33.6751
+  B1 vs B0: mean -0.029 % se(copy) 0.066  min -0.44 max +0.26  wins 6/12
+=== band_sx1200 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rel
+  t10          37.6761 37.7064
+  t23          36.6670 36.6482
+  t10_e1       36.7439 36.8487
+  t10_e2       36.9219 36.9230
+  t23_e1       35.7655 35.7030
+  t23_e2       35.5267 35.5042
+  s10a         36.1542 36.1961
+  s10b         35.9037 35.9036
+  s23a         34.8159 34.8005
+  s23b         34.5616 34.5263
+  gs10a_.05    34.5920 34.4915
+  gs23a_.05    33.7819 33.6509
+  B1 vs B0: mean -0.052 % se(copy) 0.052  min -0.39 max +0.29  wins 5/12
+=== band_sx1300 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rel
+  t10          37.7150 37.6602
+  t23          36.5805 36.6446
+  t10_e1       36.8023 36.9456
+  t10_e2       36.7742 36.8879
+  t23_e1       35.5045 35.6719
+  t23_e2       35.4677 35.4815
+  s10a         36.0790 36.1443
+  s10b         35.8700 35.9357
+  s23a         34.6537 34.7678
+  s23b         34.4347 34.5294
+  gs10a_.05    34.4117 34.4497
+  gs23a_.05    33.6205 33.6719
+  B1 vs B0: mean +0.207 % se(copy) 0.048  min -0.14 max +0.47  wins 11/12
+=== band_sx1400 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rel
+  t10          37.7271 37.7106
+  t23          36.6786 36.6218
+  t10_e1       36.8706 36.7793
+  t10_e2       36.7563 36.7965
+  t23_e1       35.7383 35.7515
+  t23_e2       35.5023 35.5698
+  s10a         36.2103 36.2254
+  s10b         35.8938 35.9208
+  s23a         34.8309 34.8603
+  s23b         34.5675 34.4861
+  gs10a_.05    34.5449 34.4093
+  gs23a_.05    33.5970 33.7498
+  B1 vs B0: mean -0.006 % se(copy) 0.065  min -0.39 max +0.46  wins 7/12
+=== band_sx1500 reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/band/rel
+  t10          37.7468 37.7201
+  t23          36.6375 36.6566
+  t10_e1       36.7456 36.8509
+  t10_e2       36.9391 36.8703
+  t23_e1       35.7593 35.6934
+  t23_e2       35.5581 35.5254
+  s10a         36.2287 36.0424
+  s10b         35.8832 35.9029
+  s23a         34.7925 34.9014
+  s23b         34.4067 34.5888
+  gs10a_.05    34.4412 34.6823
+  gs23a_.05    33.6149 33.6498
+  B1 vs B0: mean +0.084 % se(copy) 0.097  min -0.51 max +0.70  wins 7/12

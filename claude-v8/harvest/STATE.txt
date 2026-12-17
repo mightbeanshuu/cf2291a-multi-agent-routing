@@ -102,3 +102,4 @@ e22 909.884 no new best
 20:39 e24 402595951
 e23 909.978 no new best
 20:49 e25 402596985
+e24 910.020 NEW BEST #9 29.408711 (bank 740.218); e25 909.886. 20:59 T18 402598109 (table of all banked bests on m7g)

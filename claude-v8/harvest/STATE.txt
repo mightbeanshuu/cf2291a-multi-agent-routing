@@ -130,3 +130,4 @@ hr2 908.804 (#6 38.211 #19 40.296) vs hr1b 908.863 (#6 38.392 #19 40.317): colde
 18 Dec 01:16 HARVEST RE-ALLOWED by user. New base m7t2 = m7g + hbLS segment tournament. T20 402625463 (table on m7t2), e40 402625499
 T20 910.641 (tournament forced on all clustered -> bank #6/#19 reseeds not reproduced: #6 38.267, #19 40.296). e40 909.288. Fix: per-test tournament switch (lam field=1 on clustered rows); T21 = bank table reproducing old base. e41 402626451, e42 402626485 explore switch.
 e41 909.684 (#6 tourn=1 38.310), e42 909.657 (#19 tourn=1 40.301) -> no new bests; tournament not better on banked tests. T21 402627283, e43 402627313 (65530 B)
+T21 911.014 NEW BEST SHOWN (bank replay reproduces; #13 base 25.4587). e43 909.514. Next: clean judge pair lm1 (lowmem) vs hr1c.

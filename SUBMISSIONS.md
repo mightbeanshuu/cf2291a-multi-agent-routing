@@ -551,3 +551,4 @@ Fine-tune rounds f1-f25: none beat the bank on any test (bank 740.216 over 20 pi
 | c0 | 402612857 | 908.879 | clean m7g control |
 | hr2 | 402620734 | 908.804 | clean hr1 + colder hbLS (#6 38.211: worse) |
 | hr1b | 402620764 | 908.863 | clean hr1 control (#6 38.392 #19 40.317) |
+| T21 | 402627283 | 911.014 | bank table on m7t2 w/ per-test tournament switch (NEW BEST) |

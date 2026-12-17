@@ -43,3 +43,24 @@ each completed twice by a 2x-time release beam on the suffix instance, cmpl/bigc
 - corr(beam key, completion) +0.12 (first try without FSPAR: -0.06); holes +0.10, front lag +0.22, exact assignment
   value of the remainder (ap.cpp, D 100) +0.23, D 200 -0.04. Best completion = the real answer's ancestor (key rank 26).
 - => inside the sparse beam the key barely ranks mid-depth states; no cheap feature fixes it (SE of corr ~0.13 with 55 states).
+
+## 5. Lead from experiments/codex-913: endpoint corrections in the future-link estimate (mode 7, mode 4)
+Before making it cheap, checked whether the FIXED-WIDTH quality gain is real on more copies. Probe = their continuation_probe.cpp
+(ep/cprobe, CONT_MODE, CONT_WEIGHT=1), reference orders = release 1.85 s answers (ep/ref), 12 sparse copies (mirror7 t10 t23,
+ms7e t10_e1 t10_e2 t23_e1 t23_e2, lp16 s10a s10b s23a s23b, sp2 gs10a gs23a), deterministic at fixed width; ep/run.sh, ep/summ.py,
+raw ep/res.txt. % vs mode 0 at the same width, se over copies:
+| arm | W 1500 | W 3000 | W 6000 | pooled (36) | CPU vs mode 0 |
+|---|---|---|---|---|---|
+| mode 7 (corrected) | -0.190 (se .193, 4/12) | +0.029 (.126, 7/12) | +0.105 (.151, 7/12) | ~ -0.02 | x6.1-6.3 |
+| mode 4 (free sink) | -0.131 (.229, 4/12) | +0.240 (.158, 8/12) | +0.052 (.088, 8/12) | ~ +0.05 | x4.1-4.4 |
+Per-copy swings are +-0.5-1.6 % (fixed-width chaos), so their 4-copy +0.17 % was noise. At fixed width neither correction
+beats the base by the +0.1 % bar, so no cheap (cached / two-stage) version can win at equal time: its ceiling is the fixed-width
+gain (~0) minus any remaining overhead. Not implemented further. DEAD.
+
+## Verdict (17 Dec)
+No variant wins on sparse, clustered or planted. Measured: reversed instance -0.57 % (sparse, 6 copies x 3 seeds); union-graph
+merge = best parent exactly; endpoint corrections (mode 7 / mode 4) ~0 at fixed width on 12 sparse copies x 3 widths at 4-6x CPU;
+hbLS scan rewrites (sequential Gumbel, closed-form cost, CSR, edge bitmask) exact but only 1.03-1.11x faster. The sparse beam key
+barely ranks mid-depth states (corr .12 with completions) and no cheap feature (holes, front lag, assignment value) fixes it.
+Planted (#9/#22) behaves like dense with narrow windows; its +0.3 % at 30x is beam width, which is deep1's lever. Nothing to merge.
+Optional exact speedups kept in d.cpp (HBF=1 HBE=1): bit-identical hbLS answers, worth ~+0.02 % on edge-rich clustered tests.

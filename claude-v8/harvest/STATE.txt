@@ -70,3 +70,4 @@ f41 402360395 / f42 402360442: CE compile timeout (judge queue). Session paused 
 f43 402569257, f44 402569294 (17 Dec 16:31; 15 Dec 22:26 sub 402361362 CE = other session?)
 17 Dec 16:38 402569960 = OTHER SESSION probeX_exact_small (390.691, 6 KB diagnostic). e1 402570412 (16:42) compiled. e2 refused (2/600s; slot shared with other session)
 e2 402571707 (16:54)
+BUG: e1/e2 built with crashed rnd5 (K=18 > population) -> base widths + release knobs on all pinned tests (pure base exploration). nxt6.sh fixed to rnd4 draws around banked bests (set -e, empty check); e3-e6 rebuilt correctly.

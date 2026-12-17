@@ -58,6 +58,21 @@ if(gRDBG)fprintf(stderr,"ROLL k %d W %d M %d w %d best %.6f  %.4f s\n",k+1,W,gRM
 pilot=[(G0,G0+GP),
 ('cur.swap(nxt);}if(steer){','cur.swap(nxt);'+HOOK+'}if(steer){'),
 # per-call rollout incumbent
-('vector<int>hp((size_t) n*W);vector<short>ha((size_t) n*W);','vector<int>hp((size_t) n*W);vector<short>ha((size_t) n*W);double gRV=-1e300;vector<int>gRP;if(gRCK.empty()&&getenv("RCK")){char*s=getenv("RCK");while(*s){gRCK.push_back((int)(atof(s)*n));while(*s&&*s!=\',\')s++;if(*s)s++;}}'),
+('vector<int>hp((size_t) n*W);vector<short>ha((size_t) n*W);','vector<int>hp((size_t) n*W);vector<short>ha((size_t) n*W);double gRV=-1e300;vector<int>gRP;if(gRCK.empty()&&getenv("RCK")){char*s=getenv("RCK");while(*s){gRCK.push_back((int)(atof(s)*n));while(*s&&*s!=44)s++;if(*s)s++;}}'),
 ('if(bi<0)return{};vector<int>order(n);','if(gRV>bo&&(int)gRP.size()==n){if(gRDBG)fprintf(stderr,"ROLLWIN %.6f > %.6f\\n",gRV,bo);vector<int>order(n);for(int k=0;k<n;k++)order[k]=sm[gRP[k]];return order;}if(bi<0)return{};vector<int>order(n);'),
 ]
+
+# ---- featdump: at depth RCK (first value) in calls with W>=RMINW: features of every state + width-RW rollout of a random sample
+FHOOK=r'''if(W>=gRMINW&&count(gRCK.begin(),gRCK.end(),k+1)&&getenv("DUMP_F")){'''+MROLL+r'''
+FILE*df=fopen(getenv("DUMP_F"),"a");const int SAMP=getenv("RSAMP")?atoi(getenv("RSAMP")):300;uint64_t rs=12345;
+for(int i=0;i<(int)cur.size();i++){const St&c=cur[i];double D[2]={0,0};if(inc)fbFull(X,c.pl,c.minRank,RL.data(),D);int holes=0,lag=0,mx=0;for(int t=0;t<n;t++)if((c.pl[t>>6]>>(t&63))&1)mx=t;for(int t=0;t<mx;t++)if(!((c.pl[t>>6]>>(t&63))&1)){holes++;lag+=mx-t;}
+rs^=rs<<13;rs^=rs>>7;rs^=rs<<17;const bool sm_=(rs%cur.size())<(uint64_t)SAMP;const double r=sm_?mroll(i,gRW,nullptr):-2e300;
+fprintf(df,"%d %d %.8f %.8f %.8f %.8f %.8f %d %d %d %d %d %.8f\n",k+1,i,c.val,invB*(double)c.cost,(double)c.cost/(double)I.B,fbHT*D[0],fbHT*D[1],(int)c.minRank,(int)c.last,mx,holes,lag,r);}
+fclose(df);}
+'''
+featdump=[(G0,G0+GP),('cur.swap(nxt);}if(steer){','cur.swap(nxt);'+FHOOK+'}if(steer){'),
+('vector<int>hp((size_t) n*W);vector<short>ha((size_t) n*W);','vector<int>hp((size_t) n*W);vector<short>ha((size_t) n*W);if(gRCK.empty()&&getenv("RCK")){char*s=getenv("RCK");while(*s){gRCK.push_back((int)(atof(s)*n));while(*s&&*s!=44)s++;if(*s)s++;}}')]
+
+# ---- split lookahead weights: incoming-link lookahead x HA, outgoing x HB (key = val - cost/B + fbHT*(HA*Hin + HB*Hout))
+hsplit=[(G0,G0+'static double gHA=getenv("HA")?atof(getenv("HA")):1,gHB=getenv("HB")?atof(getenv("HB")):1;'),
+('bool anyPred=false;','if(useH&&(gHA!=1||gHB!=1)){for(auto&x:hV)x*=(float)gHA;for(auto&x:hOV)x*=(float)gHB;for(auto&x:hOF)x*=(float)gHB;}bool anyPred=false;')]

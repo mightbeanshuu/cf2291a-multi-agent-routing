@@ -87,3 +87,4 @@ dW1 402580509 / dW2 402580569 CE compile timeout; e14 909.815
 18:28 dW1a 402581712 (dW1 body, renamed comment; retry after CE)
 dW1a 402581712 CE (3rd dfin CE). 18:40 dW2a 402583055 (dW2 body renamed)
 18:41 dW1c 402583134 (dW1 body renamed)
+dW2a 402583055 / dW1c 402583134 CE (dfin 0/5). Custom invocation = HTTP 403 (disabled). mingw-w64 GCC13 on VM: T17 31.7/33.1 s, dW1 32.0/32.1 -> no difference. 18:57 control pair: dW1d 402584799 + e15 (T17-family) 402584845.

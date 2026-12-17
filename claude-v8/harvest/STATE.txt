@@ -91,3 +91,4 @@ dW2a 402583055 / dW1c 402583134 CE (dfin 0/5). Custom invocation = HTTP 403 (dis
 19:13 dE1 402586676 / dE2 402586729 = dfin W1/W2 on m7e base (compile fix: 1 fastBeam instantiation instead of 4 + no windows.h; mingw compile 33->18 s). Control pair at 18:57 (dW1d + e15 T17-family) BOTH CE -> judge times out on all 65 KB builds; fix applies to all. m7f_unshort.cpp = T17 base + same fix.
 dE1 909.583, dE2 907.677 (both compiled after fix). vs T17 402151828: dfin worse on nearly all gated tests; tests 4/14/21 identical in dE1&dE2 but != T17 fixed values -> dfin gate or cfix changed them. 19:24 fT17 402587926 = T17 table + cfix only (identity check).
 fT17 910.816 = T17 identical except late #4 -> cfix safe. dfin dead. mk.py default base -> m7f (compile fix).
+e16 402589409 / e17 402589445 CE (m7f base; judge surge: 400 subs/23 min, 147 queued, 53 CE). 19:49 sS1 402590588, 19:50 sS2 402590620 (sparse-only mask on m7s).

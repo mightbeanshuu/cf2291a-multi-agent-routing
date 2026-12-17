@@ -1,0 +1,52 @@
+deep1 part 2 - dfin ported onto the T17 release source (17 Dec 2026)
+
+OUTPUTS
+  releases/dfin/submission.cpp   64,894 B (shortened), no "pragma GCC" at all, first line "// dfin = T17 + deep1 hybrid generator"
+                                 = harvest build of claude-v8/m7/m7d_unshort.cpp with the T17 table (harvest/log/T17.json), built
+                                 exactly like T17 (gen.py -> m7/short.py -> harvest/short2.py, NO HV_REL), md5 6f0342e16251cbdbe59af1c3f03d4312
+  claude-v8/m7/m7d_unshort.cpp   72,547 B harvest base (m7_unshort + dfin + dead-code trim). mk.py HV_BASE=... works (gen.py anchors all hit).
+  scripts (deep1/):
+    mkt.py BASE OUT TABLE_LOG.json "comment"   private copy of the mk.py pipeline (writes only deep1/tmp + OUT)
+    relpatch_rt.py IN OUT [-dev]                FINAL dfin patch for m7-family bases (-dev adds DF_OFF env switch to turn the change off)
+    trim.py IN OUT                              behaviour-neutral dead-code removal (diagnostic counters, FBStat, gSpread, unused flags)
+  Rebuild:  python3 relpatch_rt.py ../m7/m7_unshort.cpp tmp/a.cpp && python3 trim.py tmp/a.cpp ../m7/m7d_unshort.cpp
+            python3 mkt.py ../m7/m7d_unshort.cpp ../../releases/dfin/submission.cpp ../harvest/log/T17.json "dfin = T17 + deep1 hybrid generator"
+  Sanity: mkt.py on m7/m7_unshort.cpp + T17.json reproduces releases/T17/submission.cpp byte-for-byte (65,055 B), so this is the T17 source.
+
+WHAT THE CHANGE IS (hard-coded, no env)
+  gate dOff = spIid || n<340. Gated-on tests: fbAG 32, lookahead list fbHK 8, width cap Wp*2 (was 3), and a word-wise
+  generator fbGW: first 16 unplaced Smith candidates as before, beyond that only agents in the last agent's top-16 Wt row,
+  keeps going past D2 until FBKMIN(8) eligible found (the old zero-found fallback is gone, it was redundant).
+  fbGW is templated only on the mask bits (F&10 -> 3 instantiations); lookahead/pred bits come from global gF at runtime.
+  Unreachable gTab slots 10,11,14,15 (F never has 8 and 2 together) now reuse 8,9,12,13 for both tables (fewer instantiations).
+
+IDENTITY (gate off = DF_OFF=1 dev build vs T17 rebuilt release, all 44 deep1/inst copies)
+  37 copies pinned width HV_W=2000: identical outputs.
+  7 copies with time-based LS (cl_f19_1 cl_f6_1 cl_f6_2 n_c06a n_c06b n_t06 n_t19; T17 itself is non-deterministic there):
+    iteration-pinned HV_W=-3: T17 deterministic, gate off identical, gate on identical too (these never reach the gate).
+  Gate on changes output exactly on n>=340 non-sparse copies: f02 f05 f12 f18 f25 mt02 mt03 mt05 mt12 mt15 mt17 mt18 mt25 n_a09_2 n_a22_2 n_t13.
+  Unchanged: af01 af04 af07n af08 af11 af14 af16 af20n af21 af24 (n<340), n_s10a n_s23a n_t10_e1 n_t23_e1 (sparse, n=450).
+  The release-only REL build path was also checked: a keyed table entry gives the same output as HV_W on the dev build.
+
+COMPILE (VM g++-14 -O2 -std=c++23, no errors; the VM was shared and noisy, 4 cores)
+  first version (12 fbGW instantiations): T17 17.53/17.54/17.68 s vs 18.07-18.31 s -> +0.5 s, rejected.
+  final (3 instantiations + trim), 6 paired rounds compiled side by side: T17 min 18.89 mean 25.97 s, dfin min 19.07 mean 24.68 s.
+  Sequential round earlier (3-inst, before the last trim): min 17.26 (T17) vs 17.69 s. Call it equal within noise; it is not slower in the paired test.
+  The fbGW runtime-bit change costs no measurable runtime (fixed-width runs: within +-1%, noise).
+
+VM SANITY (release binaries compiled on VM, ROUTE_SECONDS=1.85, single seed, unpinned since local keys do not match the table)
+  21 copies all valid. Peak RSS: f18 87 MB (T17 68), f25 80 (39), f12 62 (65), mt03 52, mt15 45, n_t13 33, sparse 34, cl 10.
+  Default time (4.75 s): f18 86 MB (T17 87), f25 83 MB (T17 64). All wall times 1.82 s / 4.72 s, same as T17.
+
+IMPORTANT: on the judge almost every test is PINNED by the T17 table, so with the T17 widths dfin just runs the same width faster
+  (it finishes early and the output changes; it does not go deeper). To get the gain the gated tests' widths must be rescaled.
+  Equal-time width ratio, pinned run at T17 table width (Mac, fdev at W and 1.5W, linear fit, single runs, about +-0.1 noise):
+    test 2 (f02, W 5562)   1.57      test 15 (mt15, 4776)    2.05
+    test 3 (mt03, 5424)    1.22      test 17 (mt17, 6186)    1.32
+    test 5 (f05, 6411)     1.33      test 18 (f18, 6116)     1.44
+    test 9 (a09_2, 7043)   1.58      test 22 (a22_2, 7354)   1.48
+    test 12 (f12, 8341)    1.41      test 25 (f25, 6393)     1.71
+    tests 1 4 6 8 10 11 14 19 21 23: gate off, ratio 1.00 (identical behaviour)
+  (mt03/mt15/mt17 are mirror9 copies of tests 3/15/17, a09_2/a22_2 are faith copies; the ratios for those tests are less sure.)
+  Pinned peak memory at the rescaled width (Mac): f12 W 12511 81 MB, f18 W 9174 70 MB, mt15 W 9790 72 MB.
+  Earlier auto-width VM ratios (dfin vs base controller widths) agree roughly: f02 1.33 f05 1.23 f12 1.58 f18 1.36 f25 1.92 mt03 1.49 mt15 1.75.

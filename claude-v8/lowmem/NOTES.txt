@@ -25,3 +25,74 @@ FIXW=6000 base (pinned width, beam phase only), phase seconds [full+auction, gen
 Per-state bytes (base): St 168 B (x2 buffers cur/nxt) + lookahead row 2n B (~870 B at n=436) + 16 B sums + path 6 B/level (hp int + ha short, n*W preallocated).
 Per-proposal bytes (base): pm float 4 + props U4 4 + pr int64 8 = 16 B written, + 4 B read and 4 B sB index written in selection = 24 B traffic.
   t15: 232M proposals x 24 B = 5.6 GB of proposal traffic in 1.39 s; proposals are ~10x the state bytes per level.
+
+STEP 2 REDESIGN (mk.py groups applied to base.cpp; all keep beam decisions identical):
+  P  path tree: hp/ha (int+short per state per level, n*W preallocated + zero-filled) -> parent-pointer pool of U4 (parent<<9|t),
+     one node per created child, compacted every 32 levels (mark live ancestors of cur, remap). St gets int nd (fits the old 4 B padding: St stays 168 B).
+  B  buffers sized by use, not by W (=3x planned width in normal mode): lookahead slots allocated lazily (reserve 2W*n untouched, resize per new slot),
+     proposal arrays reserved (untouched) and grown on demand, hash table grown to 1<<hl with call-unique stamps, all big buffers static (reused across
+     fastBeam calls -> page faults once). cur/nxt static + reserve(W).
+  U  proposal regret stored as uint32 (8 -> 4 B); value >= 2^32-1 stored as sentinel and recomputed exactly from the parent's placed set (fbRg).
+     (B is 1e11..1e13 on all copies, so a plain 32-bit field cannot hold every regret; selected children rarely overflow.)
+  S  selection filter writes indices into a 4096-entry stack block (L1) instead of a P-sized index stream (sB, 4 B/proposal).
+  Tried and dropped: R (no stored regret at all, recompute for every child: child phase +28 %, ~40 ns/child), F (branchy filter: select +25 %),
+     static selection vectors (sel/uniq/samp static -> +6 % select because pointers get reloaded after every push_back).
+  Two-pass child creation to cut slots: no gain -- the parent slot moves to its last child, so slots already peak at |nxt| (= max width reached).
+FIXW=6000 per-phase timing, 2 reps each, all hashes identical:
+  copy   base MB/s        PB MB/s          PBUS MB/s
+  t15    57.3 / 1.391     42.5 / 1.410     37.0 / 1.420
+  t03    54.3 / 1.307     35.2 / 1.316     31.7 / 1.322
+  s10a   65.8 / 2.053     49.5 / 2.090     40.8 / 2.115
+  t21    35.3 / 0.685     21.8 / 0.687     20.8 / 0.687
+IDENTITY (idcheck.py, all 75 local copies: mirror9 t01-25, ms7e, lp16, faith a09/a22, sp2; 67 run the beam, 8 clustered/small do not):
+  FIXW=1500: 75/75 identical, 170 beam hashes compared.  FIXW=6000 (PBUS with GC period 32): 75/75 identical, 170 beam hashes.
+  Summed beam time with 3 parallel jobs: 1500: 31.98 -> 32.90 s (+2.9 %); 6000: 119.96 -> 125.11 s (+4.3 %)  <- lowmem slower locally.
+SIZE: PBUS shortened = 66,311 B (base 65,418 via short.py) -> over the limit. ren.py = behaviour-neutral rename of 50 long main()/beam
+  locals (unconstrained, proposalIndex, proposals, neighbors, prefixO/P, remember, nodeHash, ...) to unused 3-char names Zaa.. (refuses member
+  names and colliding names): -2,182 B. lowmem_release.cpp = 64,246 B; preprocessed token stream == lowmem_unshort.cpp (875,946 tokens); compiles; no pragma.
+  Alternative cuts if ever needed: dead FBMODE==0 branch in take(), dead `if(D1<D2||K>0)return{};`, unused FBStat plumbing (~250 B).
+xF reservation reduced 2W*n -> (W+1)*n (slots in use never exceed |uniq| <= W): commit only, touched memory unchanged.
+A/B running: ab.py copy (lowmem/ab.py, log lowmem/ab_results.txt), dense 12 reps, sparse 6 reps, SECS=1.85, NJ=3, arms base / PB / PBUS.
+
+STEP 3 RESULTS so far
+A/B (equal time, Mac, ab.py copy, SECS=1.85, NJ=3) of rel_PB / rel_PBUS (static proposal arrays) vs rel_base:
+  dense 12 reps: PB +0.006 % se .010 (2/4 wins); PBUS +0.002 % se .004 (2/4)
+  sparse 6 reps: PB -0.008 % se .052 (4/12);   PBUS -0.020 % se .045 (6/12)   -> neutral within noise.
+Regret fallback (u32 overflow -> exact recompute): s10a 318k of 2.81M children (11 %), t15 20k of 2.66M (0.7 %).
+Pool compaction cost measured directly: 5-6 ms per run at FIXW 6000 (0.3 %).
+Static proposal arrays cost ~3-4 % of sparse generator time -> final build allocates props/pm/pr per call (reserve W*min(n,D2+8), untouched until used).
+FINAL build = PBUS with per-call proposal arrays (mk.py PBUS -> v_PBUS.cpp -> ren.py -> lowmem_unshort.cpp -> short.py -> lowmem_release.cpp, 64,241 B).
+  identity: 75/75 copies identical at FIXW 1500 and 6000 (170 beam hashes each); release token stream == lowmem_unshort.cpp.
+Equal width FIXW=6000, sequential interleaved, median of 3 (machine loaded by other agents, times ~1.7x the quiet ones):
+  copy   base MB -> lowmem MB   speed-up
+  s10a    65.9 -> 38.4   x0.971     t01  44.7 -> 26.7  x0.989    t03 54.3 -> 28.4 x1.005    t11 41.2 -> 26.0 x0.991
+  t15     57.3 -> 33.9   x0.994     t17  51.3 -> 29.7  x0.987    t21 35.3 -> 17.1 x1.006    t10_e1 69.3 -> 41.7 x0.963
+  geo-mean x0.988 (dense ~x0.995, sparse ~x0.967)
+With 2 memory-bandwidth hogs running (256 MB memcpy loops), FIXW 6000, median of 3: t03 x1.015, t15 x1.007, s10a x0.978
+  -- lowmem gains ~1.5-3 % relative to the quiet machine, but all phases slow ~1.7x evenly (likely E-core scheduling), so this is weak evidence.
+
+FINAL A/B (release binary bin/lowmem_release vs bin/rel_base, ab.py copy, SECS=1.85, NJ=3, machine loaded by other agents' construct/dk jobs):
+  dense  12 reps: mean +0.016 % se(copy) .003, wins 4/4 (t01 +.008 t03 +.015 t11 +.021 t15 +.020 %)
+  sparse  8 reps: mean -0.050 % se(copy) .059, wins 3/12 (min -0.44 s10a, max +0.36 gs10a) -> noise, slightly negative (sparse beam ~3 % slower at equal width)
+Normal mode at 1.85 s, peak MB (2 interleaved reps, machine loaded so widths are 2-3x below the quiet step-1 values and drift with load):
+  copy     base MB     lowmem MB    base avgW     lowmem avgW
+  t01      66.1/66.3   28.8/36.4    3924/4287     4478/5024
+  t03      56.3/60.0   29.7/34.3    2241/2425     2317/3730
+  t11      58.5/61.8   35.6/45.3    6128/6325     6029/10338
+  t15      57.8/60.1   33.7/38.2    2125/2374     2054/3750
+  t17      69.0/69.1   29.7/36.8    2713/2725     3142/4942
+  t21      59.9/64.3   23.6/25.9    4896/4781     5288/7602
+  s10a     39.7/39.8   25.7/31.8    1205/1369     1421/2298
+  t10_e1   39.6/40.7   26.0/27.1    1342/1263     1449/1363
+  (quiet machine, step 1: base 64-99 MB at avg widths 4.5k-12k; PB-only build 40-65 MB at the same widths.)
+BYTES PER STATE (per level):  base -> lowmem
+  St 168 B (x2 cur/nxt) -> 168 B (node id sits in the old padding)
+  path 6 B, preallocated n*W and zero-filled -> 4 B, only live nodes kept (compaction every 32 levels)
+  lookahead row 2n B + 16 B, 2W slots preallocated+zeroed -> same row, slots created on demand (<= max width reached)
+  proposals 16 B each (+4 B index write +4 B read in select), ~73-99 per state = ~1.6-2.4 KB -> 12 B each (+4 B read), index block in L1
+  per-state traffic at t15 (87 props/state, n=422): ~2.7 KB -> ~2.0 KB (-27 %); proposals are still 70 % of it.
+RELEASE: lowmem/lowmem_release.cpp, 64,241 B (<= 65,535), from lowmem_unshort.cpp (token-identical), no #pragma.
+VERDICT: memory -40..-52 % at pinned width (e.g. t15 57.3 -> 33.9 MB, s10a 65.9 -> 38.4 MB) and ~-45 % in normal mode, beam byte-identical,
+  but the Mac sees no speed gain (dense x0.99-1.00, sparse x0.96-0.97 at equal width; equal-time A/B dense +0.016 %, sparse -0.05 %, both ~noise).
+  The leaders' 3-20 MB cannot be reached while keeping identical decisions: the per-state lookahead row (2n B) and ~90 stored proposals per
+  state are inherent to this beam; going lower needs a different (non-identical) proposal/selection scheme.

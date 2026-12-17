@@ -1,0 +1,8 @@
+=== lmFD reps=12 set=dense secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/lowmem/bin/rel_base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/lowmem/bin/lowmem_release
+  t01          48.7831 48.7871
+  t03          35.7057 35.7111
+  t11          47.8645 47.8746
+  t15          44.0308 44.0396
+  B1 vs B0: mean +0.016 % se(copy) 0.003  min +0.01 max +0.02  wins 4/4

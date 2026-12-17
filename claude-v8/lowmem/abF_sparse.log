@@ -1,0 +1,16 @@
+=== lmFS reps=8 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/lowmem/bin/rel_base
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/lowmem/bin/lowmem_release
+  t10          37.6947 37.6618
+  t23          36.6554 36.6423
+  t10_e1       36.8842 36.8510
+  t10_e2       36.8426 36.8081
+  t23_e1       35.7108 35.7006
+  t23_e2       35.5481 35.5334
+  s10a         36.2290 36.0695
+  s10b         35.8921 35.8813
+  s23a         34.8409 34.8583
+  s23b         34.5826 34.4677
+  gs10a_.05    34.5856 34.7078
+  gs23a_.05    33.6905 33.7417
+  B1 vs B0: mean -0.050 % se(copy) 0.059  min -0.44 max +0.36  wins 3/12

@@ -104,3 +104,4 @@ e23 909.978 no new best
 20:49 e25 402596985
 e24 910.020 NEW BEST #9 29.408711 (bank 740.218); e25 909.886. 20:59 T18 402598109 (table of all banked bests on m7g)
 T18 910.902 (all banked values reproduced except late #2 43.7295; clean would be ~911.0035 < shown 911.005)
+21:09 e26 402599186, 21:10 e27 402599227

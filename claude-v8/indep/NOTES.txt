@@ -1,0 +1,91 @@
+INDEP solver notes (claude-v8/indep), started 17 Dec 22:50
+=====================================================
+Caveat: while grepping champion for env-var names, grep printed part of the minified
+champion source (saw it has a beam "fastBeam" and an SA "hbLS" with block rotations).
+Did not read further. FINDINGS.md not read before own numbers.
+
+Structure analysis (stats.py):
+- Cost = const + sum_{i before j} O_i*pin_j  -> linear-ordering term with rank-1 structure;
+  Smith order (O/pin asc) is unconstrained optimum. cmin/B 0.59..0.99, cmax/B 1.3..2.8.
+- G term: ATSP path. log(Q+G) linearised: lambda = 1/(Q+G).
+- Dense: S~U[0,100], rowmax ~99.7. t10/t23: Q~0, sparse S (mean 7). t06/t19 + clustered: S symmetric-ish (corr .64).
+- t13: S and R correlated .95.
+- Back-of-envelope: per-pair inversion cost ~1e-5, gain unit ~1.5e-5 per S point -> agents drift
+  tens of positions from Smith rank.
+
+Design:
+1. Feasible start: list scheduling by Smith key with EDF feasibility check.
+2. SA on permutation; move = swap two adjacent blocks [a,b)[b,c) (covers or-opt both directions
+   and or-3opt). Exact O(1) delta via prefix sums of O and pin; window+precedence check O(c-a)
+   only when Metropolis accepts.
+3. Balas-Simonetti DP: exact best reorder of current permutation in which no element jumps over
+   one >= K positions away (state = min unplaced j, mask of placed in (j,j+K), last).
+   Exact cost (sum O of placed set known), exact windows/precedence, linearised log term.
+   Used as polish / periodic intensification.
+
+[exp1 23:15] Champion baseline recorded: results/champ.tsv (37 inst x seeds 1-3, ROUTE_SECONDS=1.85).
+[exp2] BS-DP polish of champion outputs (seed1) with K=10 and K=13 on t01,t10,t06,t17,t12,t05:
+       ZERO improvement on all. Sanity: perturbed champion t01 (15 random swaps, 43.90) -> DP K=8
+       recovers exactly 48.758 (=champion). So DP correct; champion outputs are already optimal
+       w.r.t. every reorder in which no element passes another >=13 slots away (linearised log).
+       => remaining gap (if any) must be long-range structure, not local.
+[exp3] Exhaustive best-improvement over ALL adjacent-block swaps [a,b)[b,c)->[b,c)[a,b) (any lengths,
+       any distance; = or-3opt w/o reversal, includes ATSP double-bridge) on champion outputs
+       t01,t10,t06,t17,t12,t05,t22: ZERO improving moves. Champion local optima are deep:
+       or-3opt-optimal AND BS-13-optimal. Gap must come from basin choice (global search), not polish.
+[exp4 23:35] indep v1 (Smith+DP start, SA block-swap moves T0=25..T1=1.5 S-units, 1.85s, then
+       blockLS+DP polish). Polish finds ~0 moves => SA ends in local optimum but worse basin:
+       t01 47.87 (champ 48.85) t10 35.70 (37.67) t06 40.00-40.10 (40.69) t17 32.66-32.79 (33.57).
+       Long-block random swaps (PLONG 0.2) make no difference. -> need better global search.
+[exp5] LNS ruin&recreate (k 3-12, best-insertion, SA accept): worse than SA at every mix (0.5, 0.97). Dropped.
+[exp6] SA sweeps (T0 25-50, T1 1.5-4, D 40-600, CK 6-16, RBAND 150-500): D>=160 helps a bit; plateau ~47.7/32.6/40.4/35.8 on t01/t17/t06/t10 vs champ 48.85/33.57/40.69/37.67. Tuning cannot close it.
+[exp7] heat-bath SA (block len<=4, scan +-D, Gumbel-max): small gain t01 48.0-48.2, t17 32.9-33.0, t06 ~40.3, t10 ~35.6. Best T0=25 T1=1.5 D=100.
+[exp8] decomposition: champ beats mine on G, C AND esp. risk E (t17 E 32.8 vs 40.9 = 1.6% of score; t10 81.8 vs 88.1). R weight: 1 R-unit = ~100 S-units -> good successors are needles (high S, low R).
+[exp9] block-exchange move (A M B->B M A, 4 edges): no effect (noise).
+[exp10] time scaling of my SA (t17,t01): 1.85s 32.95/47.89, 6s 33.24/48.28, 20s 33.18/48.39 < champion@1.85s 33.57/48.85 -> SA-from-Smith is landscape-limited, not speed-limited.
+[exp11] froze indep_v2.cpp (HB SA D=150 L=8 PG=.5 T0=25 T1=1.5 + blockLS/DP polish); full bench running -> results/v2.tsv
+[exp12] champion displacement from Smith rank: mean 15 (t01) .. 40 (t10), max inversion rank-gap 117..328
+       -> Smith-window DP cannot reach them; need constructive global search.
+       Building own beam: state=(frontier f, 128-bit mask of placed ranks in [f,f+128), last);
+       value = sum W(edges) - (exact Smith-inversion penalty)/B. Inversion penalty is charged exactly
+       once per inverted pair, when the higher-ranked agent is placed before an unplaced lower one:
+       O_x*pin(holes<x) - pin_x*O(holes<x). Then my SA+polish on the result.
+[exp11 result] v2 vs champ (3 seeds, 1.85s): clust -0.20% (1/8 wins, noise), dense -1.44% (0/25), sparse -4.86% (0/4). Detail results/cmp_v2.txt
+[exp13] own beam alone (no SA): t01 BW300 47.65 (0.07s), BW1500 48.11 (0.36s); t10 BW1500 34.4-34.6; t06 38.6; t17 32.5. Fast & decent starts.
+[exp14] beam+SA @1.85s: BW400-1200, T0=15 T1=1-2 best: ~48.2/33.0/40.4/35.9 (t01/t17/t06/t10), +0.1-0.3 over v2; T0=6 too cold.
+[exp15] beam look-ahead bonus (alpha*mean top3 W out of last): noise-level, mixed. t17 beam can die (all states pruned) at a=0 -> falls back to Smith/DP start.
+[exp16] beam+polish only (no SA): t01 BW1500 48.11 (already blockLS/DP-optimal), BW4000 48.06; t17 33.11 (BW4000); t10 35.14; t06 39.00. Width helps slowly.
+[exp17] 'floater' hypothesis (cheap-to-move agents explain big displacements): rejected, corr(log mobility cost, displacement) only -0.2.
+[exp18] beam2 (full bitset, cands = first H holes + top-C W-successors, no window cap): t10 36.09 (beam1 34.4; champ 37.67), t06 38.3, t01 48.0 (H8 C24, BW1500, ~0.3-0.6s). Fails on t17 (budget pruning kills all) and t06 H8C24 (deadline collision).
+[exp19] beam2 + EDF urgency (next 4 deadlines) + budget-dual retry: no more failures; t10 35.5 t06 38.2 t17 32.45 t01 47.93 t12 26.54 t05 29.28 (beam alone).
+[exp20] beam2(BW800-2000)+SA(T0 10-20) @1.85s: t01 48.1-48.3, t17 32.8-33.2, t06 39.5-40.6, t10 35.9-36.35 (v2 35.7).
+[exp21] 8-inst check (t01 t03 t10 t13 t15 t17 t06 t22): beam variants (BW300/800, BIT2, GEST92, alpha) and pure SA all within noise ~48.1 35.0 36.4 26.5 43.2 33.0 40.5 34.5 vs champ 48.82 35.71 37.67 27.16 44.06 33.57 40.70 34.93.
+[exp22] beam 'consumed potential' gamma (score -= gamma*mean top3 in/out W of placed): beam-alone t06 +0.7, t01 +0.3, t10 +0.4, t03 +0.1, t17 -0.6 (tight budget). Mixed/slightly positive.
+[exp23] beam-recombination (beam2 with +beta*lam bonus on elite edges, then short SA, 3 cycles): never improves.
+       Diagnostic: even beta=40 S-units the beam cannot reproduce the elite (47.98 vs elite 48.03 on t01):
+       elite takes Smith-inversions early (charged at once) to gain later -> its prefixes are pruned.
+       Beam myopia is structural with exact-so-far ranking. Dropped.
+[exp24] froze indep_v3 (beam2 BW800 gamma.5 + HB-SA T0=15 T1=1.5 + polish); full bench -> results/v3.tsv
+[exp24 result] v3 vs champ (3 seeds): clust +0.11% (6/8 wins), dense -1.23% (0/25), sparse -4.11% (0/4). Detail results/cmp_v3.txt. Clustered needs more seeds/instances -> running cl24 (22 cl + t06,t19 x 5 seeds).
+[exp25] added segment-reversal SA move (INDEP_PREV, len<=LREV, O(len) exact cost via running sums) for near-symmetric S families; to test after cl24 bench.
+[exp26] cl24 bench (21 clustered + t06,t19; 5 seeds): v3 vs champ clust -0.33% (2/21 wins), t06 -1.65, t19 -0.47;
+       paired over 23 inst: -0.39% (se .074, t=-5.3). The earlier +0.11% (8 inst, 3 seeds) was NOISE.
+       Also found: my timer was WALL clock while champion uses process CPU (wall cap 1.4x) -> under load
+       (other agent benchmarking) mine got less CPU. Switching to CPU timer (v4) for fairness.
+[exp27] reversal moves (PREV .1/.3, len<=30) on 5 clustered x2 seeds: noise. Not used.
+[exp28] TIMING AUDIT: v2/v3 used a wall clock that started at first now() call (after parse+construct+DP),
+       so they ran ~2.1-2.4s wall vs champion 1.95 -> v2/v3 numbers are inflated (unfair in my favour).
+       v4 (CPU timer from start of main) exposed a slow reader (istreambuf_iterator, 0.45s!) and beam2
+       hitting its cap (returned empty). v5: fread reader (startup 0.01s), beam finishes narrow instead
+       of failing, BFRAC .45. v5 = final fair version -> results/v5.tsv, v5_cl.tsv.
+[FINAL v5, fair CPU timing, mean wall 1.95s = champion 1.95s]
+  main37 x3 seeds: clust(8) -0.28% (3/8 ahead, all within noise), dense(25) -1.46% (0/25), sparse(4) -4.41% (0/4);
+                   paired over 37: -1.52% (se .25). Worst: t23 -5.0, t10 -3.6, t03 -2.6, t15 -2.6.
+  cl23 x5 seeds:   clustered(21) -0.50% (0/21), t06 -1.55, t19 -0.33; paired -0.57% (se .09).
+  Verdict: no family where the independent design wins. Closest = clustered (-0.3..-0.6%).
+FINDINGS.md skim AFTER numbers: every component was already tried there:
+  BS-DP polish (l.54,151: dead end), Smith-regret prefix beam 'fast wide beam' (l.232, same cost
+  decomposition as mine), assignment duals in ranking (no gain), dynamic best-partner lookahead (l.283,
+  theirs is stronger than my static gamma), heat-bath annealer (l.589), reversal (l.144,190), segswap 0 moves
+  (l.304), window beam-LNS (l.332,635), exact recombination (l.457,650: +0.000%). My independent
+  results agree with theirs: champion orders are exact local optima of every neighbourhood tried.

@@ -1,0 +1,543 @@
+// Independent solver for CF 2291A: SA over adjacent-block swaps + Balas-Simonetti DP polish.
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+static double now() {
+    static auto t0 = chrono::steady_clock::now();
+    return chrono::duration<double>(chrono::steady_clock::now() - t0).count();
+}
+static double envd(const char* k, double d) { const char* s = getenv(k); return s ? atof(s) : d; }
+
+struct Rd {
+    vector<char> buf; size_t p = 0;
+    Rd() { buf.assign(istreambuf_iterator<char>(cin), istreambuf_iterator<char>()); buf.push_back(0); }
+    void sk() { while (buf[p] && !(isdigit((unsigned char)buf[p]) || buf[p] == '.' || buf[p] == '-')) p++; }
+    ll li() { sk(); bool neg = false; if (buf[p] == '-') neg = true, p++; ll v = 0; while (isdigit((unsigned char)buf[p])) v = v * 10 + (buf[p++] - '0'); return neg ? -v : v; }
+    double db() { sk(); double v = 0; while (isdigit((unsigned char)buf[p])) v = v * 10 + (buf[p++] - '0');
+        if (buf[p] == '.') { p++; double f = 0.1; while (isdigit((unsigned char)buf[p])) v += f * (buf[p++] - '0'), f *= 0.1; } return v; }
+};
+
+int n; ll L0, Bud; double Q;
+vector<ll> O, Pin, Pout;
+vector<float> S, R;           // n*n
+vector<vector<int>> preds, succs;
+vector<int> lo, hi;           // 0-based window after propagation
+ll constOut = 0;
+
+struct XR { uint64_t x; uint32_t operator()() { x ^= x << 7; x ^= x >> 9; return (uint32_t)x; }
+    int ri(int m) { return (int)(((uint64_t)(*this)() * (uint32_t)m) >> 32); }
+    double u() { return ((*this)() + 0.5) / 4294967296.0; } };
+
+struct Eval { ll C; double G, E; };
+Eval evalp(const vector<int>& p) {
+    Eval z{0, 0, 0}; ll t = L0;
+    for (int k = 0; k < n; k++) { int u = p[k]; z.C += Pin[u] * t + Pout[u] * O[u]; t += O[u];
+        if (k) { z.G += S[p[k-1]*n+u]; z.E += R[p[k-1]*n+u]; } }
+    return z;
+}
+double fobj(const Eval& z) { return log(max(1e-9, Q + z.G)) - (double)z.C / Bud - 0.002 * z.E; }
+double points(const Eval& z) { double U = Q + 100.0 * (n - 1); return 100.0 * (U > 0 ? (Q + z.G) / U : 1) * exp(-(double)z.C / Bud - 0.002 * z.E); }
+bool feasible(const vector<int>& p) {
+    if ((int)p.size() != n) return false;
+    vector<int> ps(n, -1);
+    for (int k = 0; k < n; k++) { if (p[k] < 0 || p[k] >= n || ps[p[k]] >= 0) return false; ps[p[k]] = k; }
+    for (int u = 0; u < n; u++) { if (ps[u] < lo[u] || ps[u] > hi[u]) return false; for (int v : succs[u]) if (ps[u] >= ps[v]) return false; }
+    return evalp(p).C <= Bud;
+}
+
+// key-based list scheduling with EDF feasibility lookahead
+vector<int> construct(const vector<double>& key) {
+    vector<int> p; vector<char> done(n, 0); vector<int> indeg(n);
+    for (int u = 0; u < n; u++) indeg[u] = preds[u].size();
+    vector<int> byL(n); iota(byL.begin(), byL.end(), 0);
+    sort(byL.begin(), byL.end(), [&](int a, int b) { return lo[a] < lo[b]; });
+    vector<int> heap;
+    auto restOK = [&](int k) {
+        heap.clear(); size_t ptr = 0; auto cmp = [&](int a, int b) { return hi[a] > hi[b]; };
+        for (int pos = k; pos < n; pos++) {
+            while (ptr < byL.size() && lo[byL[ptr]] <= pos) { int u = byL[ptr++]; if (!done[u]) { heap.push_back(u); push_heap(heap.begin(), heap.end(), cmp); } }
+            if (heap.empty()) return false; pop_heap(heap.begin(), heap.end(), cmp); int u = heap.back(); heap.pop_back(); if (hi[u] < pos) return false;
+        }
+        return true;
+    };
+    for (int k = 0; k < n; k++) {
+        vector<int> cand;
+        int urgent = -1;
+        for (int u = 0; u < n; u++) if (!done[u] && indeg[u] == 0 && lo[u] <= k) { cand.push_back(u); if (hi[u] <= k && (urgent < 0 || hi[u] < hi[urgent])) urgent = u; }
+        if (cand.empty()) return {};
+        int pick = urgent;
+        if (pick < 0) {
+            sort(cand.begin(), cand.end(), [&](int a, int b) { return key[a] < key[b]; });
+            for (size_t t = 0; t < cand.size() && t < 12; t++) { done[cand[t]] = 1; bool ok = restOK(k + 1); done[cand[t]] = 0; if (ok) { pick = cand[t]; break; } }
+            if (pick < 0) { pick = cand[0]; for (int u : cand) if (hi[u] < hi[pick]) pick = u; }
+        }
+        done[pick] = 1; p.push_back(pick); for (int v : succs[pick]) indeg[v]--;
+    }
+    return p;
+}
+
+// ---------------- Balas-Simonetti DP ----------------
+// maximise sum lam*S - 0.002R - C/B over reorders of p where p[i] precedes p[j] whenever j >= i+K.
+vector<int> bsdp(const vector<int>& p, int K, double lam, double costW) {
+    const int MB = 1 << (K - 1), NL = 2 * K + 1; // last offsets: -K..K-1 -> 0..2K-1, 2K = none
+    const int LAY = K + 1;
+    vector<double> val((size_t)LAY * MB * NL, -1e30);
+    vector<unsigned char> par((size_t)(n + 1) * MB * NL, 255);
+    vector<int> ps(n); for (int i = 0; i < n; i++) ps[p[i]] = i;
+    vector<ll> prefO(n + 1, 0); for (int i = 0; i < n; i++) prefO[i + 1] = prefO[i] + O[p[i]];
+    vector<float> W((size_t)n * n);
+    for (size_t i = 0; i < (size_t)n * n; i++) W[i] = (float)(lam * S[i] - 0.002 * R[i]);
+    // pred mask: for element at index i, which indices i-d (d=1..K-1) are preds; also flag if pred at distance >=K? (feasible p => fine)
+    vector<uint32_t> pm(n, 0);
+    for (int i = 0; i < n; i++) for (int u : preds[p[i]]) { int d = i - ps[u]; if (d >= 1 && d < K) pm[i] |= 1u << (d - 1); }
+    auto V = [&](int j, int m, int l) -> double& { return val[((size_t)(j % LAY) * MB + m) * NL + l]; };
+    auto P = [&](int j, int m, int l) -> unsigned char& { return par[((size_t)j * MB + m) * NL + l]; };
+    V(0, 0, 2 * K) = 0;
+    vector<ll> sumO(MB);
+    for (int j = 0; j < n; j++) {
+        // clear layer j+K (will be written by transitions from j..)
+        int clr = j + K; if (clr <= n) { double* b = &val[(size_t)(clr % LAY) * MB * NL]; fill(b, b + (size_t)MB * NL, -1e30); }
+        int wlen = min(K, n - j); // indices j..j+wlen-1 available
+        int mlim = 1 << (wlen - 1);
+        sumO[0] = 0;
+        for (int m = 1; m < mlim; m++) { int b = __builtin_ctz(m); sumO[m] = sumO[m & (m - 1)] + O[p[j + 1 + b]]; }
+        for (int m = 0; m < mlim; m++) {
+            int k = j + __builtin_popcount(m);
+            ll T = L0 + prefO[j] + sumO[m];
+            for (int lo_ = 0; lo_ < NL; lo_++) {
+                double cv = V(j, m, lo_);
+                if (cv < -1e29) continue;
+                int last = (lo_ == 2 * K) ? -1 : p[j + lo_ - K];
+                // choose index i in [j, j+wlen)
+                for (int d = 0; d < wlen; d++) {
+                    if (d > 0 && (m >> (d - 1) & 1)) continue;
+                    int i = j + d, x = p[i];
+                    if (k < lo[x] || k > hi[x]) continue;
+                    // preds: those at index >= j must be placed (in m); index j itself unplaced -> bad if d>0
+                    uint32_t need = pm[i]; // bit e-1 => index i-e
+                    bool ok = true;
+                    for (uint32_t q = need; q; q &= q - 1) { int e = __builtin_ctz(q) + 1; int idx = i - e; if (idx < j) continue; if (idx == j) { ok = false; break; } if (!(m >> (idx - j - 1) & 1)) { ok = false; break; } }
+                    if (!ok) continue;
+                    double nv = cv - costW * (double)(Pin[x] * T) / (double)Bud + (last >= 0 ? (double)W[(size_t)last * n + x] : 0.0);
+                    int nj, nm;
+                    if (d == 0) { int sh = __builtin_ctz(~m); nj = j + 1 + sh; nm = (sh >= K - 1) ? 0 : (m >> (sh + 1)); }
+                    else { nj = j; nm = m | (1 << (d - 1)); }
+                    int nl = i - nj + K;
+                    double& tv = V(nj, nm, nl);
+                    if (nv > tv) { tv = nv; P(nj, nm, nl) = (unsigned char)lo_; }
+                }
+            }
+        }
+    }
+    // end
+    int bl = -1; double bv = -1e30;
+    for (int l = 0; l < NL; l++) if (V(n, 0, l) > bv) { bv = V(n, 0, l); bl = l; }
+    if (bl < 0) return {};
+    // backtrack
+    vector<int> q; int j = n, m = 0, l = bl;
+    while (!(j == 0 && m == 0 && l == 2 * K)) {
+        int i = j + l - K; q.push_back(p[i]);
+        int pl = P(j, m, l);
+        // previous state: remove index i from placed set {<j} U m
+        int pj, pmk;
+        if (i < j) { // i was the min-unplaced before: previous j = i, mask = bits for (i, j) all set (since all < j placed) + m shifted
+            pj = i; int sh = j - i - 1; // indices i+1..j-1 placed -> bits 0..sh-1
+            pmk = ((1 << sh) - 1) | (sh < K - 1 ? (m << sh) : 0);
+            pmk &= (1 << (K - 1)) - 1;
+            // indices j+1.. -> bits relative to i: (idx - i - 1); idx=j -> bit sh is unplaced (j unplaced) ok; m bit b -> idx j+1+b -> bit sh+1+b
+            pmk = ((1 << sh) - 1) | ((m << (sh + 1)) & ((1 << (K - 1)) - 1));
+        } else { pj = j; pmk = m & ~(1 << (i - j - 1)); }
+        j = pj; m = pmk; l = pl;
+        if ((int)q.size() > n) return {};
+    }
+    reverse(q.begin(), q.end());
+    if ((int)q.size() != n) return {};
+    return q;
+}
+
+// Exhaustive first/best-improvement over all adjacent-block swaps [a,b)[b,c) -> [b,c)[a,b)
+// (or-3opt without reversal, any lengths, any distance). Exact objective check.
+int blockLS(vector<int>& p, double tlim, int maxPass = 1000) {
+    vector<ll> PO(n + 1), PP(n + 1);
+    int moves = 0;
+    vector<int> ps(n);
+    for (int pass = 0; pass < maxPass; pass++) {
+        for (int k = 0; k < n; k++) { PO[k + 1] = PO[k] + O[p[k]]; PP[k + 1] = PP[k] + Pin[p[k]]; ps[p[k]] = k; }
+        Eval z = evalp(p); double lam = 1.0 / (Q + z.G), invB = 1.0 / Bud;
+        auto wv = [&](int a, int b) { return lam * S[(size_t)a * n + b] - 0.002 * R[(size_t)a * n + b]; };
+        double bestD = 1e-12; int ba = -1, bb = -1, bc = -1;
+        for (int a = 0; a < n; a++) {
+            if (now() > tlim) return moves;
+            int x = a ? p[a - 1] : -1, a1 = p[a];
+            for (int b = a + 1; b < n; b++) {
+                int a2 = p[b - 1], b1 = p[b];
+                double base = -wv(a2, b1) + (x >= 0 ? -wv(x, a1) + wv(x, b1) : 0);
+                // window feasibility for A shifting right by (c-b): need max over A of (k - hi) ... precompute slackA = min(hi[p[k]]-k) over A
+                for (int c = b + 1; c <= n; c++) {
+                    int b2 = p[c - 1], y = c < n ? p[c] : -1;
+                    double d = base + wv(b2, a1) + (y >= 0 ? wv(a2, y) - wv(b2, y) : 0);
+                    ll dc = (PO[c] - PO[b]) * (PP[b] - PP[a]) - (PO[b] - PO[a]) * (PP[c] - PP[b]);
+                    d -= dc * invB;
+                    if (d > bestD) {
+                        if (z.C + dc > Bud) continue;
+                        int la = b - a, lb = c - b; bool ok = true;
+                        for (int k = a; k < b && ok; k++) if (k + lb > hi[p[k]]) ok = false;
+                        for (int k = b; k < c && ok; k++) if (k - la < lo[p[k]]) ok = false;
+                        for (int k = b; k < c && ok; k++) for (int u : preds[p[k]]) if (ps[u] >= a && ps[u] < b) { ok = false; break; }
+                        if (!ok) continue;
+                        bestD = d; ba = a; bb = b; bc = c;
+                    }
+                }
+            }
+        }
+        if (ba < 0) break;
+        vector<int> q = p; rotate(q.begin() + ba, q.begin() + bb, q.begin() + bc);
+        if (fobj(evalp(q)) <= fobj(z)) break;
+        p = q; moves++;
+    }
+    return moves;
+}
+
+
+// ---------------- Ruin & recreate LNS ----------------
+struct LNSStat { long long iters = 0, acc = 0, imp = 0; };
+void lns(vector<int>& p, double tEnd, XR& rng, double T0s, double T1s, int kmin, int kmax, LNSStat& st, vector<int>& bestOut, double& bestF) {
+    Eval cur = evalp(p); double fcur = fobj(cur);
+    vector<int> q; q.reserve(n); vector<int> rem; vector<char> isRem(n, 0);
+    vector<ll> PO(n + 2), PP(n + 2); vector<int> pos(n);
+    double tStart = now(), T = 0;
+    while (true) {
+        if ((st.iters & 15) == 0) { double e = now(); if (e >= tEnd) break; double fr = (e - tStart) / max(1e-9, tEnd - tStart); T = T0s * pow(T1s / T0s, fr) / (Q + cur.G); }
+        st.iters++;
+        int k = kmin + rng.ri(kmax - kmin + 1); if (k >= n) k = n - 1;
+        rem.clear();
+        int mode = rng.ri(3);
+        if (mode == 0) { // random elements
+            while ((int)rem.size() < k) { int u = rng.ri(n); if (!isRem[u]) { isRem[u] = 1; rem.push_back(u); } }
+        } else if (mode == 1) { // segment
+            int s = rng.ri(n - k + 1); for (int i = s; i < s + k; i++) { isRem[p[i]] = 1; rem.push_back(p[i]); }
+        } else { // a few short segments in a window
+            int center = rng.ri(n), span = 3 * k + 20;
+            while ((int)rem.size() < k) { int i = center - span / 2 + rng.ri(span); if (i < 0 || i >= n) continue; int len = 1 + rng.ri(3);
+                for (int t = i; t < min(n, i + len) && (int)rem.size() < k; t++) if (!isRem[p[t]]) { isRem[p[t]] = 1; rem.push_back(p[t]); } }
+        }
+        q.clear(); for (int u : p) if (!isRem[u]) q.push_back(u);
+        // shuffle insertion order
+        for (int i = (int)rem.size() - 1; i > 0; i--) swap(rem[i], rem[rng.ri(i + 1)]);
+        bool fail = false;
+        double lam = 1.0 / (Q + cur.G), invB = 1.0 / Bud;
+        for (int x : rem) {
+            int m = q.size();
+            PO[0] = 0; PP[0] = 0; for (int i = 0; i < m; i++) { PO[i + 1] = PO[i] + O[q[i]]; PP[i + 1] = PP[i] + Pin[q[i]]; pos[q[i]] = i; }
+            int jlo = 0, jhi = m;
+            for (int u : preds[x]) if (!isRem[u]) jlo = max(jlo, pos[u] + 1);
+            for (int v : succs[x]) if (!isRem[v]) jhi = min(jhi, pos[v]);
+            jlo = max(jlo, lo[x] - (n - 1 - m)); jhi = min(jhi, hi[x]);
+            if (jlo > jhi) { fail = true; break; }
+            double bv = -1e300; int bj = -1;
+            const float* Sx = &S[(size_t)x * n]; const float* Rx = &R[(size_t)x * n];
+            for (int j = jlo; j <= jhi; j++) {
+                int a = j ? q[j - 1] : -1, b = j < m ? q[j] : -1;
+                double d = 0;
+                if (a >= 0) d += lam * S[(size_t)a * n + x] - 0.002 * R[(size_t)a * n + x];
+                if (b >= 0) d += lam * Sx[b] - 0.002 * Rx[b];
+                if (a >= 0 && b >= 0) d -= lam * S[(size_t)a * n + b] - 0.002 * R[(size_t)a * n + b];
+                d -= (double)(Pin[x] * (L0 + PO[j]) + O[x] * (PP[m] - PP[j])) * invB;
+                if (d > bv) { bv = d; bj = j; }
+            }
+            q.insert(q.begin() + bj, x); isRem[x] = 0;
+        }
+        for (int u : rem) isRem[u] = 0;
+        if (fail) continue;
+        if (!feasible(q)) continue;
+        Eval z = evalp(q); double f = fobj(z);
+        if (f >= fcur || f - fcur > T * log(rng.u())) {
+            st.acc++; p = q; cur = z; fcur = f;
+            if (f > bestF) { bestF = f; bestOut = q; st.imp++; }
+        }
+    }
+}
+
+int main() {
+    double limit = envd("INDEP_SECONDS", 4.6);
+    uint64_t seed = (uint64_t)envd("INDEP_SEED", 1);
+    ios::sync_with_stdio(false);
+    Rd rd;
+    n = rd.li(); L0 = rd.li(); Bud = rd.li();
+    O.resize(n); Pin.resize(n); Pout.resize(n); Q = 0;
+    for (int i = 0; i < n; i++) { Q += rd.db(); O[i] = rd.li(); Pin[i] = rd.li(); Pout[i] = rd.li(); }
+    S.resize((size_t)n * n); R.resize((size_t)n * n);
+    for (auto& x : S) x = (float)rd.db();
+    for (auto& x : R) x = (float)rd.db();
+    int m = rd.li(); preds.assign(n, {}); succs.assign(n, {});
+    for (int k = 0; k < m; k++) { int u = rd.li() - 1, v = rd.li() - 1; succs[u].push_back(v); preds[v].push_back(u); }
+    lo.resize(n); hi.resize(n);
+    for (int i = 0; i < n; i++) { lo[i] = rd.li() - 1; hi[i] = rd.li() - 1; }
+    {   // propagate windows along precedence
+        vector<int> deg(n), top; for (int i = 0; i < n; i++) { deg[i] = preds[i].size(); if (!deg[i]) top.push_back(i); }
+        for (size_t t = 0; t < top.size(); t++) for (int v : succs[top[t]]) if (!--deg[v]) top.push_back(v);
+        for (int u : top) for (int v : succs[u]) lo[v] = max(lo[v], lo[u] + 1);
+        for (int t = n - 1; t >= 0; t--) for (int v : succs[top[t]]) hi[top[t]] = min(hi[top[t]], hi[v] - 1);
+    }
+    if (n == 1) { printf("1\n"); return 0; }
+    vector<double> key(n); for (int i = 0; i < n; i++) key[i] = (double)O[i] / (double)Pin[i];
+    vector<int> p = construct(key);
+    if (p.empty() || !feasible(p)) {
+        // fallback: EDF by hi
+        vector<int> id(n); iota(id.begin(), id.end(), 0);
+        vector<double> k2(n); for (int i = 0; i < n; i++) k2[i] = hi[i] * 1e6 + key[i];
+        p = construct(k2);
+    }
+    XR rng{0x9E3779B97F4A7C15ULL ^ (seed * 0xD1B54A32D192ED03ULL)}; for (int i = 0; i < 10; i++) rng();
+
+    vector<int> best = p; Eval bestE = evalp(p); bool bestOK = feasible(p);
+    double bestF = bestOK ? fobj(bestE) : -1e300;
+    auto consider = [&](const vector<int>& q) {
+        if (!feasible(q)) return false; Eval z = evalp(q); double f = fobj(z);
+        if (!bestOK || f > bestF) { best = q; bestE = z; bestF = f; bestOK = true; return true; } return false; };
+
+    const int KDP = (int)envd("INDEP_K", 9);
+    const double dpFrac = envd("INDEP_DPFRAC", 0.0);
+    if (const char* fn = getenv("INDEP_POLISH")) { // polish-only mode: read permutation, run DP rounds
+        FILE* f = fopen(fn, "r"); vector<int> q(n); for (int i = 0; i < n; i++) { if (fscanf(f, "%d", &q[i]) != 1) return 3; q[i]--; } fclose(f);
+        if (!feasible(q)) { fprintf(stderr, "init infeasible\n"); return 3; }
+        best = q; bestE = evalp(q); bestF = fobj(bestE); double f0 = bestF, pt0 = points(bestE);
+        if (getenv("INDEP_BLS")) { double t0 = now(); int mv = blockLS(q, 30.0); consider(q); fprintf(stderr, "blockLS moves=%d %.2fs pts=%.6f\n", mv, now() - t0, points(bestE)); }
+        for (int round = 0; round < 20; round++) {
+            double t0 = now(); vector<int> r = bsdp(best, KDP, 1.0 / (Q + bestE.G), 1.0);
+            bool imp = !r.empty() && consider(r);
+            fprintf(stderr, "round %d K=%d %.3fs imp=%d pts=%.6f\n", round, KDP, now() - t0, (int)imp, points(bestE));
+            if (!imp) break;
+        }
+        fprintf(stderr, "polish: %.6f -> %.6f (%+.4f%%)\n", pt0, points(bestE), 100 * (points(bestE) / pt0 - 1));
+        (void)f0;
+        string out; for (int k = 0; k < n; k++) { out += to_string(best[k] + 1); out += (k + 1 == n ? '\n' : ' '); }
+        fputs(out.c_str(), stdout); return 0;
+    }
+    // Initial DP improve from Smith start (several lambda iterations)
+    {
+        Eval z = evalp(p);
+        for (int it = 0; it < 2; it++) {
+            double lam = 1.0 / (Q + max(z.G, 50.0 * (n - 1)));
+            vector<int> q = bsdp(p, KDP, lam, 1.0);
+            if (q.empty() || !feasible(q)) break;
+            p = q; z = evalp(p); consider(p);
+        }
+    }
+
+    // ---------------- SA ----------------
+    vector<int> ps(n); vector<ll> PO(n + 1), PP(n + 1); vector<double> PG(n + 1), PE(n + 1);
+    auto rebuild = [&](int a, int c) { for (int k = a; k < c; k++) { ps[p[k]] = k; PO[k + 1] = PO[k] + O[p[k]]; PP[k + 1] = PP[k] + Pin[p[k]]; } };
+    rebuild(0, n);
+    Eval cur = evalp(p);
+    // weights
+    vector<float> W((size_t)n * n);
+    double lam = 1.0 / (Q + cur.G);
+    vector<float> WT((size_t)n * n);
+    auto buildW = [&]() { for (size_t i = 0; i < (size_t)n * n; i++) W[i] = (float)(lam * S[i] - 0.002 * R[i]);
+        for (int a = 0; a < n; a++) for (int b = 0; b < n; b++) WT[(size_t)b * n + a] = W[(size_t)a * n + b]; };
+    buildW();
+    const int CK = (int)envd("INDEP_CK", 10);
+    // candidate successors by W, among those whose Smith key rank is near
+    vector<int> rk(n); { vector<int> so(n); iota(so.begin(), so.end(), 0); sort(so.begin(), so.end(), [&](int a, int b) { return key[a] < key[b]; }); for (int i = 0; i < n; i++) rk[so[i]] = i; }
+    const int RBAND = (int)envd("INDEP_RBAND", 150);
+    vector<int> cs((size_t)n * CK), cp((size_t)n * CK);
+    {
+        vector<int> id;
+        for (int u = 0; u < n; u++) {
+            id.clear(); for (int v = 0; v < n; v++) if (v != u && abs(rk[u] - rk[v]) <= RBAND) id.push_back(v);
+            int k = min<int>(CK, id.size());
+            partial_sort(id.begin(), id.begin() + k, id.end(), [&](int a, int b) { return W[(size_t)u * n + a] > W[(size_t)u * n + b]; });
+            for (int t = 0; t < CK; t++) cs[(size_t)u * CK + t] = id[min(t, k - 1)];
+            id.clear(); for (int v = 0; v < n; v++) if (v != u && abs(rk[u] - rk[v]) <= RBAND) id.push_back(v);
+            partial_sort(id.begin(), id.begin() + k, id.end(), [&](int a, int b) { return W[(size_t)a * n + u] > W[(size_t)b * n + u]; });
+            for (int t = 0; t < CK; t++) cp[(size_t)u * CK + t] = id[min(t, k - 1)];
+        }
+    }
+    bool hasP = m > 0;
+    vector<int> stamp(n, 0); int stp = 0;
+    auto w = [&](int a, int b) -> double { return (a < 0 || b < 0) ? 0.0 : (double)W[(size_t)a * n + b]; };
+    // delta of swapping blocks A=[a,b), B=[b,c) -> B A
+    auto dEdge = [&](const vector<float>& M, int a, int b, int c) -> double {
+        int x = a ? p[a - 1] : -1, a1 = p[a], a2 = p[b - 1], b1 = p[b], b2 = p[c - 1], y = c < n ? p[c] : -1;
+        double d = (double)M[(size_t)b2 * n + a1] - M[(size_t)a2 * n + b1];
+        if (x >= 0) d += (double)M[(size_t)x * n + b1] - M[(size_t)x * n + a1];
+        if (y >= 0) d += (double)M[(size_t)a2 * n + y] - M[(size_t)b2 * n + y];
+        return d;
+    };
+    auto dCost = [&](int a, int b, int c) -> ll { return (PO[c] - PO[b]) * (PP[b] - PP[a]) - (PO[b] - PO[a]) * (PP[c] - PP[b]); };
+    auto okMove = [&](int a, int b, int c) -> bool {
+        int la = b - a, lb = c - b;
+        for (int k = a; k < b; k++) if (k + lb > hi[p[k]]) return false;
+        for (int k = b; k < c; k++) if (k - la < lo[p[k]]) return false;
+        if (!hasP) return true;
+        ++stp;
+        if (la <= lb) { for (int k = a; k < b; k++) stamp[p[k]] = stp; for (int k = b; k < c; k++) for (int u : preds[p[k]]) if (stamp[u] == stp) return false; }
+        else { for (int k = b; k < c; k++) stamp[p[k]] = stp; for (int k = a; k < b; k++) for (int v : succs[p[k]]) if (stamp[v] == stp) return false; }
+        return true;
+    };
+    auto apply = [&](int a, int b, int c, ll dc) {
+        cur.G += dEdge(S, a, b, c); cur.E += dEdge(R, a, b, c); cur.C += dc;
+        rotate(p.begin() + a, p.begin() + b, p.begin() + c); rebuild(a, c);
+    };
+
+    const double T0 = envd("INDEP_T0", 25.0), T1 = envd("INDEP_T1", 1.5); // in S units
+    const int DMAX = (int)envd("INDEP_D", 150), LMAX = (int)envd("INDEP_L", 8);
+    const bool hbMode = envd("INDEP_HB", 1) > 0;
+    const double pEx = envd("INDEP_PEX", 0.0); const int LX = (int)envd("INDEP_LX", 3), DX = (int)envd("INDEP_DX", 60);
+    vector<int> exBuf;
+    vector<float> gtab(4096); { XR g2{12345}; for (auto& v : gtab) v = (float)(-log(-log(g2.u()))); }
+    auto gumb = [&](XR& r) { return (double)gtab[r() & 4095]; };
+    const double pGuided = envd("INDEP_PG", 0.5), pLong = envd("INDEP_PLONG", 0.2);
+    const int LB = max(2, (int)(envd("INDEP_LB", 0.15) * n));
+    const double lnsFrac = envd("INDEP_LNS", 0.0), polishRes = 0.05;
+    double tStart = now(), saEnd = tStart + (limit - polishRes - tStart) * (1.0 - lnsFrac);
+    double T = T0, invB = 1.0 / Bud;
+    long long it = 0, acc = 0;
+    vector<int> bestSA = p; double bestSAf = fobj(cur);
+    while (true) {
+        if ((it & 1023) == 0) {
+            double e = now(); if (e >= saEnd) break;
+            double fr = (e - tStart) / max(1e-9, saEnd - tStart);
+            T = T0 * pow(T1 / T0, fr) * lam; // f-units
+            if ((it & ((1 << 18) - 1)) == 0 && it) { cur = evalp(p); double nl = 1.0 / (Q + cur.G); if (fabs(nl - lam) > 1e-3 * lam) { lam = nl; buildW(); } }
+        }
+        it++;
+        int a, b, c;
+        int len = 1 + rng.ri(LMAX); // short block length
+        if (rng.u() < pEx) {
+            // block exchange A M B -> B M A
+            int la = 1 + rng.ri(LX), lb = 1 + rng.ri(LX), lm = rng.ri(DX + 1);
+            if (la + lb + lm > n) continue;
+            int a0 = rng.ri(n - la - lb - lm + 1), b0 = a0 + la, c0 = b0 + lm, d0 = c0 + lb;
+            ll OA = PO[b0] - PO[a0], PA = PP[b0] - PP[a0], OM = PO[c0] - PO[b0], PM = PP[c0] - PP[b0], OB = PO[d0] - PO[c0], PB = PP[d0] - PP[c0];
+            ll dc = (OB * PM + OB * PA + OM * PA) - (OA * PM + OA * PB + OM * PB);
+            if (cur.C + dc > Bud) continue;
+            int x = a0 ? p[a0 - 1] : -1, a1 = p[a0], a2 = p[b0 - 1], b1 = p[c0], b2 = p[d0 - 1], y = d0 < n ? p[d0] : -1;
+            auto ex = [&](const float* M) -> double {
+                auto g = [&](int u, int v) -> double { return (u < 0 || v < 0) ? 0.0 : (double)M[(size_t)u * n + v]; };
+                double d;
+                if (lm == 0) d = g(x, b1) + g(b2, a1) + g(a2, y) - g(x, a1) - g(a2, b1) - g(b2, y);
+                else { int m1 = p[b0], m2 = p[c0 - 1]; d = g(x, b1) + g(b2, m1) + g(m2, a1) + g(a2, y) - g(x, a1) - g(a2, m1) - g(m2, b1) - g(b2, y); }
+                return d; };
+            double dd = ex(W.data()) - (double)dc * invB;
+            if (dd < 0 && dd < T * log(rng.u())) continue;
+            // feasibility: new layout B M A
+            bool ok = true;
+            for (int k = a0; k < b0 && ok; k++) { int np_ = k + lb + lm; if (np_ > hi[p[k]]) ok = false; }
+            for (int k = b0; k < c0 && ok; k++) { int np_ = k + lb - la; if (np_ < lo[p[k]] || np_ > hi[p[k]]) ok = false; }
+            for (int k = c0; k < d0 && ok; k++) { int np_ = k - la - lm; if (np_ < lo[p[k]]) ok = false; }
+            if (!ok) continue;
+            vector<int>& tmp = exBuf; tmp.assign(p.begin() + c0, p.begin() + d0); tmp.insert(tmp.end(), p.begin() + b0, p.begin() + c0); tmp.insert(tmp.end(), p.begin() + a0, p.begin() + b0);
+            if (hasP) { ++stp; for (int k = 0; k < (int)tmp.size() && ok; k++) { int u = tmp[k]; for (int pr : preds[u]) { int pp = ps[pr]; if (pp >= a0 && pp < d0 && stamp[pr] != stp) { ok = false; break; } } stamp[u] = stp; } }
+            if (!ok) continue;
+            cur.G += ex(S.data()); cur.E += ex(R.data()); cur.C += dc;
+            copy(tmp.begin(), tmp.end(), p.begin() + a0); rebuild(a0, d0); acc++;
+            if (dd > 0) { double f = log(Q + cur.G) - (double)cur.C * invB - 0.002 * cur.E; if (f > bestSAf) { bestSAf = f; bestSA = p; } }
+            continue;
+        }
+        if (hbMode) {
+            // heat-bath: block [i,i+len), scan all destinations within D, Gumbel-max sample
+            int i;
+            if (rng.u() < pGuided) { int v = rng.ri(n); int u = cp[(size_t)v * CK + rng.ri(CK)]; i = ps[v]; (void)u; }
+            else i = rng.ri(n);
+            if (i + len > n) len = n - i;
+            int x1 = p[i], xl = p[i + len - 1], pa = i ? p[i - 1] : -1, nb = i + len < n ? p[i + len] : -1;
+            double rmv = 0; if (pa >= 0) rmv -= w(pa, x1); if (nb >= 0) rmv -= w(xl, nb); if (pa >= 0 && nb >= 0) rmv += w(pa, nb);
+            ll OX = PO[i + len] - PO[i], PX = PP[i + len] - PP[i];
+            int slR = INT_MAX, slL = INT_MAX; // how far block may move right/left by windows
+            ++stp; for (int k = i; k < i + len; k++) { slR = min(slR, hi[p[k]] - k); slL = min(slL, k - lo[p[k]]); stamp[p[k]] = stp; }
+            double bestV = T * gumb(rng), dBest = 0; int bj = -1; ll bdc = 0;
+            const float* rowX1 = &WT[(size_t)x1 * n]; const float* rowXl = &W[(size_t)xl * n];
+            { ll dc = 0; int jm = min(n - 1, i + len - 1 + DMAX);
+              for (int j = i + len; j <= jm; j++) {
+                int y = p[j]; if (j - len < lo[y]) break;
+                if (hasP) { bool bad = false; for (int u2 : preds[y]) if (stamp[u2] == stp) { bad = true; break; } if (bad) break; }
+                int s = j - i - len + 1; if (s > slR) break;
+                dc += O[y] * PX - OX * Pin[y];
+                if (cur.C + dc > Bud) continue;
+                double in = rowX1[y]; if (j + 1 < n) in += (double)rowXl[p[j + 1]] - W[(size_t)y * n + p[j + 1]];
+                double d = rmv + in - dc * invB;
+                double v = d + T * gumb(rng);
+                if (v > bestV) { bestV = v; bj = j; bdc = dc; dBest = d; } } }
+            { ll dc = 0; int jm = max(0, i - DMAX);
+              for (int j = i - 1; j >= jm; j--) {
+                int y = p[j]; if (j + len > hi[y]) break;
+                if (hasP) { bool bad = false; for (int v2 : succs[y]) if (stamp[v2] == stp) { bad = true; break; } if (bad) break; }
+                int s = i - j; if (s > slL) break;
+                dc += OX * Pin[y] - O[y] * PX;
+                if (cur.C + dc > Bud) continue;
+                double in = rowXl[y]; if (j) in += (double)rowX1[p[j - 1]] - W[(size_t)p[j - 1] * n + y];
+                double d = rmv + in - dc * invB;
+                double v = d + T * gumb(rng);
+                if (v > bestV) { bestV = v; bj = j; bdc = dc; dBest = d; } } }
+            if (bj < 0) continue;
+            if (bj >= i + len) apply(i, i + len, bj + 1, bdc); else apply(bj, i, i + len, bdc);
+            acc++;
+            if (dBest > 0) { double f = log(Q + cur.G) - (double)cur.C * invB - 0.002 * cur.E; if (f > bestSAf) { bestSAf = f; bestSA = p; } }
+            continue;
+        }
+        if (rng.u() < pGuided) {
+            // pick u, candidate v; make v follow u (or u precede v)
+            int u = rng.ri(n), v;
+            bool succMode = rng() & 1;
+            v = succMode ? cs[(size_t)u * CK + rng.ri(CK)] : cp[(size_t)u * CK + rng.ri(CK)];
+            int iu = ps[u], iv = ps[v];
+            if (!succMode) { swap(u, v); swap(iu, iv); } // now want v right after u ; iu=pos(u), iv=pos(v)
+            if (iv == iu + 1) continue;
+            if (rng() & 1) {
+                // move block starting at v (len) to right after u
+                if (iv > iu) { a = iu + 1; b = iv; c = min(n, iv + len); }
+                else { int e = min(iv + len, iu); a = iv; b = e; c = iu + 1; } // block [iv,e) moves after u
+            } else {
+                // move block ending at u to right before v
+                if (iu < iv) { int s = max(0, iu - len + 1); a = s; b = iu + 1; c = iv; }
+                else { int s = max(iv + 1, iu - len + 1); a = iv; b = s; c = iu + 1; }
+            }
+            if (!(a < b && b < c)) continue;
+            if (c - a > DMAX + LMAX) continue;
+        } else if (rng.u() < pLong) {
+            int la = 1 + rng.ri(LB), lb = 1 + rng.ri(LB);
+            if (la + lb >= n) continue;
+            a = rng.ri(n - la - lb + 1); b = a + la; c = b + lb;
+        } else {
+            int i = rng.ri(n - len + 1);
+            int d = 1 + rng.ri(DMAX);
+            if (rng() & 1) { a = i; b = i + len; c = min(n, b + d); }
+            else { a = max(0, i - d); b = i; c = i + len; }
+            if (!(a < b && b < c)) continue;
+        }
+        ll dc = dCost(a, b, c);
+        double dd = dEdge(W, a, b, c) - (double)dc * invB;
+        if (dd < 0 && dd < T * log(rng.u())) continue;
+        if (cur.C + dc > Bud) continue;
+        if (!okMove(a, b, c)) continue;
+        apply(a, b, c, dc); acc++;
+        if (dd > 0) {
+            double f = log(Q + cur.G) - (double)cur.C * invB - 0.002 * cur.E;
+            if (f > bestSAf) { bestSAf = f; bestSA = p; }
+        }
+    }
+    consider(bestSA);
+    if (lnsFrac > 0) {
+        LNSStat st; vector<int> lb = best; double lf = bestF; vector<int> pp = best;
+        lns(pp, limit - polishRes, rng, envd("INDEP_LT0", 3.0), envd("INDEP_LT1", 0.2), (int)envd("INDEP_KMIN", 3), (int)envd("INDEP_KMAX", 12), st, lb, lf);
+        consider(lb);
+        if (getenv("INDEP_DEBUG")) fprintf(stderr, "lns it=%lld acc=%lld imp=%lld ", st.iters, st.acc, st.imp);
+    }
+    // polish: alternate exhaustive block-swap LS and BS-DP until neither improves
+    p = best; int polishMoves = 0;
+    for (int round = 0; round < 20 && now() < limit - 0.02; round++) {
+        int mv = blockLS(p, limit - 0.01, 50); polishMoves += mv; consider(p); p = best;
+        Eval z = evalp(p);
+        vector<int> q = bsdp(p, KDP, 1.0 / (Q + z.G), 1.0);
+        bool imp = !q.empty() && consider(q);
+        p = best; if (imp) polishMoves += 1000;
+        if (!imp && mv == 0) break;
+    }
+    if (getenv("INDEP_DEBUG")) fprintf(stderr, "saF=%.6f polishMoves=%d ", bestSAf, polishMoves);
+    if (getenv("INDEP_DEBUG")) fprintf(stderr, "it=%lld acc=%lld bestF=%.6f pts=%.6f t=%.2f\n", it, acc, bestF, points(bestE), now());
+    string out; for (int k = 0; k < n; k++) { out += to_string(best[k] + 1); out += (k + 1 == n ? '\n' : ' '); }
+    fputs(out.c_str(), stdout);
+}

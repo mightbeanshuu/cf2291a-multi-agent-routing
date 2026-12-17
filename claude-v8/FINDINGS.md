@@ -1063,3 +1063,4 @@ Prompt and both answers: claude-v8/agents/consult5/. (My prompt wrongly called t
 - 17 Dec 16:35 IST: user goal now 915. Status: shown 911.005, rank 434. No submits between 15 Dec 22:26 and 17 Dec 16:31 (session outage). f43/f44 submitted 16:31.
   Two deep agents started: deep1/ = inexact beam pruning (Smith-offset cap, cheaper fbFull) to buy 4-8x width (b3 curve says 8x ~ +0.35%/headroom test);
   deep2/ = sparse/clustered/planted family gap (gap2: sparse ~1.15 pts, clustered ~0.46, planted ~0.20). Honest ceiling: leaders max 914.90; 915 needs both to land and more.
+- 17 Dec 16:32 IST standings: #1 Wi1l_ 915.056, #2 mahiro_zcy 915.028, #3 mah50 914.997, #10 914.831, #20 minion962 914.527; we are #434 at 911.005. User target now TOP 20 => need >= ~914.55 (+3.5 pts, ~+0.39% per test). 5571 participants, 5 days left (ends 22 Dec).

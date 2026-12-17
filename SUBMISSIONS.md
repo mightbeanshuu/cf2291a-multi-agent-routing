@@ -546,3 +546,4 @@ Saved 11 Dec 2026 17:50 IST. Score = official preliminary total over 25 tests. 3
 | 402289987 | testing | f29 — first round on the v15 base |
 | 402290034 | testing | f30 — v15 base |
 Fine-tune rounds f1-f25: none beat the bank on any test (bank 740.216 over 20 pinned tests). 10 of 26 f-rounds lost to judge compile timeouts.
+| T19c | 402604415 | 911.008 | NEW BEST SHOWN (table incl. e24 #9, e31 #3) |

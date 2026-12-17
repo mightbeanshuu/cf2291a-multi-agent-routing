@@ -1107,3 +1107,4 @@ Detailed reproducible evidence: [experiments/codex-913/README.md](../experiments
 - 18 Dec ~02:00 lowmem: -40-52% memory, byte-identical; no local speedup (geo x0.988); equal-time dense +0.016, sparse -0.05 (noise). Judge pair vs hr1 pending.
 - 18 Dec ~02:00 construct agent: better-construction hypothesis NOT supported; 1x key already prefers 16x answer (ghost test 18/18), loss is near-tie breadth; all key reweights/learned correction noise.
 - 18 Dec 02:02 OFFICIAL lm1 908.983 vs hr1c 908.853: memory halved on judge, but beam tests net -0.18 (noise); gain came from clustered annealer noise. Lowmem not confirmed.
+- 18 Dec 02:40 PREDICTOR (claude-v8/pred): 25 faithful copies, judge-emu; predicts c0/hr2/lm1 within judge pair noise (judge pair sd ~0.36 total; hr1 x3 totals 908.83/908.87/908.85). hr1's #6 gain vs c0 shrinks to +0.02 with 3 judge runs. Gate builds locally (>= 6 seeds), judge = sanity only.

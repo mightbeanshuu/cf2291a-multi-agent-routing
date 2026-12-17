@@ -29,3 +29,12 @@ Two-pass scalar scan slower (228 vs 200 ns/move). GQ/CF/LP exact or neutral on A
 Vector scan + edge-stop alone +0.019 (.035); fixed 10M iterations +0.006 (.019). 3-way tournament -0.001 (.013) / SELR +0.015 (.018).
 Tournament on 50 % of picks +0.059 (.034). SELR scoring = same as boundary links (+0.086 vs +0.085). Tournament on link-move source -0.024 (.016).
 On top of tournament: link prob 0.2 +0.022 (.028), 0.4 +0.006 (.021); macro prob 0.2 +0.052 (.024, 8/10, single 2-sigma -> rerun), 0.4 +0.002 (.026).
+
+## Round 2 (18 Dec, agent, saved by main session) — base hr1, equal time SECS=1.85 NJ=3, same 10 copies, fresh seeds
+Only holder: colder hbLS schedule T0 15->12, T1 6->5: +0.043 % (.029, 6/10, seeds 800, 16 reps); +0.049 % (.013, 9/10, seeds 900, 24 reps);
+release file vs hr1 release +0.049 % (.011, 9/10, seeds 1000, 16 reps). Side check reinsertion temp 0.85x +0.035 (.012, 8/10). c6_2e watch: -0.06..-0.32 early, flat (-0.02/+0.01) last two.
+Hotter worse: T1 8.5 -0.42, reinsertion 1.25x -0.22, T0 22 -0.08. Release m7g_hr_c1_short.cpp (md5 d348019f..., 65426 B, 8.7 MB).
+Macro 0.2 on hr1: -0.007 (.023) -> earlier +0.05 was noise.
+Others vs hr1 (16 reps): link-move neighbour 2-draw +0.014 (.015); macro start 3/10 draws -0.007/-0.001; macro end 3/10 -0.016/+0.008;
+segment-length tournament -0.058 (.020); max short len 3/6 -0.014/-0.021; scan +-80 -0.047, +-180 +0.007; tournament after 30/60 % -0.002/-0.037;
+link-move temp 0.8x/1.25x +0.016/-0.006; reheats 4 cycles -0.096; T1 4 +0.024; T0 10 +0.026 (one copy -0.31); reinsertion temp .7/.8/.9 +0.041/+0.046/+0.033.

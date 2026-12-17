@@ -1,0 +1,26 @@
+=== k1 reps=16 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_ref
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_pm2
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_t1_4
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_t1_8
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_t0_10
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_t0_22
+  B6 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_ht08
+  B7 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_ht125
+  c6_1e        39.5367 39.5506 39.5465 39.4436 39.5592 39.5051 39.5796 39.4853
+  c6_2e        39.5662 39.5818 39.5318 39.4885 39.4416 39.5224 39.5184 39.5190
+  c19_1e       40.0520 40.0549 40.0692 39.9107 40.0701 40.0520 40.0712 39.9848
+  c19_2e       40.1102 40.1062 40.1426 40.0483 40.1258 40.0857 40.1204 40.0571
+  f6_1         39.7073 39.6811 39.6858 39.5010 39.7161 39.6301 39.7148 39.6015
+  f6_2         39.6021 39.5361 39.5702 39.3877 39.6214 39.5340 39.5831 39.4671
+  f6_3         39.6320 39.6284 39.6695 39.4746 39.6903 39.6111 39.6554 39.5780
+  f19_1        40.0830 40.0657 40.1291 39.8217 40.1010 40.0649 40.1031 39.9650
+  f19_2        40.1792 40.2055 40.1813 39.9336 40.2270 40.1507 40.2572 40.0329
+  f19_3        40.0578 40.0890 40.0959 39.8265 40.0777 40.0635 40.1055 39.9551
+  B1 vs B0: mean -0.007 % se(copy) 0.023  min -0.17 max +0.08  wins 5/10
+  B2 vs B0: mean +0.024 % se(copy) 0.024  min -0.09 max +0.12  wins 7/10
+  B3 vs B0: mean -0.424 % se(copy) 0.058  min -0.65 max -0.15  wins 0/10
+  B4 vs B0: mean +0.026 % se(copy) 0.040  min -0.31 max +0.15  wins 9/10
+  B5 vs B0: mean -0.077 % se(copy) 0.021  min -0.19 max +0.01  wins 2/10
+  B6 vs B0: mean +0.046 % se(copy) 0.028  min -0.12 max +0.19  wins 8/10
+  B7 vs B0: mean -0.221 % se(copy) 0.030  min -0.36 max -0.12  wins 0/10

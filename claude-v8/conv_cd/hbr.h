@@ -1,5 +1,29 @@
 // hbr.h: compact release form of hbv.h (vector scan + NSP/PPP edge bounds + segment tournament).
 // Dev-only: HBIT fixed iterations (stripped by port.py). HR_SELR: tournament on removal gain instead of boundary links.
+#ifndef HR_T0
+#define HR_T0 15
+#endif
+#ifndef HR_T1
+#define HR_T1 6
+#endif
+#ifndef HR_LT
+#define HR_LT 1
+#endif
+#ifndef HR_HT
+#define HR_HT 1
+#endif
+#ifndef HR_MA
+#define HR_MA 6
+#endif
+#ifndef HR_MB
+#define HR_MB 6
+#endif
+#ifndef HR_DM
+#define HR_DM 120
+#endif
+#ifndef HR_LM
+#define HR_LM 4
+#endif
 #ifndef HR_PG
 #define HR_PG 1288490188u
 #endif
@@ -97,8 +121,8 @@ static std::vector<int> hbLS(int n, long long L0, long long Bl, double Q, const 
   }
   if (C > B) return vector<int>();
   auto w = [&](int a, int b) { return W[a * M + b]; };
-  const double T0 = 15, T1 = 6;
-  const int DM = 120, K = 8;
+  const double T0 = HR_T0, T1 = HR_T1;
+  const int DM = HR_DM, K = 8;
   vector<int> rk(n), so(n), co(N * K);
   iota(so.begin(), so.end(), 0);
   sort(so.begin(), so.end(), [&](int a, int b) {
@@ -134,6 +158,9 @@ static std::vector<int> hbLS(int n, long long L0, long long Bl, double Q, const 
   double bo = C <= B ? log(Q + G) - C / B - .002 * E : -1e300;
   double T = T0, kap = Dq / B;
   long long it = 0;
+#ifdef HR_ST0
+  double fr = 0;
+#endif
   const double t0 = el();
 #ifdef HR_DEV
   static const long long HBIT = getenv("HBIT") ? atoll(getenv("HBIT")) : 0;
@@ -188,14 +215,25 @@ static std::vector<int> hbLS(int n, long long L0, long long Bl, double Q, const 
       double f = (e - t0) / max(1e-9, lim - t0);
 #endif
       T = T0 * pow(T1 / T0, f);
+#ifdef HR_ST0
+      fr = f;
+#endif
+#ifdef HR_RC
+      { double f2 = f * HR_RC - floor(f * HR_RC); T *= 1 + HR_RA * (1 - f2); }
+#endif
       if ((it & 65535) == 0) Dq = Q + G, bw(), rb(0, n);
       kap = Dq / B;
     }
     it++;
     int len = 1;
-    while (len < 4 && (rn() & 1)) len++;
+    while (len < HR_LM && (rn() & 1)) len++;
     if (rn() < HR_PG) {  // .3 link move
-      int u = ri(n), v = co[u * K + ri(K)];
+      int u = ri(n);
+#ifdef HR_LV
+      int v = co[u * K + min(ri(K), ri(K))];
+#else
+      int v = co[u * K + ri(K)];
+#endif
       int a = ps[u], b = ps[v];
       if (b == a + 1) continue;
       int Lb, Mb, Rb;
@@ -214,7 +252,7 @@ static std::vector<int> hbLS(int n, long long L0, long long Bl, double Q, const 
       if (!(Lb < Mb && Mb < Rb)) continue;
       double dC = (PO[Rb] - PO[Mb]) * (PP[Mb] - PP[Lb]) - (PO[Mb] - PO[Lb]) * (PP[Rb] - PP[Mb]),
              d = rl(Lb, Mb, Rb, Wp, M) - kap * dC;
-      if (d < 0 && d < T * lg[rn() & 65535]) continue;
+      if (d < 0 && d < HR_LT * T * lg[rn() & 65535]) continue;
       // feasibility (windows, precedence)
       int lb = Mb - Lb, lc = Rb - Mb, ok = 1;
       for (int k = Lb; k < Mb && ok; k++) ok = k + lc <= r[p[k]];
@@ -234,11 +272,11 @@ static std::vector<int> hbLS(int n, long long L0, long long Bl, double Q, const 
     if (rn() < HR_PM) {  // .3 weak-link macro segment
       int a = -1, b = -1;
       float av = 1e30f, bv = 1e30f;
-      for (int t = 0; t < 6; t++) {
+      for (int t = 0; t < HR_MA; t++) {
         int q = 1 + ri(n - 1);
         if (lk[q - 1] < av) av = lk[q - 1], a = q;
       }
-      for (int t = 0; t < 6; t++) {
+      for (int t = 0; t < HR_MB; t++) {
         int q = a + 5 + ri(56);
         if (q > n) continue;
         float v = q < n ? lk[q - 1] : 0.f;
@@ -250,12 +288,25 @@ static std::vector<int> hbLS(int n, long long L0, long long Bl, double Q, const 
     } else {  // short segment: tournament of 2 starts, prefer the weaker boundary
       i = ri(n - len + 1);
       int j = ri(n - len + 1);
+#ifdef HR_ST0
+      if (fr < HR_ST0) j = i;
+#endif
 #ifdef HR_SELR
       auto sv = [&](int q) { return (q ? lk[q - 1] : 0.f) + lk[q + len - 1] - (q && q + len < n ? w(p[q - 1], p[q + len]) : 0.f); };
 #else
       auto sv = [&](int q) { return (q ? lk[q - 1] : 0.f) + lk[q + len - 1]; };
 #endif
+#ifdef HR_SL
+      {
+        int l2 = 1;
+        while (l2 < 4 && (rn() & 1)) l2++;
+        int j2 = ri(n - l2 + 1);
+        auto s2 = [&](int q, int L) { return (q ? lk[q - 1] : 0.f) + lk[q + L - 1]; };
+        if (s2(j2, l2) < s2(i, len) && s2(j2, l2) < s2(j, len)) i = j2, len = l2; else if (sv(j) < sv(i)) i = j;
+      }
+#else
       if (sv(j) < sv(i)) i = j;
+#endif
     }
     const int x1 = p[i], xl = p[i + len - 1], b0 = i + len;
     float rm = 0;
@@ -272,7 +323,7 @@ static std::vector<int> hbLS(int n, long long L0, long long Bl, double Q, const 
       nm = min(nm, NS[k]);
       pm = max(pm, PS[k]);
     }
-    const float *r1 = WTp + x1 * M, *r2 = Wp + xl * M, Tf = (float)T, bv = gp[rn() & GM] * Tf;
+    const float *r1 = WTp + x1 * M, *r2 = Wp + xl * M, Tf = (float)(HR_HT * T), bv = gp[rn() & GM] * Tf;
     const uint32_t g0 = rn();
     // gap g value: r1[p[g]] + r2[p[g+1]] - lk[g] - (a1*PO[g+1] - a2*PP[g+1]) - c0
     const float a1 = (float)(kap * PX), a2 = (float)(kap * OX), c0 = a2 * Pf[b0] - a1 * Of[b0];

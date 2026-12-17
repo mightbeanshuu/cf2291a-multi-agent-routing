@@ -1,0 +1,30 @@
+=== k2 reps=16 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_ref
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_lv
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_ma3
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_ma10
+  B4 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_mb3
+  B5 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_mb10
+  B6 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_sl
+  B7 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_lt08
+  B8 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_lt125
+  B9 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/k_rh
+  c6_1e        39.5659 39.5674 39.5515 39.5621 39.5281 39.5577 39.5184 39.5562 39.5808 39.5141
+  c6_2e        39.5973 39.5972 39.5620 39.6038 39.5425 39.5793 39.5711 39.5759 39.5404 39.5329
+  c19_1e       40.0342 40.0599 40.0619 40.0534 40.0671 40.0446 40.0318 40.0682 40.0483 40.0360
+  c19_2e       40.1409 40.1255 40.1531 40.1383 40.1287 40.1332 40.0810 40.1298 40.0981 40.1077
+  f6_1         39.6843 39.6885 39.6910 39.6806 39.6789 39.6926 39.6691 39.6976 39.6875 39.6425
+  f6_2         39.5767 39.5615 39.5678 39.5834 39.5469 39.5901 39.5315 39.5845 39.5784 39.5311
+  f6_3         39.6301 39.6558 39.6189 39.6354 39.6865 39.6726 39.6331 39.6423 39.6751 39.6238
+  f19_1        40.0857 40.1055 40.0836 40.0685 40.0687 40.0972 40.0681 40.1009 40.0918 40.0380
+  f19_2        40.1670 40.1946 40.1937 40.1835 40.1857 40.1680 40.1840 40.2123 40.1995 40.1358
+  f19_3        40.0910 40.0710 40.0624 40.0581 40.0773 40.0682 40.0516 40.0668 40.0499 40.0268
+  B1 vs B0: mean +0.014 % se(copy) 0.015  min -0.05 max +0.07  wins 7/10
+  B2 vs B0: mean -0.007 % se(copy) 0.017  min -0.09 max +0.07  wins 4/10
+  B3 vs B0: mean -0.001 % se(copy) 0.012  min -0.08 max +0.05  wins 5/10
+  B4 vs B0: mean -0.016 % se(copy) 0.027  min -0.14 max +0.14  wins 3/10
+  B5 vs B0: mean +0.008 % se(copy) 0.015  min -0.06 max +0.11  wins 6/10
+  B6 vs B0: mean -0.058 % se(copy) 0.020  min -0.15 max +0.04  wins 2/10
+  B7 vs B0: mean +0.016 % se(copy) 0.018  min -0.06 max +0.11  wins 6/10
+  B8 vs B0: mean -0.006 % se(copy) 0.027  min -0.14 max +0.11  wins 7/10
+  B9 vs B0: mean -0.096 % se(copy) 0.018  min -0.16 max +0.00  wins 1/10

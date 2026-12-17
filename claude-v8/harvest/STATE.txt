@@ -125,3 +125,4 @@ e34 909.257, e35 909.388 (#3 35.26417 +0.0002)
 e36 909.177, e37 910.183 (#3 35.2728). Harvest stopped; no further rounds.
 23:05 CLEAN hr1 402612800 (m7g + new hbLS), CLEAN control c0 402612857 (m7g)
 hr1 908.830 (#6 38.369, #19 40.335) vs control c0 908.879 (#6 38.274, #19 40.232): clustered +0.094/+0.103 on judge; GCC compile OK; rest = same code, noise. New clean base = hr1.
+00:18 18Dec CLEAN hr2 402620734 (hr1 + T0 12 T1 5), CLEAN control hr1b 402620764

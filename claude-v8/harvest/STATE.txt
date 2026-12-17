@@ -80,3 +80,4 @@ e7 402575240 17:28, e8 402575277 17:28
 e5 909.711, e6 910.116 no new best; e7/e8 CE (compile timeout)
 e9 402576513 17:40, e10 402576562 17:40
 e13 402577767 17:52 (one slot kept for dfin)
+e9 909.807, e10 909.656 no new best; e13 CE

@@ -132,3 +132,4 @@ T20 910.641 (tournament forced on all clustered -> bank #6/#19 reseeds not repro
 e41 909.684 (#6 tourn=1 38.310), e42 909.657 (#19 tourn=1 40.301) -> no new bests; tournament not better on banked tests. T21 402627283, e43 402627313 (65530 B)
 T21 911.014 NEW BEST SHOWN (bank replay reproduces; #13 base 25.4587). e43 909.514. Next: clean judge pair lm1 (lowmem) vs hr1c.
 CLEAN pair 01:51: lm1 402628074 (lowmem), hr1c 402628105 (hr1 control)
+CLEAN pair result: lm1 908.983 vs hr1c 908.853 (+0.13). Judge memory halved (e.g. #10 117->59 MB, #3 102->51). But +0.13 is mostly clustered #6 +0.23/#19 +0.08 (annealer noise, not beam); beam tests net -0.18 (#10 -0.24, #17 -0.11, #2 -0.08). Inconclusive: no judge speed benefit shown.

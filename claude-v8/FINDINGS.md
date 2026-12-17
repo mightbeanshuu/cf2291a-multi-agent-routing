@@ -1106,3 +1106,4 @@ Detailed reproducible evidence: [experiments/codex-913/README.md](../experiments
 - 18 Dec ~01:30 conv_cd round 3: no temperature knob positive on c6 edge copies (8 copies, fixed 10M it); new hbLS on sparse -2.99%. hr1 stays clean base.
 - 18 Dec ~02:00 lowmem: -40-52% memory, byte-identical; no local speedup (geo x0.988); equal-time dense +0.016, sparse -0.05 (noise). Judge pair vs hr1 pending.
 - 18 Dec ~02:00 construct agent: better-construction hypothesis NOT supported; 1x key already prefers 16x answer (ghost test 18/18), loss is near-tie breadth; all key reweights/learned correction noise.
+- 18 Dec 02:02 OFFICIAL lm1 908.983 vs hr1c 908.853: memory halved on judge, but beam tests net -0.18 (noise); gain came from clustered annealer noise. Lowmem not confirmed.

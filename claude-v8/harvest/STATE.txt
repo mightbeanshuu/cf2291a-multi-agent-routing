@@ -134,3 +134,4 @@ T21 911.014 NEW BEST SHOWN (bank replay reproduces; #13 base 25.4587). e43 909.5
 CLEAN pair 01:51: lm1 402628074 (lowmem), hr1c 402628105 (hr1 control)
 CLEAN pair result: lm1 908.983 vs hr1c 908.853 (+0.13). Judge memory halved (e.g. #10 117->59 MB, #3 102->51). But +0.13 is mostly clustered #6 +0.23/#19 +0.08 (annealer noise, not beam); beam tests net -0.18 (#10 -0.24, #17 -0.11, #2 -0.08). Inconclusive: no judge speed benefit shown.
 02:05 e44 402629125, e47 402629153 (e45/e46 over size). Agents: speed3 (exact beam speedups on hr1), band (boundary-band rerank).
+18 Dec 02:10 USER: no harvest tuning now, only gains (stack to 915). e44/e47 were already in flight; no more e-rounds.

@@ -1,0 +1,3 @@
+DN=claude-v8/allf/f01,claude-v8/allf/f02,claude-v8/allf/f04,claude-v8/allf/f05,claude-v8/allf/f08,claude-v8/allf/f11,claude-v8/allf/f12,claude-v8/allf/f14,claude-v8/allf/f18,claude-v8/allf/f21,claude-v8/allf/f25,benchmarks/mirror9/t03,benchmarks/mirror9/t15
+PL=claude-v8/faith/copies/a09_2,claude-v8/faith/copies/a09_3,claude-v8/faith/copies/a22_2,claude-v8/faith/copies/a22_3,claude-v8/faith/copies/a09_4,claude-v8/faith/copies/a22_4
+PL10=claude-v8/faith/copies/a09_2,claude-v8/faith/copies/a09_3,claude-v8/faith/copies/a09_4,claude-v8/faith/copies/a09_6,claude-v8/faith/copies/a22_1,claude-v8/faith/copies/a22_2,claude-v8/faith/copies/a22_3,claude-v8/faith/copies/a22_4,claude-v8/faith/copies/a22_5,claude-v8/faith/copies/a22_6

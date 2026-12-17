@@ -1,0 +1,41 @@
+=== lz1 reps=3 set=sparse secs=4.75 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_pd/bin/pd
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_pd/bin/pd,LZB=0.15
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_pd/bin/pd,LZB=0.35
+  B3 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_pd/bin/pd,LZB=-0.3
+  f01          47.8271 47.8024 47.7649 47.8469
+  f02          43.2237 43.1848 43.1777 43.2647
+  f04          32.5569 32.5209 32.5213 32.5460
+  f05          30.9094 30.9089 30.8844 30.9525
+  f08          40.6239 40.6330 40.6322 40.6235
+  f11          47.0745 47.0815 46.9999 47.0848
+  f12          31.3955 31.3654 31.3354 31.3517
+  f14          45.4806 45.4744 45.4735 45.4675
+  f18          31.2559 31.2277 31.1240 31.1857
+  f21          41.0681 41.0662 41.0482 41.0636
+  f25          31.1742 31.1308 31.1726 31.1571
+  t03          35.6455 35.6499 35.5615 35.6565
+  t15          44.0267 43.9462 43.8530 44.0336
+  a09_2        28.7713 28.8415 28.7956 28.7710
+  a09_3        29.0455 29.0778 28.9987 29.0307
+  a22_2        29.4219 29.3713 29.2918 29.4020
+  a22_3        29.5898 29.6067 29.5049 29.5361
+  a09_4        29.1917 29.1976 29.1572 29.1758
+  a22_4        29.7150 29.6876 29.6711 29.7036
+  B1 vs B0: mean -0.030 % se(copy) 0.024  min -0.18 max +0.24  wins 7/19
+  B2 vs B0: mean -0.155 % se(copy) 0.034  min -0.44 max +0.08  wins 2/19
+  B3 vs B0: mean -0.029 % se(copy) 0.020  min -0.22 max +0.14  wins 6/19
+=== ls1 reps=6 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_pd/bin/rel
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_pd/bin/rel_ls,ROUTE_LS=1
+  a09_2        28.7775 28.7334
+  a09_3        29.0787 29.0149
+  a09_4        29.1707 29.0180
+  a09_6        29.2419 29.1132
+  a22_1        30.1775 29.9541
+  a22_2        29.4488 29.3090
+  a22_3        29.5905 29.5427
+  a22_4        29.7335 28.6754
+  a22_5        29.6597 29.1021
+  a22_6        29.5707 29.3480
+  B1 vs B0: mean -0.890 % se(copy) 0.336  min -3.56 max -0.15  wins 0/10

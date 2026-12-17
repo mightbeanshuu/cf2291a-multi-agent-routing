@@ -1,0 +1,25 @@
+conv_pd: planted (#9/#22) + dense equal-time gain attempts, 17 Dec 2026 (agent)
+Dev base: pd.cpp = sp11/k1t.cpp + knob LZB (lazy inversion charge, ordFam path only = dense + planted).
+Bench: dense = allf f01 f02 f04 f05 f08 f11 f12 f14 f18 f21 f25 + mirror9 t03 t15 (13); planted = faith/copies a09_2 a09_3 a09_4 a22_2 a22_3 a22_4 (6).
+Judge emu dev: ROUTE_SECONDS=4.75 ROUTE_CLOCK=2.55, NJ=3, ab.py (copy of spx/ab.py, results.txt here).
+
+E1 LZB (lazy charge): beam ranking value = val - LAM/B*cost + LZB*LAM/B*D, D = outstanding regret
+   (regret already charged against skipped agents that are still unplaced). Exact shaping: D=0 at the end, folded into val.
+   Placing t charges (1-LZB)*reg(t) now and LZB*(t's outstanding) when skipped t is finally placed.
+   Costs 16 B/state (St.oP, St.pP; 168 -> 184 B) for the experiment.
+E1 result (lz1, 3 reps, 13 dense + 6 planted, B0 = pd LZB=0): LZB .15 -0.030 % (se .024, 7/19); .35 -0.155 % (se .034, 2/19);
+   -0.3 (anticipate, i.e. charge extra) -0.029 % (se .020, 6/19). Monotone worse with more laziness -> DEAD (matches FINDINGS 769 DEBTK both signs).
+E2 planted -> force clustered hbLS annealer (new tournament hbLS, cold start; rel_ls.cpp ROUTE_LS=1), release SECS 1.85, 10 planted copies x 6 reps:
+   -0.890 % (se .336, 0/10) -> DEAD.
+E3 time split diagnostics (reld.cpp = release + PDDIAG stderr line), release at SECS 1.85: dense/planted copies are all ordFam, 1 round,
+   lam 1.3, effective width 3900-6500 (f25 is the only "wall" copy: lambda probes take 0.35 s of 1.57 s beam, 2 rounds, W 1776, lam 1.156).
+   Beam ends at limit-.2 (local) = 4.5 s of 4.75 on the judge; post-beam LS adds 0 .. +0.02 % (a09_2 +0.023 %, f25 +0.005 %, rest 0).
+   Moving the reserve into the beam = at most ~5 % more width on the judge (~+0.01 %) -> not worth the TLE risk. Not built.
+Verdicts without a run (record already covers them):
+ - (a) planted chain contraction: FINDINGS 525 (ROUTE_GLUE mutual-best gluing, monotone worse), 642 (oracle fragments from champion orders
+   never beat it), 879 (forcing planted links lowers the true score), 990 (111/120 unused strong links are window-blocked, rank gap 125-136).
+   Contraction can only buy speed: the beam uses ~35 links on a09_2 -> ~10 % fewer units -> ~+0.015 %. DEAD.
+ - more knob sweeps (HG, HB, HT, HK, D2, lam, rounds, WPA) on dense/planted: FINDINGS 688/728/733/734/1054 all flat plateau.
+CONCLUSION: no equal-time gain >= +0.1 % found on planted or dense. Nothing to port into conv_cd/m7g_hr.cpp.
+E1 per family (famsplit.py lz1 3 4): LZB .15 planted +0.028 (se .060, 4/6), dense -0.056 (se .018, 3/13);
+   LZB .35 planted -0.179 (.072, 1/6), dense -0.144 (.038, 1/13); LZB -0.3 planted -0.066 (.025, 0/6), dense -0.011 (.026, 6/13).

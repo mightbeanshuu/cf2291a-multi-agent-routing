@@ -112,3 +112,5 @@ e28 909.681, e29 909.571; no new best
 e30 909.713, e31 909.575; no new best (e30 first 17 tests <= bank)
 e31 NEW BEST #3 35.2639 (bank 740.221)
 21:43 T19 402603085, 21:44 T19b 402603142 (same table, two shots at a clean run; clean est ~911.007)
+T19 910.983 (late #22 -0.024; clean would be ~911.007); T19b CE compile timeout
+21:55 T19c 402604415, T19d 402604463

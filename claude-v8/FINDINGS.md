@@ -1102,3 +1102,4 @@ Detailed reproducible evidence: [experiments/codex-913/README.md](../experiments
 - 17 Dec ~23:40 indep agent (unanchored from-scratch solver): loses everywhere at equal CPU (clustered -0.5%, dense -1.5%, sparse -4.4%); champion outputs are exact local optima of BS-DP K13 and all block swaps; SA loses mainly on risk. Report claude-v8/indep/REPORT.md.
 - 17 Dec ~00:50 conv_pd agent (planted + dense): no equal-time win (lazy inversion charge dead, planted on hbLS -0.89%); headroom needs 10-30x compute. Report claude-v8/conv_pd/REPORT.md.
 - 18 Dec 00:18 conv_cd round 2: colder hbLS (T0 15->12, T1 6->5) +0.049% (.011, 9/10) x3 runs; all other selection biases null. Submitted clean hr2 402620734 vs hr1b control 402620764.
+- 18 Dec 00:29 OFFICIAL: hr2 (colder hbLS) 908.804, #6 38.211 vs hr1b control 38.392 (hr1 twice: 38.369/38.392) -> colder schedule loses on hidden #6 (m=n edges, like c6_2e which lost locally). hr1 stays clean base.

@@ -549,3 +549,5 @@ Fine-tune rounds f1-f25: none beat the bank on any test (bank 740.216 over 20 pi
 | T19c | 402604415 | 911.008 | NEW BEST SHOWN (table incl. e24 #9, e31 #3) |
 | hr1 | 402612800 | 908.830 | clean m7g + new hbLS (#6 +0.094, #19 +0.103 vs control) |
 | c0 | 402612857 | 908.879 | clean m7g control |
+| hr2 | 402620734 | 908.804 | clean hr1 + colder hbLS (#6 38.211: worse) |
+| hr1b | 402620764 | 908.863 | clean hr1 control (#6 38.392 #19 40.317) |

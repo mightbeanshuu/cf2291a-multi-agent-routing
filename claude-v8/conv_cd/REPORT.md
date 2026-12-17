@@ -38,3 +38,11 @@ Macro 0.2 on hr1: -0.007 (.023) -> earlier +0.05 was noise.
 Others vs hr1 (16 reps): link-move neighbour 2-draw +0.014 (.015); macro start 3/10 draws -0.007/-0.001; macro end 3/10 -0.016/+0.008;
 segment-length tournament -0.058 (.020); max short len 3/6 -0.014/-0.021; scan +-80 -0.047, +-180 +0.007; tournament after 30/60 % -0.002/-0.037;
 link-move temp 0.8x/1.25x +0.016/-0.006; reheats 4 cycles -0.096; T1 4 +0.024; T0 10 +0.026 (one copy -0.31); reinsertion temp .7/.8/.9 +0.041/+0.046/+0.033.
+
+## Round 3 (18 Dec, agent, saved by main session) — base hr1, weight on c6 copies with edges
+New c6 edge copies (m=n, witness = hr1 seed-3 order, rewire seeds 11/12): conv_cd/inst/f6_{1,2,3}e{11,12}.in. 8 c6 edge copies, fixed 10M iterations (~judge #6), 12 reps, seeds 1300:
+hr2 (T0 12/T1 5) -0.018 (.029, 3/8); reinsertion 0.8x -0.002 (.022, 5/8); link-move 0.8x -0.003 (.029, 3/8); T1 4 -0.016 (.021, 4/8); reinsertion 1.2x -0.111 (.029, 0/8); T0 20 -0.012 (.022, 3/8).
+=> colder settings' +0.03..0.05 came from m=0 copies; flat/negative on edge copies. Nothing confirmed or combined.
+Judge noise: one run on c6_1e/c6_2e varies 0.05-0.11 pt between seeds -> paired judge sd ~0.13; hr2's -0.18 on #6 ~1.4 sd (small real loss or noise; not worth risk).
+New hbLS (hr2 settings) forced onto 12 sparse copies (hr2_ls.cpp), 6 reps, seeds 1200, SECS 1.85: -2.99 % (.24), 0/12 (gs -1.67 .. t10/t23 types -3.9). Does not close sparse gap.
+No release file; hr1 (m7g_hr_short.cpp) stays base. Better #6 stand-in: c6 edge set + fixed iterations (devr.cpp -DHR_DEV, HBIT=10000000). Files: pin1.txt, sp1.txt, hr2_ls.cpp, inst/.

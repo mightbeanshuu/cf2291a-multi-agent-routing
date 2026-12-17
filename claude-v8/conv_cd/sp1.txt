@@ -1,0 +1,16 @@
+=== sp1 reps=6 set=sparse secs=1.85 clk=2.55
+  B0 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hr2
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/conv_cd/bin/hr2_ls
+  t10          37.8569 36.4403
+  t23          36.7749 35.4084
+  t10_e1       37.0605 35.8492
+  t10_e2       36.9859 35.6269
+  t23_e1       35.8304 34.4399
+  t23_e2       35.7092 34.4078
+  s10a         36.2905 35.1857
+  s10b         35.9759 35.2192
+  s23a         34.9851 33.9192
+  s23b         34.6418 33.8329
+  gs10a_.05    34.8459 34.2388
+  gs23a_.05    33.9486 33.3810
+  B1 vs B0: mean -2.988 % se(copy) 0.236  min -3.88 max -1.67  wins 0/12

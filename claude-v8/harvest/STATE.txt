@@ -67,3 +67,4 @@ f39 402358303, f40 402358445 (22:02)
 f39 910.94, f40 910.338 no new best
 f41 402360395, f42 402360442 (22:14)
 f41 402360395 / f42 402360442: CE compile timeout (judge queue). Session paused ~22:30 15 Dec -> 07:37 16 Dec
+f43 402569257, f44 402569294 (17 Dec 16:31; 15 Dec 22:26 sub 402361362 CE = other session?)

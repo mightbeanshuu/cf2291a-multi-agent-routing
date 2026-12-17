@@ -5,4 +5,4 @@ set -e
 cd /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/harvest
 D=$(python3 rnd4.py $1); A=$(python3 ann4.py $1)
 [ -n "$D" ] && [ -n "$A" ] || { echo "empty draw"; exit 1; }
-HV_MAX=65435 python3 mk.py e$1 "explore e$1: all pinned tests redrawn around banked bests" ${=D} ${=A}
+HV_MAX=65500 python3 mk.py e$1 "explore e$1: all pinned tests redrawn around banked bests" ${=D} ${=A}

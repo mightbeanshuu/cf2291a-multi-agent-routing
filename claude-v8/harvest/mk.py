@@ -20,7 +20,7 @@ T=[row(t) for t in sorted(cfg) if cfg[t][0]!=0]
 os.makedirs(H+'/log',exist_ok=True);os.makedirs(R+'/releases/harvest',exist_ok=True)
 json.dump({'name':name,'cfg':{t:cfg[t] for t in sorted(cfg)}},open(H+'/log/%s.json'%name,'w'))
 json.dump(T,open(H+'/tmp_table.json','w'))
-subprocess.check_call(['python3',H+'/'+os.environ.get('HV_GEN','gen.py'),os.environ.get('HV_BASE',R+'/claude-v8/m7/m7f_unshort.cpp'),H+'/tmp_unshort.cpp',H+'/tmp_table.json'])
+subprocess.check_call(['python3',H+'/'+os.environ.get('HV_GEN','gen.py'),os.environ.get('HV_BASE',R+'/claude-v8/m7/m7g_unshort.cpp'),H+'/tmp_unshort.cpp',H+'/tmp_table.json'])
 subprocess.check_call(['python3',R+'/claude-v8/m7/short.py',H+'/tmp_unshort.cpp',H+'/tmp_short.cpp',cm],stdout=subprocess.DEVNULL)
 subprocess.check_call(['python3',H+'/short2.py',H+'/tmp_short.cpp',R+'/releases/harvest/%s.cpp'%name])
 src=open(R+'/releases/harvest/%s.cpp'%name).read();assert len(src.encode())<int(os.environ.get('HV_MAX','65000')) and 'pragma GCC' not in src

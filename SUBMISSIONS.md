@@ -557,4 +557,4 @@ Fine-tune rounds f1-f25: none beat the bank on any test (bank 740.216 over 20 pi
 | r1 | 402663836 | 908.963 | clean hr1 + fbAG 32 + single-pass selection (approx x1.13); pred @1.85 s +0.119 (se .089, n=12) |
 | r1m | 402667955 | 909.687 | r1 + sparse-only candidate mask (m7t, #10/#23 only); pred vs r1 +0.307 (se .081, n=24) |
 | mk2r | 402671454 | 909.104 | r1m + dense mask 16/16 (off when deadline binds) + calibration-death fallback (fixes t23_e2 collapse 31.5->35.7); pred vs r1m +0.19 (se .068, n=24; dense +0.105 se .043) |
-| r1mf | 402671715 | (testing) | r1m + calibration-death fallback only (safe vs t23_e2 collapse; identical to r1m when calibration survives) |
+| r1mf | 402671715 | 909.135 | r1m + calibration-death fallback only (safe vs t23_e2 collapse; identical to r1m when calibration survives) |

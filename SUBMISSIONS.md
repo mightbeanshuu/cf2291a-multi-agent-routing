@@ -554,3 +554,4 @@ Fine-tune rounds f1-f25: none beat the bank on any test (bank 740.216 over 20 pi
 | T21 | 402627283 | 911.014 | bank table on m7t2 w/ per-test tournament switch (NEW BEST) |
 | lm1 | 402628074 | 908.983 | clean lowmem (memory halved; beam tests net -0.18 vs control) |
 | hr1c | 402628105 | 908.853 | clean hr1 control |
+| r1 | 402663836 | (testing) | clean hr1 + fbAG 32 + single-pass selection (approx x1.13); pred @1.85 s +0.119 (se .089, n=12) |

@@ -1134,3 +1134,4 @@ Earlier 4.75 s runs (2.5x judge compute) under-rated speed builds. r1 submitted 
 - agy (12 seeds @1.85 vs axr1=r1): AXD2 .6 -0.034 (.082), AXPF .5 AXPD 32 +0.010 (.102) -> both ~0, closed.
 - r1m (claude-v8/r1m/, agent): r1 + m7t sparse mask; dense byte-identical to r1 (17 copies); pred vs r1 @1.85 +0.307 (se .081, n=24; #10/#23 +0.298 se .061, 21/24). Release 65,290 B. Submitted 402667955.
 - **r1m judge 909.687 (402667955) = best clean**: vs hr1 3-run mean 908.849 +0.84 (#23 +.40 [36.128 vs hr1 35.66-35.78], #10 +.22, #6 +.10, #14 +.08, #17 +.07); vs r1 908.963 +0.72.
+- RISK (mask2 agent): r1m sparse mask can kill the beam when deadlines bind (restricted F&8): benchmarks/ms7e/t23_e2 r1m 31.3-31.6 at all times/seeds vs r1 35.74 (W300 calibration beam dies, lam probes fail). Chaotic in gHM (28/30/32 fail, 31/33/48 ok). Fix MK_FIX=1 (no mask when restricted) -> 35.6. Judge #23 unaffected, but final siblings could hit it. Must ship the fix.

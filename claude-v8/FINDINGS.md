@@ -1120,3 +1120,5 @@ Detailed reproducible evidence: [experiments/codex-913/README.md](../experiments
 Agent builds exact byte-table masked prefix sums of oR/pR in fbGen F&8 on speed3 v7; identity 75/75, instr/cycles, then predictor 18 seeds vs hr1. Prior: speed3 says placed walk is the cheap side (0.9 placed/eligible), so expect small.
 
 ## 18 Dec — bytetab verdict: exact, x1.011 dense vs v7 (walk is ~3% of beam). Closed, no release.
+
+## 18 Dec — icb/ started: incumbent-completion band beam (full-length beam re-solve, agents within +-d of incumbent position, key = exact score of prefix + incumbent completion). Kill test 8 copies x 3 seeds, gate +0.05%, then predictor 18 seeds.

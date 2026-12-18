@@ -1,0 +1,52 @@
+mask2/ -- tune r1m's sparse candidate mask (gK0/gHM) at judge-equivalent time (ROUTE_SECONDS=1.85) + test the pure mask on dense ordFam. 18 Dec ~13:40.
+Files: knob.py (r1m_unshort -> mk2_unshort.cpp: MK_K0/MK_HM for spIid [default 16/32]; MK_DENSE=1 + MK_DK0/MK_DHM [16/16] on ordFam;
+ TM build buffer id[32]->id[64] so HM up to 64), pred/mk2_knob = clang++ -O2 -std=c++20 mk2_unshort.cpp.
+ ab.py = conv_sp/ab.py at SECS 1.85, 14 sparse copies (conv_sp 12 + gap2/inst/gs10a gs23a), dense set = allf f01 f02 f14 f18 f21 f25 + mirror9 t03 t15;
+ bins relative to pred/; raw per-run rows -> raw.csv; summaries -> results.txt. B0 = pred/r1m (no env).
+IDENTITY (r1m/diag.py pinned-width diag builds, r1m vs mk2 no env, seed 1): all 12 sparse band copies + t03 f18 f25 byte-SAME.
+
+g1 (13:40, 4 seeds 1-4, 14 sparse copies, B0 r1m; ab.py summary in results.txt, an.py = pooled analysis from raw.csv):
+ raw means incl. t23_e2: every arm +0.6..+1.1 % -- ALL from t23_e2 (+16 %): r1m scores 30.5-30.9 on t23_e2 every seed (arms 35.6).
+ excl. t23_e2 (13 copies): K8H32 -0.615 (.221) | K12H32 -0.302 (.109) | K24H32 -0.098 (.077) | K16H24 -0.054 (.058) |
+   K16H48 -0.009 (.067) | K12H48 -0.041 (.063). Nothing beats r1m's 16/32 on the other copies.
+BUG FOUND: r1m fails on benchmarks/ms7e/t23_e2 at ALL times (1.5/1.85/2.5/4.75 s: 31.3-31.6 vs r1 ap1 35.74), seed-independent.
+ Trace (debug build, scratchpad mk2/dbg.cpp): the W=300 calibration beam returns no solution (beam dies: every child dead), then every
+ lam probe at PW=100 fails until lam~27, main beam runs at that huge lam -> 30.97. Same with K16 H28/H30 (CAL fails); K16 H31/33/40/48,
+ K8/12/20/24 H32 do not fail on seed 1 -> chaotic, i.e. the mask can kill the beam whenever a deadline binds.
+ Cause: fbGW masks candidates to top-gHM links of `last` even when the state is deadline-restricted (F&8: el = EM[dcrit]&FM); the
+ deadline-critical agent can sit beyond the first gK0 unplaced and outside the link row -> no feasible child.
+ Fix knob MK_FIX=1: no mask when restricted (dc<n-1); MK_FIX=2: no mask when R (restricted||useF). t23_e2 seeds 1,2:
+ FIX0 31.88/31.54, FIX1 35.62/35.66, FIX2 35.76/35.69. Judge #23 (gs23a-like) did not hit it (r1m +.40 there), but any hidden
+ sparse test with binding deadlines can.
+
+g2 (14:00, seeds 1-4, 14 sparse copies, B0 r1m): all FIX arms +1.0..+1.1 % incl. t23_e2 (t23_e2 alone ~+15 %, se over copies ~1.1).
+ excl. t23_e2: FIX1 (16/32) -0.064 (.059) | FIX2 -0.105 (.081) | FIX1 K16H48 -0.007 (.047) | FIX1 K24H32 +0.021 (.063) |
+   FIX1 K12H48 -0.004 (.082). => K0/HM tuning is flat around 16/32 (best arms within +-0.02 of r1m); fixes cost ~0.06-0.1 on healthy copies.
+
+FIX3 (pred/mk2_knob2 = knob.py with MK_FIX=3): if the W300 calibration beam (or a main beam) dies with the mask on -> gK0=0 for the rest
+ of the run (retry calibration unmasked). Identical to r1m whenever no masked beam dies. t23_e2 1.85 s seeds 1,2: FIX0 31.54/30.68, FIX3 35.47/35.59.
+
+d1 dense (14:10, seeds 1-3, 8 dense copies f01 f02 f14 f18 f21 f25 t03 t15, B0 r1m):
+ MK_DENSE 16/16 (no fix) -0.008 (.061) | 16/16 FIX1 +0.080 (.036, 6/8) | 16/32 FIX1 +0.052 (.046, 4/8). -> FIX1 arms alive; more seeds.
+d2 dense (14:15, seeds 4-9, B0 r1m, mk2_knob2): 16/16 FIX1 +0.060 (.039, 6/8) | 16/24 FIX1 +0.044 (.030) | 16/32 FIX1 +0.014 (.011) | 24/16 FIX1 +0.033 (.025).
+ POOLED 16/16 FIX1 9 seeds ~+0.067 % (se ~.03); per copy (d2) f02 +.26 f18 +.08 f25 +.10 t03 +.06 t15 +.08 f01 +.04 f21 -.02 f14 -.12.
+ Mask on dense WITHOUT the restricted-state fix: -0.008 (.061) -> the fix is what makes the dense mask work (dfin's mask had no such fix).
+
+RELEASE mk2r (14:25): rel.py r1m_unshort -> mk2r_unshort.cpp: ordFam -> gK0=16 (gHM 16), mask skipped in restricted states (gFX);
+ calibration-death fallback (s1<0 with mask -> gK0=0, recalibrate) for all families. Sparse otherwise = r1m (FIX1 NOT applied on sparse).
+ shrink.py stage 2 -> mk2r_lean_unshort.cpp -> short2.py -> mk2r.cpp 65,443 B, no #pragma. pred/mk2r = clang++ -O2 -std=c++20 mk2r.cpp.
+ checks: clang -S lean vs mk2r.cpp IDENTICAL; pinned diag unshort vs lean: 29/29 SAME;
+  r1m vs mk2r_unshort pinned: all 11 healthy sparse SAME, t23_e2 DIFF (35.41 -> 35.64, fallback), dense 14/17 DIFF (f08 f11 t21 SAME).
+PREDICTOR (pred/, SECS=1.85 NJ=4, paired vs pred/r1m):
+ round 1 tag mk2 SEED0=100 x12: pse mk2r vs r1m n=12 mean +0.189 se 0.112 | pred.py top #2 +0.079 #25 +0.069 #23 +0.058 (sparse code-identical -> noise) #15 +0.039
+ (round 2 wait loop self-deadlocked: `pgrep -f run.py` matched its own zsh command line; killed my shells, reran round 2 with pattern "python3 run.py")
+ round 2 tag mk2b SEED0=112 x12: n=12 mean +0.191 se 0.082 | pred.py top #23 +0.090 #25 +0.080 #2 +0.068 #4 -0.042
+ POOLED mk2,mk2b n=24: mean +0.190 se 0.068.
+ split (judge-scaled, paired, n=24): sparse #10+#23 +0.085 se .053 (14/24) -- CODE-IDENTICAL to r1m there (dbg build: CAL beam never dies on
+   gs23a seeds 101-116 / gs10a 101-104, so the fallback never fires) -> pure timing noise; other 23 tests (dense mask) +0.105 se .043 (19/24).
+ per test (dense): #2 +.073 #25 +.075 #15 +.032 #18 +.020 #3 +.012 #9 +.010 | #4 -.038 #14 -.027 #12 -.017 #17 -.016 #5 -.016 #22 -.013.
+VERDICT: K0/HM sparse tuning = null (16/32 is flat-optimal at 1.85 s). Dense pure mask 16/16 with the restricted-state skip is a real
+ local gain (~+0.07 % on 8 dense copies, ~+0.10 judge-pts on the suite); honest predictor estimate ~+0.10 (se .043), NOT +0.19 (half of
+ that is noise on code-identical sparse tests). At the +0.10 gate; mk2r also carries the calibration-death fallback (fixes r1m's
+ t23_e2 collapse 31.4 -> 35.6, inert on the suite). Candidate: claude-v8/mask2/mk2r.cpp (65,443 B). Caveat: dense generator changes
+ have lost on the judge before (dfin), though dfin also lost in this predictor while mk2r gains in it.

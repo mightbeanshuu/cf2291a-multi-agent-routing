@@ -1131,3 +1131,4 @@ Earlier 4.75 s runs (2.5x judge compute) under-rated speed builds. r1 submitted 
 - r1 judge 908.963 (402663836) vs hr1 3-run mean 908.849 = +0.11; per test #6 +.13 (hbLS noise) #17 +.09 #2 +.03 #3 +.03 #14 +.03 #1 -.04 #23 -.14; max mem 119 MB (hr1 ~160). Running agx: AXAG 32/64/128 on ax at SECS 1.85.
 - agx (12 seeds @1.85): vs hr1 axr1(=r1 via env) +0.366 (.116), ag64 +0.043 (.131), ag128 +0.283 (.111) -> AG 32 stays.
 - j185c (12 seeds @1.85 vs m7g): m7t sparse mask +0.336 (se .129; #23 +.20 #10 +.19), lm1 +0.048, m7e dfin -1.84, m7u -1.18. Agent r1m/ stacks the m7t mask onto r1.
+- agy (12 seeds @1.85 vs axr1=r1): AXD2 .6 -0.034 (.082), AXPF .5 AXPD 32 +0.010 (.102) -> both ~0, closed.

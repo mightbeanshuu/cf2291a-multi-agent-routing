@@ -1122,3 +1122,5 @@ Agent builds exact byte-table masked prefix sums of oR/pR in fbGen F&8 on speed3
 ## 18 Dec — bytetab verdict: exact, x1.011 dense vs v7 (walk is ~3% of beam). Closed, no release.
 
 ## 18 Dec — icb/ started: incumbent-completion band beam (full-length beam re-solve, agents within +-d of incumbent position, key = exact score of prefix + incumbent completion). Kill test 8 copies x 3 seeds, gate +0.05%, then predictor 18 seeds.
+
+## 18 Dec — icb DEAD (best -0.12%; acceptance <=13/72, +0.005%). PREDICTOR BUG: hr1-family binaries ignore ROUTE_CLOCK, so pred ran at 2.5x judge compute; speed builds (s3p5, r1) were underrated. Rerunning at SECS=1.85.

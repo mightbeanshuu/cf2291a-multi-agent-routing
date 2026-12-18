@@ -1,0 +1,40 @@
+icb/ — incumbent-completion band beam (18 Dec). Base = hr1 = conv_cd/m7g_hr.cpp (unchanged code path when ICB_F unset).
+Build: python3 mk.py (m7g_hr.cpp + band.h -> icb.cpp); g++ -O2 -std=c++20 icb.cpp -o bin/icb; bin/hr1 = m7g_hr.cpp same flags.
+Time control: hr1 IGNORES ROUTE_CLOCK (strings pred/hr1: only ROUTE_SECONDS/ROUTE_NOLS/ROUTE_SEED; ROUTE_SECONDS=4.75 runs 4.7 s CPU locally).
+  => judge-equivalent for this source = ROUTE_SECONDS=1.85 (CONTEXT: release ignores ROUTE_CLOCK). Kill test uses SECS=1.85 for both.
+  (Note: pred/run.py runs hr1 at 4.75 s local because hr1 ignores CLK -> predictor rows are at ~2.5x judge compute.)
+Method: champion runs with limit*f (n>40, non-hbLS path; hbLS path and n<=40 unchanged), then band beam until limitFull-.03:
+  window = incumbent positions [k-d,k+d] as a 64-bit mask (d<=31, so "32" is run as 31); state (mask,last) deduped (keep max key);
+  key = exact log-score of prefix + remaining in incumbent order; O(1) per child (G/Risk: 3 link swaps; cost: -pin_x*O(before)+o_x*Pin(before));
+  completion r-violations counted exactly (penalised -10 per state, never final); forced placement of bit0 and r==k agents.
+  Driver: W=32 calibration pass, then one pass at the width that fills 85 % of the remaining time (ICB_NP passes).
+  Never worse than P (P's path is in the space; returns P if no key > key(P)).
+Correctness: -DICB_DBG rebuilds 1/97 children's full completion and evaluates G,E,C,violations exactly: 279k checks on f21/f18/gs10a, 0 mismatches.
+Sanity at f=0.2 (weak incumbent), d=16: log-score gain f21 +.00011, f18 +.00026, gs10a +.0011 -> it does improve weak incumbents.
+Smoke f01 seed1 f=.75: d=4 (exact DP, W 6968, 8 ms) and d=16 (W 2013, .38 s) both found NOTHING over P (P is band-local-opt), 47.806/47.807 vs hr1 47.854.
+
+KILL TEST k1 (kt.py/an.py, rows in kt.csv): 8 copies f01 f02 f14 t15(mirror9; no allf f15) f18 f21 gs10a gs23a, seeds 1-3, SECS=1.85 NJ=4, paired vs bin/hr1.
+gain = mean over copies of seed-mean paired % vs hr1 (se over copies); acc = runs where band beat its own incumbent P; dlog = band log-score gain over P.
+  0.6:16   gain -0.452% se 0.241 | acc 6/24 mean dlog 0.00005 | f01 -0.001 f02 -0.153 f14 -0.149 f18 -0.194 f21 -0.039 gs10a -1.897 gs23a -1.091 t15 -0.089
+  0.6:31   gain -0.321% se 0.184 | acc 5/24 mean dlog 0.00014 | f01 +0.010 f02 -0.003 f14 -0.297 f18 -0.159 f21 -0.051 gs10a -1.550 gs23a -0.456 t15 -0.061
+  0.6:4    gain -0.374% se 0.200 | acc 1/24 mean dlog 0.00000 | f01 -0.004 f02 -0.092 f14 -0.109 f18 -0.198 f21 -0.055 gs10a -1.527 gs23a -0.984 t15 -0.025
+  0.6:8    gain -0.397% se 0.204 | acc 1/24 mean dlog 0.00000 | f01 -0.012 f02 -0.050 f14 -0.150 f18 -0.187 f21 -0.041 gs10a -1.408 gs23a -1.236 t15 -0.092
+  0.75:16  gain -0.269% se 0.140 | acc 2/24 mean dlog 0.00003 | f01 -0.019 f02 -0.125 f14 -0.079 f18 -0.118 f21 -0.016 gs10a -1.087 gs23a -0.674 t15 -0.034
+  0.75:31  gain -0.195% se 0.093 | acc 3/24 mean dlog 0.00004 | f01 -0.008 f02 -0.084 f14 -0.027 f18 -0.210 f21 -0.024 gs10a -0.777 gs23a -0.357 t15 -0.076
+  0.75:4   gain -0.335% se 0.207 | acc 0/24 mean dlog 0.00000 | f01 +0.037 f02 -0.054 f14 -0.118 f18 -0.101 f21 -0.011 gs10a -1.621 gs23a -0.803 t15 -0.006
+  0.75:8   gain -0.225% se 0.118 | acc 0/24 mean dlog 0.00000 | f01 +0.026 f02 -0.042 f14 -0.160 f18 -0.087 f21 -0.009 gs10a -0.849 gs23a -0.650 t15 -0.028
+  0.85:16  gain -0.122% se 0.074 | acc 5/24 mean dlog 0.00002 | f01 -0.032 f02 -0.092 f14 -0.075 f18 -0.010 f21 -0.004 gs10a -0.633 gs23a -0.103 t15 -0.029
+  0.85:31  gain -0.135% se 0.046 | acc 3/24 mean dlog 0.00005 | f01 +0.022 f02 -0.075 f14 -0.070 f18 -0.180 f21 -0.021 gs10a -0.307 gs23a -0.339 t15 -0.110
+  0.85:4   gain -0.186% se 0.093 | acc 0/24 mean dlog 0.00000 | f01 +0.036 f02 -0.066 f14 -0.097 f18 -0.117 f21 -0.021 gs10a -0.438 gs23a -0.734 t15 -0.054
+  0.85:8   gain -0.184% se 0.086 | acc 0/24 mean dlog 0.00000 | f01 +0.020 f02 -0.115 f14 -0.194 f18 -0.046 f21 -0.006 gs10a -0.657 gs23a -0.444 t15 -0.031
+Acceptance pooled over f (72 runs per d):
+  d 4 acc 1/72 mean dlog 0.000002 max 0.000117 by copy Counter({'f18': 1})
+  d 8 acc 1/72 mean dlog 0.000000 max 0.000001 by copy Counter({'f02': 1})
+  d 16 acc 13/72 mean dlog 0.000034 max 0.000557 by copy Counter({'f18': 5, 'gs10a': 3, 'gs23a': 3, 'f14': 1, 'f01': 1})
+  d 31 acc 11/72 mean dlog 0.000075 max 0.002321 by copy Counter({'gs10a': 5, 'f18': 3, 'f14': 2, 'f02': 1})
+VERDICT: DEAD. Best setting 0.85:16 = -0.122 % (se .074); every one of 12 (f,d) settings negative, sparse copies -0.3..-1.9 %.
+  The band beam almost never improves the champion's order: d=4/8 (exact or near-exact DP over the band) 1/72 each;
+  d=16/31 13/72 and 11/72, mean gain over P only +0.003 % / +0.0075 % in log-score (max one gs10a run +0.23 %).
+  Even at ZERO time cost that is ~0.005 %, 10x under the +0.05 % bar; the time taken from the champion costs 0.1-0.4 %.
+  Agrees with FINDINGS (Balas-Simonetti K=6..12 +0..0.08 %, window beam-LNS ~0): champion output is band-local-optimal
+  up to d~30. Predictor not run (kill criterion met). No f/d sweep beyond this; iteration (ICB_NP>1) pointless at this acceptance.

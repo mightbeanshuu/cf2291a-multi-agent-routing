@@ -555,3 +555,4 @@ Fine-tune rounds f1-f25: none beat the bank on any test (bank 740.216 over 20 pi
 | lm1 | 402628074 | 908.983 | clean lowmem (memory halved; beam tests net -0.18 vs control) |
 | hr1c | 402628105 | 908.853 | clean hr1 control |
 | r1 | 402663836 | 908.963 | clean hr1 + fbAG 32 + single-pass selection (approx x1.13); pred @1.85 s +0.119 (se .089, n=12) |
+| r1m | 402667955 | (testing) | r1 + sparse-only candidate mask (m7t, #10/#23 only); pred vs r1 +0.307 (se .081, n=24) |

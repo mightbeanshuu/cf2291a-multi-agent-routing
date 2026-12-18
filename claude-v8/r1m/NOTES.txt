@@ -1,0 +1,31 @@
+r1m/ -- r1 (approx/r1_unshort.cpp, judge 908.963) + m7t sparse-only candidate mask. Task 18 Dec ~13:15.
+Tools: port.py IN OUT (the mask port, anchor-asserted), diag.py IN OUT (minimal pinned-width diag: CW/CLAM/CG, raw beam output),
+ ident.py A B (pinned raw beam outputs of two diag builds on band/params.txt copies, SAME/DIFF + points).
+PORT (port.py on approx/r1_unshort.cpp -> r1m_unshort.cpp):
+ - globals gK0=0 (main sets it before every fastBeam call), gF, gHM=16, gTM
+ - FBGP macro = r1's fbGen param list (r1 names Kq4 = m7t minRank, U4 = uint32_t); fbGW<G> copied verbatim with those renames
+ - gTH table, TM build (top-gHM links of Wt per agent, after steering), dispatch hy=gK0&&last>=0
+ - main: gK0=spIid?16:0; gHM=spIid?32:16 (r1 already has fbHK=12, Wp*3 and fbAG=32 on spIid -> dOff not needed)
+ - NOT ported: m7t's gTab collapse (fbGen<10>->fbGen<8> etc.) and diagnostic removals.
+IDENTITY (pinned W1, CLAM/CG, seed 1, diag builds of r1 vs r1m): all 17 dense copies (t01 t03 t11 t17 t21 t15 f01 f02 f04 f05 f08
+ f11 f12 f14 f18 f21 f25) byte-SAME; all 12 sparse copies DIFF (equal-width quality mostly lower, e.g. gs23a_.05 33.67 -> 33.11,
+ t10_e2 36.84 -> 36.62 -- the mask is a speed trade, gain must come from width at equal time).
+RELEASE: r1m_unshort.cpp 75.2 KB -> shrink.py stage 2 -> r1m_lean_unshort.cpp -> short2.py (= m7/short.py with the unshortened head ending
+ at the 'struct FBIn' line instead of a fixed 103 lines) -> r1m.cpp 65,290 B (limit 65,535; no #pragma). Plain short.py gave 67,275 B.
+ shrink stage 1 = inline every once-used object-like #define (exact body text) + drop unused ones: clang -O2 -S assembly IDENTICAL to
+   r1m_unshort (filename-normalised). short2 of stage 2: assembly IDENTICAL to stage-2 unshort.
+ shrink stage 2 = + drop write-only diagnostics (orTrials/orAcc/rvTrials/rvAcc/chTrials/nnwBuilt/gSaScore, FBStat+stat param,
+   totalProps/deadCount, fbWon/fbWallDiag) and constant flags (fbDag=true, fbHR=0, fbSelA=1, fbInc=1). Pinned diag identity vs
+   r1m_unshort: all 29 band/params copies (17 dense + 12 sparse) byte-SAME.
+ Also checked: short2.py on approx/r1_unshort reproduces approx/r1.cpp (minus comment line); m7/short.py reproduces r1.cpp exactly.
+ Route check (stderr probe): only suite #10 gs10a and #23 gs23a take spIid (gK0=16); c6_1e/c19_1e never reach the gating line (gK0 stays 0).
+ Binary: pred/r1m = clang++ -O2 -std=c++20 r1m.cpp. pred/ap1 = approx/bin/r1 (r1 release).
+PREDICTOR (SECS=1.85 NJ=4, judge-equivalent for hr1 family; base ap1 = r1 release binary; paired seeds):
+ round 1 tag r1m SEED0=60 x12: pse r1m vs ap1 n=12 mean +0.392 se 0.104 | pred.py top: #23 +0.245 #10 +0.088 #12 +0.024 #6 -0.014
+ round 2 tag r1mb SEED0=72 x12: n=12 mean +0.222 se 0.124 | top #10 +0.148 #23 +0.115 #5 +0.032 #6 -0.022
+ POOLED r1m,r1mb n=24: mean +0.307 se 0.081 | pooled local per-test: #23 +0.170 #10 +0.110 #6 -0.019 #5 +0.018
+ split: sparse #10+#23 only (the only suite tests whose code path changed): +0.298 se 0.061, 21/24 seeds positive;
+        other 23 tests (code-identical, pure timing noise): +0.009 se 0.057.
+VERDICT: the mask adds on top of r1's fbAG=32 (gain ~+0.3 predicted, all on #10/#23, consistent with m7t vs m7g +0.336).
+ Gate (>= +0.10, se <= .08): mean passes easily; pooled se .081 is at the line, and the sparse-only paired se .061 passes.
+ Submit-worthy: r1m/r1m.cpp (65,290 B).

@@ -1132,3 +1132,4 @@ Earlier 4.75 s runs (2.5x judge compute) under-rated speed builds. r1 submitted 
 - agx (12 seeds @1.85): vs hr1 axr1(=r1 via env) +0.366 (.116), ag64 +0.043 (.131), ag128 +0.283 (.111) -> AG 32 stays.
 - j185c (12 seeds @1.85 vs m7g): m7t sparse mask +0.336 (se .129; #23 +.20 #10 +.19), lm1 +0.048, m7e dfin -1.84, m7u -1.18. Agent r1m/ stacks the m7t mask onto r1.
 - agy (12 seeds @1.85 vs axr1=r1): AXD2 .6 -0.034 (.082), AXPF .5 AXPD 32 +0.010 (.102) -> both ~0, closed.
+- r1m (claude-v8/r1m/, agent): r1 + m7t sparse mask; dense byte-identical to r1 (17 copies); pred vs r1 @1.85 +0.307 (se .081, n=24; #10/#23 +0.298 se .061, 21/24). Release 65,290 B. Submitted 402667955.

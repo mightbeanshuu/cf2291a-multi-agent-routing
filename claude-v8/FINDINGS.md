@@ -1129,3 +1129,5 @@ Agent builds exact byte-table masked prefix sums of oR/pR in fbGen F&8 on speed3
 j185 (12 seeds): r1/ap1 +0.119 (se .089), s3 -0.204 (.101), s3p5 -0.039 (.137). j185b (+12 seeds r1 vs hr1): +0.239 (.138). Pooled r1 n=24: +0.179 (se .081).
 Earlier 4.75 s runs (2.5x judge compute) under-rated speed builds. r1 submitted as 402663836 (releases/clean/r1.cpp, 65,493 B).
 - r1 judge 908.963 (402663836) vs hr1 3-run mean 908.849 = +0.11; per test #6 +.13 (hbLS noise) #17 +.09 #2 +.03 #3 +.03 #14 +.03 #1 -.04 #23 -.14; max mem 119 MB (hr1 ~160). Running agx: AXAG 32/64/128 on ax at SECS 1.85.
+- agx (12 seeds @1.85): vs hr1 axr1(=r1 via env) +0.366 (.116), ag64 +0.043 (.131), ag128 +0.283 (.111) -> AG 32 stays.
+- j185c (12 seeds @1.85 vs m7g): m7t sparse mask +0.336 (se .129; #23 +.20 #10 +.19), lm1 +0.048, m7e dfin -1.84, m7u -1.18. Agent r1m/ stacks the m7t mask onto r1.

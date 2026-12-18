@@ -1,0 +1,12 @@
+f18   | base_ tot 16.76G x1.000 gen 8.36G x1.000 | v7_in tot 16.00G x1.048 gen 7.50G x1.115 | bt1_i tot 15.85G x1.058 gen 7.43G x1.125
+f12   | base_ tot 15.93G x1.000 gen 8.51G x1.000 | v7_in tot 15.13G x1.053 gen 7.62G x1.116 | bt1_i tot 15.02G x1.061 gen 7.61G x1.118
+f05   | base_ tot 13.43G x1.000 gen 6.58G x1.000 | v7_in tot 12.85G x1.045 gen 5.92G x1.113 | bt1_i tot 12.73G x1.055 gen 5.86G x1.123
+f25   | base_ tot 36.86G x1.000 gen 20.40G x1.000 | v7_in tot 34.89G x1.056 gen 18.30G x1.115 | bt1_i tot 34.70G x1.062 gen 18.29G x1.115
+t03   | base_ tot 16.95G x1.000 gen 8.48G x1.000 | v7_in tot 15.96G x1.062 gen 7.57G x1.121 | bt1_i tot 15.85G x1.069 gen 7.55G x1.123
+t21   | base_ tot 7.85G x1.000 gen 3.27G x1.000 | v7_in tot 7.67G x1.023 gen 3.00G x1.090 | bt1_i tot 7.70G x1.019 gen 3.06G x1.067
+t15   | base_ tot 20.05G x1.000 gen 11.14G x1.000 | v7_in tot 18.35G x1.093 gen 10.12G x1.101 | bt1_i tot 18.22G x1.100 gen 10.09G x1.105
+s10a  | base_ tot 28.38G x1.000 gen 17.24G x1.000 | v7_in tot 27.13G x1.046 gen 16.78G x1.028 | bt1_i tot 26.84G x1.057 gen 16.68G x1.034
+all hashes identical: True
+base_in  total instr geo x1.000  gen instr geo x1.000
+v7_in    total instr geo x1.053  gen instr geo x1.099
+bt1_in   total instr geo x1.060  gen instr geo x1.101

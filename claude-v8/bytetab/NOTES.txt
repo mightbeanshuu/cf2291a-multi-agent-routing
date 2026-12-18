@@ -1,0 +1,27 @@
+bytetab/ — byte-table masked prefix sums for restricted (F&8) gen in fbGen (task 18 Dec). Base = speed3/base.cpp (hr1), v7 = speed3/v7.cpp (p7,m1,sf,dd,rr).
+Tools copied from speed3 (mk.sh/mki.sh write scratch files with bt_ prefix). port.py gains group 'bt'.
+oR/pR are fixed per beam call (sorted o/pin), so tables are built once per fastBeam: BT[(byte<<8|mask)*2+{0,1}] (long long pair), WD*32 KB (256 KB at WD=8), build ~WD*2048 adds (negligible).
+STEP 0 gap stats (ct.py on v7, FIXW 1500): per restricted eligible item: same-word gap placed bits / nonzero bytes, plus multi-word gaps
+  f18: elig 21.6M, sameword placed 22.4M nzbytes 9.4M; multiword placed 4.7M nzbytes 1.2M  -> bit-loop iters 27.1M vs byte iters 10.6M (2.6 bits/byte)
+  f12: elig 24.1M, sw placed 22.1M nzb 9.5M; mw 4.4M/1.1M | f05: 17.3M, 17.8M/7.5M; mw 4.8M/1.1M | f25: 61.4M, 53.5M/23.3M; mw 13.2M/2.8M
+  t03: 22.7M, 15.5M/6.9M; mw 2.9M/0.7M | t21: 8.8M, 6.0M/2.8M | t15: negligible (window path, F&8 not used)
+  => ceiling: ~60 % fewer inner iterations on the placed walk, but each byte iteration is a bit dearer (popcount for cnt, byte clear).
+bt1 = port p7,m1,sf,dd,rr,bt (v7 + byte tables, long long pairs).
+idcheck bt1 vs base FIXW1500: 75/75 identical, 170 beam hashes
+STEP 1 per-phase instructions (insp.py, FIXW 6000, deterministic; ins_bt1.txt): hashes identical on all 8 copies.
+  gen instr base/v7/bt1: f18 8.36/7.50/7.43G  f12 8.51/7.62/7.61  f05 6.58/5.92/5.86  f25 20.40/18.30/18.29  t03 8.48/7.57/7.55  t21 3.27/3.00/3.06  t15 11.14/10.12/10.09  s10a 17.24/16.78/16.68
+  total beam instr bt1 vs v7: f18 x1.010 f12 x1.007 f05 x1.009 f25 x1.005 t03 x1.007 t21 x0.996 (geo all 8: v7 x1.053, bt1 x1.060 vs base)
+  => byte tables cut <1 % of gen instructions on dense copies; far from the 1.05 gate on instructions alone. Checking cycles (mispredicts) next.
+STEP 2 cycles (tim2.py -r 5 -j 2, FIXW 6000, interleaved min-of-5, load ~2.3; tim2_bt1.txt), ratio vs v7:
+  f18 wall x1.014 cyc x1.014 | f12 x1.013/x1.013 | f05 x1.013/x1.013 | t03 x1.019/x1.019  -> dense geo cycles x1.015 (base vs v7 x0.987)
+  asm (fbGen<9>): byte loop = 14 instr/nonzero byte + 5 (NEON popcount + sub) per non-empty gap vs ~10 instr/placed bit before;
+  with 2.6 bits/byte the walk shrinks ~45 %, but the walk is only ~10 % of gen instructions -> ~1 % total. Real but small; gate 1.05 not reachable with this lever.
+bt2 = v7 + nibble tables (group bn, WD*4 KB = 32 KB at WD=8): idcheck vs base 75/75 identical, 170 hashes
+STEP 3 tim2_bt12.txt (min of 5, -j 2, load ~2.5), ratio vs v7 wall / cycles:
+  bt1 (byte, 256 KB): f18 x1.015/x1.015 f12 x1.011/x1.011 f25 x1.012/x1.012 t03 x1.020/x1.021 t21 x1.010/x1.010 | t15 x0.999 s10a x1.002 (window path, untouched)
+  bt2 (nibble, 32 KB): f18 x1.004 f12 x1.003 f25 x1.003 t03 x1.013 t21 x1.000 | t15 x1.004 s10a x1.002
+  geo dense: bt1 x1.011, bt2 x1.005 (sparse x1.002 both). bt1 vs base ~x1.028 dense.
+  Ceiling estimate: whole placed walk ~= 10 instr x placed bits (~54M at FIXW 6000 on f18, scaled from ct at 1500) ~0.5G = ~7 % of gen, ~3 % of beam instr;
+  even deleting it entirely could not reach x1.05 vs v7.
+VERDICT: exact (75/75 identical), real but ~+1-2 % beam cycles on restricted dense copies, 0 elsewhere -> below the x1.05 gate.
+  No release built, predictor not run (step 3 gate). Not worth the +256 KB tables on a memory-bound judge; nibble version too small a gain to matter.

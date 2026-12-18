@@ -1118,3 +1118,5 @@ Detailed reproducible evidence: [experiments/codex-913/README.md](../experiments
 
 ## 18 Dec — byte-table generation speedup (bytetab/) started
 Agent builds exact byte-table masked prefix sums of oR/pR in fbGen F&8 on speed3 v7; identity 75/75, instr/cycles, then predictor 18 seeds vs hr1. Prior: speed3 says placed walk is the cheap side (0.9 placed/eligible), so expect small.
+
+## 18 Dec — bytetab verdict: exact, x1.011 dense vs v7 (walk is ~3% of beam). Closed, no release.

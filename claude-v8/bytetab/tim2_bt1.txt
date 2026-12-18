@@ -1,0 +1,7 @@
+f18     | v7_fx wall 2.285 x1.000 cyc 4.47G x1.000 ins x1.000 | bt1_fx wall 2.253 x1.014 cyc 4.40G x1.014 ins x1.010 | base_fx wall 2.330 x0.981 cyc 4.55G x0.980 ins x0.947
+f12     | v7_fx wall 2.186 x1.000 cyc 4.27G x1.000 ins x1.000 | bt1_fx wall 2.158 x1.013 cyc 4.22G x1.013 ins x1.008 | base_fx wall 2.224 x0.983 cyc 4.35G x0.983 ins x0.943
+f05     | v7_fx wall 1.849 x1.000 cyc 3.61G x1.000 ins x1.000 | bt1_fx wall 1.825 x1.013 cyc 3.57G x1.013 ins x1.010 | base_fx wall 1.884 x0.981 cyc 3.68G x0.981 ins x0.949
+t03     | v7_fx wall 2.259 x1.000 cyc 4.39G x1.000 ins x1.000 | bt1_fx wall 2.217 x1.019 cyc 4.30G x1.019 ins x1.008 | base_fx wall 2.248 x1.005 cyc 4.37G x1.005 ins x0.935
+v7_fx      wall: dense x1.000 sparse xnan all x1.000 | cyc: dense x1.000 sparse xnan all x1.000 | ins: dense x1.000 sparse xnan
+bt1_fx     wall: dense x1.015 sparse xnan all x1.015 | cyc: dense x1.015 sparse xnan all x1.015 | ins: dense x1.009 sparse xnan
+base_fx    wall: dense x0.987 sparse xnan all x0.987 | cyc: dense x0.987 sparse xnan all x0.987 | ins: dense x0.944 sparse xnan

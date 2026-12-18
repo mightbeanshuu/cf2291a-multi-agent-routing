@@ -1139,3 +1139,9 @@ Earlier 4.75 s runs (2.5x judge compute) under-rated speed builds. r1 submitted 
 - mk2r judge 909.104 (-0.58 vs r1m): #10 -.39 (code-identical sparse path -> noise), dense sum -0.105, #7 -0.023 (small test, deterministic loss from dense mask). Dense mask dropped.
 - r1mf = r1m + only the calibration-death fallback (claude-v8/r1mf/, 65,357 B); t23_e2 35.59/35.60/35.53. Submitted 402671715 as the safe last build.
 - r1mf judge 909.135 (402671715). Dense tests are code-identical to r1m yet r1m dense sum +0.219 vs hr1 mean and r1mf -0.126 -> judge dense noise between identical runs ~0.35. Sparse mask is real: #23 r1m/mk2r/r1mf 36.13/36.04/36.00 vs hr1 35.66-35.78 and r1 35.59 (+0.35); #10 37.10/36.71/37.03 vs 36.88 (~+0.06). Honest level of r1mf ~909.3-909.4. r1mf = last submission (safe clean build).
+
+## 18 Dec ~16:10 — sparse push (claude-v8/sparse3/)
+- 2x compute payoff at judge time (r1mf, SECS 1.85 vs 2.6 vs 3.7, 14 sparse copies x4): 1.4x +0.181 % (se .059), 2x +0.291 % (.058, 12/14).
+- 2x compute per test on the faithful suite (run.py tag dbl25, 3 seeds, judge-scaled): total +1.02 pts; #10 +0.87 % (+0.32 pts), #23 +0.51 % (+0.18), #6 +0.31 %, #17 +0.26 %, #18 +0.18 %, #22 +0.16 %, rest <= +0.13 %. => even a free 2x everywhere is ~+1 pt; sparse is half of it.
+- Sparse family constants at 1.85 s (kn1, 4 reps, 14 copies, vs r1mf): FBD 100 -0.457 (.136), FBD 400 -0.034 (.093), FBHB 64 -1.630 (.154), FBHB 256 -0.592 (.127). FBD 200 / FBHB 128 stay.
+- spspeed agent started: profile + speed up the spIid beam (gated), target >= 1.25x width.

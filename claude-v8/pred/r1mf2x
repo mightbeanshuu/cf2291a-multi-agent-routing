@@ -1,0 +1,2 @@
+#!/bin/sh
+ROUTE_SECONDS=3.7 exec /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/pred/r1mf

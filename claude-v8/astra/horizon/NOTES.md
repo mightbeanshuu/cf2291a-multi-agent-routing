@@ -54,3 +54,4 @@ All SECS=1.85, NJ=3 unless indicated. Seeds are actual ROUTE_SEED values. Predic
 - 21 Dec 22:08 (Claude) contour/pressure (Astra, built 21:23, unscreened): 25x4 seeds 1500+ vs stack: pressure PR .7 -0.106 (SE .067), PR 1.4 -0.145 (SE .080), EDGE .5 -0.104 (SE .117); sparse -0.11..-0.15 every arm, dense ~0. Negative as built.
 
 - 22 Dec 00:33 (Claude) independent check of Astra dhalf (fade+fixfade+densefade, refund .5 carry .9, non-cluster only): 25x8 seeds 3101-3108 NJ=2 (Astra ctrSpecial16 running concurrently) vs stack +0.044 (SE .078); dense -0.004%, sparse +0.077%, band +0.036%, cl -0.024%. Weaker than Astra ctrFusion16 +0.191 (SE .047); pooled ~+0.15 (SE .04). Going to judge with stack control.
+- 22 Dec 00:42 (Claude) dhalf second 8 seeds 3109-3116 vs stack +0.006 (SE .072); my 16 seeds pooled ~+0.025 (SE ~.053) vs Astra +0.191 (SE .047) on 2161-2176: gap z~2.3, likely selection/winner effect. Judge runs dh1/stk13/dh2/dh3 in progress.

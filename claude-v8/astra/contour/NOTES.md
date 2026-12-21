@@ -60,3 +60,14 @@ All scores are paired judge-weighted deltas against stack unless otherwise indic
 - ctrGauge 2211–2214 15 tests gauge+CREDIT=0+MATURE=1.5 vs sub +0.0027 SE 0.0630 dense -0.0120% sparse +0.0334% planted +0.0188%
 - ctrGauge 2211–2214 15 tests gauge+CREDIT=0+PRICE=.5 vs sub -0.2011 SE 0.0503 dense -0.0395% sparse -0.0744% planted -0.0155%
 - ctrClaimSP 2221–2228 sparse 14 copies claim1 vs sub   B1 vs B0: mean +0.004 % se(copy) 0.026  min -0.20 max +0.14  wins 9/14
+- ctrSpecial16 2231–2246 25 tests bp-final vs sub -0.7181 SE 0.0668 dense -0.0890% sparse -0.1036% planted -0.2846% cluster -0.0252% path -0.0222% small +0.0000%
+- ctrSpecial16 2231–2246 25 tests claim1 vs sub -0.0285 SE 0.0548 dense -0.0183% sparse +0.1216% planted -0.0114% cluster -0.0149% path -0.0204% small +0.0000%
+- ctrSpecial16 2231–2246 25 tests specialist vs sub +0.0033 SE 0.0551 dense -0.0018% sparse +0.0662% planted +0.0118% cluster -0.0483% path -0.0105% small +0.0000%
+- ctrSpecial16 2231–2246 25 tests claim1 vs bp-final +0.6907 SE 0.0469 dense +0.0708% sparse +0.2254% planted +0.2739% cluster +0.0103% path +0.0017% small +0.0000%
+- ctrSpecial16 2231–2246 25 tests specialist vs bp-final +0.7227 SE 0.0466 dense +0.0874% sparse +0.1700% planted +0.2972% cluster -0.0231% path +0.0117% small +0.0000%
+- ctrSpecial16 2231–2246 25 tests sub vs bp-final +0.7193 SE 0.0668 dense +0.0891% sparse +0.1037% planted +0.2854% cluster +0.0252% path +0.0222% small +0.0000%
+- ctrSpecial16 2231–2246 25 tests bp-final vs claim1 -0.6894 SE 0.0468 dense -0.0708% sparse -0.2248% planted -0.2732% cluster -0.0103% path -0.0017% small +0.0000%
+- ctrSpecial16 2231–2246 25 tests specialist vs claim1 +0.0320 SE 0.0547 dense +0.0165% sparse -0.0552% planted +0.0232% cluster -0.0334% path +0.0099% small +0.0000%
+- ctrSpecial16 2231–2246 25 tests sub vs claim1 +0.0288 SE 0.0548 dense +0.0183% sparse -0.1214% planted +0.0114% cluster +0.0149% path +0.0204% small +0.0000%
+- ctrHDD 2261–2264 dense and planted copies (B1 dhalf, B2 fusion)   B1 vs B0: mean +0.014 % se(copy) 0.008  min -0.11 max +0.12  wins 21/34
+- ctrHDD 2261–2264 dense and planted copies (B1 dhalf, B2 fusion)   B2 vs B0: mean +0.016 % se(copy) 0.007  min -0.05 max +0.10  wins 22/34

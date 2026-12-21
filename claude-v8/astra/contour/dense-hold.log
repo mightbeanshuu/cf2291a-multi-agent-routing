@@ -1,0 +1,41 @@
+34 distinct additional dense and planted files
+=== ctrHDD reps=4 set=sparse secs=1.85 clk=2.55
+  B0 = ../astra/stack/sub
+  B1 = ../astra/contour/dhalf
+  B2 = ../astra/contour/fusion
+  benchmarks_lpd10_t01a 48.5923 48.5989 48.5828
+  benchmarks_mirror9_t01 48.8066 48.8408 48.8476
+  benchmarks_mirror7_t01 48.8493 48.7944 48.8788
+  benchmarks_mirror9_t02 44.2547 44.2287 44.2353
+  benchmarks_mirror7_t02 44.0057 44.0142 44.0127
+  benchmarks_lpd10_t03a 35.5688 35.5658 35.5943
+  benchmarks_mirror7_t03 35.6520 35.6455 35.6326
+  benchmarks_mirror9_t04 33.1724 33.2123 33.2012
+  benchmarks_mirror7_t04 33.3726 33.3830 33.3936
+  benchmarks_mirror9_t05 30.3678 30.3545 30.3651
+  benchmarks_mirror7_t05 30.2830 30.2857 30.2857
+  benchmarks_mirror9_t08 40.7018 40.7144 40.7106
+  benchmarks_mirror7_t08 40.0773 40.0773 40.0773
+  benchmarks_mirror9_t11 47.9419 47.9380 47.9358
+  benchmarks_mirror7_t11 48.0077 47.9742 47.9906
+  benchmarks_mirror9_t12 27.8601 27.8601 27.8601
+  benchmarks_mirror7_t12 27.5224 27.5237 27.5237
+  benchmarks_lpd10_t14a 46.2035 46.2218 46.2477
+  benchmarks_mirror9_t14 46.3782 46.3763 46.3878
+  benchmarks_mirror7_t14 46.5575 46.5475 46.5657
+  benchmarks_lpd10_t15a 43.8673 43.9196 43.8701
+  benchmarks_mirror7_t15 44.2534 44.2656 44.2535
+  benchmarks_lpd10_t17a 33.5269 33.5364 33.5266
+  benchmarks_mirror7_t17 33.7406 33.7666 33.7427
+  benchmarks_mirror9_t18 30.6326 30.6386 30.6332
+  benchmarks_mirror7_t18 30.5729 30.5693 30.5725
+  benchmarks_mirror9_t21 41.1982 41.2116 41.2093
+  benchmarks_mirror7_t21 40.5675 40.5756 40.5756
+  benchmarks_mirror9_t25 27.3982 27.4243 27.4243
+  benchmarks_mirror7_t25 27.0967 27.0903 27.0903
+  claude-v8_faith_copies_a09_3 29.2115 29.2201 29.2257
+  claude-v8_faith_copies_a09_4 29.2455 29.2535 29.2595
+  claude-v8_faith_copies_a22_3 29.7253 29.7403 29.7230
+  claude-v8_faith_copies_a22_4 29.8956 29.8926 29.8809
+  B1 vs B0: mean +0.014 % se(copy) 0.008  min -0.11 max +0.12  wins 21/34
+  B2 vs B0: mean +0.016 % se(copy) 0.007  min -0.05 max +0.10  wins 22/34

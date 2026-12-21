@@ -1,0 +1,17 @@
+done ctrPivot peak child RSS 9109504
+pivot 14 -0.0052 (0.0226) -0.005166747463640804
+6:-0.003 19:-0.003
+cl -0.0066 (0.0262) 28
+pivot+GUIDE=0 14 -0.0430 (0.0175) -0.04302331721954317
+6:-0.042 19:-0.001
+cl -0.0560 (0.0272) 28
+pivot+HEAT=1+PIV=.45 14 -0.0573 (0.0259) -0.057313213245149264
+6:-0.041 19:-0.016
+cl -0.0737 (0.0300) 28
+pivot+PIV=.09+HEAT=.62 14 +0.0063 (0.0202) 0.00629110022263854
+6:-0.008 19:+0.014
+cl +0.0073 (0.0249) 28
+- ctrPivot 2101–2114 2 tests pivot vs sub -0.0052 SE 0.0226 cluster -0.0066%
+- ctrPivot 2101–2114 2 tests pivot+GUIDE=0 vs sub -0.0430 SE 0.0175 cluster -0.0560%
+- ctrPivot 2101–2114 2 tests pivot+HEAT=1+PIV=.45 vs sub -0.0573 SE 0.0259 cluster -0.0737%
+- ctrPivot 2101–2114 2 tests pivot+PIV=.09+HEAT=.62 vs sub +0.0063 SE 0.0202 cluster +0.0073%

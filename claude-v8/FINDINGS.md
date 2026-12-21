@@ -1147,3 +1147,6 @@ Earlier 4.75 s runs (2.5x judge compute) under-rated speed builds. r1 submitted 
 - spspeed agent started: profile + speed up the spIid beam (gated), target >= 1.25x width.
 - 21 Dec 15:55 sparse calibration beam (cal, 6 reps, 14 copies, run partly across a 3-day machine sleep): FBCAL 150 -0.115 (.104), 200 -0.105 (.102) vs 300. Dead.
 - 21 Dec 16:00 user: stop all Claude work, hand the push to Astra (Codex). spspeed agent stopped mid-profiling (no result). Prompt: claude-v8/astra/PROMPT.md.
+
+## 21 Dec — stack (m0 + rec + quota) on the judge
+- Local full suite 25x16 vs bp-final: +0.521 (SE .042). Judge 403059349 = 911.075 vs bp-final 911.361 (-0.29). Clustered #6 -0.26 alone (hbLS code unchanged -> draw noise); without #6/#19 +0.04. Dense gains (+0.03..0.06/test locally) did not show. File releases/clean/stack_sub.cpp, protocol results/official-stack/.

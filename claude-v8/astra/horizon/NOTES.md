@@ -1,0 +1,47 @@
+# Horizon
+All SECS=1.85, NJ=3 unless indicated. Seeds are actual ROUTE_SEED values. Predictor deltas use ana.py weights and SE across paired seed totals. Family means are percentages. Sparse holdout SE uses the 14 copy means. No judge actions.
+- hzbase 601–616 25 tests sub vs bp-final +0.41890 SE 0.03917 dense +0.0563% sparse +0.0273% planted +0.2105% cluster -0.0119% path +0.0264% small +0.0000%
+- hzbase 601–616 vs stack/sub +0.00000 SE 0.00000 in every family by identity. Baseline saved as submit_next.cpp, 64,441 B SHA256 3b0929d71c45c7645b7ebc34b0499081bbd8e2d284323b852fd2b0570c29f27c. All 800 routes independently verified, max RSS 113,213,440 B. Local g++ (Apple Clang 17) C++23 -O2 passed.
+- hzsoft1 617–620 14 tests hzsoft vs sub +0.10337 SE 0.07328 dense +0.0072% sparse +0.1276% planted -0.0052%
+- hzbridge1 621–623 14 tests bridge vs sub +0.02911 SE 0.11013 dense -0.0111% sparse +0.1109% planted +0.0036%
+- hzbridge1 621–623 14 tests bridge+TK=.76+RHO=.65+BLEND=.9 vs sub +0.01716 SE 0.04997 dense -0.0017% sparse +0.0236% planted +0.0123%
+- hzbs1 624–626 sparse 14 copies horizon/bridge vs sub mean -0.009 % se(copy) 0.029  min -0.16 max +0.17  wins 6/14
+- hzbs1 624–626 sparse 14 copies horizon/bridge+TK=.76+RHO=.65+BLEND=.9 vs sub mean -0.016 % se(copy) 0.048  min -0.25 max +0.40  wins 7/14
+- hzswift1 627–630 sparse 14 copies horizon/swift vs sub mean +0.068 % se(copy) 0.052  min -0.37 max +0.43  wins 11/14
+- Timing note. External ep1 single-worker run appeared during hzlearn1. Treat that screen as exploratory only. From hztwo1 use NJ=2 to share the three-worker allowance.
+- hzlearn1 631–634 14 tests learn vs sub +0.14604 SE 0.09185 dense +0.0236% sparse +0.0607% planted +0.0138%
+- hzlearn1 631–634 14 tests learn+LEARN=.5+ALG=1 vs sub -0.16445 SE 0.18918 dense -0.0118% sparse -0.1635% planted -0.0167%
+- hzbase-shape 601–616 stack saved routes, screen subset. Final tenth minus middle 20–80% effective link gain in S units, sparse −7.153 SE .220, dense −4.376 SE .065, planted −4.150 SE .067. Inversion cost per link also fell −2.014 SE .063, −1.541 SE .018, −4.195 SE .041 respectively. Full diagnostics in shape.txt.
+- hztwo1 635–638 14 tests two vs sub -0.64822 SE 0.45988 dense -0.0367% sparse -0.7003% planted -0.0178%
+- hztwo1 635–638 14 tests two+RIV=.55+TAIL=.4 vs sub -0.03741 SE 0.08962 dense -0.0064% sparse -0.0102% planted -0.0166%
+- hzsofth 639–643 sparse 14 copies horizon/hzsoft vs sub mean +0.075 % se(copy) 0.054  min -0.13 max +0.68  wins 7/14
+- dualaudit seed 648 unpaired correctness only. 6701 terminal states with exact cost reconstructed, 8/8 valid. Raw per-case mean 33.6489, paired SE N/A, dense 34.3033, sparse 34.4032, planted 28.8685. hzchain1 NJ=1.
+- hzchain1 644–647 14 tests chain vs sub +0.01778 SE 0.04214 dense +0.0150% sparse -0.0408% planted -0.0223%
+- hzchain1 644–647 14 tests chain+TRIP=0+EXTRA=.27 vs sub +0.09422 SE 0.04469 dense +0.0027% sparse +0.1188% planted -0.0220%
+- hztwin1 649–651 9 tests twindyn+START=1+CAP=32 vs sub -0.56281 SE 0.03283 dense -0.1406% sparse -0.2866% planted -0.2131%
+- hztwin1 649–651 9 tests twindyn+BLOCK=64+FWD=2 vs sub -0.89819 SE 0.06268 dense -0.2439% sparse -0.4950% planted -0.1426%
+- Timing. hztwin1 NJ=1, hzmatch1 NJ=2. External ep2 started during hzmatch1, concurrent with pass2. Subsequent runs use one worker while both are active. Timing-sensitive findings need independent confirmation.
+- hzmatch1 652–654 14 tests matching vs sub +0.13679 SE 0.02835 dense +0.0170% sparse +0.0742% planted -0.0109%
+- hzmatch1 652–654 14 tests matching+TK=.83+SMIX=0+WT=.84 vs sub -0.13049 SE 0.13015 dense +0.0257% sparse -0.2998% planted -0.0427%
+- hzres1 655–657 14 tests residual vs sub +0.13235 SE 0.12277 dense -0.0069% sparse +0.2155% planted -0.0068%
+- hzres1 655–657 14 tests residual+SYNC=0+SD=0 vs sub +0.07475 SE 0.07842 dense -0.0197% sparse +0.2152% planted -0.0191%
+- hzspmix 658–661 14 tests spmix vs sub +0.11090 SE 0.11096 dense +0.0093% sparse +0.0856% planted +0.0285%
+- hzspmix 658–661 14 tests spfast vs sub +0.15006 SE 0.09479 dense +0.0180% sparse +0.0925% planted +0.0272%
+- hzspmix and hzhold2 at NJ=1. hzvalue1 is a separate single-worker job alongside the sparse holdout after c21k1 and pass2 finished.
+- External data, only epbp-final interleaved. ep1+first 8 ep2 601–616 lift vs epbp-final +0.57486 SE 0.05568 wins 16/16 dense +0.0479% sparse +0.3253% planted +0.1397% cluster +0.0260% path -0.0026% small +0.0000%
+- External data, only epbp-final interleaved. ep1+first 8 ep2 601–616 lift vs hzsub -0.31030 SE 0.07245 wins 2/16 dense -0.0561% sparse +0.1143% planted -0.1613% cluster -0.0063% path -0.0505% small +0.0000%
+- External data, only epbp-final interleaved. ep1+first 8 ep2 601–616 lift vs hzbp-final +0.10818 SE 0.06140 wins 10/16 dense +0.0001% sparse +0.1417% planted +0.0489% cluster -0.0182% path -0.0242% small +0.0000%
+- diag4x external stack rep 0 vs hzbase 601–616, exploratory unpaired +0.5675 SE unavailable (one high-time suite). Dense +.1573, sparse +.2125, planted −.0113, cluster +.1943, path +.0146, small 0 points. Link gain +.6322, risk −.3072, cost +.2424. Release caps beam at 4.5s. Different system load, no causal inference.
+- diag4x external stack reps 0–1 vs hzbase 601–616, independent groups +0.4870 SE .0889. Dense +.1482, sparse +.1918, planted −.0062, cluster +.1414, path +.0119, small 0 points. Link gain +.4324, risk −.1286, cost +.1832. Different load. See diag4x.gap.csv.
+- hzvalue1 670–672 14 tests market vs sub +0.10438 SE 0.19180 dense +0.0141% sparse +0.0491% planted +0.0043%
+- hzvalue1 670–672 14 tests credit vs sub +0.08043 SE 0.06478 dense +0.0260% sparse -0.0040% planted -0.0076%
+- hzvalue1 670–672 14 tests credit+CW=.25+FADE=28 vs sub +0.07913 SE 0.05872 dense +0.0145% sparse +0.0456% planted +0.0051%
+- hzhold2 662–665 sparse 14 copies horizon/pairsp vs sub mean +0.072 % se(copy) 0.037  min -0.14 max +0.35  wins 9/14
+- hzhold2 662–665 sparse 14 copies horizon/spmix vs sub mean +0.013 % se(copy) 0.031  min -0.13 max +0.20  wins 6/14
+- hzhold2 662–665 sparse 14 copies horizon/spfast vs sub mean +0.069 % se(copy) 0.044  min -0.21 max +0.35  wins 10/14
+- hzw4 673–674 25 tests wide+ROUTE_SECONDS=7.4 vs wide +0.24318 SE 0.01207 dense +0.0397% sparse -0.1071% planted +0.0087% cluster +0.1752% path +0.0519% small +0.0000%
+- hzw4 decomposition 673–674 independent scorer values, paired +.24318 SE .01207. Dense +.1653, sparse −.0762, planted +.0053, cluster +.1356, path +.0132 points. Gain −.1334, risk +.3052, cost +.0714. 7.4s ceiling 12,000 binding on 41/46 beam tests, median width ratio 2.442. Full breakdown horizon/hzw4.gap.csv.
+- hzjoint1 666–669 14 tests confluence vs sub +0.00146 SE 0.02845 dense +0.0115% sparse -0.0631% planted +0.0018%
+- hzjoint1 666–669 14 tests phase vs sub -0.08379 SE 0.10863 dense +0.0000% sparse -0.1472% planted +0.0114%
+- hzjoint1 666–669 14 tests phase+BON=.2+UNLOCK=1 vs sub -0.05350 SE 0.10125 dense -0.0092% sparse -0.0636% planted +0.0053%
+- 21 Dec 20:00 (Claude) WIDTH CAP DOES NOT BIND AT JUDGE TIME: horizon/widths.tsv at 1.85 s (judge-equivalent) shows peak beam width 1.4k-9.7k on every n>=200 copy; only n<=150 copies reach 12000 (#7/#20/#24-type small tests, which score identically at 16x, and n=150 at +0.05 %). The 24k deepwidth build and the +0.24/+0.49 from 7.4 s runs only pay off with extra time the judge does not give. Do not spend a submit slot on a cap change. Sparse fast build +0.069 % (SE .044) ~ +0.05 judge pts: too small to judge alone.

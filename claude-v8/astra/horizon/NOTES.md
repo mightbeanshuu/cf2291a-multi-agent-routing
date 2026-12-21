@@ -52,3 +52,5 @@ All SECS=1.85, NJ=3 unless indicated. Seeds are actual ROUTE_SEED values. Predic
 - hzfull2 675–690 25 tests cleanmatch vs sub -0.01434 SE 0.05691 dense -0.0018% sparse -0.0228% planted -0.0144% cluster +0.0112% path +0.0059% small +0.0000%
 - 21 Dec ~19:10 hzfull2 (Codex run, 25 tests x 16 seeds 674-689, analysed by Claude) vs stack/sub: bp-final -0.475 (SE .047, 3rd independent confirmation of the stack gain), spfast +0.088 (SE .056, ~+0.03 judge), cleanmatch -0.014. Nothing new to judge.
 - 21 Dec 22:08 (Claude) contour/pressure (Astra, built 21:23, unscreened): 25x4 seeds 1500+ vs stack: pressure PR .7 -0.106 (SE .067), PR 1.4 -0.145 (SE .080), EDGE .5 -0.104 (SE .117); sparse -0.11..-0.15 every arm, dense ~0. Negative as built.
+
+- 22 Dec 00:33 (Claude) independent check of Astra dhalf (fade+fixfade+densefade, refund .5 carry .9, non-cluster only): 25x8 seeds 3101-3108 NJ=2 (Astra ctrSpecial16 running concurrently) vs stack +0.044 (SE .078); dense -0.004%, sparse +0.077%, band +0.036%, cl -0.024%. Weaker than Astra ctrFusion16 +0.191 (SE .047); pooled ~+0.15 (SE .04). Going to judge with stack control.

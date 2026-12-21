@@ -1,0 +1,62 @@
+# Contour experiments
+All scores are paired judge-weighted deltas against stack unless otherwise indicated. Family figures are relative percentages in order dense, sparse, planted, clustered. The pressure experiment was measured by another local session using astra/runs.csv. Subsequent jobs use contour/runs.csv.
+- c21p1 1501–1504 25 tests pressure −0.1060 SE .0669 (+.0036, −.1112, −.0172, −.0303).
+- c21p1 1501–1504 25 tests pressure PR=1.4 −0.1455 SE .0799 (−.0114, −.1516, +.0051, +.0359).
+- c21p1 1501–1504 25 tests pressure EDGE=.5 −0.1037 SE .1165 (−.0072, −.1311, −.0220, +.0576).
+- ctrFade 2001–2003 15 tests fade vs sub -0.0491 SE 0.0374 dense -0.0095% sparse -0.0233% planted +0.0096%
+- ctrFade 2001–2003 15 tests fade+CARRY=0 vs sub -0.2309 SE 0.0339 dense -0.0481% sparse -0.0042% planted -0.0166%
+- ctrFade 2001–2003 15 tests fade+REFUND=.5 vs sub +0.1568 SE 0.0438 dense +0.0191% sparse +0.0620% planted +0.0444%
+- ctrBrief 2011–2013 15 tests brief vs sub +0.0424 SE 0.0874 dense +0.0081% sparse +0.0436% planted -0.0450%
+- ctrBrief 2011–2013 15 tests brief+BREADTH=22 vs sub +0.1497 SE 0.0329 dense +0.0073% sparse +0.1881% planted -0.0180%
+- ctrBrief 2011–2013 15 tests brief+BREADTH=6 vs sub -1.1241 SE 0.0184 dense -0.1773% sparse -0.3492% planted -0.3100%
+- Replay using saved dg16w routes on 18 predictor cases and hzhold2 control rep 0 on 12 independent sparse copies. A full legal generator at each prefix produced 5,466 nontrivial decisions on dense/planted and 6,225 sparse. Offline choice fit only, no score estimate. See logit.txt for coefficients and split metrics. Dense/planted holdout top-1 .816 → .842, sparse .805 → .838. Holdout means excluded from fitting, simulation still required.
+- ctrHalf8 2021–2028 25 tests half vs sub -0.0120 SE 0.0707 dense +0.0072% sparse -0.0868% planted +0.0283% cluster -0.0160% path -0.0029% small +0.0000%
+- ctrSP 2031–2034 sparse 14 copies sp22 vs sub   B1 vs B0: mean +0.054 % se(copy) 0.053  min -0.28 max +0.41  wins 7/14
+- ctrBalance 2041–2043 15 tests balance vs sub -0.0611 SE 0.0282 dense -0.0017% sparse -0.0630% planted -0.0273%
+- ctrBalance 2041–2043 15 tests balance+LAGW=-4 vs sub -0.0886 SE 0.0296 dense +0.0015% sparse -0.1220% planted -0.0118%
+- ctrBalance 2041–2043 15 tests balance+MEM=0+LAGW=12 vs sub -0.0312 SE 0.0518 dense +0.0065% sparse -0.0740% planted -0.0139%
+- Suffix diagnostics on 890 distinct saved routes from 17 predictor instances. Each feature and realized suffix return were centered by instance and depth. A fitted score with 25 variables improved held-out R² from .273 to .316 and from .205 to .237 in the two dense/planted folds, and from .296 to .324 and .324 to .369 on the two sparse cases. The missing-claim coefficient was −1.51/−1.60 on dense/planted, −5.57/−5.03 on sparse. These are associations on selected routes. No judge gain inferred. Full fits in fit.log.
+- ctrSp8 2051–2058 25 tests sp22 vs sub +0.0222 SE 0.0704 dense +0.0067% sparse +0.0612% planted +0.0171% cluster -0.0932% path +0.0145% small +0.0000%
+- ctrPolicy 2061–2063 15 tests policy vs sub -0.0308 SE 0.1482 dense -0.0263% sparse +0.1287% planted -0.0338%
+- ctrPolicy 2061–2063 15 tests policy+PINEXT=0 vs sub -0.0568 SE 0.0799 dense -0.0024% sparse -0.0398% planted -0.0067%
+- ctrPolicy 2061–2063 15 tests policy+PIS=0 vs sub -0.0786 SE 0.0176 dense -0.0056% sparse -0.0438% planted -0.0101%
+- ctrPolicy 2061–2063 15 tests policy+PIW=.2+PINEXT=12 vs sub -0.1144 SE 0.0612 dense -0.0329% sparse +0.0441% planted -0.0097%
+- Incremental claims audit, seed 2069. Full rebuild every 127th surviving child on tests 1, 5, 9, 10, 12, 15, 23 and 25. Every checked entry and score agreed, 8 valid outputs. Correctness check only.
+- ctrClaims 2071–2073 15 tests claims vs sub +0.1601 SE 0.1061 dense +0.0180% sparse +0.1022% planted -0.0010%
+- ctrClaims 2071–2073 15 tests claims+PAY=.45 vs sub +0.0812 SE 0.0943 dense -0.0083% sparse +0.1522% planted -0.0158%
+- ctrClaims 2071–2073 15 tests claims+PAY=1.8 vs sub +0.0576 SE 0.0652 dense +0.0057% sparse +0.0531% planted -0.0159%
+- ctrBlend8 2081–2088 25 tests blend vs sub +0.1214 SE 0.0672 dense +0.0244% sparse -0.0139% planted +0.0023% cluster +0.0051% path -0.0036% small +0.0000%
+- ctrKin 2091–2093 15 tests family vs sub -0.1607 SE 0.0539 dense -0.0140% sparse -0.1357% planted -0.0115%
+- ctrKin 2091–2093 15 tests family+FAMILY=-.5 vs sub -0.1274 SE 0.0644 dense -0.0067% sparse -0.1078% planted -0.0286%
+- ctrKin 2091–2093 15 tests family+PERIOD=24+FAMILY=.5 vs sub -0.2090 SE 0.0469 dense -0.0086% sparse -0.2156% planted -0.0020%
+- ctrKin 2091–2093 15 tests family+PERIOD=5+FAMILY=2 vs sub -0.1045 SE 0.0316 dense -0.0186% sparse -0.0383% planted -0.0043%
+- ctrPivot 2101–2114 2 tests pivot vs sub -0.0052 SE 0.0226 cluster -0.0066%
+- ctrPivot 2101–2114 2 tests pivot+GUIDE=0 vs sub -0.0430 SE 0.0175 cluster -0.0560%
+- ctrPivot 2101–2114 2 tests pivot+HEAT=1+PIV=.45 vs sub -0.0573 SE 0.0259 cluster -0.0737%
+- ctrPivot 2101–2114 2 tests pivot+PIV=.09+HEAT=.62 vs sub +0.0063 SE 0.0202 cluster +0.0073%
+- ctrReg 2121–2123 15 tests paircost vs sub -0.0793 SE 0.0488 dense +0.0004% sparse -0.0780% planted -0.0339%
+- ctrReg 2121–2123 15 tests paircost+LATE=0 vs sub -0.0233 SE 0.0241 dense +0.0085% sparse -0.0775% planted -0.0038%
+- ctrReg 2121–2123 15 tests paircost+RCW=-.3 vs sub -0.0240 SE 0.0518 dense +0.0016% sparse -0.0175% planted -0.0432%
+- ctrReg 2121–2123 15 tests paircost+RCW=.85 vs sub -0.0471 SE 0.0482 dense +0.0137% sparse -0.1040% planted -0.0294%
+- ctrClaim16 2141–2156 25 tests bp-final vs sub -0.4210 SE 0.0353 dense -0.0616% sparse -0.0330% planted -0.1994% cluster +0.0515% path -0.0294% small +0.0000%
+- ctrClaim16 2141–2156 25 tests claim1 vs sub +0.0775 SE 0.0340 dense -0.0001% sparse +0.0959% planted +0.0020% cluster -0.0060% path -0.0113% small +0.0000%
+- ctrClaim16 2141–2156 25 tests claim1 vs bp-final +0.4992 SE 0.0483 dense +0.0616% sparse +0.1289% planted +0.2018% cluster -0.0574% path +0.0181% small +0.0000%
+- ctrClaim16 2141–2156 25 tests sub vs bp-final +0.4217 SE 0.0353 dense +0.0617% sparse +0.0330% planted +0.1998% cluster -0.0514% path +0.0294% small +0.0000%
+- ctrClaim16 passed the independent scorer on all 1,200 routes, 400 per build. Peak child RSS 120,406,016 bytes. The compact source, SHA-256 d6532dfa1387dd218ff5d7ec7058cd5a69b111c4a38e0d8527ac6672dd6cd5d7, compiled in C++20 and C++23 modes with Apple Clang. Promoted to astra/submit_next.cpp after confirming the old file matched stack/sub.cpp. Best saved judge score remains 911.576 from stack. No judge result yet for claim1.
+- ctrFusion16 2161–2176 25 tests bp-final vs sub -0.4157 SE 0.0310 dense -0.0470% sparse -0.0446% planted -0.2356% cluster -0.0039% path -0.0329% small +0.0000%
+- ctrFusion16 2161–2176 25 tests dhalf vs sub +0.1914 SE 0.0470 dense +0.0310% sparse -0.0120% planted +0.0074% cluster +0.0235% path +0.0161% small +0.0000%
+- ctrFusion16 2161–2176 25 tests fusion vs sub +0.1675 SE 0.0529 dense +0.0269% sparse -0.0046% planted +0.0107% cluster +0.0134% path -0.0022% small +0.0000%
+- ctrFusion16 2161–2176 25 tests dhalf vs bp-final +0.6078 SE 0.0483 dense +0.0781% sparse +0.0326% planted +0.2436% cluster +0.0274% path +0.0490% small +0.0000%
+- ctrFusion16 2161–2176 25 tests fusion vs bp-final +0.5839 SE 0.0401 dense +0.0739% sparse +0.0400% planted +0.2469% cluster +0.0174% path +0.0307% small +0.0000%
+- ctrFusion16 2161–2176 25 tests sub vs bp-final +0.4163 SE 0.0310 dense +0.0471% sparse +0.0446% planted +0.2362% cluster +0.0039% path +0.0329% small +0.0000%
+- Gap-aware contention audit, seed 2199. Full rebuild agreed every 127th surviving child on 1, 5, 9, 10, 12, 15, 23 and 25 with 8 valid outputs. Verification only.
+- ctrFusion16 verified 1,600 routes. Peak child RSS 118,161,408 bytes. dhalf won 13/16 against stack. Its dense and planted subtotal was +.1778 SE .0355 with stack protocol weights. Promoted dhalf to astra/submit_next.cpp. Immutable candidates in contour/dhalf.cpp, contour/claim1.cpp and contour/fusion.cpp, all locally compiled under Apple Clang in C++20 and C++23. The mean difference between dhalf and fusion is smaller than the estimated uncertainty. No new judge result recorded.
+- ctrStrong 2201–2204 15 tests claim1 vs sub -0.0359 SE 0.1422 dense -0.0150% sparse +0.0248% planted +0.0049%
+- ctrStrong 2201–2204 15 tests strong vs sub +0.0676 SE 0.0455 dense -0.0008% sparse +0.0544% planted +0.0043%
+- ctrStrong 2201–2204 15 tests strong+CUT=.4 vs sub -0.0281 SE 0.0518 dense -0.0252% sparse +0.0870% planted -0.0036%
+- ctrStrong 2201–2204 15 tests strong+CUT=2+PAY=1.6 vs sub +0.0382 SE 0.0755 dense +0.0212% sparse -0.0838% planted +0.0152%
+- ctrGauge 2211–2214 15 tests gauge vs sub +0.0305 SE 0.0987 dense +0.0056% sparse -0.0411% planted +0.0319%
+- ctrGauge 2211–2214 15 tests gauge+CREDIT=-.22 vs sub -0.1844 SE 0.1461 dense -0.0332% sparse -0.0705% planted -0.0413%
+- ctrGauge 2211–2214 15 tests gauge+CREDIT=0+MATURE=1.5 vs sub +0.0027 SE 0.0630 dense -0.0120% sparse +0.0334% planted +0.0188%
+- ctrGauge 2211–2214 15 tests gauge+CREDIT=0+PRICE=.5 vs sub -0.2011 SE 0.0503 dense -0.0395% sparse -0.0744% planted -0.0155%
+- ctrClaimSP 2221–2228 sparse 14 copies claim1 vs sub   B1 vs B0: mean +0.004 % se(copy) 0.026  min -0.20 max +0.14  wins 9/14

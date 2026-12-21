@@ -45,3 +45,9 @@ All SECS=1.85, NJ=3 unless indicated. Seeds are actual ROUTE_SEED values. Predic
 - hzjoint1 666–669 14 tests phase vs sub -0.08379 SE 0.10863 dense +0.0000% sparse -0.1472% planted +0.0114%
 - hzjoint1 666–669 14 tests phase+BON=.2+UNLOCK=1 vs sub -0.05350 SE 0.10125 dense -0.0092% sparse -0.0636% planted +0.0053%
 - 21 Dec 20:00 (Claude) WIDTH CAP DOES NOT BIND AT JUDGE TIME: horizon/widths.tsv at 1.85 s (judge-equivalent) shows peak beam width 1.4k-9.7k on every n>=200 copy; only n<=150 copies reach 12000 (#7/#20/#24-type small tests, which score identically at 16x, and n=150 at +0.05 %). The 24k deepwidth build and the +0.24/+0.49 from 7.4 s runs only pay off with extra time the judge does not give. Do not spend a submit slot on a cap change. Sparse fast build +0.069 % (SE .044) ~ +0.05 judge pts: too small to judge alone.
+- hzfull2 675–690 25 tests sub vs bp-final +0.47526 SE 0.04649 dense +0.0608% sparse +0.0856% planted +0.2025% cluster -0.0382% path +0.0360% small +0.0000%
+- hzfull2 675–690 25 tests spfast vs bp-final +0.56359 SE 0.05822 dense +0.0698% sparse +0.1354% planted +0.1995% cluster -0.0186% path +0.0253% small +0.0000%
+- hzfull2 675–690 25 tests spfast vs sub +0.08820 SE 0.05619 dense +0.0089% sparse +0.0496% planted -0.0030% cluster +0.0196% path -0.0107% small +0.0000%
+- hzfull2 675–690 25 tests cleanmatch vs bp-final +0.46083 SE 0.06295 dense +0.0590% sparse +0.0628% planted +0.1881% cluster -0.0270% path +0.0419% small +0.0000%
+- hzfull2 675–690 25 tests cleanmatch vs sub -0.01434 SE 0.05691 dense -0.0018% sparse -0.0228% planted -0.0144% cluster +0.0112% path +0.0059% small +0.0000%
+- 21 Dec 21:15 hzfull2 (Codex run, 25 tests x 16 seeds 674-689, analysed by Claude) vs stack/sub: bp-final -0.475 (SE .047, 3rd independent confirmation of the stack gain), spfast +0.088 (SE .056, ~+0.03 judge), cleanmatch -0.014. Nothing new to judge.

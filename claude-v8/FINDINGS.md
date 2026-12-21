@@ -1146,3 +1146,4 @@ Earlier 4.75 s runs (2.5x judge compute) under-rated speed builds. r1 submitted 
 - Sparse family constants at 1.85 s (kn1, 4 reps, 14 copies, vs r1mf): FBD 100 -0.457 (.136), FBD 400 -0.034 (.093), FBHB 64 -1.630 (.154), FBHB 256 -0.592 (.127). FBD 200 / FBHB 128 stay.
 - spspeed agent started: profile + speed up the spIid beam (gated), target >= 1.25x width.
 - 21 Dec 15:55 sparse calibration beam (cal, 6 reps, 14 copies, run partly across a 3-day machine sleep): FBCAL 150 -0.115 (.104), 200 -0.105 (.102) vs 300. Dead.
+- 21 Dec 16:00 user: stop all Claude work, hand the push to Astra (Codex). spspeed agent stopped mid-profiling (no result). Prompt: claude-v8/astra/PROMPT.md.

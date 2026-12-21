@@ -1154,3 +1154,7 @@ Earlier 4.75 s runs (2.5x judge compute) under-rated speed builds. r1 submitted 
 - 21 Dec 17:45 JUDGE stack rerun 403061707 = **911.565** (new best shown). Judge means: stack 911.320 (2 runs) vs bp-final 911.187 (2 runs) = +0.13.
 - 21 Dec 18:05 c21 depth-ramped cost weight (invB x (a+(1-a)k/n)) on stack, 14x3: a=.5 -0.39, .7 -0.17, 1.3 -0.34 (sparse -0.33 both ways). Flat weight is optimal. DEAD.
 - 21 Dec 18:20 c21 knob re-screen on stack (14x3): AG16 +0.01, AG64 -0.12, HK16 -0.12, AI6 -0.07, HX.65 -0.15. Beam knobs still at optimum on the BP base.
+- 21 Dec 19:30 ROOT-CAUSE CHECK (c21/big.cpp = stack with the 4.5 s beam cap scaled by ROUTE_SECONDS; c21/bigw.cpp adds WMAX for the FBWMAX=12000 width cap). All 25 copies, judge-scaled points vs 1x (1.85 s):
+  capped width: 4x +0.30, 16x +0.43 (routes byte-identical across seeds and 4x/16x on dense+sparse: the 12000 cap binds, not convergence).
+  16x with width cap lifted (WMAX 200000, ~585 MB): +1.30 total (dense +.48, sparse +.39, clustered +.28, band +.05, prec +.09).
+  => even 16x compute closes only ~35 % of the 3.7-point gap, spread over all families. Leaders reach +3.7 in the same 5 s, some at 44 MB, so they use a stronger search, not a bigger beam. Not compute, not tuning, not noise, not a misread statement.

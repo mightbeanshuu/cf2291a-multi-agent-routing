@@ -42,3 +42,23 @@
   B2 vs B0: mean -0.034 % se(copy) 0.093  min -0.69 max +0.57  wins 6/14
   B3 vs B0: mean -1.630 % se(copy) 0.154  min -2.48 max -0.66  wins 0/14
   B4 vs B0: mean -0.592 % se(copy) 0.127  min -1.32 max +0.27  wins 2/14
+=== cal reps=6 set=sparse secs=1.85 clk=2.55
+  B0 = r1mf
+  B1 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/sparse3/bin/cal150
+  B2 = /Users/mac/Desktop/codeforces-2291A-multi-agent-routing/claude-v8/sparse3/bin/cal200
+  t10          37.6502 37.6589 37.7196
+  t23          36.7758 36.6837 36.6477
+  t10_e1       36.8899 36.8342 36.9236
+  t10_e2       36.8895 36.7580 36.9166
+  t23_e1       35.8744 35.7123 35.6768
+  t23_e2       35.4736 35.5368 35.4801
+  s10a         36.1018 36.1900 36.2259
+  s10b         35.8418 35.8211 35.8785
+  s23a         34.7382 34.8572 34.7587
+  s23b         34.4800 34.5399 34.5931
+  gs10a_.05    34.6694 34.4505 34.5053
+  gs23a_.05    33.8296 33.9530 33.7331
+  gs10a        34.7193 34.3807 34.3650
+  gs23a        33.8914 33.8642 33.8883
+  B1 vs B0: mean -0.115 % se(copy) 0.104  min -0.97 max +0.37  wins 6/14
+  B2 vs B0: mean -0.105 % se(copy) 0.102  min -1.02 max +0.34  wins 8/14

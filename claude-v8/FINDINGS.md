@@ -1145,3 +1145,4 @@ Earlier 4.75 s runs (2.5x judge compute) under-rated speed builds. r1 submitted 
 - 2x compute per test on the faithful suite (run.py tag dbl25, 3 seeds, judge-scaled): total +1.02 pts; #10 +0.87 % (+0.32 pts), #23 +0.51 % (+0.18), #6 +0.31 %, #17 +0.26 %, #18 +0.18 %, #22 +0.16 %, rest <= +0.13 %. => even a free 2x everywhere is ~+1 pt; sparse is half of it.
 - Sparse family constants at 1.85 s (kn1, 4 reps, 14 copies, vs r1mf): FBD 100 -0.457 (.136), FBD 400 -0.034 (.093), FBHB 64 -1.630 (.154), FBHB 256 -0.592 (.127). FBD 200 / FBHB 128 stay.
 - spspeed agent started: profile + speed up the spIid beam (gated), target >= 1.25x width.
+- 21 Dec 15:55 sparse calibration beam (cal, 6 reps, 14 copies, run partly across a 3-day machine sleep): FBCAL 150 -0.115 (.104), 200 -0.105 (.102) vs 300. Dead.
